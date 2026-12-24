@@ -11,6 +11,8 @@ export const GET: APIRoute = async ({ site }) => {
     '/stay',
     '/moving',
     '/education',
+    '/spot',
+    '/culture',
     '/guides',
     '/privacy',
     '/contact',

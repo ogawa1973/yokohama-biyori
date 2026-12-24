@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+
+const entries = (await getCollection('articles'))
+  .filter((entry) => entry.data.category === 'people')
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<GuideCategoryPage
+  pageTitle="旭区の文化・エンタメガイド | 横浜日和・旭便り"
+  pageDescription="横浜市旭区の歴史・ゆかりの人物から、希望が丘・二俣川・鶴ヶ峰が舞台となったドラマ・映画・小説の聖地巡礼までまとめました。"
+  breadcrumbLabel="文化・エンタメ"
+  eyebrow="CULTURE & ENTERTAINMENT"
+  heroTitle="旭区の文化・エンタメガイド"
+  heroDescription="鎌倉時代の武将・畠山重忠ゆかりの歴史や地域の著名人、旭区が舞台・ロケ地となったドラマ・映画・小説を紹介しています。"
+  entries={entries}
+/>

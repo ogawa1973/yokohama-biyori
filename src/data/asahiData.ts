@@ -78,8 +78,8 @@ export const NAV_ITEMS = [
   { label: 'EXPO宿泊', href: '/stay', filter: 'all' },
   { label: '引っ越し・不動産', href: '/moving', filter: 'all' },
   { label: '子育て・習い事', href: '/education', filter: 'all' },
-  { label: 'おでかけ', href: '/#articles', filter: 'spot' },
-  { label: '文化・エンタメ', href: '/#articles', filter: 'people' },
+  { label: 'おでかけ', href: '/spot', filter: 'all' },
+  { label: '文化・エンタメ', href: '/culture', filter: 'all' },
 ] as const;
 
 export const LOCAL_TAGS = [

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+
+const entries = (await getCollection('articles'))
+  .filter((entry) => entry.data.category === 'spot')
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<GuideCategoryPage
+  pageTitle="旭区のおでかけガイド | 横浜日和・旭便り"
+  pageDescription="ズーラシア・里山ガーデン・こども自然公園・二俣川・鶴ヶ峰周辺のおでかけスポットや季節の花めぐり、週末散策プランをまとめました。"
+  breadcrumbLabel="おでかけ"
+  eyebrow="OUTING & SPOTS"
+  heroTitle="旭区のおでかけガイド"
+  heroDescription="ズーラシアや里山ガーデン、こども自然公園など、旭区・相鉄線沿線で楽しめる自然・公園・街歩きスポットをまとめています。"
+  entries={entries}
+/>
