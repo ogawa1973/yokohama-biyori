@@ -244,20 +244,6 @@ const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
             )
           }
 
-          <!-- ライタープロフィールカード -->
-          <aside class="writer-card" aria-label="この記事を書いたライター">
-            <div class="writer-avatar-lg" style={`background-color: ${writer.badgeColor};`}>
-              {writer.initials}
-            </div>
-            <div class="writer-card-body">
-              <span class="writer-eyebrow">WRITER PROFILE</span>
-              <h3 class="writer-name">
-                {writer.name} <span>{writer.age}歳 / {writer.role}（{writer.area}）</span>
-              </h3>
-              <p class="writer-desc">{writer.personality} {writer.styleNote}</p>
-            </div>
-          </aside>
-
           <div class="article-back">
             {
               article.isExpo ? (
