@@ -24,7 +24,11 @@ import { NAV_ITEMS } from '../data/asahiData';
           {
             NAV_ITEMS.map((item) => (
               <li>
-                <a href={item.href} class="nav-link" data-nav-filter={item.filter}>
+                <a
+                  href={item.href}
+                  class={`nav-link${item.href === '/expo-2027' ? ' is-expo' : ''}`}
+                  data-nav-filter={item.filter}
+                >
                   {item.label}
                 </a>
               </li>
@@ -77,7 +81,11 @@ import { NAV_ITEMS } from '../data/asahiData';
       {
         NAV_ITEMS.map((item) => (
           <li>
-            <a href={item.href} class="mobile-nav-link" data-nav-filter={item.filter}>
+            <a
+              href={item.href}
+              class={`mobile-nav-link${item.href === '/expo-2027' ? ' is-expo' : ''}`}
+              data-nav-filter={item.filter}
+            >
               {item.label}
             </a>
           </li>
@@ -214,6 +222,31 @@ import { NAV_ITEMS } from '../data/asahiData';
 
   .nav-link:hover::after {
     transform: scaleX(1);
+  }
+
+  .nav-link.is-expo {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: var(--radius-pill);
+  }
+
+  .nav-link.is-expo::after {
+    display: none;
+  }
+
+  .nav-link.is-expo:hover {
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+  }
+
+  .mobile-nav-link.is-expo {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    background-color: var(--bg-accent-soft);
+    border-radius: var(--radius-sm);
+    padding-inline: 12px;
   }
 
   .header-actions {
