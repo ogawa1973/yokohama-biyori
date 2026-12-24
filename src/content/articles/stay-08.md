@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "羽田・横浜・川崎"
 date: "2026.12.24"
-image: "/images/thumb-stay-08.svg"
+image: "/images/photo-hotel-haneda.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

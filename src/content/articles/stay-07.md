@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "緑区・青葉区周辺"
 date: "2026.12.24"
-image: "/images/thumb-stay-07.svg"
+image: "/images/photo-hotel-tokaichiba.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

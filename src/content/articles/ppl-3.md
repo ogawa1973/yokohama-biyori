@@ -5,7 +5,7 @@ category: "people"
 categoryLabel: "文化・エンタメ"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/thumb-ppl-3.svg"
+image: "/images/photo-asahi-town.jpg"
 tags: ["#旭区出身有名人", "#二俣川", "#希望が丘"]
 isNew: true
 writerId: "miwa"
