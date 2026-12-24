@@ -12,8 +12,8 @@ export const MONETIZE_CONFIG = {
   // 各ジャンルのアフィリエイト・誘導先設定（URLを入れると自動でPR表記とリンクが有効になります）
   ctaLinks: {
     hotel: {
-      url: '', // 例: 楽天トラベル・じゃらん等のアフィリエイトURL
-      label: '周辺エリアの宿泊プランを比較する',
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BIYD1+ZQ12Q+14CS+64JTE', // じゃらんnet（A8.net）
+      label: 'じゃらんnetで周辺エリアの宿泊プランを比較する',
       isPr: true,
     },
     moving: {
