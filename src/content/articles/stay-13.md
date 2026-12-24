@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜西部・相模原・藤沢"
 date: "2026.12.24"
-image: "/images/thumb-stay-13.svg"
+image: "/images/photo-stay-13.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

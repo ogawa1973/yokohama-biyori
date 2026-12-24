@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "みなとみらい・横浜"
 date: "2026.12.24"
-image: "/images/thumb-stay-12.svg"
+image: "/images/photo-stay-12.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "miwa"
 guideType: "travel"

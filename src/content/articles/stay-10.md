@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜・新横浜・海老名"
 date: "2026.12.24"
-image: "/images/thumb-stay-10.svg"
+image: "/images/photo-stay-10.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "takumi"
 guideType: "travel"

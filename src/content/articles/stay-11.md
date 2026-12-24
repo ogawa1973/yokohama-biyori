@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜・大和・町田"
 date: "2026.12.24"
-image: "/images/thumb-stay-11.svg"
+image: "/images/photo-stay-11.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "miwa"
 guideType: "travel"
