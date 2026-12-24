@@ -1,0 +1,311 @@
+---
+import { getCollection } from 'astro:content';
+
+const expoEntries = (await getCollection('articles'))
+  .filter((entry) => entry.data.isExpo)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const featuredPicks = expoEntries.slice(0, 4);
+---
+
+<section class="section-block expo-section" id="expo2027" aria-label="2027年国際園芸博覧会 特集">
+  <div class="container">
+    <div class="expo-wrapper">
+      <div class="expo-card">
+        <div class="expo-visual">
+          <img src="/images/photo-expo2027.jpg" alt="2027年国際園芸博覧会（GREEN×EXPO 2027）" loading="lazy" />
+          <span class="expo-date-badge">2027.3.19 FRI - 9.26 SUN</span>
+        </div>
+
+        <div class="expo-body">
+          <div class="expo-eyebrow-row">
+            <span class="expo-eyebrow">SPECIAL CORNER</span>
+            <span class="expo-area-pill">厳選6記事特集</span>
+          </div>
+
+          <h2 class="expo-title">
+            2027年国際園芸博覧会<br />
+            <span>GREEN×EXPO 2027 特集</span>
+          </h2>
+
+          <p class="expo-lead">
+            旧上瀬谷通信施設（旭区・瀬谷区）で開催される国際園芸博覧会。会場の見どころから、4駅シャトルバス・チケット予約などの交通案内、2030年代に向けた跡地利用計画まで厳選6記事で詳しく解説します。
+          </p>
+
+          <div class="expo-actions">
+            <a href="/expo-2027" class="expo-btn-primary">
+              特集一覧（全6記事）を見る →
+            </a>
+            <a
+              href="https://expo2027yokohama.or.jp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="expo-btn-secondary"
+            >
+              公式サイト ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="expo-picks">
+        <div class="picks-header">
+          <span class="picks-label">PICK UP TOPICS</span>
+          <a href="/expo-2027" class="picks-more">全6記事へ →</a>
+        </div>
+        <div class="picks-grid">
+          {
+            featuredPicks.map((item) => (
+              <a href={`/articles/${item.id}`} class="pick-item">
+                <span class="pick-topic">{item.data.expoTopicLabel}</span>
+                <p class="pick-title">{item.data.title}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .expo-section {
+    padding-block: 24px 12px;
+  }
+
+  .expo-wrapper {
+    background: linear-gradient(135deg, #f1f7f3 0%, #faf8f2 100%);
+    border: 1px solid #d7e5dc;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .expo-card {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .expo-visual {
+    position: relative;
+    background-color: var(--bg-warm);
+    min-height: 320px;
+  }
+
+  .expo-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .expo-date-badge {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(44, 94, 66, 0.92);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .expo-body {
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .expo-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .expo-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+  }
+
+  .expo-area-pill {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .expo-title {
+    margin: 0;
+    font-size: 1.48rem;
+    line-height: 1.38;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .expo-title span {
+    color: var(--color-primary-dark);
+  }
+
+  .expo-lead {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .expo-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+
+  .expo-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background-color var(--transition-base), transform var(--transition-base);
+  }
+
+  .expo-btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+  }
+
+  .expo-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: border-color var(--transition-base), color var(--transition-base);
+  }
+
+  .expo-btn-secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .expo-picks {
+    border-top: 1px solid #d7e5dc;
+    background-color: rgba(255, 255, 255, 0.72);
+    padding: 18px 28px 24px;
+  }
+
+  .picks-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .picks-label {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+  }
+
+  .picks-more {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .picks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .pick-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    border: 1px solid #e2ebe5;
+    transition: transform var(--transition-base), border-color var(--transition-base);
+  }
+
+  .pick-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+
+  .pick-topic {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .pick-title {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  @media (max-width: 1024px) {
+    .picks-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .expo-card {
+      grid-template-columns: 1fr;
+    }
+
+    .expo-visual {
+      min-height: auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    .expo-body {
+      padding: 22px 18px;
+      gap: 12px;
+    }
+
+    .expo-title {
+      font-size: 1.25rem;
+    }
+
+    .expo-picks {
+      padding: 16px 18px 20px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .picks-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

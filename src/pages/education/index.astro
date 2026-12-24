@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+
+const entries = (await getCollection('articles'))
+  .filter((entry) => entry.data.guideType === 'education')
+  .sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<GuideCategoryPage
+  pageTitle="旭区の子育て・習い事ガイド | 横浜日和・旭便り"
+  pageDescription="横浜市旭区・相鉄線沿線での学習塾・プログラミング・英語・水泳・ピアノ・スポーツ教室・学童選びのガイド一覧。"
+  breadcrumbLabel="子育て・習い事"
+  eyebrow="KIDS & EDUCATION"
+  heroTitle="旭区の子育て・習い事ガイド"
+  heroDescription="二俣川・鶴ヶ峰・希望が丘周辺での塾選びや習い事の比較ポイント、体験レッスン時のチェック項目を年齢・目的別に整理しています。"
+  entries={entries}
+/>

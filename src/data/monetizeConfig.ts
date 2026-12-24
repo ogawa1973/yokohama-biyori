@@ -1,0 +1,30 @@
+/**
+ * 収益化・アクセス解析の設定ファイル
+ * 取得したIDやアフィリエイトURLをここに入力してビルドするだけでサイト全体に反映されます。
+ */
+export const MONETIZE_CONFIG = {
+  // Google アナリティクス4（GA4）測定ID（例: "G-XXXXXXXXXX"）
+  ga4Id: '',
+
+  // Google アドセンス パブリッシャーID（例: "ca-pub-0000000000000000"）
+  adsenseClient: '',
+
+  // 各ジャンルのアフィリエイト・誘導先設定（URLを入れると自動でPR表記とリンクが有効になります）
+  ctaLinks: {
+    hotel: {
+      url: '', // 例: 楽天トラベル・じゃらん等のアフィリエイトURL
+      label: '周辺エリアの宿泊プランを比較する',
+      isPr: true,
+    },
+    moving: {
+      url: '', // 例: 引っ越し一括見積もり・不動産相談のアフィリエイトURL
+      label: '相鉄線沿線の物件・引っ越し比較を見る',
+      isPr: true,
+    },
+    education: {
+      url: '', // 例: 学習塾・通信教育・習い事体験のアフィリエイトURL
+      label: '体験教室・資料請求をチェックする',
+      isPr: true,
+    },
+  },
+} as const;

@@ -1,0 +1,243 @@
+---
+import { RANKING, AREA_LIST } from '../data/asahiData';
+---
+
+<aside class="sidebar">
+  <div class="sidebar-box">
+    <div class="sidebar-header">
+      <span class="section-eyebrow">POPULAR</span>
+      <h3 class="sidebar-title">よく読まれている記事</h3>
+    </div>
+
+    <ol class="ranking-list">
+      {
+        RANKING.map((item) => (
+          <li class="ranking-item">
+            <a href={`/articles/${item.articleId}`} class="ranking-link">
+              <span class="rank-num" data-rank={item.rank}>{item.rank}</span>
+              <img src={item.image} alt={item.title} class="rank-thumb" loading="lazy" />
+              <div class="rank-meta">
+                <span class="rank-area">{item.area}</span>
+                <p class="rank-title">{item.title}</p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <div class="sidebar-box">
+    <div class="sidebar-header">
+      <span class="section-eyebrow">AREAS</span>
+      <h3 class="sidebar-title">エリアからさがす</h3>
+    </div>
+
+    <ul class="area-list">
+      {
+        AREA_LIST.map((area) => (
+          <li>
+            <a href="#articles" class="area-link">
+              <span>{area.name}</span>
+              <span class="area-count">{area.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="sidebar-banner" id="submit">
+    <span class="banner-eyebrow">OPEN CALL</span>
+    <h3 class="banner-title">旭区の「いいとこ」教えてください</h3>
+    <p class="banner-text">
+      新しくオープンしたお店、街のイベント、おすすめのお散歩コースなど、地元ならではの情報をお待ちしています。
+    </p>
+    <a href="/contact" class="banner-btn">情報を送る →</a>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .sidebar-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .sidebar-header {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .sidebar-title {
+    margin: 2px 0 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+
+  .ranking-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ranking-link {
+    display: grid;
+    grid-template-columns: 24px 64px 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ranking-link:hover .rank-title {
+    color: var(--color-primary);
+  }
+
+  .rank-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    background-color: var(--bg-warm);
+    color: var(--text-muted);
+  }
+
+  .rank-num[data-rank='1'] {
+    background-color: var(--color-mustard);
+    color: #ffffff;
+  }
+
+  .rank-num[data-rank='2'] {
+    background-color: #9ba5b0;
+    color: #ffffff;
+  }
+
+  .rank-num[data-rank='3'] {
+    background-color: #c5885c;
+    color: #ffffff;
+  }
+
+  .rank-thumb {
+    width: 64px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-warm);
+  }
+
+  .rank-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rank-area {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .rank-title {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    font-weight: 500;
+    transition: color var(--transition-base);
+  }
+
+  .area-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .area-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    transition: background-color var(--transition-base);
+  }
+
+  .area-link:hover {
+    background-color: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+  }
+
+  .area-count {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    color: var(--text-light);
+    background-color: var(--bg-warm);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .sidebar-banner {
+    background: linear-gradient(135deg, #3b7a57 0%, #2c5e42 100%);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .banner-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    opacity: 0.85;
+  }
+
+  .banner-title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  .banner-text {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    opacity: 0.92;
+  }
+
+  .banner-btn {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    color: var(--color-primary-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: transform var(--transition-base);
+  }
+
+  .banner-btn:hover {
+    transform: translateY(-2px);
+  }
+</style>

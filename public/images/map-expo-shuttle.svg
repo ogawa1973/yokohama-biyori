@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="GREEN×EXPO 2027 4駅シャトルバス・アクセス路線図">
+  <rect width="900" height="420" rx="16" fill="#FAF9F6"/>
+  <rect x="14" y="14" width="872" height="392" rx="12" fill="#FFFFFF" stroke="#D7E5DC" stroke-width="2"/>
+
+  <text x="36" y="50" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2C5E42">GREEN×EXPO 2027「4駅シャトルバス」＆主要鉄道アクセス図</text>
+  <text x="36" y="72" font-family="sans-serif" font-size="12" fill="#6E6A64">会場（旧上瀬谷通信施設）へは周辺4駅北口から予約制シャトルバス（片道大人200円・小児100円）が運行予定</text>
+
+  <!-- 中央：会場ノード -->
+  <rect x="330" y="145" width="240" height="106" rx="16" fill="#3B7A57"/>
+  <text x="450" y="182" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#E6F2EA">2027年国際園芸博覧会</text>
+  <text x="450" y="206" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">GREEN×EXPO 2027</text>
+  <text x="450" y="230" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#E6F2EA">旧上瀬谷通信施設（旭区・瀬谷区）</text>
+
+  <!-- 接続線 -->
+  <line x1="210" y1="135" x2="330" y2="178" stroke="#D97742" stroke-width="5" stroke-dasharray="7 5"/>
+  <line x1="210" y1="280" x2="330" y2="218" stroke="#D97742" stroke-width="5" stroke-dasharray="7 5"/>
+  <line x1="690" y1="135" x2="570" y2="178" stroke="#345A8A" stroke-width="5" stroke-dasharray="7 5"/>
+  <line x1="690" y1="280" x2="570" y2="218" stroke="#345A8A" stroke-width="5" stroke-dasharray="7 5"/>
+
+  <!-- 4駅ノード -->
+  <g font-family="sans-serif">
+    <!-- 瀬谷駅 -->
+    <rect x="36" y="102" width="184" height="68" rx="10" fill="#FAF5EE" stroke="#D97742" stroke-width="2"/>
+    <text x="52" y="125" font-size="11" font-weight="bold" fill="#D97742">相鉄本線</text>
+    <text x="52" y="146" font-size="15" font-weight="bold" fill="#2B2B2B">瀬谷駅（北口）</text>
+    <text x="52" y="162" font-size="11" fill="#6E6A64">バス約10分（徒歩約25〜30分）</text>
+
+    <!-- 三ツ境駅 -->
+    <rect x="36" y="246" width="184" height="68" rx="10" fill="#FAF5EE" stroke="#D97742" stroke-width="2"/>
+    <text x="52" y="269" font-size="11" font-weight="bold" fill="#D97742">相鉄本線</text>
+    <text x="52" y="290" font-size="15" font-weight="bold" fill="#2B2B2B">三ツ境駅（北口）</text>
+    <text x="52" y="306" font-size="11" fill="#6E6A64">バス約15分（横浜・二俣川方面）</text>
+
+    <!-- 南町田グランベリーパーク駅 -->
+    <rect x="680" y="102" width="184" height="68" rx="10" fill="#EEF3FA" stroke="#345A8A" stroke-width="2"/>
+    <text x="696" y="125" font-size="11" font-weight="bold" fill="#345A8A">東急田園都市線</text>
+    <text x="696" y="146" font-size="14" font-weight="bold" fill="#2B2B2B">南町田GP駅（北口）</text>
+    <text x="696" y="162" font-size="11" fill="#6E6A64">バス約20分（渋谷・中央林間方面）</text>
+
+    <!-- 十日市場駅 -->
+    <rect x="680" y="246" width="184" height="68" rx="10" fill="#EEF3FA" stroke="#345A8A" stroke-width="2"/>
+    <text x="696" y="269" font-size="11" font-weight="bold" fill="#345A8A">JR横浜線</text>
+    <text x="696" y="290" font-size="15" font-weight="bold" fill="#2B2B2B">十日市場駅（北口）</text>
+    <text x="696" y="306" font-size="11" fill="#6E6A64">バス約25分（新横浜・町田方面）</text>
+  </g>
+
+  <!-- 下部メモ -->
+  <rect x="36" y="340" width="828" height="46" rx="8" fill="#FAF9F6" stroke="#E8E4DC"/>
+  <text x="54" y="368" font-family="sans-serif" font-size="12" fill="#2B2B2B">💡 JR・グリーンライン「中山駅」からは隣駅「十日市場駅」乗り換え。新幹線「新横浜駅」からは相鉄新横浜線またはJR横浜線が便利です。</text>
+</svg>

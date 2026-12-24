@@ -1,0 +1,620 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import NewsList from '../components/NewsList.astro';
+import Expo2027Section from '../components/Expo2027Section.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import EventSection from '../components/EventSection.astro';
+import SidebarRanking from '../components/SidebarRanking.astro';
+import Footer from '../components/Footer.astro';
+import { FEATURES, LOCAL_TAGS } from '../data/asahiData';
+import { WRITERS } from '../data/writers';
+
+const mainEntries = (await getCollection('articles'))
+  .filter((entry) => !entry.data.isExpo && !entry.data.guideType)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const writerList = Object.values(WRITERS);
+---
+
+<BaseLayout>
+  <Header />
+
+  <main>
+    <!-- 1. ヒーロー特集スライダー -->
+    <HeroSlider />
+
+    <!-- 2. ローカルキーワード・タグバー -->
+    <section class="tags-bar" aria-label="旭区の注目キーワード">
+      <div class="container tags-inner">
+        <span class="tags-label">話題のタグ</span>
+        <div class="tags-list" id="tag-filter-list">
+          {
+            LOCAL_TAGS.map((tag) => (
+              <button type="button" class="tag-pill" data-tag={tag}>
+                {tag}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 最新ニュース一覧 -->
+    <NewsList />
+
+    <!-- 2.8 2027年国際園芸博覧会（GREEN×EXPO 2027）特集コーナー -->
+    <Expo2027Section />
+
+    <!-- 3. 新着記事グリッド（カテゴリ＆タグ絞り込み対応） -->
+    <section class="section-block" id="articles">
+      <div class="container two-col-layout">
+        <div class="main-col">
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <span class="section-eyebrow">POPULAR & LATEST</span>
+              <h2 class="section-title">旭区の人気・注目記事</h2>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="カテゴリ絞り込み">
+              <button type="button" class="filter-tab is-active" data-filter="all">すべて</button>
+              <button type="button" class="filter-tab" data-filter="news">最新ニュース</button>
+              <button type="button" class="filter-tab" data-filter="spot">おでかけ</button>
+              <button type="button" class="filter-tab" data-filter="people">歴史・人物</button>
+            </div>
+          </div>
+
+          <p class="filter-status" id="filter-status" hidden></p>
+
+          <div class="articles-grid" id="articles-grid">
+            {mainEntries.map((entry) => <ArticleCard entry={entry} />)}
+          </div>
+        </div>
+
+        <SidebarRanking />
+      </div>
+    </section>
+
+    <!-- 3.5 目的別ガイド（3カテゴリ分割） -->
+    <section class="section-block guides-banner-section" aria-label="目的別お役立ちガイド">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-eyebrow">PURPOSE GUIDES</span>
+            <h2 class="section-title">目的別のお役立ちガイド</h2>
+          </div>
+          <a href="/guides" class="section-more">全50記事をまとめて見る →</a>
+        </div>
+
+        <div class="purpose-grid">
+          <a href="/stay" class="purpose-card" data-kind="stay">
+            <span class="purpose-eyebrow">HOTEL & TRAVEL</span>
+            <h3 class="purpose-title">EXPO宿泊ガイド</h3>
+            <p class="purpose-desc">新横浜・横浜・海老名・大和など遠征ホテルの選び方（18記事）</p>
+            <span class="purpose-link">記事一覧を見る →</span>
+          </a>
+
+          <a href="/moving" class="purpose-card" data-kind="moving">
+            <span class="purpose-eyebrow">MOVING & REAL ESTATE</span>
+            <h3 class="purpose-title">引っ越し・不動産</h3>
+            <p class="purpose-desc">二俣川・鶴ヶ峰など相鉄線各駅の住みやすさ・内見術（17記事）</p>
+            <span class="purpose-link">記事一覧を見る →</span>
+          </a>
+
+          <a href="/education" class="purpose-card" data-kind="education">
+            <span class="purpose-eyebrow">KIDS & EDUCATION</span>
+            <h3 class="purpose-title">子育て・習い事</h3>
+            <p class="purpose-desc">旭区周辺の学習塾・英語・水泳・プログラミング比較（15記事）</p>
+            <span class="purpose-link">記事一覧を見る →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.6 あさひ日和 編集部ライター紹介 -->
+    <section class="section-block writers-section" aria-label="編集部ライター紹介">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-eyebrow">EDITORIAL TEAM</span>
+            <h2 class="section-title">横浜日和・旭便り 編集部ライター</h2>
+          </div>
+        </div>
+        <div class="writers-grid">
+          {
+            writerList.map((w) => (
+              <div class="writer-box">
+                <div class="writer-box-head">
+                  <span class="writer-avatar-md" style={`background-color: ${w.badgeColor};`}>{w.initials}</span>
+                  <div>
+                    <h3 class="writer-box-name">{w.name}</h3>
+                    <p class="writer-box-meta">{w.age}歳・{w.role}</p>
+                  </div>
+                </div>
+                <p class="writer-box-desc">{w.personality}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 編集部ピックアップ特集 -->
+    <section class="section-block feature-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-eyebrow">EXPO GUIDES</span>
+            <h2 class="section-title">アクセス・跡地利用の注目ガイド</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          {
+            FEATURES.map((feat) => (
+              <a href={`/articles/${feat.articleId}`} class="feature-card">
+                <div class="feature-img">
+                  <img src={feat.image} alt={feat.title} loading="lazy" />
+                </div>
+                <div class="feature-body">
+                  <span class="feature-label">{feat.label}</span>
+                  <h3 class="feature-title">{feat.title}</h3>
+                  <p class="feature-desc">{feat.description}</p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 旭区のイベント・スケジュール情報 -->
+    <EventSection />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .tags-bar {
+    padding-block: 14px;
+  }
+
+  .tags-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .tags-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .tags-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag-pill {
+    padding: 5px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    transition: all var(--transition-base);
+  }
+
+  .tag-pill:hover,
+  .tag-pill.is-active {
+    border-color: var(--color-primary);
+    background-color: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+    font-weight: 500;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-tab {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    transition: all var(--transition-base);
+  }
+
+  .filter-tab:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .filter-tab.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .filter-status {
+    margin: 0 0 18px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .writers-section {
+    padding-top: 8px;
+  }
+
+  .guides-banner-section {
+    padding-block: 10px 24px;
+  }
+
+  .purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .purpose-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  }
+
+  .purpose-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-primary);
+  }
+
+  .purpose-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+  }
+
+  .purpose-card[data-kind='moving'] .purpose-eyebrow {
+    color: #345a8a;
+  }
+
+  .purpose-card[data-kind='education'] .purpose-eyebrow {
+    color: var(--color-primary);
+  }
+
+  .purpose-title {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+  }
+
+  .purpose-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .purpose-link {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .writers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .writer-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .writer-box-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .writer-avatar-md {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .writer-box-name {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .writer-box-meta {
+    margin: 2px 0 0;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .writer-box-desc {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .feature-section {
+    padding-top: 12px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .feature-img {
+    background-color: var(--bg-warm);
+  }
+
+  .feature-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .feature-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .feature-label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+  }
+
+  .feature-title {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.45;
+  }
+
+  .feature-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .two-col-layout {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 1024px) {
+    .articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .writers-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .two-col-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .tags-list {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .tags-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-tabs {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-tab {
+      white-space: nowrap;
+    }
+
+    .articles-grid,
+    .feature-grid,
+    .people-grid,
+    .writers-grid,
+    .purpose-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .feature-card {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .feature-body {
+      padding: 18px;
+    }
+
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('#articles-grid .article-card')) as HTMLElement[];
+  const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
+  const tagPills = Array.from(document.querySelectorAll('.tag-pill'));
+  const navLinks = Array.from(document.querySelectorAll('[data-nav-filter]'));
+  const searchInput = document.getElementById('site-search-input') as HTMLInputElement | null;
+  const filterStatus = document.getElementById('filter-status');
+
+  let activeCategory = 'all';
+  let activeTag = '';
+  let searchQuery = '';
+
+  function applyFilters() {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cat = card.dataset.category || '';
+      const tags = card.dataset.tags || '';
+      const searchText = card.dataset.search || '';
+
+      const matchCat = activeCategory === 'all' || cat === activeCategory;
+      const matchTag = !activeTag || tags.split(',').includes(activeTag);
+      const matchSearch = !searchQuery || searchText.includes(searchQuery);
+
+      const isVisible = matchCat && matchTag && matchSearch;
+      card.style.display = isVisible ? '' : 'none';
+      if (isVisible) visibleCount += 1;
+    });
+
+    if (filterStatus) {
+      if (activeTag || searchQuery || activeCategory !== 'all') {
+        filterStatus.removeAttribute('hidden');
+        filterStatus.textContent = `該当する記事: ${visibleCount}件`;
+      } else {
+        filterStatus.setAttribute('hidden', '');
+      }
+    }
+  }
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeCategory = (tab as HTMLElement).dataset.filter || 'all';
+      activeTag = '';
+      tagPills.forEach((p) => p.classList.remove('is-active'));
+      filterTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+      applyFilters();
+    });
+  });
+
+  tagPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const clickedTag = (pill as HTMLElement).dataset.tag || '';
+      if (activeTag === clickedTag) {
+        activeTag = '';
+        pill.classList.remove('is-active');
+      } else {
+        activeTag = clickedTag;
+        activeCategory = 'all';
+        filterTabs.forEach((t) => t.classList.toggle('is-active', (t as HTMLElement).dataset.filter === 'all'));
+        tagPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+      }
+      applyFilters();
+      document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const filter = (link as HTMLElement).dataset.navFilter;
+      if (!filter || filter === 'people') return;
+      activeCategory = filter;
+      activeTag = '';
+      tagPills.forEach((p) => p.classList.remove('is-active'));
+      filterTabs.forEach((t) => t.classList.toggle('is-active', (t as HTMLElement).dataset.filter === filter));
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    applyFilters();
+  });
+</script>

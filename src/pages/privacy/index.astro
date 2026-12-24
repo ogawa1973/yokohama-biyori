@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<BaseLayout
+  title="プライバシーポリシー・免責事項 | 横浜日和・旭便り"
+  description="横浜日和・旭便りの個人情報保護方針、アクセス解析、広告配信、免責事項および著作権についてのご案内。"
+>
+  <Header />
+
+  <main class="legal-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">プライバシーポリシー・免責事項</span>
+      </nav>
+
+      <article class="legal-card">
+        <h1>プライバシーポリシー・免責事項</h1>
+        <p class="legal-updated">最終更新日：2026年12月24日</p>
+
+        <section>
+          <h2>1. 個人情報の利用目的</h2>
+          <p>
+            当サイト「横浜日和・旭便り」（以下「当サイト」）では、お問い合わせや情報提供の際にお名前やメールアドレス等の個人情報をご入力いただく場合があります。取得した個人情報は、お問い合わせへの回答や必要な情報をご連絡するために利用し、これらの目的以外では利用いたしません。
+          </p>
+        </section>
+
+        <section>
+          <h2>2. アクセス解析ツールについて</h2>
+          <p>
+            当サイトでは、サイトの利用状況を把握しコンテンツの品質を向上させるため、Googleによるアクセス解析ツール「Googleアナリティクス」等を利用する場合があります。これらのツールはトラフィックデータの収集のためにCookie（クッキー）を使用しますが、データは匿名で収集されており、個人を特定するものではありません。Cookieを無効にすることで収集を拒否することも可能ですので、お使いのブラウザ設定をご確認ください。
+          </p>
+        </section>
+
+        <section>
+          <h2>3. 広告配信・アフィリエイトプログラムについて</h2>
+          <p>
+            当サイトは、第三者配信の広告サービス（Googleアドセンス等）およびアフィリエイトプログラム（宿泊予約・生活サービス等の紹介プログラム）を利用し、適切な広告を掲載する場合があります。第三者配信事業者は、ユーザーの興味に応じた広告を表示するためにCookieを使用することがあります。
+          </p>
+        </section>
+
+        <section>
+          <h2>4. 免責事項</h2>
+          <p>
+            当サイトに掲載する横浜市旭区および周辺エリアの情報（施設営業時間、イベント日程、交通アクセス、料金、制度等）は、可能な限り正確な情報を掲載するよう努めておりますが、誤情報が含まれたり、情報が古くなったりする場合があります。当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますので、お出かけや各種お申し込みの際は必ず公式サイト等で最新情報をご確認ください。
+          </p>
+          <p>
+            また、当サイトからリンクやバナーなどによって他サイトへ移動された場合、移動先サイトで提供される情報、サービス等について一切の責任を負いません。
+          </p>
+        </section>
+
+        <section>
+          <h2>5. 著作権について</h2>
+          <p>
+            当サイトに掲載されているオリジナルの記事文章、図解マップ、画像等の無断転載・無断複製を禁止します。引用を行う場合は、著作権法に基づき適切な出典明記をお願いいたします。
+          </p>
+        </section>
+
+        <div class="legal-back">
+          <a href="/" class="back-btn">← トップページへ戻る</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-block: 28px 56px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .legal-card {
+    max-width: 860px;
+    margin-inline: auto;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 40px 44px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .legal-card h1 {
+    margin: 0 0 8px;
+    font-size: 1.7rem;
+  }
+
+  .legal-updated {
+    margin: 0 0 28px;
+    font-size: 0.84rem;
+    color: var(--text-light);
+  }
+
+  .legal-card section {
+    margin-bottom: 26px;
+  }
+
+  .legal-card h2 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+  }
+
+  .legal-card p {
+    margin: 0 0 12px;
+    font-size: 0.94rem;
+    line-height: 1.85;
+    color: var(--text-main);
+  }
+
+  .legal-back {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    font-size: 0.88rem;
+  }
+
+  .back-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .legal-card {
+      padding: 24px 18px;
+    }
+
+    .legal-card h1 {
+      font-size: 1.35rem;
+    }
+  }
+</style>

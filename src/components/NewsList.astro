@@ -1,0 +1,174 @@
+---
+import { LATEST_NEWS } from '../data/asahiData';
+---
+
+<section class="news-section" id="latest-news" aria-label="最新ニュース一覧">
+  <div class="container">
+    <div class="news-panel">
+      <div class="news-head">
+        <div class="news-title-wrap">
+          <span class="section-eyebrow">LATEST NEWS</span>
+          <h2 class="news-title">旭区の最新ニュース</h2>
+        </div>
+        <a href="/#articles" class="section-more">記事一覧へ →</a>
+      </div>
+
+      <ul class="news-list">
+        {
+          LATEST_NEWS.map((item) => (
+            <li class="news-item">
+              <a href={item.href} class="news-link">
+                <div class="news-meta">
+                  <time class="news-date">{item.date}</time>
+                  {item.isNew && <span class="news-new">NEW</span>}
+                  <span class="news-tag">{item.tag}</span>
+                  <span class="news-area">{item.area}</span>
+                </div>
+                <p class="news-item-title">{item.title}</p>
+                <span class="news-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .news-section {
+    padding-block: 14px 10px;
+  }
+
+  .news-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 24px 28px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .news-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .news-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .news-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .news-item + .news-item {
+    border-top: 1px dashed var(--border-subtle);
+  }
+
+  .news-link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding-block: 13px;
+    transition: background-color var(--transition-base);
+  }
+
+  .news-link:hover .news-item-title {
+    color: var(--color-primary);
+  }
+
+  .news-link:hover .news-arrow {
+    transform: translateX(4px);
+    color: var(--color-primary);
+  }
+
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .news-date {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    color: var(--text-light);
+    min-width: 78px;
+  }
+
+  .news-new {
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .news-tag {
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .news-area {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-warm);
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  .news-item-title {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-main);
+    transition: color var(--transition-base);
+  }
+
+  .news-arrow {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    transition: transform var(--transition-base), color var(--transition-base);
+  }
+
+  @media (max-width: 900px) {
+    .news-panel {
+      padding: 20px 18px;
+    }
+
+    .news-link {
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+    }
+
+    .news-meta {
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+    }
+  }
+</style>

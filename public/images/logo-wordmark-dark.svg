@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 46" role="img" aria-label="yokohama.">
+  <defs>
+    <linearGradient id="yokoGradLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A5CCB2"/>
+      <stop offset="55%" stop-color="#E6F2EA"/>
+      <stop offset="100%" stop-color="#8EC5E8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="190" cy="14" r="6" fill="#E3A83B"/>
+  <circle cx="190" cy="14" r="9.5" fill="#E3A83B" opacity="0.25"/>
+  <text
+    x="4"
+    y="31"
+    font-family="'Outfit', 'Zen Kaku Gothic New', 'Hiragino Maru Gothic ProN', sans-serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="-0.8"
+    fill="url(#yokoGradLight)"
+  >yokohama</text>
+  <circle cx="163" cy="28" r="3.6" fill="#D97742"/>
+  <path d="M 6 39 Q 45 35 84 39 T 164 38" fill="none" stroke="#7EB5D6" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

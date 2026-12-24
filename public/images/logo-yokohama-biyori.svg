@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="横浜日和・旭便り Yと太陽のロゴ">
+  <defs>
+    <linearGradient id="yStemGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B7A57"/>
+      <stop offset="58%" stop-color="#2C5E42"/>
+      <stop offset="100%" stop-color="#4A8DB7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 温かみのある角丸スクエア背景 -->
+  <rect x="4" y="4" width="72" height="72" rx="20" fill="#FAF6EE" stroke="#E5DDD0" stroke-width="2.5"/>
+
+  <!-- Yの谷間に昇るあたたかな太陽（日和のシンボル） -->
+  <circle cx="40" cy="23" r="10.5" fill="#E3A83B"/>
+  <circle cx="40" cy="23" r="14.5" fill="#E3A83B" opacity="0.22"/>
+  <!-- 柔らかな陽光ライン -->
+  <g stroke="#D97742" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+    <line x1="40" y1="8.5" x2="40" y2="10.5"/>
+    <line x1="27" y1="13" x2="29" y2="14.8"/>
+    <line x1="53" y1="13" x2="51" y2="14.8"/>
+  </g>
+
+  <!-- 「Y」のシルエット（里山の緑から横浜の海へつながる曲線） -->
+  <path
+    d="M 21 21 L 40 43 L 59 21"
+    fill="none"
+    stroke="#3B7A57"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 40 43 L 40 60"
+    fill="none"
+    stroke="url(#yStemGrad)"
+    stroke-width="8.5"
+    stroke-linecap="round"
+  />
+
+  <!-- 足元の穏やかな横浜の波ライン -->
+  <path d="M 16 64 Q 28 59 40 64 T 64 63" fill="none" stroke="#5A9BC2" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,289 @@
+---
+import { HERO_SLIDES } from '../data/asahiData';
+---
+
+<section class="hero-section" aria-label="注目特集スライダー">
+  <div class="container">
+    <div class="hero-slider" id="hero-slider">
+      <div class="hero-track">
+        {
+          HERO_SLIDES.map((slide, index) => (
+            <article class:list={['hero-slide', { 'is-active': index === 0 }]} data-slide-index={index}>
+              <div class="hero-visual">
+                <img src={slide.image} alt={slide.title} />
+                <span class="hero-area-pill">{slide.area}</span>
+              </div>
+              <div class="hero-content">
+                <div class="hero-meta">
+                  <span class="hero-eyebrow">{slide.eyebrow}</span>
+                  <span class="category-badge" data-category="spot">{slide.categoryLabel}</span>
+                </div>
+                <h1 class="hero-title">{slide.title}</h1>
+                <p class="hero-subtitle">{slide.subtitle}</p>
+                <a href={`/articles/${slide.articleId}`} class="hero-cta">
+                  特集を読む
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="hero-controls">
+        <div class="hero-dots" role="tablist" aria-label="スライド切り替え">
+          {
+            HERO_SLIDES.map((_, index) => (
+              <button
+                type="button"
+                class:list={['hero-dot', { 'is-active': index === 0 }]}
+                data-dot-index={index}
+                aria-label={`スライド ${index + 1}`}
+              />
+            ))
+          }
+        </div>
+        <div class="hero-arrows">
+          <button type="button" class="arrow-btn" id="hero-prev" aria-label="前の特集">←</button>
+          <button type="button" class="arrow-btn" id="hero-next" aria-label="次の特集">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    padding-top: 28px;
+    padding-bottom: 18px;
+  }
+
+  .hero-slider {
+    position: relative;
+    background-color: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hero-track {
+    position: relative;
+  }
+
+  .hero-slide {
+    display: none;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: stretch;
+    min-height: 410px;
+    animation: fadeIn 0.45s ease;
+  }
+
+  .hero-slide.is-active {
+    display: grid;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0.4;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-visual {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-warm);
+  }
+
+  .hero-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-area-pill {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.92);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 42px 58px;
+    gap: 14px;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .hero-subtitle {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color var(--transition-base), transform var(--transition-base);
+  }
+
+  .hero-cta:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+  }
+
+  .hero-controls {
+    position: absolute;
+    right: 28px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .hero-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--border-strong);
+    transition: all var(--transition-base);
+  }
+
+  .hero-dot.is-active {
+    width: 24px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+  }
+
+  .hero-arrows {
+    display: flex;
+    gap: 6px;
+  }
+
+  .arrow-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    transition: all var(--transition-base);
+  }
+
+  .arrow-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 900px) {
+    .hero-section {
+      padding-top: 18px;
+    }
+
+    .hero-slide.is-active {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .hero-visual {
+      aspect-ratio: 16 / 10;
+    }
+
+    .hero-content {
+      padding: 20px 18px 18px;
+      gap: 10px;
+    }
+
+    .hero-title {
+      font-size: 1.2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.88rem;
+    }
+
+    .hero-controls {
+      position: static;
+      justify-content: space-between;
+      padding: 0 18px 18px;
+    }
+  }
+</style>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.hero-slide'));
+  const dots = Array.from(document.querySelectorAll('.hero-dot'));
+  const prevBtn = document.getElementById('hero-prev');
+  const nextBtn = document.getElementById('hero-next');
+
+  let currentIndex = 0;
+
+  function showSlide(index: number) {
+    if (slides.length === 0) return;
+    currentIndex = (index + slides.length) % slides.length;
+    slides.forEach((el, i) => el.classList.toggle('is-active', i === currentIndex));
+    dots.forEach((el, i) => el.classList.toggle('is-active', i === currentIndex));
+  }
+
+  prevBtn?.addEventListener('click', () => showSlide(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => showSlide(currentIndex + 1));
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => showSlide(index));
+  });
+
+  setInterval(() => showSlide(currentIndex + 1), 6500);
+</script>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+
+const entries = (await getCollection('articles'))
+  .filter((entry) => entry.data.guideType === 'realestate')
+  .sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<GuideCategoryPage
+  pageTitle="相鉄線沿線 引っ越し・不動産ガイド | 横浜日和・旭便り"
+  pageDescription="二俣川・鶴ヶ峰・希望が丘・南万騎が原など、横浜市旭区・相鉄線沿線への引っ越し・住みやすさ・不動産選びガイド一覧。"
+  breadcrumbLabel="引っ越し・不動産"
+  eyebrow="MOVING & REAL ESTATE"
+  heroTitle="相鉄線沿線 引っ越し・不動産ガイド"
+  heroDescription="旭区・相鉄線沿線各駅の住みやすさやJR・東急直通線の通勤利便性、戸建てとマンションの比較、引っ越し見積もりのコツをまとめています。"
+  entries={entries}
+/>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="よこはま動物園ズーラシア オリジナル園内さんぽガイドマップ">
+  <rect width="960" height="540" rx="18" fill="#FAF9F6"/>
+  <rect x="14" y="14" width="932" height="512" rx="14" fill="#FFFFFF" stroke="#D7E5DC" stroke-width="2"/>
+
+  <!-- ヘッダー -->
+  <text x="36" y="50" font-family="sans-serif" font-size="19" font-weight="bold" fill="#2C5E42">よこはま動物園ズーラシア 園内さんぽガイドマップ（オリジナル図解）</text>
+  <text x="36" y="72" font-family="sans-serif" font-size="12" fill="#6E6A64">正門から北門までのゾーン配置・徒歩所要時間目安・レストラン＆無料休憩所・バス乗り場の位置関係</text>
+
+  <!-- 園内グリーンエリア背景（地形イメージ） -->
+  <path d="M 50 320 C 40 200 70 105 160 100 C 280 95 450 110 620 115 C 780 120 905 100 915 190 C 925 270 860 330 760 325 C 620 320 420 340 270 365 C 150 385 60 390 50 320 Z" fill="#EEF5F0" stroke="#CFE2D5" stroke-width="2"/>
+
+  <!-- 園内メイン散策ルート線 -->
+  <path d="M 145 365 L 135 280 L 115 180 L 210 170 L 265 215 L 355 170 L 420 220 L 580 175 L 775 185 L 860 225" fill="none" stroke="#89B99A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 噴水口〜連絡ルート -->
+  <path d="M 225 365 L 340 315 L 430 275 L 580 175" fill="none" stroke="#D5CFC4" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+  <!-- 8つのゾーンノード -->
+  <g font-family="sans-serif" text-anchor="middle">
+    <!-- 1. アジアの熱帯林 -->
+    <rect x="64" y="252" width="142" height="48" rx="9" fill="#FFFFFF" stroke="#3B7A57" stroke-width="2"/>
+    <text x="135" y="271" font-size="10" font-weight="bold" fill="#3B7A57">1. アジアの熱帯林</text>
+    <text x="135" y="289" font-size="11" fill="#6E6A64">インドゾウ / トラ等</text>
+
+    <!-- 2. 亜寒帯の森 -->
+    <rect x="44" y="128" width="136" height="48" rx="9" fill="#FFFFFF" stroke="#3B7A57" stroke-width="2"/>
+    <text x="112" y="147" font-size="10" font-weight="bold" fill="#3B7A57">2. 亜寒帯の森</text>
+    <text x="112" y="165" font-size="11" fill="#6E6A64">ホッキョクグマ等</text>
+
+    <!-- 3. オセアニアの草原 -->
+    <rect x="155" y="205" width="146" height="46" rx="9" fill="#FFFFFF" stroke="#3B7A57" stroke-width="2"/>
+    <text x="228" y="223" font-size="10" font-weight="bold" fill="#3B7A57">3. オセアニアの草原</text>
+    <text x="228" y="241" font-size="11" fill="#6E6A64">カンガルー等</text>
+
+    <!-- 4. 中央アジアの高地 -->
+    <rect x="215" y="138" width="146" height="46" rx="9" fill="#FFFFFF" stroke="#3B7A57" stroke-width="2"/>
+    <text x="288" y="156" font-size="10" font-weight="bold" fill="#3B7A57">4. 中央アジアの高地</text>
+    <text x="288" y="174" font-size="11" fill="#6E6A64">チベットモンキー等</text>
+
+    <!-- 5. 日本の山里 -->
+    <rect x="330" y="198" width="130" height="46" rx="9" fill="#FFFFFF" stroke="#3B7A57" stroke-width="2"/>
+    <text x="395" y="216" font-size="10" font-weight="bold" fill="#3B7A57">5. 日本の山里</text>
+    <text x="395" y="234" font-size="11" fill="#6E6A64">ツキノワグマ等</text>
+
+    <!-- 6. アマゾンの密林 -->
+    <rect x="390" y="255" width="136" height="46" rx="9" fill="#FFFFFF" stroke="#3B7A57" stroke-width="2"/>
+    <text x="458" y="273" font-size="10" font-weight="bold" fill="#3B7A57">6. アマゾンの密林</text>
+    <text x="458" y="291" font-size="11" fill="#6E6A64">メガネグマ等</text>
+
+    <!-- 7. アフリカの熱帯雨林 -->
+    <rect x="515" y="148" width="154" height="48" rx="9" fill="#FFFFFF" stroke="#D97742" stroke-width="2"/>
+    <text x="592" y="167" font-size="10" font-weight="bold" fill="#D97742">7. アフリカの熱帯雨林</text>
+    <text x="592" y="185" font-size="11" fill="#6E6A64">オカピ / チンパンジー</text>
+
+    <!-- 8. アフリカのサバンナ -->
+    <rect x="708" y="156" width="166" height="50" rx="9" fill="#FFFFFF" stroke="#D97742" stroke-width="2"/>
+    <text x="791" y="176" font-size="10" font-weight="bold" fill="#D97742">8. アフリカのサバンナ</text>
+    <text x="791" y="194" font-size="11" fill="#6E6A64">ライオン / キリン / シマウマ</text>
+  </g>
+
+  <!-- 食事・休憩・広場スポット（オレンジ/ブルー） -->
+  <g font-family="sans-serif" text-anchor="middle">
+    <!-- ジャングルカフェ -->
+    <rect x="86" y="308" width="102" height="22" rx="11" fill="#D97742"/>
+    <text x="137" y="323" font-size="10" font-weight="bold" fill="#FFFFFF">ジャングルカフェ</text>
+
+    <!-- オージーヒル -->
+    <rect x="176" y="102" width="136" height="24" rx="12" fill="#D97742"/>
+    <text x="244" y="118" font-size="10" font-weight="bold" fill="#FFFFFF">オージーヒル（食事/授乳室）</text>
+
+    <!-- ころころロッジ・広場 -->
+    <rect x="338" y="312" width="150" height="24" rx="12" fill="#345A8A"/>
+    <text x="413" y="328" font-size="10" font-weight="bold" fill="#FFFFFF">ころころ広場＆ロッジ(休憩)</text>
+
+    <!-- わくわく/ぱかぱか広場 -->
+    <rect x="526" y="216" width="144" height="22" rx="11" fill="#345A8A"/>
+    <text x="598" y="231" font-size="10" font-weight="bold" fill="#FFFFFF">わくわく・ぱかぱか広場</text>
+
+    <!-- サバンナテラス -->
+    <rect x="698" y="118" width="136" height="24" rx="12" fill="#D97742"/>
+    <text x="766" y="134" font-size="10" font-weight="bold" fill="#FFFFFF">サバンナテラス（食事/給湯）</text>
+  </g>
+
+  <!-- 正門・北門・バス -->
+  <g font-family="sans-serif">
+    <rect x="52" y="362" width="110" height="32" rx="8" fill="#2C5E42"/>
+    <text x="107" y="382" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">正門（メイン入口）</text>
+
+    <rect x="174" y="364" width="128" height="28" rx="8" fill="#FFFFFF" stroke="#D97742" stroke-width="1.5"/>
+    <text x="238" y="382" text-anchor="middle" font-size="10" font-weight="bold" fill="#B85624">アクアテラス＆噴水口</text>
+
+    <rect x="815" y="218" width="96" height="40" rx="8" fill="#2C5E42"/>
+    <text x="863" y="236" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">北門</text>
+    <text x="863" y="250" text-anchor="middle" font-size="9" fill="#E6F2EA">※土日祝等のみ開門</text>
+  </g>
+
+  <!-- 下部情報カード：移動時間目安 & バス乗り場 -->
+  <rect x="36" y="410" width="440" height="98" rx="10" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.5"/>
+  <text x="54" y="434" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2C5E42">⏱ 徒歩での移動時間目安</text>
+  <text x="54" y="458" font-family="sans-serif" font-size="12" fill="#2B2B2B">正門 ⇔ オージーヒル：約20〜25分 ／ 噴水口 ⇔ オカピ展示場：約15〜20分</text>
+  <text x="54" y="480" font-family="sans-serif" font-size="12" fill="#2B2B2B">オージーヒル ⇔ オカピ展示場：約20〜25分 ／ オカピ展示場 ⇔ 北門：約15〜20分</text>
+  <text x="54" y="498" font-family="sans-serif" font-size="10" fill="#6E6A64">※正門・北門間には園内バス（有料）も運行しています。</text>
+
+  <rect x="492" y="410" width="432" height="98" rx="10" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.5"/>
+  <text x="510" y="434" font-family="sans-serif" font-size="12" font-weight="bold" fill="#345A8A">🚌 正門前バスロータリー乗り場案内</text>
+  <text x="510" y="458" font-family="sans-serif" font-size="12" fill="#2B2B2B">① 番のりば：JR・地下鉄 中山駅行き</text>
+  <text x="510" y="478" font-family="sans-serif" font-size="12" fill="#2B2B2B">② 番のりば：相鉄線 三ツ境駅行き</text>
+  <text x="510" y="498" font-family="sans-serif" font-size="12" fill="#2B2B2B">③ 番のりば：相鉄線 鶴ヶ峰駅・横浜駅西口行き</text>
+</svg>

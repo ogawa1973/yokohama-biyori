@@ -1,0 +1,145 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import ArticleCard from './ArticleCard.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  pageTitle: string;
+  pageDescription: string;
+  breadcrumbLabel: string;
+  eyebrow: string;
+  heroTitle: string;
+  heroDescription: string;
+  entries: CollectionEntry<'articles'>[];
+}
+
+const {
+  pageTitle,
+  pageDescription,
+  breadcrumbLabel,
+  eyebrow,
+  heroTitle,
+  heroDescription,
+  entries,
+} = Astro.props;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <Header />
+
+  <main class="category-page">
+    <section class="category-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span aria-hidden="true">/</span>
+          <span class="current">{breadcrumbLabel}</span>
+        </nav>
+
+        <div class="hero-box">
+          <span class="hero-eyebrow">{eyebrow}（全{entries.length}記事）</span>
+          <h1>{heroTitle}</h1>
+          <p>{heroDescription}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-eyebrow">ARTICLES</span>
+            <h2 class="section-title">{breadcrumbLabel} 一覧</h2>
+          </div>
+          <a href="/" class="section-more">トップページへ →</a>
+        </div>
+
+        <div class="category-grid">
+          {entries.map((entry) => <ArticleCard entry={entry} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .category-hero {
+    padding-top: 24px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .breadcrumb .current {
+    color: var(--text-main);
+    font-weight: 500;
+  }
+
+  .hero-box {
+    background: linear-gradient(135deg, #f1f7f3 0%, #faf8f2 100%);
+    border: 1px solid #d7e5dc;
+    border-radius: var(--radius-lg);
+    padding: 32px 36px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+  }
+
+  .hero-box h1 {
+    margin: 8px 0 10px;
+    font-size: 1.75rem;
+    line-height: 1.4;
+  }
+
+  .hero-box p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 1024px) {
+    .category-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .category-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-box {
+      padding: 22px 18px;
+    }
+
+    .hero-box h1 {
+      font-size: 1.35rem;
+    }
+  }
+</style>

@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<BaseLayout
+  title="運営者情報・お問い合わせ | 横浜日和・旭便り"
+  description="横浜市旭区・相鉄線沿線のローカルWEBマガジン「横浜日和・旭便り」の運営情報、記事修正のご依頼、地域の情報提供、広告掲載に関するお問い合わせ窓口です。"
+>
+  <Header />
+
+  <main class="contact-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">運営者情報・お問い合わせ</span>
+      </nav>
+
+      <div class="contact-grid">
+        <section class="contact-card">
+          <h1>お問い合わせ・情報提供</h1>
+          <p class="contact-lead">
+            「横浜日和・旭便り」をご覧いただきありがとうございます。地域のイベント・開店情報のご提供、記事内容の修正のご連絡、広告掲載・タイアップのご相談は下記フォームよりお送りください。
+          </p>
+
+          <!-- 公開時は action に Formspree や Google フォーム等の送信先URLを設定してください -->
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="contact-type">お問い合わせ種別</label>
+              <select id="contact-type" name="type" required>
+                <option value="info">地域の情報提供（イベント・新店など）</option>
+                <option value="correction">記事内容の修正・削除依頼</option>
+                <option value="ad">広告掲載・取材のご相談</option>
+                <option value="other">その他のお問い合わせ</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-name">お名前（ニックネーム可）</label>
+              <input type="text" id="contact-name" name="name" placeholder="例：横浜 太郎" required />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">メールアドレス</label>
+              <input type="email" id="contact-email" name="email" placeholder="example@mail.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">お問い合わせ内容</label>
+              <textarea id="contact-message" name="message" rows="5" placeholder="詳細をご記入ください" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">送信内容を確認する（プレビュー）</button>
+            <p class="form-notice" id="form-notice" hidden></p>
+          </form>
+        </section>
+
+        <aside class="about-card">
+          <span class="about-eyebrow">ABOUT US</span>
+          <h2>運営者情報</h2>
+          <dl class="about-dl">
+            <div>
+              <dt>メディア名</dt>
+              <dd>横浜日和・旭便り（yokohama-biyori.com）</dd>
+            </div>
+            <div>
+              <dt>対象エリア</dt>
+              <dd>神奈川県横浜市旭区（二俣川・鶴ヶ峰・希望が丘・南万騎が原・上白根）および相鉄線沿線・横浜周辺</dd>
+            </div>
+            <div>
+              <dt>運営体制</dt>
+              <dd>横浜日和・旭便り 編集部</dd>
+            </div>
+            <div>
+              <dt>関連ポリシー</dt>
+              <dd><a href="/privacy">プライバシーポリシー・免責事項</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .contact-page {
+    padding-block: 28px 56px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .contact-card,
+  .about-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 34px 36px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .contact-card h1 {
+    margin: 0 0 12px;
+    font-size: 1.65rem;
+  }
+
+  .contact-lead {
+    margin: 0 0 24px;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 18px;
+  }
+
+  .form-group {
+    display: grid;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-body);
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: 2px solid var(--color-primary);
+    border-color: transparent;
+  }
+
+  .submit-btn {
+    justify-self: start;
+    padding: 12px 26px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: background-color var(--transition-base);
+  }
+
+  .submit-btn:hover {
+    background-color: var(--color-primary-dark);
+  }
+
+  .form-notice {
+    margin: 4px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+    font-size: 0.86rem;
+  }
+
+  .about-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+  }
+
+  .about-card h2 {
+    margin: 4px 0 18px;
+    font-size: 1.25rem;
+  }
+
+  .about-dl {
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .about-dl dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .about-dl dd {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .about-dl a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact-card,
+    .about-card {
+      padding: 24px 18px;
+    }
+
+    .contact-card h1 {
+      font-size: 1.35rem;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const notice = document.getElementById('form-notice');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!notice) return;
+    notice.removeAttribute('hidden');
+    notice.textContent =
+      '現在はローカルプレビュー環境のため実送信は行われません。インターネット公開時に Formspree や Googleフォーム等の送信先を接続してご利用いただけます。';
+  });
+</script>

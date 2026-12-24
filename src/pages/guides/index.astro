@@ -1,0 +1,198 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Footer from '../../components/Footer.astro';
+
+const guideEntries = (await getCollection('articles'))
+  .filter((entry) => Boolean(entry.data.guideType))
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+const travelCount = guideEntries.filter((e) => e.data.guideType === 'travel').length;
+const realestateCount = guideEntries.filter((e) => e.data.guideType === 'realestate').length;
+const educationCount = guideEntries.filter((e) => e.data.guideType === 'education').length;
+---
+
+<BaseLayout
+  title="EXPO宿泊・相鉄線引っ越し・子育て習い事ガイド（全50記事） | 横浜日和・旭便り"
+  description="GREEN×EXPO 2027遠征のホテル選び、相鉄線沿線への引っ越し・不動産、旭区の子育て・習い事選びをまとめた50本のガイド記事一覧。"
+>
+  <Header />
+
+  <main class="guides-page">
+    <section class="guides-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span aria-hidden="true">/</span>
+          <span class="current">暮らし・お出かけガイド（50記事）</span>
+        </nav>
+
+        <div class="hero-box">
+          <span class="hero-eyebrow">LIFE & TRAVEL GUIDES（全{guideEntries.length}記事）</span>
+          <h1>宿泊・引っ越し・子育て お役立ちガイド</h1>
+          <p>
+            GREEN×EXPO 2027の遠征宿泊プラン選び（{travelCount}本）、相鉄線沿線への住み替え・不動産チェック（{realestateCount}本）、旭区の子育て・習い事比較（{educationCount}本）をまとめました。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-eyebrow">ALL GUIDES</span>
+            <h2 class="section-title">テーマ別ガイド一覧</h2>
+          </div>
+
+          <div class="guide-tabs" role="tablist" aria-label="ガイドテーマ絞り込み">
+            <button type="button" class="guide-tab is-active" data-guide="all">すべて ({guideEntries.length})</button>
+            <button type="button" class="guide-tab" data-guide="travel">EXPO宿泊 ({travelCount})</button>
+            <button type="button" class="guide-tab" data-guide="realestate">引っ越し・不動産 ({realestateCount})</button>
+            <button type="button" class="guide-tab" data-guide="education">子育て・習い事 ({educationCount})</button>
+          </div>
+        </div>
+
+        <div class="guides-grid" id="guides-grid">
+          {
+            guideEntries.map((entry) => (
+              <div class="guide-item" data-guide={entry.data.guideType}>
+                <ArticleCard entry={entry} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .guides-hero {
+    padding-top: 24px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .hero-box {
+    background: linear-gradient(135deg, #f1f7f3 0%, #faf8f2 100%);
+    border: 1px solid #d7e5dc;
+    border-radius: var(--radius-lg);
+    padding: 32px 36px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+  }
+
+  .hero-box h1 {
+    margin: 8px 0 10px;
+    font-size: 1.75rem;
+  }
+
+  .hero-box p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .guide-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .guide-tab {
+    padding: 7px 15px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    transition: all var(--transition-base);
+  }
+
+  .guide-tab.is-active,
+  .guide-tab:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 1024px) {
+    .guides-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .guides-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-box {
+      padding: 22px 18px;
+    }
+
+    .hero-box h1 {
+      font-size: 1.35rem;
+    }
+
+    .guide-tabs {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .guide-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .guide-tab {
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll('.guide-tab'));
+  const items = Array.from(document.querySelectorAll('#guides-grid .guide-item')) as HTMLElement[];
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = (tab as HTMLElement).dataset.guide || 'all';
+      tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+      items.forEach((item) => {
+        const match = target === 'all' || item.dataset.guide === target;
+        item.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>

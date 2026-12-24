@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 46" role="img" aria-label="yokohama.">
+  <defs>
+    <linearGradient id="yokoGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2C5E42"/>
+      <stop offset="55%" stop-color="#3B7A57"/>
+      <stop offset="100%" stop-color="#4A8DB7"/>
+    </linearGradient>
+  </defs>
+  <!-- 文字の背後にそっと添える柔らかな山と太陽 -->
+  <circle cx="190" cy="14" r="6" fill="#E3A83B" opacity="0.9"/>
+  <circle cx="190" cy="14" r="9.5" fill="#E3A83B" opacity="0.22"/>
+  <path d="M 8 36 Q 36 27 64 34 T 122 33" fill="none" stroke="#89B99A" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+  <!-- ワードマーク（丸みのある温かな文字） -->
+  <text
+    x="4"
+    y="31"
+    font-family="'Outfit', 'Zen Kaku Gothic New', 'Hiragino Maru Gothic ProN', sans-serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="-0.8"
+    fill="url(#yokoGrad)"
+  >yokohama</text>
+  <!-- 末尾のドットを太陽・実りカラーに -->
+  <circle cx="163" cy="28" r="3.6" fill="#D97742"/>
+  <!-- 足元の穏やかな横浜の波ライン -->
+  <path d="M 6 39 Q 45 35 84 39 T 164 38" fill="none" stroke="#5A9BC2" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

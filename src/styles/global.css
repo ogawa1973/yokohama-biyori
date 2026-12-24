@@ -1,0 +1,188 @@
+:root {
+  /* Color Palette - noma.today inspired warm & clean local magazine */
+  --bg-body: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-warm: #f3efe9;
+  --bg-accent-soft: #eef5f0;
+
+  --text-main: #2b2b2b;
+  --text-muted: #6e6a64;
+  --text-light: #9b958e;
+
+  /* Yokohama Asahi-ku accents: Satoyama Green & Warm Terracotta */
+  --color-primary: #3b7a57;
+  --color-primary-dark: #2c5e42;
+  --color-accent: #d97742;
+  --color-mustard: #e3a83b;
+
+  --border-subtle: #e8e4dc;
+  --border-strong: #d5cfc4;
+
+  /* Typography */
+  --font-sans: 'Zen Kaku Gothic New', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', 'Zen Kaku Gothic New', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 4px 20px rgba(43, 43, 43, 0.04);
+  --shadow-hover: 0 12px 28px rgba(43, 43, 43, 0.08);
+  --transition-base: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-body);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section-block {
+  padding-block: 56px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 14px;
+}
+
+.section-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+}
+
+.section-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition-base), transform var(--transition-base);
+}
+
+.section-more:hover {
+  color: var(--color-primary);
+  transform: translateX(3px);
+}
+
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-accent-soft);
+  color: var(--color-primary-dark);
+}
+
+.category-badge[data-category='gourmet'] {
+  background-color: #fdf1ea;
+  color: #b85624;
+}
+
+.category-badge[data-category='spot'] {
+  background-color: #eaf4ee;
+  color: #2c5e42;
+}
+
+.category-badge[data-category='living'] {
+  background-color: #eef3fa;
+  color: #345a8a;
+}
+
+.category-badge[data-category='people'] {
+  background-color: #fbf5e6;
+  color: #9b6a14;
+}
+
+.category-badge[data-category='news'] {
+  background-color: #f3eff7;
+  color: #5e447a;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .section-block {
+    padding-block: 34px;
+  }
+
+  .section-header {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 1.22rem;
+  }
+}
