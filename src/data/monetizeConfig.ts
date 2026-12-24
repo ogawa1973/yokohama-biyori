@@ -17,8 +17,8 @@ export const MONETIZE_CONFIG = {
       isPr: true,
     },
     moving: {
-      url: '', // 例: 引っ越し一括見積もり・不動産相談のアフィリエイトURL
-      label: '相鉄線沿線の物件・引っ越し比較を見る',
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BIYD1+59BV5E+4HN6+TS3OI', // ハコブ引っ越しサービス（A8.net）
+      label: 'ハコブ引っ越しサービスで無料見積もりを見る',
       isPr: true,
     },
     education: {
