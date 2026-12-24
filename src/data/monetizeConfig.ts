@@ -4,7 +4,7 @@
  */
 export const MONETIZE_CONFIG = {
   // Google アナリティクス4（GA4）測定ID（例: "G-XXXXXXXXXX"）
-  ga4Id: '',
+  ga4Id: 'G-3636ZKMPM7',
 
   // Google アドセンス パブリッシャーID（例: "ca-pub-0000000000000000"）
   adsenseClient: '',
