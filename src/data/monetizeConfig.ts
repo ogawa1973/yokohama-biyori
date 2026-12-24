@@ -22,8 +22,8 @@ export const MONETIZE_CONFIG = {
       isPr: true,
     },
     education: {
-      url: '', // 例: 学習塾・通信教育・習い事体験のアフィリエイトURL
-      label: '体験教室・資料請求をチェックする',
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BIYD1+99ERJM+3WGO+BWVTE', // ネット松陰塾（A8.net）
+      label: 'ネット松陰塾の無料体験・資料請求をチェックする',
       isPr: true,
     },
   },
