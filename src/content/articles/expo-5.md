@@ -5,7 +5,7 @@ category: "news"
 categoryLabel: "跡地利用予定"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.20"
-image: "/images/thumb-expo-5.svg"
+image: "/images/photo-kamiseya-park.jpg"
 tags: ["#旧上瀬谷通信施設", "#跡地利用", "#KAMISEYAPARK"]
 writerId: "takumi"
 isExpo: true

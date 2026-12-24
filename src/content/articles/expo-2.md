@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "EXPO 2027 交通"
 area: "瀬谷・三ツ境・十日市場"
 date: "2026.12.24"
-image: "/images/thumb-expo-2.svg"
+image: "/images/photo-expo-bus.jpg"
 tags: ["#GREEN×EXPO2027", "#相鉄線", "#アクセス"]
 isNew: true
 writerId: "kenta"

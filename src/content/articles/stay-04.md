@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "海老名・大和"
 date: "2026.12.24"
-image: "/images/thumb-stay-04.svg"
+image: "/images/photo-hotel-ebina.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#海老名", "#大和"]
 writerId: "kenta"
 guideType: "travel"

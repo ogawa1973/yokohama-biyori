@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "町田・南町田"
 date: "2026.12.24"
-image: "/images/thumb-stay-03.svg"
+image: "/images/photo-hotel-minatomirai.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "sakura"
 guideType: "travel"

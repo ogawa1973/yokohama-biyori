@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "EXPO 2027 チケット"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.24"
-image: "/images/thumb-expo-3.svg"
+image: "/images/photo-expo-ticket.jpg"
 tags: ["#GREEN×EXPO2027", "#チケット", "#早割", "#アクセス"]
 isNew: true
 writerId: "sakura"
