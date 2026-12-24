@@ -1,18 +1,17 @@
 ---
-import { getCollection } from 'astro:content';
-import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
-
-const entries = (await getCollection('articles'))
-  .filter((entry) => entry.data.guideType === 'travel')
-  .sort((a, b) => a.id.localeCompare(b.id));
 ---
-
-<GuideCategoryPage
-  pageTitle="GREEN×EXPO 2027 宿泊・遠征ガイド | 横浜日和・旭便り"
-  pageDescription="GREEN×EXPO 2027（2027年国際園芸博覧会）に遠方から来場する方向けのホテルエリア選び・アクセス・予約ガイド一覧。"
-  breadcrumbLabel="EXPO宿泊"
-  eyebrow="HOTEL & TRAVEL"
-  heroTitle="GREEN×EXPO 2027 宿泊・遠征ガイド"
-  heroDescription="新横浜・横浜・海老名・大和・町田・みなとみらいなど、会場へのシャトルバス駅にアクセスしやすいホテル選びのポイントをシーン別にまとめました。"
-  entries={entries}
-/>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0;url=/expo-2027" />
+    <link rel="canonical" href="https://yokohama-biyori.com/expo-2027" />
+    <meta name="robots" content="noindex, follow" />
+    <title>GREEN×EXPO 2027 特集へ移動します | 横浜日和・旭便り</title>
+  </head>
+  <body>
+    <p>
+      <a href="/expo-2027">GREEN×EXPO 2027 特集ページ</a>へ移動します。
+    </p>
+  </body>
+</html>

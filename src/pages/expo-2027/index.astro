@@ -5,13 +5,13 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 const expoEntries = (await getCollection('articles'))
-  .filter((entry) => entry.data.isExpo)
+  .filter((entry) => entry.data.isExpo || entry.data.guideType === 'travel')
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
 <BaseLayout
   title="GREEN×EXPO 2027（2027年国際園芸博覧会）特集 | 横浜日和・旭便り"
-  description="2027年国際園芸博覧会（GREEN×EXPO 2027）の見どころ、4駅シャトルバス・チケット予約などの交通案内、旧上瀬谷通信施設の跡地利用予定まで厳選6記事で特集。"
+  description="2027年国際園芸博覧会（GREEN×EXPO 2027）の見どころ、4駅シャトルバス・チケット予約などの交通案内、遠征宿泊ホテルガイド、旧上瀬谷通信施設の跡地利用予定までまとめて特集。"
 >
   <Header />
 
@@ -26,10 +26,10 @@ const expoEntries = (await getCollection('articles'))
 
         <div class="expo-hero-box">
           <div class="hero-text">
-            <span class="hero-eyebrow">SPECIAL FEATURE SERIES（厳選6記事）</span>
+            <span class="hero-eyebrow">SPECIAL FEATURE SERIES（全{expoEntries.length}記事）</span>
             <h1>2027年国際園芸博覧会<br />GREEN×EXPO 2027 特集</h1>
             <p>
-              2027年3月19日〜9月26日に旧上瀬谷通信施設（旭区・瀬谷区）で開催される「GREEN×EXPO 2027」。基本情報・見どころ、4駅シャトルバス等の交通案内、そして2030年代に向けた跡地利用計画まで、検索ニーズの高い6本の記事に凝縮してまとめました。
+              2027年3月19日〜9月26日に旧上瀬谷通信施設（旭区・瀬谷区）で開催される「GREEN×EXPO 2027」。基本情報・見どころ、4駅シャトルバス等の交通案内、遠方からの宿泊・ホテルガイド、そして2030年代に向けた跡地利用計画までまとめています。
             </p>
             <div class="hero-meta-pills">
               <span>📅 2027.3.19 - 9.26（192日間）</span>
@@ -48,14 +48,15 @@ const expoEntries = (await getCollection('articles'))
       <div class="container">
         <div class="section-header">
           <div class="section-title-wrap">
-            <span class="section-eyebrow">ALL 10 ARTICLES</span>
+            <span class="section-eyebrow">ALL {expoEntries.length} ARTICLES</span>
             <h2 class="section-title">特集記事一覧</h2>
           </div>
 
           <div class="expo-tabs" role="tablist" aria-label="特集テーマ絞り込み">
-            <button type="button" class="expo-tab is-active" data-topic="all">すべて (6)</button>
+            <button type="button" class="expo-tab is-active" data-topic="all">すべて ({expoEntries.length})</button>
             <button type="button" class="expo-tab" data-topic="overview">基本・見どころ</button>
             <button type="button" class="expo-tab" data-topic="access">交通案内</button>
+            <button type="button" class="expo-tab" data-topic="stay">宿泊・遠征</button>
             <button type="button" class="expo-tab" data-topic="legacy">跡地利用予定</button>
             <button type="button" class="expo-tab" data-topic="local">周辺連携</button>
           </div>
@@ -63,13 +64,16 @@ const expoEntries = (await getCollection('articles'))
 
         <div class="expo-articles-grid" id="expo-articles-grid">
           {
-            expoEntries.map((entry, index) => (
-              <article class="expo-article-card" data-topic={entry.data.expoTopic}>
+            expoEntries.map((entry, index) => {
+              const topic = entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview');
+              const topicLabel = entry.data.expoTopicLabel ?? (entry.data.guideType === 'travel' ? '宿泊・遠征' : '基本・見どころ');
+              return (
+              <article class="expo-article-card" data-topic={topic}>
                 <a href={`/articles/${entry.id}`} class="card-link">
                   <div class="card-thumb">
                     <img src={entry.data.image} alt={entry.data.title} loading="lazy" />
                     <span class="num-badge">#{String(index + 1).padStart(2, '0')}</span>
-                    <span class="topic-badge">{entry.data.expoTopicLabel}</span>
+                    <span class="topic-badge">{topicLabel}</span>
                   </div>
                   <div class="card-body">
                     <div class="card-meta">
@@ -81,7 +85,8 @@ const expoEntries = (await getCollection('articles'))
                   </div>
                 </a>
               </article>
-            ))
+              );
+            })
           }
         </div>
       </div>
