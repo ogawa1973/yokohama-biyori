@@ -475,7 +475,7 @@ const writerList = Object.values(WRITERS);
     }
 
     .two-col-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -512,12 +512,12 @@ const writerList = Object.values(WRITERS);
     .people-grid,
     .writers-grid,
     .purpose-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
 
     .feature-card {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .feature-img {
