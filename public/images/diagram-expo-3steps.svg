@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" role="img" aria-label="GREEN×EXPO 2027 チケット購入から入場までの3ステップ図解">
+  <rect width="800" height="280" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="36" y="44" font-family="'Zen Kaku Gothic New', sans-serif" font-size="20" font-weight="700" fill="#2b2b2b">入場までの「3ステップ予約」全体図</text>
+  <text x="36" y="68" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">チケットを買うだけでは入場できません。①〜③を順番に予約して準備完了です。</text>
+
+  <!-- Step 1 -->
+  <rect x="36" y="92" width="218" height="156" rx="12" fill="#ffffff" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="36" y="92" width="218" height="36" rx="12" fill="#3b7a57"/>
+  <text x="145" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">STEP 1：チケット購入</text>
+  <text x="52" y="156" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">早割1日券がお得！</text>
+  <text x="52" y="180" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・大人 4,900円（〜3/18）</text>
+  <text x="52" y="202" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・通期パス／夏パス／夜間券</text>
+  <text x="52" y="224" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・公式・コンビニ等で入手</text>
+
+  <!-- Arrow 1 -->
+  <polygon points="264,162 282,162 282,152 298,170 282,188 282,178 264,178" fill="#d97742"/>
+
+  <!-- Step 2 -->
+  <rect x="306" y="92" width="218" height="156" rx="12" fill="#ffffff" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="306" y="92" width="218" height="36" rx="12" fill="#3b7a57"/>
+  <text x="415" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">STEP 2：来場日時予約</text>
+  <text x="322" y="156" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">行く日と時間帯を指定</text>
+  <text x="322" y="180" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・混雑緩和のため事前指定</text>
+  <text x="322" y="202" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・人気の日程は早めに確保</text>
+  <text x="322" y="224" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・日時指定券は手続き不要</text>
+
+  <!-- Arrow 2 -->
+  <polygon points="534,162 552,162 552,152 568,170 552,188 552,178 534,178" fill="#d97742"/>
+
+  <!-- Step 3 -->
+  <rect x="576" y="92" width="188" height="156" rx="12" fill="#eef5f0" stroke="#d97742" stroke-width="2"/>
+  <rect x="576" y="92" width="188" height="36" rx="12" fill="#d97742"/>
+  <text x="670" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">STEP 3：交通予約</text>
+  <text x="592" y="156" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#2b2b2b">シャトルバス等を確保</text>
+  <text x="592" y="180" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・4駅シャトルは全便予約制</text>
+  <text x="592" y="202" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・行きと帰りをセットで予約</text>
+  <text x="592" y="224" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#6e6a64">・駐車場利用も事前予約</text>
+</svg>
