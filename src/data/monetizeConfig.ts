@@ -7,7 +7,7 @@ export const MONETIZE_CONFIG = {
   ga4Id: 'G-3636ZKMPM7',
 
   // Google アドセンス パブリッシャーID（例: "ca-pub-0000000000000000"）
-  adsenseClient: '',
+  adsenseClient: 'ca-pub-2408759559870561',
 
   // 各ジャンルのアフィリエイト・誘導先設定（URLを入れると自動でPR表記とリンクが有効になります）
   ctaLinks: {
