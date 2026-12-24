@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え③】希望が丘駅の住みやすさ｜温かい商店街と文教・住宅エリアの魅力"
 excerpt: "「希望が丘」という明るい駅名でも親しまれる住宅街。昔ながらの商店街や県立旭高校など落ち着いた環境を求める人に人気です。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "希望が丘"
 date: "2026.12.24"
-image: "/images/photo-stroll.jpg"
+image: "/images/thumb-move-03.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "miwa"
 guideType: "realestate"

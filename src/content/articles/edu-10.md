@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑩】高校受験に向けた内申点対策と地域密着塾の活用ガイド"
 excerpt: "神奈川県の公立高校入試では内申点と定期テスト対策が重要！地元中学校のテスト傾向に合わせた塾選びのポイント。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "鶴ヶ峰・二俣川・希望が丘"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/thumb-edu-10.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "takumi"
 guideType: "education"

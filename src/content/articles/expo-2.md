@@ -1,11 +1,11 @@
----
+﻿---
 title: "【交通案内①】会場直結「4駅シャトルバス」徹底ガイド｜瀬谷・三ツ境・南町田・十日市場・中山からの行き方"
 excerpt: "会場には直結の鉄道駅がないため、周辺4駅からのシャトルバスがアクセスの中核に。各駅の所要時間・運賃・全便予約制の仕組み、乗り換えルートまで徹底比較します。"
 category: "living"
 categoryLabel: "EXPO 2027 交通"
 area: "瀬谷・三ツ境・十日市場"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-expo-2.svg"
 tags: ["#GREEN×EXPO2027", "#相鉄線", "#アクセス"]
 isNew: true
 writerId: "kenta"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊①】新横浜駅周辺のホテル選び｜新幹線遠征＆東急直通線で会場へスムーズ移動"
 excerpt: "東海道新幹線が止まる新横浜駅は遠方からのEXPO2027遠征の鉄板拠点。相鉄新横浜線・JR横浜線の使い分け、駅周辺ホテルの選び方、モデル時間割まで徹底解説します。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "新横浜・横浜北部"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/photo-marche.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#新横浜"]
 writerId: "kenta"
 guideType: "travel"

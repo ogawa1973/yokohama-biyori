@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て①】二俣川周辺の学習塾の選び方｜集団・個別・自立学習の違いと失敗しない体験チェック"
 excerpt: "相鉄線の拠点・二俣川駅周辺には多くの学習塾が集まります。お子さまの性格・学年・目的に合わせた塾タイプの見極め方、費用感、体験授業の確認ポイントを徹底解説。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "二俣川"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/photo-study-desk.jpg"
 tags: ["#子育て", "#習い事", "#学習塾", "#二俣川"]
 writerId: "sakura"
 guideType: "education"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑤】二俣川・鶴ヶ峰周辺の滞在ガイド｜旭区内の宿泊事情と近隣エリア活用法"
 excerpt: "会場のある旭区内（二俣川・鶴ヶ峰）に泊まれる？駅周辺のホテル事情と、近いエリアで宿を確保する現実的な方法。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "二俣川・鶴ヶ峰"
 date: "2026.12.24"
-image: "/images/photo-river.jpg"
+image: "/images/thumb-stay-05.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "takumi"
 guideType: "travel"

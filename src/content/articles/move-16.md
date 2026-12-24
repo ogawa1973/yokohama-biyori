@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑯】旭区への移住で「内見時に必ずチェックすべき5つのポイント」"
 excerpt: "ネットの物件情報だけではわからない「坂のきつさ」「バス本数」「スーパーまでの帰り道」。旭区での部屋探し・家探しに失敗しない内見術。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-river.jpg"
+image: "/images/thumb-move-16.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "sakura"
 guideType: "realestate"

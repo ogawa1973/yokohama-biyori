@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑪】一人旅・おひとり様向けホテル術｜大浴場付きビジネスホテルと早割活用"
 excerpt: "自分のペースで世界中の庭園や建築をじっくり巡りたい一人旅派へ。コスパ良く快適に泊まれるビジネスホテルの選び方。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜・大和・町田"
 date: "2026.12.24"
-image: "/images/photo-stroll.jpg"
+image: "/images/thumb-stay-11.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "miwa"
 guideType: "travel"

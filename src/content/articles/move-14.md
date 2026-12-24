@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑭】2030年代「KAMISEYA PARK」開業を見据えた相鉄線沿線の将来性"
 excerpt: "2027年のGREEN×EXPO、2030年代前半の次世代テーマパーク構想。長期的な住まい選びとして相鉄線沿線が注目される背景。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区・瀬谷区・沿線"
 date: "2026.12.24"
-image: "/images/photo-expo2027.jpg"
+image: "/images/thumb-move-14.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "takumi"
 guideType: "realestate"

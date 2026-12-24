@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑦】緑園都市駅の住みやすさ｜美しい街並みとファミリーに愛される住環境"
 excerpt: "南万騎が原の隣駅・緑園都市（泉区）。計画的に整備された緑豊かな街並みと教育環境が魅力の、相鉄いずみ野線屈指の人気エリア。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "緑園都市（いずみ野線）"
 date: "2026.12.24"
-image: "/images/photo-stroll.jpg"
+image: "/images/thumb-move-07.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "miwa"
 guideType: "realestate"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊②】横浜駅周辺のホテル選び｜相鉄本線1本で三ツ境・瀬谷へアクセスする拠点術"
 excerpt: "相鉄本線の始発駅である横浜駅周辺は、座って移動しやすい点と圧倒的な飲食・買い物環境が魅力。西口・東口の違いやおすすめタイプを詳しく解説します。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜駅周辺"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/thumb-stay-02.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#横浜駅"]
 writerId: "kenta"
 guideType: "travel"

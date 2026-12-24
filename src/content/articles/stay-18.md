@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑱】梅雨・猛暑（6〜8月）のEXPO遠征を乗り切るホテル休憩＆クールダウン術"
 excerpt: "会期中の夏場・梅雨時期は体力消耗との戦い。無理せず楽しめる、アクセス重視のホテル選びと持ち物対策。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜・大和・海老名"
 date: "2026.12.24"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-stay-18.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "sakura"
 guideType: "travel"

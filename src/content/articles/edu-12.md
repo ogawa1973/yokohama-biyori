@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑫】共働き家庭の「放課後の過ごし方」と学童・民間アフタースクール比較"
 excerpt: "小学校入学の「小1の壁」をどう乗り切る？放課後キッズクラブ・学童保育と、習い事一体型の民間学童の選び方。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "二俣川・鶴ヶ峰・南万騎が原"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/thumb-edu-12.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "sakura"
 guideType: "education"

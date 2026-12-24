@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑪】幼児（年少〜年長）におすすめの習い事スタートガイド｜体験の楽しみ方"
 excerpt: "初めての習い事はいつ・何から始める？運動・音楽・英語・知育など、未就学児が楽しく通える教室の見極め方。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-edu-11.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "sakura"
 guideType: "education"

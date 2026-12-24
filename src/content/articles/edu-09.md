@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑨】中学受験を見据えた相鉄線沿線の塾・通学ルート選び（二俣川・横浜・大和）"
 excerpt: "相鉄線の直通アクセス向上により、都内や横浜中心部の私立・公立中高一貫校も通学圏内に。受験塾選びと通塾動線の考え方。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "二俣川・横浜・大和"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-edu-09.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "kenta"
 guideType: "education"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑨】子連れファミリー向けホテル選び｜和室・洗い場付き風呂・添い寝無料のチェックポイント"
 excerpt: "たくさん歩く博覧会のあとは、子どもがぐっすり眠れる部屋を選びたい！ファミリー遠征で失敗しない宿選びの5条件。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜・みなとみらい・海老名"
 date: "2026.12.24"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-stay-09.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "sakura"
 guideType: "travel"

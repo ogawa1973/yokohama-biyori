@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て③】小学生向けプログラミング教室の選び方｜体験レッスンで見るべき5項目"
 excerpt: "学校でも必修化されたプログラミング教育。ビジュアルプログラミングからロボット・テキスト言語まで、教室選びの基準を整理。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "二俣川・相鉄線沿線"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-edu-03.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "kenta"
 guideType: "education"

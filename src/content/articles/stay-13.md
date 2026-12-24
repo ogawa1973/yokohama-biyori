@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑬】GW・夏休み・お盆の繁忙期にホテルを確保するコツと穴場エリア戦略"
 excerpt: "192日間の会期中、GWや夏休みは予約争奪戦に！満室を避けて適正価格で泊まれる「ずらしエリア」の考え方。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜西部・相模原・藤沢"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-stay-13.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

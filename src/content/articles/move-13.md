@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑬】旭区で「一戸建て」と「マンション」どっちを選ぶ？後悔しない比較軸"
 excerpt: "緑豊かな丘陵地が多い旭区だからこそ知っておきたい、戸建て・マンションそれぞれの維持費、坂道、駐車場、防災面の比較。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-move-13.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "takumi"
 guideType: "realestate"

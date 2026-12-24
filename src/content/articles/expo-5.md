@@ -1,11 +1,11 @@
----
+﻿---
 title: "【跡地利用まとめ】2030年代前半「KAMISEYA PARK」開業予定＆旧上瀬谷通信施設4つのゾーン"
 excerpt: "米軍返還から未来の街へ。博覧会後に誕生する次世代テーマパーク「KAMISEYA PARK」構想や防災公園、農業・物流ゾーンの将来像とスケジュールを徹底解説します。"
 category: "news"
 categoryLabel: "跡地利用予定"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.20"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-expo-5.svg"
 tags: ["#旧上瀬谷通信施設", "#跡地利用", "#KAMISEYAPARK"]
 writerId: "takumi"
 isExpo: true

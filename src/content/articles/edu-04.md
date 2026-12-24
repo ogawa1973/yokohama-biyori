@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て④】子ども英会話・英語教室の比較ポイント｜通学型とオンライン併用術"
 excerpt: "「聞く・話す」を伸ばす教室か、英検・学校英語対策か。目的別の英語教室選びと自宅でのオンライン英会話の活用法。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/thumb-edu-04.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "miwa"
 guideType: "education"

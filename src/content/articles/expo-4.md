@@ -1,11 +1,11 @@
----
+﻿---
 title: "【パビリオン・見どころ完全ガイド】日本政府苑・テーマ館「ねっこ」・5つのビレッジ・企業出展まとめ"
 excerpt: "約100haの会場に広がる5つのビレッジと、日本政府苑・テーマ館「ねっこ」・相鉄や東急などの企業パビリオン、75か国以上の国際出展まで公式発表をもとに分かりやすく整理しました。"
 category: "spot"
 categoryLabel: "EXPO 2027 見どころ"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.24"
-image: "/images/photo-satoyama.jpg"
+image: "/images/photo-flower-walk.jpg"
 tags: ["#GREEN×EXPO2027", "#パビリオン", "#国際園芸博覧会"]
 isNew: true
 writerId: "miwa"

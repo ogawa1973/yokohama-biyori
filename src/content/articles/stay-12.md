@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑫】カップル・夫婦で楽しむEXPO2027＋横浜夜景ステイの組み方"
 excerpt: "昼は花と緑のパビリオン、夜は横浜のレストランやベイエリアの夜景を楽しむ、大人の1泊2日デートプランと宿選び。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "みなとみらい・横浜"
 date: "2026.12.24"
-image: "/images/photo-expo2027.jpg"
+image: "/images/thumb-stay-12.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "miwa"
 guideType: "travel"

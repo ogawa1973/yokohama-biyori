@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑥】みなとみらい・桜木町で泊まる1泊2日｜横浜観光も満喫するご褒美ステイ"
 excerpt: "せっかく横浜に来るなら海辺の夜景も楽しみたい！みなとみらい・桜木町から相鉄線経由でEXPO会場へ向かう欲張りプラン。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "みなとみらい・桜木町"
 date: "2026.12.24"
-image: "/images/photo-expo2027.jpg"
+image: "/images/thumb-stay-06.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "miwa"
 guideType: "travel"

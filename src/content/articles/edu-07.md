@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑦】サッカー・野球・体操などスポーツ系習い事の選び方と地域の環境"
 excerpt: "こども自然公園など緑と運動環境に恵まれた旭区。地域のスポーツクラブ・スクールを選ぶ際の保護者当番や費用面の確認ポイント。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "南万騎が原・旭区全域"
 date: "2026.12.24"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-edu-07.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "kenta"
 guideType: "education"

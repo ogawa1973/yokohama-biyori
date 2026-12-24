@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑰】共働き・DINKs世帯が相鉄線沿線を選ぶ理由｜新横浜×横浜のダブルアクセス"
 excerpt: "平日忙しい共働き世帯こそ「二俣川・鶴ヶ峰・西谷」がちょうどいい？出張にも週末のお出かけにも強い相鉄ライフの魅力。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "二俣川・鶴ヶ峰・西谷"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/thumb-move-17.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "kenta"
 guideType: "realestate"

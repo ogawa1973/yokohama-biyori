@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑬】習い事の掛け持ちは何個まで？送迎スケジュールと月謝バランスの考え方"
 excerpt: "週に何日も予定がパンパンになっていませんか？子どもの自由時間・睡眠時間と家計を守るための習い事整理術。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-marche.jpg"
+image: "/images/thumb-edu-13.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "sakura"
 guideType: "education"

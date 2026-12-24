@@ -1,11 +1,11 @@
----
+﻿---
 title: "【周辺回遊】博覧会とあわせて行く！旭区「里山ガーデン」「ズーラシア」おでかけプラン"
 excerpt: "シャトルバス発着「三ツ境駅」や隣駅「鶴ヶ峰駅」からアクセスしやすい旭区自慢の二大スポットとの回遊方法をご紹介。1泊2日・日帰りモデルコースとアクセス比較表付き。"
 category: "spot"
 categoryLabel: "周辺連携"
 area: "上白根・三ツ境・鶴ヶ峰"
 date: "2026.12.24"
-image: "/images/photo-zoo.jpg"
+image: "/images/photo-okapi.jpg"
 tags: ["#GREEN×EXPO2027", "#里山ガーデン", "#ズーラシア"]
 writerId: "miwa"
 isExpo: true

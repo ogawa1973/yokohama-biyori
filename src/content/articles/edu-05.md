@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑤】子ども向けスイミングスクールの選び方｜送迎バス・振替・進級テスト確認"
 excerpt: "体力づくり・風邪予防・小学校の水泳授業対策として不動の人気を誇るスイミング。長く続けるためのスクールチェック項目。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "旭区・相鉄線沿線"
 date: "2026.12.24"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-edu-05.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "sakura"
 guideType: "education"

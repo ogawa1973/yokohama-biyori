@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑭】雨の日の送迎・兄弟育児をラクにする相鉄線「駅近習い事」活用術"
 excerpt: "二俣川駅・鶴ヶ峰駅など駅直結〜徒歩5分圏内の教室を選ぶと、親の負担が劇的に軽くなる理由とスキマ時間の使い方。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "二俣川・鶴ヶ峰・三ツ境"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-edu-14.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "miwa"
 guideType: "education"

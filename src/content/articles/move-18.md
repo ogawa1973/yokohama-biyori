@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑱】横浜市旭区の賃貸・マンション・戸建て価格相場｜東京・横浜他区と比べてなぜ安い？コスパ徹底比較"
 excerpt: "相鉄・JR＆東急直通線で都心や新横浜へのアクセスが向上した横浜市旭区。東京都内や横浜市の中心部・人気区と比べて、賃貸家賃・中古マンション・一戸建てがどれだけ割安なのか、相場目安と理由を分かりやすく比較します。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-move-18.svg"
 tags: ["#相鉄線", "#旭区", "#家賃相場", "#マンション", "#一戸建て"]
 isNew: true
 writerId: "kenta"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え④】南万騎が原駅の住みやすさ｜こども自然公園徒歩圏の子育て環境"
 excerpt: "相鉄いずみ野線で二俣川の隣。駅前に緑と広場が広がり、こども自然公園（大池公園）へ徒歩約7分で歩けるファミリー理想の街。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "南万騎が原"
 date: "2026.12.24"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-move-04.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "sakura"
 guideType: "realestate"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑰】早割・クーポン・連泊割を組み合わせたEXPO遠征の宿泊費節約ガイド"
 excerpt: "チケットや交通費もかかる遠征だからこそ、宿泊費は賢く抑えたい！複数サイト比較や周辺エリア選択による節約のコツ。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜全域・沿線エリア"
 date: "2026.12.24"
-image: "/images/photo-marche.jpg"
+image: "/images/thumb-stay-17.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "sakura"
 guideType: "travel"

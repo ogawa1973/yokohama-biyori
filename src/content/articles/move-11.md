@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑪】西谷・星川・天王町エリアの住みやすさ｜横浜駅至近＆直通線乗換の快適さ"
 excerpt: "横浜駅まで数分の保土ケ谷区エリア。西谷駅の直通線分岐や星川駅周辺の高架下商業施設など、都心近接を重視する方におすすめ。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "西谷・星川・天王町"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-move-11.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "kenta"
 guideType: "realestate"

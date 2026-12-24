@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑯】ナイトプログラム・閉園後（22:30頃）も安心して帰れる宿泊エリア"
 excerpt: "夜のパレードやライトアップまで満喫したあとも終電を気にせず帰れる、夜移動に強いホテルエリアの選び方。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "海老名・横浜・南町田"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/thumb-stay-16.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "sakura"
 guideType: "travel"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑩】シニア・三世代でのEXPO遠征ホテル選び｜乗り換え少なめ＆バリアフリー重視"
 excerpt: "歩く距離を少しでも減らしたいシニア世代・三世代旅行向けに、駅直結ホテルやエレベーター動線の良いエリアを厳選して解説。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜・新横浜・海老名"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/thumb-stay-10.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "takumi"
 guideType: "travel"

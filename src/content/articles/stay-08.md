@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑧】羽田空港からの遠征ホテル選び｜飛行機利用者が押さえたい横浜・川崎・品川拠点"
 excerpt: "飛行機で横浜へ来る方へ。羽田空港から京急線やリムジンバスでアクセスしやすく、翌朝EXPO会場へ動きやすい宿泊エリア比較。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "羽田・横浜・川崎"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-stay-08.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

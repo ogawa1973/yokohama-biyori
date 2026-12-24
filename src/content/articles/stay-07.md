@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑦】十日市場・長津田・青葉台エリア宿泊ガイド｜JR横浜線シャトルバス駅を狙う"
 excerpt: "4駅シャトルバスの「十日市場駅」を利用するならJR横浜線・田園都市線沿線の宿泊も選択肢に。車利用にも便利な北側エリア。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "緑区・青葉区周辺"
 date: "2026.12.24"
-image: "/images/photo-satoyama.jpg"
+image: "/images/thumb-stay-07.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

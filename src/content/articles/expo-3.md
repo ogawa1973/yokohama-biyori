@@ -1,11 +1,11 @@
----
+﻿---
 title: "【お得なチケット完全ガイド】早割4,900円・通期パス・夏パス・夜間券の料金比較と予約3ステップ"
 excerpt: "GREEN×EXPO 2027の公式チケット全券種（早割・通常・通期パス・夏パス・夜間券・特別割引）の料金比較と、一番お得な選び方、入場に必要な「来場日時予約」「交通予約」の手順をまとめました。"
 category: "living"
 categoryLabel: "EXPO 2027 チケット"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.24"
-image: "/images/photo-stroll.jpg"
+image: "/images/thumb-expo-3.svg"
 tags: ["#GREEN×EXPO2027", "#チケット", "#早割", "#アクセス"]
 isNew: true
 writerId: "sakura"

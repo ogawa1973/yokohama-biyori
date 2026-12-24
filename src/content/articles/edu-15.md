@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑮】旭区の子育て支援拠点・図書館・公園を無料＆低予算でフル活用する方法"
 excerpt: "有料の習い事だけでなく、地域にある公的施設・自然公園・図書館を組み合わせれば、旭区の子育てはもっと豊かになります。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-satoyama.jpg"
+image: "/images/thumb-edu-15.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "takumi"
 guideType: "education"

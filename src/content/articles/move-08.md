@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑧】いずみ野・弥生台エリアの住みやすさ｜ゆとりある広さと自然を求める住まい選び"
 excerpt: "都心より少しだけ足を伸ばして、広い間取りと静かな環境を手に入れたい方へ。いずみ野・弥生台エリアの魅力を整理。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "いずみ野・弥生台"
 date: "2026.12.24"
-image: "/images/photo-park.jpg"
+image: "/images/thumb-move-08.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "takumi"
 guideType: "realestate"

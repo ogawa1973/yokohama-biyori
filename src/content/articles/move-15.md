@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑮】相鉄線沿線への引っ越し費用を抑えるコツ｜時期選びと一括見積もりの手順"
 excerpt: "3〜4月の繁忙期は引っ越し料金が跳ね上がることも！旭区・横浜西部への引っ越しで数万円単位の差がつく見積もり比較のやり方。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "横浜市・相鉄線沿線"
 date: "2026.12.24"
-image: "/images/photo-marche.jpg"
+image: "/images/thumb-move-15.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "sakura"
 guideType: "realestate"

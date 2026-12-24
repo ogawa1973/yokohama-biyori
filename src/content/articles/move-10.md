@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑩】海老名駅の住みやすさ｜3路線利用＆大型商業施設が集まる成長都市"
 excerpt: "相鉄・小田急・JR相模線の3路線が乗り入れ、ららぽーと海老名やViNA GARDENSがそろう海老名駅周辺の魅力と家賃相場感。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "海老名"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/thumb-move-10.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "sakura"
 guideType: "realestate"

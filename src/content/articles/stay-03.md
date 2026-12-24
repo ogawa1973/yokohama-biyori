@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊③】町田・南町田エリアのホテル選び｜シャトルバス発着「南町田グランベリーパーク駅」活用"
 excerpt: "4駅シャトルバスのひとつ「南町田グランベリーパーク駅」を拠点にする宿泊戦略。東急田園都市線沿線の穴場ホテル探し。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "町田・南町田"
 date: "2026.12.24"
-image: "/images/photo-stroll.jpg"
+image: "/images/thumb-stay-03.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "sakura"
 guideType: "travel"

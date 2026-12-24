@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑥】瀬谷駅の住みやすさと将来性｜旧上瀬谷通信施設開発の最寄り駅"
 excerpt: "2027年のGREEN×EXPO 2027と2030年代のKAMISEYA PARK構想で注目度が高まる瀬谷駅周辺の住環境と街の変化。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "瀬谷・上瀬谷周辺"
 date: "2026.12.24"
-image: "/images/photo-expo2027.jpg"
+image: "/images/thumb-move-06.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "takumi"
 guideType: "realestate"

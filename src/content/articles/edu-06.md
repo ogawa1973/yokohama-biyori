@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑥】ピアノ・音楽教室の選び方｜個人教室と大手教室のメリット・デメリット"
 excerpt: "情操教育やリズム感を育むピアノ・音楽の習い事。自宅の楽器環境（電子ピアノ・防音）も含めた選び方を解説します。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "希望が丘・二俣川・鶴ヶ峰"
 date: "2026.12.24"
-image: "/images/photo-stroll.jpg"
+image: "/images/thumb-edu-06.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "miwa"
 guideType: "education"

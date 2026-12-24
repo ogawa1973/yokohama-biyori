@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊④】海老名・大和エリアのホテル選び｜相鉄線で瀬谷・三ツ境へ数分のコスパ拠点"
 excerpt: "会場最寄りの瀬谷駅・三ツ境駅まで相鉄線でわずか数分〜15分！横浜中心部より宿泊費を抑えやすく、満室も避けやすい海老名・大和エリアの宿泊戦略を詳しく解説します。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "海老名・大和"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-stay-04.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#海老名", "#大和"]
 writerId: "kenta"
 guideType: "travel"

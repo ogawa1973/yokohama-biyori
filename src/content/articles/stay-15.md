@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑮】朝のシャトルバス（8:30〜）に間に合う！前泊におすすめの駅近エリア比較"
 excerpt: "人気パビリオンや涼しい午前中の時間帯を狙うなら朝イチ入場が有利。前泊して余裕をもって出発できるエリアを検証。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "大和・瀬谷・横浜"
 date: "2026.12.24"
-image: "/images/photo-river.jpg"
+image: "/images/thumb-stay-15.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

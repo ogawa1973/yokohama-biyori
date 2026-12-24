@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区ゆかりの人物】横浜市旭区出身・ゆかりのある主な有名人まとめ"
 excerpt: "俳優、アーティスト、五輪金メダリストやプロ野球・Jリーグのアスリートまで。横浜市旭区や区内の学校にゆかりのある主な著名人を分野別・学校別に紹介。"
 category: "people"
 categoryLabel: "文化・エンタメ"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-stroll.jpg"
+image: "/images/thumb-ppl-3.svg"
 tags: ["#旭区出身有名人", "#二俣川", "#希望が丘"]
 isNew: true
 writerId: "miwa"

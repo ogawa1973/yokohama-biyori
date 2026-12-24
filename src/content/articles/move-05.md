@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑤】三ツ境駅の住みやすさ｜駅ビル直結＆GREEN×EXPO・ズーラシア玄関口"
 excerpt: "旭区と瀬谷区の境に位置し、駅直結の商業施設とバス便の豊富さが魅力の三ツ境駅。買い物利便と自然の近さを解説します。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "三ツ境"
 date: "2026.12.24"
-image: "/images/photo-satoyama.jpg"
+image: "/images/thumb-move-05.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "sakura"
 guideType: "realestate"

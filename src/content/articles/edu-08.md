@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て⑧】通信教育（タブレット学習）vs 通塾の徹底比較｜共働き家庭に向くのは？"
 excerpt: "送迎不要で始めやすいタブレット通信教育と、プロの指導を受けられる通塾。学力・生活リズム別の賢い使い分け。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-edu-08.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "sakura"
 guideType: "education"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【EXPO宿泊⑭】2日間じっくり巡る人の拠点選び｜連泊割とコインロッカー・荷物預け対策"
 excerpt: "約100haの会場を2日間かけて楽しみたい方へ。連泊しやすいホテルの選び方と、大きな荷物を持ち歩かない工夫。"
 category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜・海老名・新横浜"
 date: "2026.12.24"
-image: "/images/photo-satoyama.jpg"
+image: "/images/thumb-stay-14.svg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

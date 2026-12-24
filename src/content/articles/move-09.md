@@ -1,11 +1,11 @@
----
+﻿---
 title: "【相鉄線住み替え⑨】大和駅の住みやすさ｜相鉄線×小田急江ノ島線の2路線交差が生む機動力"
 excerpt: "横浜方面にも新宿・藤沢方面にも1本で出られる大和駅。2路線使えるメリットと駅周辺の生活利便性を徹底解説。"
 category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "大和"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/thumb-move-09.svg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "kenta"
 guideType: "realestate"

@@ -1,11 +1,11 @@
----
+﻿---
 title: "【旭区・子育て②】鶴ヶ峰・希望が丘エリアの通塾ガイド｜安全動線と送迎のしやすさ"
 excerpt: "小学校・中学校の普段の生活圏内で通える塾を選ぶメリットとは？鶴ヶ峰・希望が丘で重視したい通塾の安全ポイント。"
 category: "living"
 categoryLabel: "子育て・習い事"
 area: "鶴ヶ峰・希望が丘"
 date: "2026.12.24"
-image: "/images/photo-stroll.jpg"
+image: "/images/thumb-edu-02.svg"
 tags: ["#子育て", "#習い事", "#旭区"]
 writerId: "takumi"
 guideType: "education"
