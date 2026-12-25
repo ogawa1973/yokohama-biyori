@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390">
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 19px; font-weight: 700; fill: #2c5e42; }
+      .sub { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12.5px; fill: #6e6a64; }
+      .card { fill: #ffffff; stroke: #d8d2c7; stroke-width: 1.5; rx: 12; }
+      .stage { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .head { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 14.5px; font-weight: 700; fill: #2b2b2b; }
+      .txt { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; fill: #4a4844; }
+      .tip { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 11.5px; font-weight: 700; fill: #b85321; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="390" rx="14" />
+  <text x="28" y="38" class="title">学年・成長ステップ別｜習い事・学習の選び方ロードマップ</text>
+  <text x="28" y="59" class="sub">「楽しく広げる時期」から「自分で選んで深める時期」へ——無理のないペース配分が長続きのコツ</text>
+
+  <!-- Step 1 -->
+  <rect class="card" x="28" y="82" width="234" height="278" />
+  <rect x="28" y="82" width="234" height="36" rx="12" fill="#3b7a57" />
+  <text x="145" y="105" text-anchor="middle" class="stage">幼児〜小学校低学年</text>
+  <text x="44" y="142" class="head">「好き・できた！」を増やす</text>
+  <text x="44" y="168" class="txt">• スイミング・体操で基礎体力</text>
+  <text x="44" y="189" class="txt">• 英語の歌・リトミックで耳慣れ</text>
+  <text x="44" y="210" class="txt">• ブロック/プログラミング入門</text>
+  <text x="44" y="231" class="txt">• 毎日5〜10分の机に向かう習慣</text>
+  <rect x="44" y="254" width="202" height="88" rx="8" fill="#fdf1ea" />
+  <text x="54" y="274" class="tip">保護者のチェックポイント</text>
+  <text x="54" y="295" class="txt">✓ 送迎バスや自宅近隣で負担減</text>
+  <text x="54" y="314" class="txt">✓ 週1〜2回に絞り親子の余白を確保</text>
+  <text x="54" y="333" class="txt">✓ 先生に褒められる安心感を重視</text>
+
+  <!-- Arrow 1 -->
+  <polygon points="268,215 284,215 284,207 296,221 284,235 284,227 268,227" fill="#b9d6c2" />
+
+  <!-- Step 2 -->
+  <rect class="card" x="302" y="82" width="224" height="278" />
+  <rect x="302" y="82" width="224" height="36" rx="12" fill="#2c5e42" />
+  <text x="414" y="105" text-anchor="middle" class="stage">小学校中学年〜高学年</text>
+  <text x="318" y="142" class="head">得意を伸ばし進路を意識</text>
+  <text x="318" y="168" class="txt">• 通信教育＋苦手だけ個別塾も◎</text>
+  <text x="318" y="189" class="txt">• 英検やプログラミング中級に挑戦</text>
+  <text x="318" y="210" class="txt">• スポーツ少年団やピアノ発表会</text>
+  <text x="318" y="231" class="txt">• 中学受験をするなら小3〜4で検討</text>
+  <rect x="318" y="254" width="192" height="88" rx="8" fill="#eef5f0" />
+  <text x="328" y="274" class="tip" style="fill:#2c5e42;">保護者のチェックポイント</text>
+  <text x="328" y="295" class="txt">✓ 子ども本人の意志で取捨選択</text>
+  <text x="328" y="314" class="txt">✓ 一人で通える安全ルートを確認</text>
+  <text x="328" y="333" class="txt">✓ 睡眠時間・自由時間を削りすぎない</text>
+
+  <!-- Arrow 2 -->
+  <polygon points="532,215 548,215 548,207 560,221 548,235 548,227 532,227" fill="#b9d6c2" />
+
+  <!-- Step 3 -->
+  <rect class="card" x="566" y="82" width="206" height="278" />
+  <rect x="566" y="82" width="206" height="36" rx="12" fill="#b85321" />
+  <text x="669" y="105" text-anchor="middle" class="stage">中学生・受験期</text>
+  <text x="582" y="142" class="head">部活・内申・入試の両立</text>
+  <text x="582" y="168" class="txt">• 定期テスト＆内申点対策を軸に</text>
+  <text x="582" y="189" class="txt">• 振替しやすい塾＋自習室の活用</text>
+  <text x="582" y="210" class="txt">• 英語4技能や検定取得で加点狙い</text>
+  <text x="582" y="231" class="txt">• 二俣川・地元駅で通いやすさ優先</text>
+  <rect x="582" y="254" width="174" height="88" rx="8" fill="#fdf1ea" />
+  <text x="592" y="274" class="tip">保護者のチェックポイント</text>
+  <text x="592" y="295" class="txt">✓ 夜21時台の帰宅動線と通知</text>
+  <text x="592" y="314" class="txt">✓ 年間総額（講習・模試）を把握</text>
+  <text x="592" y="333" class="txt">✓ 進路相談の丁寧さを面談で確認</text>
+</svg>

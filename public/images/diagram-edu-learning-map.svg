@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 19px; font-weight: 700; fill: #2c5e42; }
+      .sub { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12.5px; fill: #6e6a64; }
+      .card { fill: #ffffff; stroke: #d8d2c7; stroke-width: 1.5; rx: 12; }
+      .badge { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+      .head { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 15px; font-weight: 700; fill: #2b2b2b; }
+      .txt { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; fill: #4a4844; }
+      .accent { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #2c5e42; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="420" rx="14" />
+  <text x="28" y="38" class="title">旭区・相鉄線沿線 塾・習い事エリア＆学習スタイル比較</text>
+  <text x="28" y="59" class="sub">駅前の選択肢の多さか、自宅・学校からの安全動線か——ご家庭のライフスタイルに合わせて比較</text>
+
+  <!-- 4 station cards -->
+  <rect class="card" x="28" y="78" width="176" height="150" />
+  <rect x="40" y="90" width="84" height="22" rx="11" fill="#2c5e42" />
+  <text x="82" y="105" text-anchor="middle" class="badge">二俣川駅</text>
+  <text x="40" y="132" class="head">選択肢・受験拠点</text>
+  <text x="40" y="153" class="txt">• 大手進学塾〜個別が集中</text>
+  <text x="40" y="172" class="txt">• 自習室・特急停車で便利</text>
+  <text x="40" y="191" class="txt">• ジョイナスで送迎待ちも◎</text>
+  <text x="40" y="214" class="accent">向く層：受験・高学年</text>
+
+  <rect class="card" x="218" y="78" width="176" height="150" />
+  <rect x="230" y="90" width="84" height="22" rx="11" fill="#3b7a57" />
+  <text x="272" y="105" text-anchor="middle" class="badge">鶴ヶ峰駅</text>
+  <text x="230" y="132" class="head">生活圏・バス連携</text>
+  <text x="230" y="153" class="txt">• 地域密着塾＆英語・ピアノ</text>
+  <text x="230" y="172" class="txt">• バス便豊富で雨の日安心</text>
+  <text x="230" y="191" class="txt">• 商店街・人通りがあり明るい</text>
+  <text x="230" y="214" class="accent">向く層：小中学生全般</text>
+
+  <rect class="card" x="408" y="78" width="176" height="150" />
+  <rect x="420" y="90" width="84" height="22" rx="11" fill="#b85321" />
+  <text x="462" y="105" text-anchor="middle" class="badge">希望が丘駅</text>
+  <text x="420" y="132" class="head">徒歩・自転車通塾</text>
+  <text x="420" y="153" class="txt">• 住宅街に近く落ち着いた環境</text>
+  <text x="420" y="172" class="txt">• 学校の友達と通いやすい</text>
+  <text x="420" y="191" class="txt">• 個人ピアノ・書道・補習充実</text>
+  <text x="420" y="214" class="accent">向く層：安全動線重視</text>
+
+  <rect class="card" x="598" y="78" width="174" height="150" />
+  <rect x="610" y="90" width="98" height="22" rx="11" fill="#4f6d7a" />
+  <text x="659" y="105" text-anchor="middle" class="badge">南万騎が原</text>
+  <text x="610" y="132" class="head">のびのび文武両道</text>
+  <text x="610" y="153" class="txt">• 緑多く子育て世帯に人気</text>
+  <text x="610" y="172" class="txt">• 体操・スポーツと両立◎</text>
+  <text x="610" y="191" class="txt">• 横浜線・いずみ野線も活用</text>
+  <text x="610" y="214" class="accent">向く層：低学年・送迎楽</text>
+
+  <!-- Bottom comparison bar -->
+  <rect x="28" y="248" width="744" height="148" rx="12" fill="#eef5f0" stroke="#b9d6c2" stroke-width="1.5" />
+  <text x="46" y="274" class="head">通塾・オンライン・通信教育の賢い組み合わせ方</text>
+
+  <rect x="46" y="290" width="224" height="90" rx="8" fill="#ffffff" />
+  <text x="58" y="312" class="accent">① 通塾（対面・個別/集団）</text>
+  <text x="58" y="332" class="txt">• 先生に直接質問・競争環境</text>
+  <text x="58" y="350" class="txt">• 自習室で集中スイッチON</text>
+  <text x="58" y="368" class="txt">• 受験情報や内申対策に強い</text>
+
+  <rect x="286" y="290" width="224" height="90" rx="8" fill="#ffffff" />
+  <text x="298" y="312" class="accent">② 通信・タブレット学習</text>
+  <text x="298" y="332" class="txt">• 送迎ゼロ＆月数千円〜</text>
+  <text x="298" y="350" class="txt">• 基礎固め・学習習慣づくり</text>
+  <text x="298" y="368" class="txt">• 他の習い事と両立しやすい</text>
+
+  <rect x="526" y="290" width="228" height="90" rx="8" fill="#ffffff" />
+  <text x="538" y="312" class="accent">③ オンライン併用（英語等）</text>
+  <text x="538" y="332" class="txt">• 週1通学＋週2自宅で発話増</text>
+  <text x="538" y="350" class="txt">• 雨の日や下の子がいてもOK</text>
+  <text x="538" y="368" class="txt">• プログラミング等も対応拡大</text>
+</svg>

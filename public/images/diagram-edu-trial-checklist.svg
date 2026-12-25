@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350">
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 19px; font-weight: 700; fill: #2c5e42; }
+      .sub { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12.5px; fill: #6e6a64; }
+      .card { fill: #ffffff; stroke: #d8d2c7; stroke-width: 1.5; rx: 10; }
+      .num { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .head { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 14px; font-weight: 700; fill: #2b2b2b; }
+      .txt { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; fill: #4a4844; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="350" rx="14" />
+  <text x="28" y="38" class="title">体験授業・見学で必ず確かめたい「5つの確認チェック」</text>
+  <text x="28" y="59" class="sub">入塾・入会後のギャップを防ぐため、最低2〜3教室を同じ基準で見比べるのがおすすめです</text>
+
+  <!-- 5 cards -->
+  <rect class="card" x="28" y="80" width="236" height="114" />
+  <circle cx="54" cy="106" r="14" fill="#2c5e42" />
+  <text x="54" y="111" text-anchor="middle" class="num">1</text>
+  <text x="78" y="111" class="head">通いやすさ・安全動線</text>
+  <text x="42" y="138" class="txt">• 自宅・駅からの街灯と人通り</text>
+  <text x="42" y="157" class="txt">• 駐輪場・送迎車待機スペース</text>
+  <text x="42" y="176" class="txt">• 入退室メール通知の有無</text>
+
+  <rect class="card" x="282" y="80" width="236" height="114" />
+  <circle cx="308" cy="106" r="14" fill="#3b7a57" />
+  <text x="308" y="111" text-anchor="middle" class="num">2</text>
+  <text x="332" y="111" class="head">先生・コーチとの相性</text>
+  <text x="296" y="138" class="txt">• 質問しやすい雰囲気があるか</text>
+  <text x="296" y="157" class="txt">• 子どものペースを認めて褒めるか</text>
+  <text x="296" y="176" class="txt">• 担当の先生は固定か交代制か</text>
+
+  <rect class="card" x="536" y="80" width="236" height="114" />
+  <circle cx="562" cy="106" r="14" fill="#b85321" />
+  <text x="562" y="111" text-anchor="middle" class="num">3</text>
+  <text x="586" y="111" class="head">年間トータル費用</text>
+  <text x="550" y="138" class="txt">• 月謝＋入会金＋教材/道具代</text>
+  <text x="550" y="157" class="txt">• 季節講習・発表会・ユニフォーム代</text>
+  <text x="550" y="176" class="txt">• 兄弟割引や体験当日特典の有無</text>
+
+  <rect class="card" x="148" y="212" width="244" height="114" />
+  <circle cx="174" cy="238" r="14" fill="#4f6d7a" />
+  <text x="174" y="243" text-anchor="middle" class="num">4</text>
+  <text x="198" y="243" class="head">振替・お休みルール</text>
+  <text x="162" y="270" class="txt">• 当日欠席でも振替できるか</text>
+  <text x="162" y="289" class="txt">• 学校行事・部活との時間調整</text>
+  <text x="162" y="308" class="txt">• オンライン振替に対応しているか</text>
+
+  <rect class="card" x="410" y="212" width="244" height="114" />
+  <circle cx="436" cy="238" r="14" fill="#8b5e3c" />
+  <text x="436" y="243" text-anchor="middle" class="num">5</text>
+  <text x="460" y="243" class="head">家庭のサポート負荷</text>
+  <text x="424" y="270" class="txt">• 宿題量・保護者の丸つけ必要度</text>
+  <text x="424" y="289" class="txt">• お茶当番や車出しの有無</text>
+  <text x="424" y="308" class="txt">• 体験後の「また行きたい！」の声</text>
+</svg>
