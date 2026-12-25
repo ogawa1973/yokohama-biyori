@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-label="GREEN×EXPO 2027 宿泊エリア5拠点の比較図解">
+  <rect width="800" height="340" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="36" y="44" font-family="'Zen Kaku Gothic New', sans-serif" font-size="20" font-weight="700" fill="#2b2b2b">GREEN×EXPO 2027 遠征宿泊「主要5エリア」早見図</text>
+  <text x="36" y="68" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">新幹線・飛行機・車・コスパなど、出発地と目的に合わせて選ぶと移動が劇的に楽になります</text>
+
+  <!-- 1 -->
+  <rect x="36" y="92" width="136" height="218" rx="12" fill="#eef3f8" stroke="#345a8a" stroke-width="2"/>
+  <rect x="36" y="92" width="136" height="36" rx="12" fill="#345a8a"/>
+  <text x="104" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">新横浜</text>
+  <text x="48" y="152" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#223e63">新幹線ユーザー</text>
+  <text x="48" y="176" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・のぞみ全停車</text>
+  <text x="48" y="198" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・会場まで約45〜60分</text>
+  <text x="48" y="220" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・JR十日市場/相鉄</text>
+  <text x="48" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#345a8a">荷物預けが超便利</text>
+
+  <!-- 2 -->
+  <rect x="184" y="92" width="136" height="218" rx="12" fill="#ffffff" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="184" y="92" width="136" height="36" rx="12" fill="#3b7a57"/>
+  <text x="252" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">横浜駅周辺</text>
+  <text x="196" y="152" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#2c5e42">羽田＆グルメ派</text>
+  <text x="196" y="176" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・相鉄本線の始発</text>
+  <text x="196" y="198" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・三ツ境/瀬谷へ1本</text>
+  <text x="196" y="220" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・羽田から約20〜25分</text>
+  <text x="196" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#3b7a57">夜の食事が充実</text>
+
+  <!-- 3 -->
+  <rect x="332" y="92" width="136" height="218" rx="12" fill="#fdf1ea" stroke="#d97742" stroke-width="2"/>
+  <rect x="332" y="92" width="136" height="36" rx="12" fill="#d97742"/>
+  <text x="400" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">大和・海老名</text>
+  <text x="344" y="152" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#a84c1d">コスパ＆近さ</text>
+  <text x="344" y="176" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・瀬谷へ3〜12分</text>
+  <text x="344" y="198" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・宿泊費を抑えやすい</text>
+  <text x="344" y="220" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・GW・夏休みも狙い目</text>
+  <text x="344" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#d97742">穴場の実用拠点</text>
+
+  <!-- 4 -->
+  <rect x="480" y="92" width="136" height="218" rx="12" fill="#ffffff" stroke="#7a5c3b" stroke-width="2"/>
+  <rect x="480" y="92" width="136" height="36" rx="12" fill="#7a5c3b"/>
+  <text x="548" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">町田・南町田</text>
+  <text x="492" y="152" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#563f26">田園都市・車派</text>
+  <text x="492" y="176" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・南町田シャトル拠点</text>
+  <text x="492" y="198" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・町田は宿が豊富</text>
+  <text x="492" y="220" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・東名横浜町田IC近</text>
+  <text x="492" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#7a5c3b">買い物と両立可</text>
+
+  <!-- 5 -->
+  <rect x="628" y="92" width="136" height="218" rx="12" fill="#eef5f0" stroke="#2c7a7b" stroke-width="2"/>
+  <rect x="628" y="92" width="136" height="36" rx="12" fill="#2c7a7b"/>
+  <text x="696" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">二俣川・鶴ヶ峰</text>
+  <text x="640" y="152" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#1d5556">会場お膝元</text>
+  <text x="640" y="176" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・三ツ境へ1〜2駅</text>
+  <text x="640" y="198" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・ホテル軒数は少なめ</text>
+  <text x="640" y="220" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・空室なければ大和へ</text>
+  <text x="640" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#2c7a7b">ズーラシアも至近</text>
+</svg>
