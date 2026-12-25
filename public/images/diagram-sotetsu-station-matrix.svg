@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="相鉄線 希望が丘・南万騎が原・三ツ境・瀬谷・緑園都市 特徴比較図解">
+  <rect width="800" height="360" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="36" y="44" font-family="'Zen Kaku Gothic New', sans-serif" font-size="20" font-weight="700" fill="#2b2b2b">二俣川から1〜2駅！相鉄線「5つの人気駅」キャラクター比較</text>
+  <text x="36" y="68" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">二俣川まで数分で出られつつ、街の個性や価格帯が大きく異なります</text>
+
+  <!-- Card 1 -->
+  <rect x="36" y="92" width="136" height="236" rx="12" fill="#ffffff" stroke="#d97742" stroke-width="2"/>
+  <rect x="36" y="92" width="136" height="36" rx="12" fill="#d97742"/>
+  <text x="104" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">希望が丘</text>
+  <text x="48" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#a84c1d">商店街＆人情</text>
+  <text x="48" y="178" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・南北に広がる商店街</text>
+  <text x="48" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・静かな戸建て街</text>
+  <text x="48" y="222" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・二俣川へ1駅</text>
+  <text x="48" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" fill="#6e6a64">おすすめ：</text>
+  <text x="48" y="282" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#2b2b2b">落ち着いた街好き</text>
+
+  <!-- Card 2 -->
+  <rect x="184" y="92" width="136" height="236" rx="12" fill="#eef5f0" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="184" y="92" width="136" height="36" rx="12" fill="#3b7a57"/>
+  <text x="252" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">南万騎が原</text>
+  <text x="196" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#2c5e42">公園×子育て</text>
+  <text x="196" y="178" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・大池公園徒歩約7分</text>
+  <text x="196" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・歩道が広く整備済</text>
+  <text x="196" y="222" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・いずみ野線で穏やか</text>
+  <text x="196" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" fill="#6e6a64">おすすめ：</text>
+  <text x="196" y="282" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#2b2b2b">乳幼児・小学生世帯</text>
+
+  <!-- Card 3 -->
+  <rect x="332" y="92" width="136" height="236" rx="12" fill="#ffffff" stroke="#345a8a" stroke-width="2"/>
+  <rect x="332" y="92" width="136" height="36" rx="12" fill="#345a8a"/>
+  <text x="400" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">三ツ境</text>
+  <text x="344" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#223e63">駅ビル＆交通</text>
+  <text x="344" y="178" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・相鉄ライフ直結</text>
+  <text x="344" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・バス路線が超充実</text>
+  <text x="344" y="222" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・EXPO・ズーラシア拠点</text>
+  <text x="344" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" fill="#6e6a64">おすすめ：</text>
+  <text x="344" y="282" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#2b2b2b">買物利便＆バス派</text>
+
+  <!-- Card 4 -->
+  <rect x="480" y="92" width="136" height="236" rx="12" fill="#ffffff" stroke="#7a5c3b" stroke-width="2"/>
+  <rect x="480" y="92" width="136" height="36" rx="12" fill="#7a5c3b"/>
+  <text x="548" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">瀬谷</text>
+  <text x="492" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#563f26">平坦×将来性</text>
+  <text x="492" y="178" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・平坦で自転車◎</text>
+  <text x="492" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・南北にスーパー有</text>
+  <text x="492" y="222" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・上瀬谷再開発最寄</text>
+  <text x="492" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" fill="#6e6a64">おすすめ：</text>
+  <text x="492" y="282" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#2b2b2b">平坦地形＆将来性重視</text>
+
+  <!-- Card 5 -->
+  <rect x="628" y="92" width="136" height="236" rx="12" fill="#ffffff" stroke="#2c7a7b" stroke-width="2"/>
+  <rect x="628" y="92" width="136" height="36" rx="12" fill="#2c7a7b"/>
+  <text x="696" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">緑園都市</text>
+  <text x="640" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#1d5556">景観×文教</text>
+  <text x="640" y="178" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・美しい計画都市</text>
+  <text x="640" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・街路樹と広い歩道</text>
+  <text x="640" y="222" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">・快速停車で横浜近</text>
+  <text x="640" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" fill="#6e6a64">おすすめ：</text>
+  <text x="640" y="282" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#2b2b2b">美しい街並み重視</text>
+</svg>

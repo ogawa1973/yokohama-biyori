@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="相鉄線沿線の内見・街歩き5つのチェックポイント図解">
+  <rect width="800" height="300" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="36" y="42" font-family="'Zen Kaku Gothic New', sans-serif" font-size="20" font-weight="700" fill="#2b2b2b">契約前に必ず確かめたい「内見＆街歩き 5つの確認ポイント」</text>
+  <text x="36" y="66" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">地図上の「徒歩〇分」だけで決めず、実際の生活動線を歩くのが後悔しないコツ</text>
+
+  <rect x="36" y="88" width="138" height="178" rx="10" fill="#ffffff" stroke="#3b7a57" stroke-width="1.5"/>
+  <circle cx="105" cy="116" r="16" fill="#3b7a57"/>
+  <text x="105" y="121" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="15" font-weight="700" fill="#fff">1</text>
+  <text x="105" y="154" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#2b2b2b">坂道・高低差</text>
+  <text x="48" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">駅から物件まで実際に</text>
+  <text x="48" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">歩いて勾配や階段の</text>
+  <text x="48" y="218" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">有無を体感する</text>
+
+  <rect x="184" y="88" width="138" height="178" rx="10" fill="#ffffff" stroke="#3b7a57" stroke-width="1.5"/>
+  <circle cx="253" cy="116" r="16" fill="#3b7a57"/>
+  <text x="253" y="121" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="15" font-weight="700" fill="#fff">2</text>
+  <text x="253" y="154" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#2b2b2b">夜間・街灯</text>
+  <text x="196" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">仕事帰りの帰宅時間</text>
+  <text x="196" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">に歩道の明るさや</text>
+  <text x="196" y="218" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">人通りを見ておく</text>
+
+  <rect x="332" y="88" width="138" height="178" rx="10" fill="#ffffff" stroke="#3b7a57" stroke-width="1.5"/>
+  <circle cx="401" cy="116" r="16" fill="#3b7a57"/>
+  <text x="401" y="121" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="15" font-weight="700" fill="#fff">3</text>
+  <text x="401" y="154" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#2b2b2b">買物・営業時間</text>
+  <text x="344" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">最寄りスーパーや</text>
+  <text x="344" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">ドラッグストアの</text>
+  <text x="344" y="218" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">閉店時間をチェック</text>
+
+  <rect x="480" y="88" width="138" height="178" rx="10" fill="#ffffff" stroke="#3b7a57" stroke-width="1.5"/>
+  <circle cx="549" cy="116" r="16" fill="#3b7a57"/>
+  <text x="549" y="121" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="15" font-weight="700" fill="#fff">4</text>
+  <text x="549" y="154" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#2b2b2b">電車の停車種別</text>
+  <text x="492" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">各停・快速・急行の</text>
+  <text x="492" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">本数と、二俣川での</text>
+  <text x="492" y="218" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">直通乗換を確認</text>
+
+  <rect x="628" y="88" width="136" height="178" rx="10" fill="#fdf1ea" stroke="#d97742" stroke-width="1.5"/>
+  <circle cx="696" cy="116" r="16" fill="#d97742"/>
+  <text x="696" y="121" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="15" font-weight="700" fill="#fff">5</text>
+  <text x="696" y="154" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#a84c1d">ハザード・道幅</text>
+  <text x="640" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">土砂・浸水マップと</text>
+  <text x="640" y="200" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">引っ越しトラックが</text>
+  <text x="640" y="218" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">入れる道幅を確認</text>
+</svg>
