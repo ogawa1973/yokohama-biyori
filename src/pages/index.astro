@@ -89,7 +89,7 @@ const writerList = Object.values(WRITERS);
         </div>
 
         <div class="purpose-grid">
-          <a href="/stay" class="purpose-card" data-kind="stay">
+          <a href="/expo-2027" class="purpose-card" data-kind="stay">
             <span class="purpose-eyebrow">HOTEL & TRAVEL</span>
             <h3 class="purpose-title">EXPO宿泊ガイド</h3>
             <p class="purpose-desc">新横浜・横浜・海老名・大和など遠征ホテルの選び方（18記事）</p>
@@ -617,4 +617,12 @@ const writerList = Object.values(WRITERS);
     searchQuery = searchInput.value.trim().toLowerCase();
     applyFilters();
   });
+
+  const urlQuery = new URLSearchParams(window.location.search).get('q');
+  if (urlQuery && searchInput) {
+    searchInput.value = urlQuery;
+    searchQuery = urlQuery.trim().toLowerCase();
+    document.getElementById('search-drawer')?.removeAttribute('hidden');
+    applyFilters();
+  }
 </script>

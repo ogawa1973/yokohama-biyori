@@ -68,9 +68,10 @@ import { NAV_ITEMS } from '../data/asahiData';
         type="search"
         id="site-search-input"
         class="search-input"
-        placeholder="キーワードで記事をさがす（例：二俣川、パン、ズーラシア）"
+        placeholder="キーワードで記事をさがす（例：二俣川、テストラン、ズーラシア）"
         aria-label="キーワード検索"
       />
+      <button type="button" id="search-submit" class="search-submit-btn">検索</button>
       <button type="button" id="search-clear" class="search-clear-btn">クリア</button>
     </div>
   </div>
@@ -293,13 +294,25 @@ import { NAV_ITEMS } from '../data/asahiData';
     border-color: transparent;
   }
 
-  .search-clear-btn {
+  .search-submit-btn {
     padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background-color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .search-clear-btn {
+    padding: 9px 14px;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-subtle);
     background-color: var(--bg-warm);
     font-size: 0.85rem;
     color: var(--text-muted);
+    white-space: nowrap;
   }
 
   .mobile-drawer {
@@ -330,6 +343,11 @@ import { NAV_ITEMS } from '../data/asahiData';
 
     .mobile-menu-btn {
       display: inline-flex;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
     }
 
     .topbar-links {
@@ -372,9 +390,30 @@ import { NAV_ITEMS } from '../data/asahiData';
   const searchToggle = document.getElementById('search-toggle');
   const searchDrawer = document.getElementById('search-drawer');
   const searchInput = document.getElementById('site-search-input') as HTMLInputElement | null;
+  const searchSubmit = document.getElementById('search-submit');
   const searchClear = document.getElementById('search-clear');
   const mobileToggle = document.getElementById('mobile-menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
+
+  function runGlobalSearch() {
+    if (!searchInput) return;
+    const q = searchInput.value.trim();
+    const grid = document.getElementById('articles-grid');
+    if (grid) {
+      searchInput.dispatchEvent(new Event('input'));
+      document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (q) {
+      window.location.href = `/?q=${encodeURIComponent(q)}#articles`;
+    }
+  }
+
+  searchSubmit?.addEventListener('click', runGlobalSearch);
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      runGlobalSearch();
+    }
+  });
 
   searchToggle?.addEventListener('click', () => {
     if (!searchDrawer) return;
