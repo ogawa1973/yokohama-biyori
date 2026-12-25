@@ -95,6 +95,16 @@ export const LOCAL_TAGS = [
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
+    articleId: 'expo-7',
+    eyebrow: 'URGENT・1/15締切',
+    title: '【1/15締切】GREEN×EXPO 2027「運営リハーサル（テストラン）」参加者募集中！',
+    subtitle: '2027年3月6日・7日開催！横浜市民枠1.4万人＆旭区・瀬谷区限定の徒歩来場枠1.2万人の無料応募方法をまとめました。',
+    area: '上瀬谷（旭区・瀬谷区）',
+    image: '/images/photo-expo2027.jpg',
+    categoryLabel: 'EXPO 2027',
+  },
+  {
+    id: 'slide-2',
     articleId: 'expo-1',
     eyebrow: 'SPECIAL FEATURE',
     title: 'GREEN×EXPO 2027（2027年国際園芸博覧会）完全ガイド＆交通・跡地利用まとめ',
@@ -104,7 +114,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     categoryLabel: 'EXPO 2027',
   },
   {
-    id: 'slide-2',
+    id: 'slide-3',
     articleId: 'art-5',
     eyebrow: 'POPULAR SPOT',
     title: 'よこはま動物園ズーラシアを1日楽しむ！アクセス・開園時間・休園日ガイド',
@@ -114,7 +124,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     categoryLabel: 'おでかけ',
   },
   {
-    id: 'slide-3',
+    id: 'slide-4',
     articleId: 'ppl-3',
     eyebrow: 'LOCAL PEOPLE',
     title: '【旭区ゆかりの人物】横浜市旭区出身・ゆかりのある主な有名人まとめ',
@@ -440,6 +450,15 @@ export const AREA_LIST = [
 ];
 
 export const LATEST_NEWS: NewsItem[] = [
+  {
+    id: 'news-expo-testrun',
+    date: '2026.12.25',
+    tag: 'EXPO 2027',
+    area: '旭区・瀬谷区',
+    title: '【1/15締切】3/5〜7運営リハーサル（テストラン）参加者募集中！旭区・瀬谷区徒歩枠1.2万人も',
+    href: '/articles/expo-7',
+    isNew: true,
+  },
   {
     id: 'news-yearend',
     date: '2026.12.24',
