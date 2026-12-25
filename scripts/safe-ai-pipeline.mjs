@@ -123,7 +123,7 @@ function runCheckArticle() {
     console.error(`Missing ${absPath}`);
     process.exit(1);
   }
-  const raw = fs.readFileSync(absPath, 'utf8');
+  const raw = fs.readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
   const parts = raw.split(/^---\s*$/m);
   const fm = parts[1] || '';
   const body = parts.slice(2).join('---');
