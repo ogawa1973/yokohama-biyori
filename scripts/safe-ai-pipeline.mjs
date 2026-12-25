@@ -128,11 +128,13 @@ function runCheckArticle() {
   const fm = parts[1] || '';
   const body = parts.slice(2).join('---');
   const plain = body.replace(/[#>*`\-|\[\]()]/g, '').replace(/\s+/g, '');
+  const thumb = fm.match(/^image:\s*["']?(.+?)["']?\s*$/m)?.[1]?.trim() || '';
 
   const errors = [];
   if (!/sourceInfo:/m.test(fm)) errors.push('Missing sourceInfo in frontmatter');
   if (!/lastChecked:/m.test(fm)) errors.push('Missing sourceInfo.lastChecked in frontmatter');
   if (!/sources:/m.test(fm) && !/officialUrl:/m.test(fm)) errors.push('Missing sourceInfo.sources or spotInfo.officialUrl');
+  if (thumb && body.includes(thumb)) errors.push(`Duplicate same-page image in body: ${thumb}`);
   if (plain.length < 2001) errors.push(`Plain-text length ${plain.length} is under 2001 chars`);
   if (/null|undefined|TODO|TBD/i.test(body)) errors.push('Article body contains null/undefined/TODO/TBD');
 

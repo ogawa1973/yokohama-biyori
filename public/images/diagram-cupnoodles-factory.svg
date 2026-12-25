@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330">
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 19px; font-weight: 700; fill: #2c5e42; }
+      .sub { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12.5px; fill: #6e6a64; }
+      .card { fill: #ffffff; stroke: #d8d2c7; stroke-width: 1.5; rx: 12; }
+      .num { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .head { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 14px; font-weight: 700; fill: #2b2b2b; }
+      .txt { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; fill: #4a4844; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="330" rx="14" />
+  <text x="28" y="38" class="title">マイカップヌードルファクトリー｜予約〜持ち帰り4ステップ</text>
+  <text x="28" y="59" class="sub">入館料（大人500円・高校生以下無料）＋体験料（1食500円・お一人様1個限り）</text>
+
+  <rect class="card" x="28" y="82" width="174" height="214" />
+  <circle cx="54" cy="108" r="14" fill="#b85321" />
+  <text x="54" y="113" text-anchor="middle" class="num">1</text>
+  <text x="76" y="113" class="head">チケット確保</text>
+  <text x="42" y="144" class="txt">• 前日24時まで公式</text>
+  <text x="42" y="162" class="txt">  WEBで事前購入推奨</text>
+  <text x="42" y="184" class="txt">• 当日枠は1Fで</text>
+  <text x="42" y="202" class="txt">  先着整理券を配布</text>
+  <text x="42" y="232" class="txt" style="fill:#b85321;font-weight:700;">開館直後10時が狙い目</text>
+
+  <polygon points="205,180 217,180 217,173 227,185 217,197 217,190 205,190" fill="#b9d6c2" />
+
+  <rect class="card" x="230" y="82" width="174" height="214" />
+  <circle cx="256" cy="108" r="14" fill="#2c5e42" />
+  <text x="256" y="113" text-anchor="middle" class="num">2</text>
+  <text x="278" y="113" class="head">カップに絵付け</text>
+  <text x="244" y="144" class="txt">• 自販機で専用カップ</text>
+  <text x="244" y="162" class="txt">  を購入（1食500円）</text>
+  <text x="244" y="184" class="txt">• カラーペンで自由に</text>
+  <text x="244" y="202" class="txt">  イラストや日付を記入</text>
+  <text x="244" y="232" class="txt" style="fill:#2c5e42;font-weight:700;">幼児も保護者と参加OK</text>
+
+  <polygon points="407,180 419,180 419,173 429,185 419,197 419,190 407,190" fill="#b9d6c2" />
+
+  <rect class="card" x="432" y="82" width="174" height="214" />
+  <circle cx="458" cy="108" r="14" fill="#3b7a57" />
+  <text x="458" y="113" text-anchor="middle" class="num">3</text>
+  <text x="480" y="113" class="head">スープ＆具材選び</text>
+  <text x="446" y="144" class="txt">• 4種類のスープから</text>
+  <text x="446" y="162" class="txt">  1つを選択</text>
+  <text x="446" y="184" class="txt">• 12種類の具材から</text>
+  <text x="446" y="202" class="txt">  好きな4つをトッピング</text>
+  <text x="446" y="232" class="txt" style="fill:#2c5e42;font-weight:700;">味の組み合わせは数千通り</text>
+
+  <polygon points="609,180 621,180 621,173 631,185 621,197 621,190 609,190" fill="#b9d6c2" />
+
+  <rect class="card" x="634" y="82" width="138" height="214" />
+  <circle cx="660" cy="108" r="14" fill="#345a8a" />
+  <text x="660" y="113" text-anchor="middle" class="num">4</text>
+  <text x="682" y="113" class="head">お土産完成</text>
+  <text x="646" y="144" class="txt">• フタ＆シュリンク包装</text>
+  <text x="646" y="162" class="txt">• 専用エアパッケージに</text>
+  <text x="646" y="180" class="txt">  入れて首掛けで持ち帰り</text>
+  <text x="646" y="210" class="txt" style="fill:#345a8a;font-weight:700;">熱湯は使わないため</text>
+  <text x="646" y="228" class="txt" style="fill:#345a8a;font-weight:700;">子連れでも安心</text>
+</svg>
