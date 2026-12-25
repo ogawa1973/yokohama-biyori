@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "海老名・横浜・南町田"
 date: "2026.12.24"
-image: "/images/thumb-stay-16.svg"
+image: "/images/photo-stay-16.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "sakura"
 guideType: "travel"

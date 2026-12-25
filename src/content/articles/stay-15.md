@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "大和・瀬谷・横浜"
 date: "2026.12.24"
-image: "/images/thumb-stay-15.svg"
+image: "/images/photo-stay-15.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "kenta"
 guideType: "travel"

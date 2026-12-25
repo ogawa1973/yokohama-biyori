@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜・大和・海老名"
 date: "2026.12.24"
-image: "/images/thumb-stay-18.svg"
+image: "/images/photo-stay-18.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#アクセス"]
 writerId: "sakura"
 guideType: "travel"
