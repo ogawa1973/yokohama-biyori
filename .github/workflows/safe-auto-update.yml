@@ -2,9 +2,14 @@ name: Safe AI Auto Update (Yokohama Biyori)
 
 on:
   schedule:
-    # 毎日 10:00 JST (01:00 UTC) に実行
+    # 毎日 10:00 JST (01:00 UTC) に公式チェック更新＋需要記事作成を実行
     - cron: '0 1 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Execution mode (both / official / demand)'
+        required: false
+        default: 'both'
 
 permissions:
   contents: write
@@ -26,22 +31,23 @@ jobs:
         id: pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIPELINE_MODE: ${{ github.event.inputs.mode || 'both' }}
         run: node scripts/auto-update-gemini.mjs
 
-      - name: Commit and Push Verified Updates
-        if: steps.pipeline.outputs.status == 'PASS_UPDATED'
+      - name: Commit and Push Verified Articles
+        if: steps.pipeline.outputs.status == 'PASS_CHANGED'
         run: |
           git config user.name "yokohama-biyori-bot"
           git config user.email "bot@yokohama-biyori.com"
-          git add "${{ steps.pipeline.outputs.file }}"
-          git commit -m "Auto-update verified official info (${{ steps.pipeline.outputs.file }})"
+          git add ${{ steps.pipeline.outputs.files }}
+          git commit -m "Auto-publish verified articles (${{ steps.pipeline.outputs.files }})"
           git push
 
       - name: Notify Hold via GitHub Issue
-        if: steps.pipeline.outputs.status == 'HOLD'
+        if: steps.pipeline.outputs.has_hold == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh issue create \
-            --title "【自動更新・公開保留】ファクトチェックで要確認事項を検出" \
+            --title "【自動運用・公開保留】ファクトチェックまたは取得で要確認事項を検出" \
             --body-file pipeline-runs/hold-report.md

@@ -1,24 +1,38 @@
 #!/usr/bin/env node
 /**
- * 4-Stage Safe AI Automation Runner (for GitHub Actions & Local CLI)
- *   1. Grounding: Fetch official pages -> pipeline-runs/auto-official/source.txt
- *   2. Extract:   Extract new official facts into strict JSON (null for missing)
- *   3. Write:     Update target markdown strictly from facts.json + sourceInfo
- *   4. FactCheck: Separate Gemini call + mechanical check; HOLD on error (never push)
+ * 4-Stage Safe AI Automation Runner (GitHub Actions - Daily 10:00 JST)
+ * Supports two modes (or "both"):
+ *   - official: Check official pages for updates to news-latest-1.md / expo-7.md
+ *   - demand:   Pick 1 non-duplicate high-demand topic, fetch official sources, extract JSON (null-strict),
+ *               write 2100+ char article with writer voice rules, run separate AI fact-check.
+ * Outputs to GITHUB_OUTPUT:
+ *   status = PASS_CHANGED | NO_CHANGES | HOLD | SKIPPED_NO_KEY
+ *   files  = space-separated list of changed/created article paths
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const API_KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODE = process.env.PIPELINE_MODE || 'both'; // 'official' | 'demand' | 'both'
 const GITHUB_OUTPUT = process.env.GITHUB_OUTPUT;
 const rootDir = process.cwd();
-const runDir = path.join(rootDir, 'pipeline-runs', 'auto-official');
+const articlesDir = path.join(rootDir, 'src', 'content', 'articles');
 
 const OFFICIAL_TARGETS = [
   { label: '横浜市旭区 公式ホームページ', url: 'https://www.city.yokohama.lg.jp/asahi/' },
   { label: 'GREEN×EXPO 2027 公式ウェブサイト', url: 'https://expo2027yokohama.or.jp/' },
   { label: 'よこはま動物園ズーラシア 公式サイト', url: 'https://www.hama-midorinokyokai.or.jp/zoo/zoorasia/' },
+];
+
+const EXISTING_PHOTOS = [
+  '/images/photo-hall.jpg',
+  '/images/photo-park.jpg',
+  '/images/photo-flower-walk.jpg',
+  '/images/photo-stroll.jpg',
+  '/images/photo-study-desk.jpg',
+  '/images/photo-zoo.jpg',
+  '/images/photo-expo2027.jpg',
 ];
 
 function setOutput(key, value) {
@@ -27,12 +41,12 @@ function setOutput(key, value) {
   }
 }
 
-function todayJst() {
+function todayJst(sep = '.') {
   const jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
   const y = jst.getUTCFullYear();
   const m = String(jst.getUTCMonth() + 1).padStart(2, '0');
   const d = String(jst.getUTCDate()).padStart(2, '0');
-  return `${y}.${m}.${d}`;
+  return `${y}${sep}${m}${sep}${d}`;
 }
 
 function stripHtml(html) {
@@ -48,6 +62,33 @@ function stripHtml(html) {
     .replace(/&quot;/g, '"')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+async function fetchPages(targets, outDir) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const chunks = [];
+  const fetchedSources = [];
+  for (const target of targets) {
+    try {
+      const res = await fetch(target.url, {
+        headers: { 'User-Agent': 'YokohamaBiyoriBot/1.0 (+https://yokohama-biyori.com)' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const html = await res.text();
+      const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+      const label = target.label || (titleMatch ? stripHtml(titleMatch[1]) : target.url);
+      const text = stripHtml(html).slice(0, 20000);
+      if (text.length < 100) throw new Error('Extracted text too short');
+      chunks.push(`=== ${label} (${target.url}) ===\n${text}`);
+      fetchedSources.push({ label, url: target.url });
+    } catch (err) {
+      console.warn(`Warn: failed to fetch ${target.url}: ${err.message}`);
+    }
+  }
+  const sourceText = chunks.join('\n\n');
+  fs.writeFileSync(path.join(outDir, 'source.txt'), sourceText, 'utf8');
+  return { sourceText, fetchedSources };
 }
 
 async function callGemini(prompt, expectJson = false) {
@@ -77,59 +118,64 @@ async function callGemini(prompt, expectJson = false) {
   return expectJson ? JSON.parse(text) : text;
 }
 
-function writeHold(reason) {
-  fs.mkdirSync(runDir, { recursive: true });
-  const reportPath = path.join(rootDir, 'pipeline-runs', 'hold-report.md');
-  fs.writeFileSync(reportPath, `# 自動更新 公開保留レポート (${todayJst()})\n\n- **理由**: ${reason}\n`, 'utf8');
-  setOutput('status', 'HOLD');
-  setOutput('reason', reason.replace(/\r?\n/g, ' ').slice(0, 300));
-  console.error('HOLD:', reason);
+function mechanicalCheck(mdContent) {
+  const norm = mdContent.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  const parts = norm.split(/^---\s*$/m);
+  const fm = parts[1] || '';
+  const body = parts.slice(2).join('---');
+  const plain = body.replace(/[#>*`\-|\[\]()]/g, '').replace(/\s+/g, '');
+
+  const errors = [];
+  if (!/title:/m.test(fm)) errors.push('Missing title');
+  if (!/sourceInfo:/m.test(fm)) errors.push('Missing sourceInfo');
+  if (!/lastChecked:/m.test(fm)) errors.push('Missing lastChecked');
+  if (!/sources:/m.test(fm) && !/officialUrl:/m.test(fm)) errors.push('Missing sources/officialUrl');
+  if (plain.length < 2001) errors.push(`chars=${plain.length} (<2001)`);
+  if (/\bnull\b|\bundefined\b|\bTODO\b|\bTBD\b/i.test(body)) errors.push('Contains null/TODO/TBD in body');
+
+  return { ok: errors.length === 0, chars: plain.length, errors };
 }
 
-async function main() {
-  if (!API_KEY) {
-    console.log('GEMINI_API_KEY is not set; skipping run.');
-    setOutput('status', 'SKIPPED_NO_KEY');
-    return;
-  }
+async function aiFactCheck(sourceText, mdContent) {
+  const factCheckPrompt = `あなたは厳格なファクトチェッカーです。
+「公式ページ原文」と「記事Markdown」を見比べ、以下の観点で検品してJSONのみで回答してください。
 
-  fs.mkdirSync(runDir, { recursive: true });
-  const fetchedAt = todayJst();
+検品基準:
+1. 記事内の数値・日程・料金・時間・制度ルールに、公式ページ原文と矛盾するもの、または原文に書かれていない断定・捏造がないか？
+2. 行っていない店舗・体験を「昨日行った・食べた」等と偽装する虚偽の実体験が書かれていないか？
 
-  // 1. Grounding: Fetch official pages
-  const chunks = [];
-  const fetchedSources = [];
-  for (const target of OFFICIAL_TARGETS) {
-    try {
-      const res = await fetch(target.url, {
-        headers: { 'User-Agent': 'YokohamaBiyoriBot/1.0 (+https://yokohama-biyori.com)' },
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const html = await res.text();
-      const text = stripHtml(html).slice(0, 20000);
-      chunks.push(`=== ${target.label} (${target.url}) ===\n${text}`);
-      fetchedSources.push({ label: target.label, url: target.url });
-    } catch (err) {
-      console.warn(`Warn: failed to fetch ${target.url}: ${err.message}`);
-    }
-  }
+出力JSONスキーマ:
+{
+  "pass": boolean,
+  "issues": string[]
+}
 
+【公式ページ原文】
+${sourceText}
+
+【記事Markdown】
+${mdContent}`;
+  return await callGemini(factCheckPrompt, true);
+}
+
+function recordHold(holds, stage, reason) {
+  holds.push(`- **${stage}**: ${reason}`);
+  console.error(`HOLD [${stage}]: ${reason}`);
+}
+
+async function runOfficialUpdate(fetchedAt, holds, changedFiles) {
+  const runDir = path.join(rootDir, 'pipeline-runs', 'auto-official');
+  const { sourceText, fetchedSources } = await fetchPages(OFFICIAL_TARGETS, runDir);
   if (fetchedSources.length === 0) {
-    writeHold('すべての公式ページの取得に失敗しました。');
+    recordHold(holds, '公式更新チェック', 'すべての公式ページの取得に失敗しました。');
     return;
   }
 
-  const sourceText = chunks.join('\n\n');
-  fs.writeFileSync(path.join(runDir, 'source.txt'), sourceText, 'utf8');
-
-  // Read current news-latest-1.md and expo-7.md for comparison
-  const newsPath = path.join(rootDir, 'src', 'content', 'articles', 'news-latest-1.md');
-  const expo7Path = path.join(rootDir, 'src', 'content', 'articles', 'expo-7.md');
+  const newsPath = path.join(articlesDir, 'news-latest-1.md');
+  const expo7Path = path.join(articlesDir, 'expo-7.md');
   const currentNews = fs.readFileSync(newsPath, 'utf8');
   const currentExpo7 = fs.existsSync(expo7Path) ? fs.readFileSync(expo7Path, 'utf8') : '';
 
-  // 2. Extract: Strict JSON with null for anything missing
   const extractPrompt = `あなたは地域メディアの厳格なデータ抽出係です。
 以下の「公式ページ原文」だけを読み、既存記事（news-latest-1.md / expo-7.md）にまだ反映されていない「新しい公式発表・日程変更・重要な地域ニュース」があるか判定し、JSONのみで出力してください。
 
@@ -166,20 +212,18 @@ ${sourceText}`;
   fs.writeFileSync(path.join(runDir, 'facts.json'), JSON.stringify({ fetchedAt, sources: fetchedSources, ...extracted }, null, 2), 'utf8');
 
   if (!extracted.hasNewUpdate || !extracted.targetFile || !Array.isArray(extracted.facts) || extracted.facts.length === 0) {
-    console.log('NO_NEW_UPDATES');
-    setOutput('status', 'NO_NEW_UPDATES');
+    console.log('OFFICIAL_CHECK: NO_NEW_UPDATES');
     return;
   }
 
   const targetRel = path.join('src', 'content', 'articles', path.basename(extracted.targetFile));
   const targetAbs = path.join(rootDir, targetRel);
   if (!fs.existsSync(targetAbs)) {
-    writeHold(`対象ファイルが見つかりません: ${targetRel}`);
+    recordHold(holds, '公式更新チェック', `対象ファイルが見つかりません: ${targetRel}`);
     return;
   }
   const originalMd = fs.readFileSync(targetAbs, 'utf8');
 
-  // 3. Write: Update article strictly from facts.json
   const writePrompt = `あなたは「横浜日和・旭便り」の編集者です。
 以下の「既存記事」に対し、「抽出済みJSON（facts.json）」の事実だけを追加・更新した完全なMarkdownファイル全文を出力してください。
 
@@ -187,7 +231,7 @@ ${sourceText}`;
 - 出力はMarkdown本文（先頭の --- から始まるfrontmatterを含む）のみ。コードブロック(\`\`\`)で囲まないこと。
 - facts.json にない数値・日程・料金・体験談は絶対に書かないこと（null の項目は触れない）。
 - frontmatter の date と sourceInfo.lastChecked を "${fetchedAt}" に更新すること。
-- ライターの口調ルール（sakura/miwaは導入・まとめで親しみやすい生活者目線、kenta/takumiは客観的な表・チェックリスト中心）を守り、本文プレーンテキストは2,050文字以上を維持すること。
+- ライター口調ルール（sakura/miwaは導入・まとめで親しみやすい生活者目線、kenta/takumiは客観的な表・チェックリスト中心）を守り、本文プレーンテキストは2,050文字以上を維持すること。
 
 【既存記事】
 ${originalMd}
@@ -198,52 +242,215 @@ ${JSON.stringify(extracted, null, 2)}`;
   let updatedMd = (await callGemini(writePrompt, false)).trim();
   updatedMd = updatedMd.replace(/^```(?:markdown|md)?\r?\n/i, '').replace(/\r?\n```$/i, '').trim() + '\n';
 
-  // Mechanical check
-  const norm = updatedMd.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
-  const parts = norm.split(/^---\s*$/m);
-  const fm = parts[1] || '';
-  const body = parts.slice(2).join('---');
-  const plain = body.replace(/[#>*`\-|\[\]()]/g, '').replace(/\s+/g, '');
-
-  if (!/sourceInfo:/m.test(fm) || !/lastChecked:/m.test(fm) || plain.length < 2001 || /null|undefined|TODO|TBD/i.test(body)) {
-    writeHold(`機械チェック不合格 (chars=${plain.length}, hasSourceInfo=${/sourceInfo:/m.test(fm)})`);
+  const mech = mechanicalCheck(updatedMd);
+  if (!mech.ok) {
+    recordHold(holds, '公式更新チェック', `機械チェック不合格: ${mech.errors.join(', ')}`);
     return;
   }
 
-  // 4. Separate AI Fact-Check
-  const factCheckPrompt = `あなたは厳格なファクトチェッカーです。
-「公式ページ原文」と「更新後記事」を見比べ、以下の観点で検品してJSONのみで回答してください。
-
-検品基準:
-1. 更新後記事の「新しく追加・変更された数値・日程・料金・ルール」に、公式ページ原文にない捏造・誤記・矛盾がないか？
-2. 虚偽の実体験（「昨日行った」等）が書かれていないか？
-
-出力JSONスキーマ:
-{
-  "pass": boolean,
-  "issues": string[]
-}
-
-【公式ページ原文】
-${sourceText}
-
-【更新後記事】
-${updatedMd}`;
-
-  const checkResult = await callGemini(factCheckPrompt, true);
+  const checkResult = await aiFactCheck(sourceText, updatedMd);
   if (!checkResult.pass) {
-    const reasons = (checkResult.issues || ['Fact-check failed']).join(' / ');
-    writeHold(`別AIファクトチェックで矛盾・根拠不足を検出: ${reasons}`);
+    recordHold(holds, '公式更新チェック', `別AIファクトチェック不合格: ${(checkResult.issues || []).join(' / ')}`);
     return;
   }
 
   fs.writeFileSync(targetAbs, updatedMd, 'utf8');
-  setOutput('status', 'PASS_UPDATED');
-  setOutput('file', targetRel);
-  console.log(`PASS_UPDATED: ${targetRel} (${plain.length} chars)`);
+  changedFiles.push(targetRel.replace(/\\/g, '/'));
+  console.log(`OFFICIAL_UPDATED: ${targetRel} (${mech.chars} chars)`);
+}
+
+async function runDemandCreation(fetchedAt, holds, changedFiles) {
+  const runDir = path.join(rootDir, 'pipeline-runs', 'auto-demand');
+  const existingFiles = fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md')).sort();
+  const existingSummary = existingFiles.map((f) => {
+    const raw = fs.readFileSync(path.join(articlesDir, f), 'utf8');
+    const t = raw.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] || f;
+    return `- ${f}: ${t}`;
+  }).join('\n');
+
+  const dateSlug = todayJst('');
+  const candidateSlug = `local-${dateSlug}-1`;
+  if (existingFiles.includes(`${candidateSlug}.md`)) {
+    console.log(`DEMAND_CREATE: Today's article (${candidateSlug}.md) already exists; skipping.`);
+    return;
+  }
+
+  // Step 1: Select 1 distinct non-duplicate topic + verifiable official URLs
+  const topicPrompt = `あなたは「横浜日和・旭便り」の編集長です。
+以下の「既存記事一覧」とテーマが重複（カニバリ）しない、横浜市旭区・相鉄線沿線・横浜のおでかけ・GREEN×EXPO 2027 に関する「検索需要の高い地域お役立ちテーマ」を1つだけ提案してください。
+
+注意:
+- すでに十分な既存記事があるため、無理に重複テーマを作らず、明確に未カバーの実用テーマがある場合のみ shouldCreate: true にすること。
+- 情報源として必ず日本の公的・公式ページURL（city.yokohama.lg.jp, pref.kanagawa.jp, expo2027yokohama.or.jp, hama-midorinokyokai.or.jp, sotetsu.co.jp 等、トップページや確実に存在する一覧ページ）を1〜3個指定すること。
+- writerId は sakura / kenta / miwa / takumi から選ぶこと。
+- category は news / spot / living / people から、categoryLabel は「最新ニュース」「おでかけ・横浜」「暮らし・行政」「文化・エンタメ」等から選ぶこと。
+
+出力JSONスキーマ:
+{
+  "shouldCreate": boolean,
+  "topicTitle": string | null,
+  "area": string | null,
+  "category": "news" | "spot" | "living" | "people" | null,
+  "categoryLabel": string | null,
+  "writerId": "sakura" | "kenta" | "miwa" | "takumi" | null,
+  "officialUrls": string[]
+}
+
+【既存記事一覧（全${existingFiles.length}本）】
+${existingSummary}`;
+
+  const plan = await callGemini(topicPrompt, true);
+  if (!plan.shouldCreate || !plan.topicTitle || !Array.isArray(plan.officialUrls) || plan.officialUrls.length === 0) {
+    console.log('DEMAND_CREATE: No distinct non-duplicate topic needed today.');
+    return;
+  }
+
+  // Step 2: Grounding (fetch official URLs)
+  const targets = plan.officialUrls.slice(0, 3).map((u) => ({ url: u }));
+  const { sourceText, fetchedSources } = await fetchPages(targets, runDir);
+  if (fetchedSources.length === 0) {
+    recordHold(holds, '需要記事作成', `指定された公式URLの取得に失敗しました (${plan.officialUrls.join(', ')})`);
+    return;
+  }
+
+  // Step 3: Extract facts strictly into JSON (null for missing)
+  const extractPrompt = `あなたは厳格なデータ抽出係です。
+テーマ「${plan.topicTitle}」について、以下の「公式ページ原文」に書かれている事実だけをJSONへ抽出してください。
+
+厳格ルール:
+- 原文に明記されていない数値・料金・時間・制度条件・住所は絶対に推測せず、必ず null と出力すること。
+
+出力JSONスキーマ:
+{
+  "topic": string,
+  "fetchedAt": "${fetchedAt}",
+  "sources": ${JSON.stringify(fetchedSources)},
+  "facts": [
+    {
+      "heading": string,
+      "details": string[],
+      "dateOrHours": string | null,
+      "feeOrCost": string | null,
+      "accessOrLocation": string | null
+    }
+  ]
+}
+
+【公式ページ原文】
+${sourceText}`;
+
+  const extracted = await callGemini(extractPrompt, true);
+  fs.writeFileSync(path.join(runDir, 'facts.json'), JSON.stringify(extracted, null, 2), 'utf8');
+
+  if (!Array.isArray(extracted.facts) || extracted.facts.length === 0) {
+    recordHold(holds, '需要記事作成', `公式原文から「${plan.topicTitle}」の十分な事実を抽出できませんでした。`);
+    return;
+  }
+
+  // Pick a relevant existing image
+  const photo = plan.category === 'spot' ? '/images/photo-park.jpg' : plan.category === 'living' ? '/images/photo-study-desk.jpg' : '/images/photo-hall.jpg';
+
+  // Step 4: Write full 2,100+ char article strictly from facts.json
+  const writePrompt = `あなたは「横浜日和・旭便り」のライター（writerId: "${plan.writerId || 'kenta'}"）です。
+以下の「抽出済みJSON（facts.json）」の事実だけをもとに、読了5分以上（本文プレーンテキスト 2,150〜2,600文字）の新規記事Markdownを1本執筆してください。
+
+厳格ルール:
+1. facts.json に記載がない数値・日程・料金・時間・住所・ルールは絶対に書かない（null の項目は推測で埋めない）。
+2. 行っていない体験・食べていない感想（「昨日食べた」「実際に行ったら…」）は絶対に書かない。
+3. ライター口調ルール：
+   - sakura / miwa の場合：導入・まとめ・コラムでブログのような親しみやすい語り口と生活者目線の共感を入れる（ただし事実補足の範囲内）。
+   - kenta / takumi の場合：客観的な比較表・チェックリストを中心に明快にまとめる。
+4. 必ず Markdown比較表・チェックリスト・FAQ（2〜3問）・まとめ を含めること。
+5. 以下のfrontmatter形式を厳守し、コードブロック(\`\`\`)で囲まずMarkdown全文のみ出力すること：
+---
+title: "..."
+excerpt: "..."
+category: "${plan.category || 'living'}"
+categoryLabel: "${plan.categoryLabel || '暮らし・行政'}"
+area: "${plan.area || '旭区全域'}"
+date: "${fetchedAt}"
+image: "${photo}"
+tags: ["#旭区", "#横浜"]
+isNew: true
+writerId: "${plan.writerId || 'kenta'}"
+sourceInfo:
+  lastChecked: "${fetchedAt}"
+  sources:
+${fetchedSources.map((s) => `    - label: "${s.label.replace(/"/g, '')}"\n      url: "${s.url}"`).join('\n')}
+---
+
+【抽出済みJSON (facts.json)】
+${JSON.stringify(extracted, null, 2)}`;
+
+  let newMd = (await callGemini(writePrompt, false)).trim();
+  newMd = newMd.replace(/^```(?:markdown|md)?\r?\n/i, '').replace(/\r?\n```$/i, '').trim() + '\n';
+
+  // Step 5: Mechanical check + Separate AI Fact-Check
+  const mech = mechanicalCheck(newMd);
+  if (!mech.ok) {
+    recordHold(holds, `需要記事作成(${candidateSlug})`, `機械チェック不合格: ${mech.errors.join(', ')}`);
+    return;
+  }
+
+  const checkResult = await aiFactCheck(sourceText, newMd);
+  if (!checkResult.pass) {
+    recordHold(holds, `需要記事作成(${candidateSlug})`, `別AIファクトチェック不合格: ${(checkResult.issues || []).join(' / ')}`);
+    return;
+  }
+
+  const targetRel = `src/content/articles/${candidateSlug}.md`;
+  fs.writeFileSync(path.join(rootDir, targetRel), newMd, 'utf8');
+  changedFiles.push(targetRel);
+  console.log(`DEMAND_CREATED: ${targetRel} (${mech.chars} chars)`);
+}
+
+async function main() {
+  if (!API_KEY) {
+    console.log('GEMINI_API_KEY is not set; skipping run.');
+    setOutput('status', 'SKIPPED_NO_KEY');
+    return;
+  }
+
+  const fetchedAt = todayJst('.');
+  const holds = [];
+  const changedFiles = [];
+
+  if (MODE === 'official' || MODE === 'both') {
+    await runOfficialUpdate(fetchedAt, holds, changedFiles);
+  }
+  if (MODE === 'demand' || MODE === 'both') {
+    await runDemandCreation(fetchedAt, holds, changedFiles);
+  }
+
+  if (holds.length > 0) {
+    const reportPath = path.join(rootDir, 'pipeline-runs', 'hold-report.md');
+    fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+    fs.writeFileSync(
+      reportPath,
+      `# 自動更新・記事作成 公開保留レポート (${fetchedAt})\n\n${holds.join('\n')}\n`,
+      'utf8'
+    );
+  }
+
+  if (changedFiles.length > 0) {
+    setOutput('status', 'PASS_CHANGED');
+    setOutput('files', changedFiles.join(' '));
+    setOutput('has_hold', holds.length > 0 ? 'true' : 'false');
+  } else if (holds.length > 0) {
+    setOutput('status', 'HOLD');
+    setOutput('has_hold', 'true');
+  } else {
+    setOutput('status', 'NO_CHANGES');
+    setOutput('has_hold', 'false');
+  }
 }
 
 main().catch((err) => {
-  writeHold(`実行エラー: ${err.message}`);
+  const reportPath = path.join(rootDir, 'pipeline-runs', 'hold-report.md');
+  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+  fs.writeFileSync(reportPath, `# 自動更新 実行エラー (${todayJst('.')})\n\n- ${err.message}\n`, 'utf8');
+  setOutput('status', 'HOLD');
+  setOutput('has_hold', 'true');
+  console.error('HOLD:', err.message);
   process.exit(0);
 });
