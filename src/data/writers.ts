@@ -13,7 +13,7 @@ export interface WriterProfile {
 export const WRITERS: Record<WriterProfile['id'], WriterProfile> = {
   sakura: {
     id: 'sakura',
-    name: '咲良（さくら）',
+    name: '咲良',
     age: 34,
     role: '主婦ライター',
     area: '二俣川エリア担当',
@@ -24,7 +24,7 @@ export const WRITERS: Record<WriterProfile['id'], WriterProfile> = {
   },
   kenta: {
     id: 'kenta',
-    name: '健太（けんた）',
+    name: '健太',
     age: 28,
     role: '会社員ライター',
     area: '鶴ヶ峰エリア担当',
@@ -35,7 +35,7 @@ export const WRITERS: Record<WriterProfile['id'], WriterProfile> = {
   },
   miwa: {
     id: 'miwa',
-    name: '美和（みわ）',
+    name: '美和',
     age: 46,
     role: 'フリーランスライター',
     area: '希望が丘エリア担当',
@@ -46,7 +46,7 @@ export const WRITERS: Record<WriterProfile['id'], WriterProfile> = {
   },
   takumi: {
     id: 'takumi',
-    name: '拓海（たくみ）',
+    name: '拓海',
     age: 62,
     role: '地域ウォッチャー・元エンジニア',
     area: '南万騎が原エリア担当',
