@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="相鉄線沿線への引っ越し費用を抑える4つのステップ図解">
+  <rect width="800" height="320" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="36" y="44" font-family="'Zen Kaku Gothic New', sans-serif" font-size="20" font-weight="700" fill="#2b2b2b">引っ越し費用を数万円単位で抑える「4つの節約手順」</text>
+  <text x="36" y="68" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">相鉄線・旭区への引っ越しは「道幅確認」と「時期・時間帯の工夫」がカギ</text>
+
+  <!-- 1 -->
+  <rect x="36" y="94" width="170" height="190" rx="12" fill="#ffffff" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="36" y="94" width="170" height="36" rx="12" fill="#3b7a57"/>
+  <text x="121" y="118" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">① 時期・曜日をずらす</text>
+  <text x="50" y="158" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" font-weight="700" fill="#2b2b2b">3月下旬〜4月上旬回避</text>
+  <text x="50" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">・平日や月の半ばを狙う</text>
+  <text x="50" y="204" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">・通常期なら半額近くに</text>
+  <text x="50" y="226" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">　抑えられることも</text>
+
+  <!-- 2 -->
+  <rect x="222" y="94" width="170" height="190" rx="12" fill="#ffffff" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="222" y="94" width="170" height="36" rx="12" fill="#3b7a57"/>
+  <text x="307" y="118" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">② 荷物と粗大ゴミ整理</text>
+  <text x="236" y="158" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" font-weight="700" fill="#2b2b2b">トラックサイズを下げる</text>
+  <text x="236" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">・4t→2tで料金が大きく減</text>
+  <text x="236" y="204" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">・横浜市の粗大ゴミは</text>
+  <text x="236" y="226" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">　2〜3週間前に申込</text>
+
+  <!-- 3 -->
+  <rect x="408" y="94" width="170" height="190" rx="12" fill="#ffffff" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="408" y="94" width="170" height="36" rx="12" fill="#3b7a57"/>
+  <text x="493" y="118" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">③ 午後便・フリー便</text>
+  <text x="422" y="158" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" font-weight="700" fill="#2b2b2b">時間指定なしで割安に</text>
+  <text x="422" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">・午前便より2〜3割安</text>
+  <text x="422" y="204" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">・近距離（市内・県内）</text>
+  <text x="422" y="226" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#6e6a64">　なら当日中に完了しやすい</text>
+
+  <!-- 4 -->
+  <rect x="594" y="94" width="170" height="190" rx="12" fill="#fdf1ea" stroke="#d97742" stroke-width="2"/>
+  <rect x="594" y="94" width="170" height="36" rx="12" fill="#d97742"/>
+  <text x="679" y="118" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">④ 複数社を比較する</text>
+  <text x="608" y="158" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" font-weight="700" fill="#a84c1d">同じ条件で相見積もり</text>
+  <text x="608" y="182" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・1社だけだと相場が不明</text>
+  <text x="608" y="204" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・1ヶ月〜1.5ヶ月前に</text>
+  <text x="608" y="226" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">　比較すると交渉しやすい</text>
+</svg>

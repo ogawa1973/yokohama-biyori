@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" aria-label="横浜市旭区での一戸建てとマンション比較図解">
+  <rect width="800" height="380" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="40" y="46" font-family="'Zen Kaku Gothic New', sans-serif" font-size="21" font-weight="700" fill="#2b2b2b">旭区で「一戸建て」vs「マンション」どっちが合う？比較図解</text>
+  <text x="40" y="72" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">丘陵地が多い旭区ならではの「坂道・駐車場・維持費」の違いを整理</text>
+
+  <!-- Left: House -->
+  <rect x="40" y="96" width="348" height="254" rx="14" fill="#eef5f0" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="40" y="96" width="348" height="42" rx="14" fill="#3b7a57"/>
+  <text x="214" y="123" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="17" font-weight="700" fill="#ffffff">一戸建てが向いている人</text>
+  <text x="64" y="168" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#2c5e42">✓ 毎月の管理費・修繕積立金がない</text>
+  <text x="64" y="198" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#2c5e42">✓ 敷地内駐車場で車2台・EV充電も◎</text>
+  <text x="64" y="228" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#2c5e42">✓ 子どもの足音・上下階の音を気にせず暮らせる</text>
+  <text x="64" y="258" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#2c5e42">✓ 新築4,000万〜 / 中古3,000万円台〜狙える</text>
+  <rect x="60" y="280" width="308" height="52" rx="8" fill="#ffffff" stroke="#3b7a57" stroke-width="1"/>
+  <text x="74" y="302" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#d97742">注意点：</text>
+  <text x="74" y="321" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">駅徒歩10〜20分・坂道あり／外壁塗装等は自己積立</text>
+
+  <!-- Right: Condo -->
+  <rect x="412" y="96" width="348" height="254" rx="14" fill="#fdf1ea" stroke="#d97742" stroke-width="2"/>
+  <rect x="412" y="96" width="348" height="42" rx="14" fill="#d97742"/>
+  <text x="586" y="123" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="17" font-weight="700" fill="#ffffff">マンションが向いている人</text>
+  <text x="436" y="168" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#a84c1d">✓ 駅徒歩圏（二俣川・鶴ヶ峰等）が多い</text>
+  <text x="436" y="198" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#a84c1d">✓ オートロック・宅配ボックス・24時間ゴミ出し</text>
+  <text x="436" y="228" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#a84c1d">✓ ワンフロアでバリアフリー＆老後も安心</text>
+  <text x="436" y="258" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#a84c1d">✓ 中古坪単価 約94万円前後で手が届きやすい</text>
+  <rect x="432" y="280" width="308" height="52" rx="8" fill="#ffffff" stroke="#d97742" stroke-width="1"/>
+  <text x="446" y="302" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#3b7a57">注意点：</text>
+  <text x="446" y="321" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">管理費・修繕積立金・駐車場代が毎月固定で発生</text>
+</svg>
