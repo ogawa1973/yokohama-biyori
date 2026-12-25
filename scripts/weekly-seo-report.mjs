@@ -1,21 +1,86 @@
 #!/usr/bin/env node
 /**
  * Weekly SEO Analysis Runner (Sunday 09:00 JST)
- * Checks article health (chars, sourceInfo, SVG diagrams) + optional Search Console data,
- * asks Gemini for top 5 actionable SEO improvements, and writes pipeline-runs/weekly-seo-report.md
- * for GitHub Issue notification.
+ * - Checks article health (chars, sourceInfo, SVG diagrams)
+ * - If GSC_SERVICE_ACCOUNT_JSON is set, fetches last 28 days Search Console data
+ *   (queries & pages) via zero-dependency JWT OAuth2 + Search Analytics API
+ * - Calls Gemini for top 5 actionable SEO improvements and writes pipeline-runs/weekly-seo-report.md
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const API_KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GSC_JSON = process.env.GSC_SERVICE_ACCOUNT_JSON;
+const GSC_SITE = process.env.GSC_SITE_URL || 'sc-domain:yokohama-biyori.com';
 const rootDir = process.cwd();
 const articlesDir = path.join(rootDir, 'src', 'content', 'articles');
 
-function todayJst() {
-  const jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
-  return `${jst.getUTCFullYear()}.${String(jst.getUTCMonth() + 1).padStart(2, '0')}.${String(jst.getUTCDate()).padStart(2, '0')}`;
+function todayJst(offsetDays = 0) {
+  const jst = new Date(Date.now() + (9 * 60 + offsetDays * 24 * 60) * 60 * 1000);
+  return `${jst.getUTCFullYear()}-${String(jst.getUTCMonth() + 1).padStart(2, '0')}-${String(jst.getUTCDate()).padStart(2, '0')}`;
+}
+
+function base64Url(input) {
+  return Buffer.from(input)
+    .toString('base64')
+    .replace(/=/g, '')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_');
+}
+
+async function getGscAccessToken(sa) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const claim = base64Url(
+    JSON.stringify({
+      iss: sa.client_email,
+      scope: 'https://www.googleapis.com/auth/webmasters.readonly',
+      aud: sa.token_uri || 'https://oauth2.googleapis.com/token',
+      iat: now,
+      exp: now + 3600,
+    })
+  );
+  const signingInput = `${header}.${claim}`;
+  const signer = crypto.createSign('RSA-SHA256');
+  signer.update(signingInput);
+  const signature = signer.sign(sa.private_key, 'base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+  const jwt = `${signingInput}.${signature}`;
+
+  const res = await fetch(sa.token_uri || 'https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: jwt,
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw new Error(`OAuth token HTTP ${res.status}: ${await res.text()}`);
+  const data = await res.json();
+  return data.access_token;
+}
+
+async function queryGsc(accessToken, dimensions, rowLimit = 25) {
+  const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/searchAnalytics/query`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      startDate: todayJst(-28),
+      endDate: todayJst(-1),
+      dimensions,
+      rowLimit,
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) throw new Error(`GSC API HTTP ${res.status}: ${await res.text()}`);
+  const data = await res.json();
+  return data.rows || [];
 }
 
 async function callGemini(prompt) {
@@ -52,6 +117,23 @@ async function main() {
   const noSource = stats.filter((s) => !s.hasSource);
   const noSvg = stats.filter((s) => s.svgCount === 0);
 
+  let gscSection = '※ `GSC_SERVICE_ACCOUNT_JSON` 未設定のため Search Console データは未取得です。';
+  let gscPromptData = '';
+  if (GSC_JSON) {
+    try {
+      const sa = JSON.parse(GSC_JSON);
+      const token = await getGscAccessToken(sa);
+      const topQueries = await queryGsc(token, ['query'], 20);
+      const topPages = await queryGsc(token, ['page'], 20);
+      const qLines = topQueries.map((r) => `- ${r.keys[0]}: clicks=${r.clicks}, imp=${r.impressions}, pos=${r.position.toFixed(1)}`);
+      const pLines = topPages.map((r) => `- ${r.keys[0]}: clicks=${r.clicks}, imp=${r.impressions}, pos=${r.position.toFixed(1)}`);
+      gscSection = `取得期間: 過去28日間（${todayJst(-28)} 〜 ${todayJst(-1)}）\n\n### 上位クエリ（最大20件）\n${qLines.length ? qLines.join('\n') : '（データ蓄積中）'}\n\n### 上位ページ（最大20件）\n${pLines.length ? pLines.join('\n') : '（データ蓄積中）'}`;
+      gscPromptData = `\n【Search Console 過去28日データ】\n${gscSection}\n`;
+    } catch (err) {
+      gscSection = `⚠️ Search Console API 取得エラー: ${err.message}`;
+    }
+  }
+
   let aiAdvice = '（`GEMINI_API_KEY` 未設定のため機械集計のみ出力）';
   if (API_KEY) {
     const summaryText = stats
@@ -59,12 +141,12 @@ async function main() {
       .join('\n');
     aiAdvice = await callGemini(
       `あなたは地域メディア「横浜日和・旭便り」のSEOアナリストです。
-以下の全${stats.length}記事のステータスをもとに、今週優先して取り組むべき **改善TOP5（具体的な記事ID・理由・改善アクション）** をMarkdown形式で簡潔に提案してください。
+以下の全${stats.length}記事のステータスと Search Console データをもとに、今週優先して取り組むべき **改善TOP5（具体的な記事ID・理由・改善アクション）** をMarkdown形式で簡潔に提案してください。
 
 - 5分未満（2,001字未満）: ${under5.length}件
 - 一次ソース未明記: ${noSource.length}件
 - 本文SVG図解なし: ${noSvg.length}件
-
+${gscPromptData}
 【記事一覧】
 ${summaryText}`
     );
@@ -77,6 +159,9 @@ ${summaryText}`
 * **5分未満（2,001字未満）**: ${under5.length} 記事
 * **一次ソース未設定**: ${noSource.length} 記事
 * **本文SVG図解なし**: ${noSvg.length} 記事
+
+## Google Search Console データ
+${gscSection}
 
 ## 今週のAI改善提案 TOP5
 ${aiAdvice}
