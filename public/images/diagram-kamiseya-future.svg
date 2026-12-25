@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" role="img" aria-label="旧上瀬谷通信施設 返還から2030年代KAMISEYA PARKまでのタイムライン図解">
+  <rect width="800" height="280" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="36" y="44" font-family="'Zen Kaku Gothic New', sans-serif" font-size="20" font-weight="700" fill="#2b2b2b">旧上瀬谷通信施設〜相鉄線沿線のまちづくり長期年表</text>
+  <text x="36" y="68" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">約70年の歴史を経て、2027年の花博から2030年代の次世代テーマパークへ</text>
+
+  <line x1="60" y1="138" x2="740" y2="138" stroke="#3b7a57" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 2015 -->
+  <circle cx="120" cy="138" r="14" fill="#7a5c3b"/>
+  <text x="120" y="108" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="16" font-weight="700" fill="#563f26">2015年6月</text>
+  <rect x="48" y="164" width="144" height="84" rx="10" fill="#ffffff" stroke="#d5cfc4"/>
+  <text x="120" y="190" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#2b2b2b">日本へ返還</text>
+  <text x="120" y="212" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">約242haの広大な</text>
+  <text x="120" y="230" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">跡地利用計画が始動</text>
+
+  <!-- 2023 -->
+  <circle cx="305" cy="138" r="14" fill="#345a8a"/>
+  <text x="305" y="108" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="16" font-weight="700" fill="#223e63">2023年3月</text>
+  <rect x="233" y="164" width="144" height="84" rx="10" fill="#ffffff" stroke="#d5cfc4"/>
+  <text x="305" y="190" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#2b2b2b">相鉄・東急直通</text>
+  <text x="305" y="212" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">新横浜・都心直結で</text>
+  <text x="305" y="230" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#6e6a64">沿線アクセスが激変</text>
+
+  <!-- 2027 -->
+  <circle cx="490" cy="138" r="16" fill="#d97742"/>
+  <text x="490" y="108" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="16" font-weight="700" fill="#a84c1d">2027年3月〜</text>
+  <rect x="418" y="164" width="144" height="84" rx="10" fill="#fdf1ea" stroke="#d97742" stroke-width="1.5"/>
+  <text x="490" y="190" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#a84c1d">GREEN×EXPO</text>
+  <text x="490" y="212" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">192日間の国際博覧会</text>
+  <text x="490" y="230" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">道路・インフラも整備</text>
+
+  <!-- 2030s -->
+  <circle cx="675" cy="138" r="16" fill="#3b7a57"/>
+  <text x="675" y="108" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="16" font-weight="700" fill="#2c5e42">2030年代前半</text>
+  <rect x="603" y="164" width="144" height="84" rx="10" fill="#eef5f0" stroke="#3b7a57" stroke-width="1.5"/>
+  <text x="675" y="190" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" font-weight="700" fill="#2c5e42">KAMISEYA PARK</text>
+  <text x="675" y="212" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">次世代テーマパーク＆</text>
+  <text x="675" y="230" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" fill="#2b2b2b">大規模防災公園へ</text>
+</svg>

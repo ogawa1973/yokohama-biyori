@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" role="img" aria-label="相鉄線 東側・中央・西側の住み替えエリア比較図解">
+  <rect width="800" height="320" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="36" y="44" font-family="'Zen Kaku Gothic New', sans-serif" font-size="20" font-weight="700" fill="#2b2b2b">相鉄線「都心・横浜寄り vs 旭区中央 vs 西部・いずみ野線」比較</text>
+  <text x="36" y="68" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">予算・部屋の広さ・始発座りやすさ・アクセス時間のバランスで選べます</text>
+
+  <!-- East -->
+  <rect x="36" y="92" width="232" height="196" rx="12" fill="#fdf1ea" stroke="#d97742" stroke-width="2"/>
+  <rect x="36" y="92" width="232" height="38" rx="12" fill="#d97742"/>
+  <text x="152" y="117" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">東側：西谷・星川・天王町</text>
+  <text x="52" y="158" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#a84c1d">✓ 横浜駅へ数分〜10分以内</text>
+  <text x="52" y="184" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・西谷で直通線分岐が便利</text>
+  <text x="52" y="208" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・星天qlay等高架下施設充実</text>
+  <text x="52" y="232" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・家賃はやや高め／単身・DINKs◎</text>
+  <text x="52" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" font-weight="700" fill="#6e6a64">重視：都心・横浜への近さ</text>
+
+  <!-- Center -->
+  <rect x="284" y="92" width="232" height="196" rx="12" fill="#eef5f0" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="284" y="92" width="232" height="38" rx="12" fill="#3b7a57"/>
+  <text x="400" y="117" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">中央：二俣川・鶴ヶ峰・南万騎が原</text>
+  <text x="300" y="158" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#2c5e42">✓ 交通・商業・自然の黄金比</text>
+  <text x="300" y="184" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・新横浜約10分強／横浜約12分</text>
+  <text x="300" y="208" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・2LDK〜戸建てのコスパ良好</text>
+  <text x="300" y="232" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・大池公園／ズーラシア身近</text>
+  <text x="300" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" font-weight="700" fill="#2c5e42">重視：共働き＆子育てバランス</text>
+
+  <!-- West -->
+  <rect x="532" y="92" width="232" height="196" rx="12" fill="#eef3f8" stroke="#345a8a" stroke-width="2"/>
+  <rect x="532" y="92" width="232" height="38" rx="12" fill="#345a8a"/>
+  <text x="648" y="117" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="15" font-weight="700" fill="#ffffff">西側：大和・海老名・いずみ野</text>
+  <text x="548" y="158" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" font-weight="700" fill="#223e63">✓ 始発着席＆広さ・多路線</text>
+  <text x="548" y="184" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・大和（小田急）／海老名（3路線）</text>
+  <text x="548" y="208" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・いずみ野・海老名は始発座れる</text>
+  <text x="548" y="232" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13" fill="#2b2b2b">・広い間取りや大型商業施設</text>
+  <text x="548" y="264" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12" font-weight="700" fill="#6e6a64">重視：部屋の広さ＆始発通勤</text>
+</svg>
