@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 19px; font-weight: 700; fill: #2c5e42; }
+      .sub { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12.5px; fill: #6e6a64; }
+      .card { fill: #ffffff; stroke: #d8d2c7; stroke-width: 1.5; rx: 12; }
+      .badge { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .head { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 14.5px; font-weight: 700; fill: #2b2b2b; }
+      .txt { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; fill: #4a4844; }
+      .accent { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #b85321; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="380" rx="14" />
+  <text x="28" y="38" class="title">横浜の人気ファミリー施設3選｜予約・対象年齢・予算の比較</text>
+  <text x="28" y="59" class="sub">お子さまの年齢と天気（屋内・屋外）に合わせて選ぶと、当日の満足度がぐっと上がります</text>
+
+  <!-- 3 cards -->
+  <rect class="card" x="28" y="82" width="236" height="270" />
+  <rect x="42" y="96" width="166" height="24" rx="12" fill="#2c5e42" />
+  <text x="125" y="112" text-anchor="middle" class="badge">八景島シーパラダイス</text>
+  <text x="42" y="142" class="head">1日中遊べる海と島の複合施設</text>
+  <text x="42" y="166" class="txt">• 対象：幼児〜小学生・三世代</text>
+  <text x="42" y="186" class="txt">• 料金：ワンデーパス</text>
+  <text x="42" y="204" class="txt">  大人5,900円／小中4,300円</text>
+  <text x="42" y="222" class="txt">  幼児(4才〜)2,600円</text>
+  <text x="42" y="244" class="txt">• 特徴：4つの水族館＋遊園地</text>
+  <text x="42" y="264" class="txt">• 入島自体は無料</text>
+  <text x="42" y="294" class="accent">事前WEBチケット購入が便利</text>
+  <text x="42" y="316" class="txt">シーサイドライン八景島駅徒歩9分</text>
+
+  <rect class="card" x="282" y="82" width="236" height="270" />
+  <rect x="296" y="96" width="184" height="24" rx="12" fill="#b85321" />
+  <text x="388" y="112" text-anchor="middle" class="badge">カップヌードルミュージアム</text>
+  <text x="296" y="142" class="head">屋内体験＆コスパ抜群</text>
+  <text x="296" y="166" class="txt">• 対象：幼児〜中高生（雨の日◎）</text>
+  <text x="296" y="186" class="txt">• 入館料：大人500円</text>
+  <text x="296" y="204" class="txt">  高校生以下は入館無料</text>
+  <text x="296" y="222" class="txt">• マイカップヌードル：1食500円</text>
+  <text x="296" y="244" class="txt">• 時間：10:00〜18:00（火曜休）</text>
+  <text x="296" y="264" class="txt">• 所要目安：1.5〜2.5時間</text>
+  <text x="296" y="294" class="accent">利用券つき入館券の事前予約推奨</text>
+  <text x="296" y="316" class="txt">みなとみらい駅・馬車道駅徒歩8分</text>
+
+  <rect class="card" x="536" y="82" width="236" height="270" />
+  <rect x="550" y="96" width="184" height="24" rx="12" fill="#3b7a57" />
+  <text x="642" y="112" text-anchor="middle" class="badge">アンパンマンミュージアム</text>
+  <text x="550" y="142" class="head">未就学児の聖地・1階無料</text>
+  <text x="550" y="166" class="txt">• 対象：0〜5歳中心（乳幼児◎）</text>
+  <text x="550" y="186" class="txt">• 2・3F入館料（1歳以上）：</text>
+  <text x="550" y="204" class="txt">  2,200円〜2,800円（日別変動）</text>
+  <text x="550" y="222" class="txt">• 1Fショップ・フード：入場無料</text>
+  <text x="550" y="244" class="txt">• 時間：2・3F 10時〜17時</text>
+  <text x="550" y="264" class="txt">  1F 10時〜18時（授乳室完備）</text>
+  <text x="550" y="294" class="accent">28日前10時〜日時指定WEB予約</text>
+  <text x="550" y="316" class="txt">新高島駅徒歩3分／横浜駅徒歩10分</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380">
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 19px; font-weight: 700; fill: #2c5e42; }
+      .sub { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12.5px; fill: #6e6a64; }
+      .card { fill: #ffffff; stroke: #d8d2c7; stroke-width: 1.5; rx: 12; }
+      .badge { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .head { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 14.5px; font-weight: 700; fill: #2b2b2b; }
+      .txt { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; fill: #4a4844; }
+      .accent { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #b85321; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="380" rx="14" />
+  <text x="28" y="38" class="title">みなとみらい〜山下・山手 海辺さんぽ＆夜景デート動線</text>
+  <text x="28" y="59" class="sub">平坦な海沿い遊歩道でつながる王道ルート｜相鉄線「横浜駅」からみなとみらい線で約5〜8分</text>
+
+  <!-- 4 route stops -->
+  <rect class="card" x="28" y="82" width="174" height="176" />
+  <rect x="40" y="94" width="94" height="22" rx="11" fill="#2c5e42" />
+  <text x="87" y="109" text-anchor="middle" class="badge">① 臨港パーク</text>
+  <text x="40" y="138" class="head">朝の海風＆芝生</text>
+  <text x="40" y="160" class="txt">• みなとみらい駅徒歩圏</text>
+  <text x="40" y="179" class="txt">• 広大な芝生とベイビュー</text>
+  <text x="40" y="198" class="txt">• 入園無料・24時間開放</text>
+  <text x="40" y="228" class="accent">おすすめ：午前〜昼</text>
+
+  <polygon points="205,165 217,165 217,158 227,170 217,182 217,175 205,175" fill="#b9d6c2" />
+
+  <rect class="card" x="230" y="82" width="174" height="176" />
+  <rect x="242" y="94" width="104" height="22" rx="11" fill="#3b7a57" />
+  <text x="294" y="109" text-anchor="middle" class="badge">② 赤レンガ倉庫</text>
+  <text x="242" y="138" class="head">ランチ＆ショップ</text>
+  <text x="242" y="160" class="txt">• 1号館10時/2号館11時〜</text>
+  <text x="242" y="179" class="txt">• 馬車道/日本大通り徒歩6分</text>
+  <text x="242" y="198" class="txt">• 季節イベントも豊富</text>
+  <text x="242" y="228" class="accent">おすすめ：昼〜午後</text>
+
+  <polygon points="407,165 419,165 419,158 429,170 419,182 419,175 407,175" fill="#b9d6c2" />
+
+  <rect class="card" x="432" y="82" width="174" height="176" />
+  <rect x="444" y="94" width="110" height="22" rx="11" fill="#b85321" />
+  <text x="499" y="109" text-anchor="middle" class="badge">③ 大さん橋/山下</text>
+  <text x="444" y="138" class="head">夕景＆360度パノラマ</text>
+  <text x="444" y="160" class="txt">• 屋上「くじらのせなか」無料</text>
+  <text x="444" y="179" class="txt">• 山下公園のバラ園散歩</text>
+  <text x="444" y="198" class="txt">• 日本大通り駅徒歩約7分</text>
+  <text x="444" y="228" class="accent">おすすめ：夕方〜日没</text>
+
+  <polygon points="609,165 621,165 621,158 631,170 621,182 621,175 609,175" fill="#b9d6c2" />
+
+  <rect class="card" x="634" y="82" width="138" height="176" />
+  <rect x="644" y="94" width="118" height="22" rx="11" fill="#345a8a" />
+  <text x="703" y="109" text-anchor="middle" class="badge">④ 港の見える丘</text>
+  <text x="644" y="138" class="head">バラ＆夜景締め</text>
+  <text x="644" y="160" class="txt">• 元町・中華街駅</text>
+  <text x="644" y="179" class="txt">  6番出口徒歩5分</text>
+  <text x="644" y="198" class="txt">• ベイブリッジ夜景</text>
+  <text x="644" y="228" class="accent">おすすめ：夜・締め</text>
+
+  <!-- Bottom tips -->
+  <rect x="28" y="276" width="744" height="82" rx="10" fill="#eef5f0" stroke="#b9d6c2" stroke-width="1.5" />
+  <text x="46" y="302" class="head" style="fill:#2c5e42;">相鉄線（旭区方面）からのアクセス＆歩き方コツ</text>
+  <text x="46" y="325" class="txt">• 横浜駅で「みなとみらい線」へ乗り換え（みなとみらい駅・馬車道駅・日本大通り駅・元町中華街駅）が最もスムーズ。</text>
+  <text x="46" y="344" class="txt">• 海沿いは風が通るため、春・秋・冬は羽織れる上着と歩きやすい靴を用意すると1日快適に歩けます。</text>
+</svg>
