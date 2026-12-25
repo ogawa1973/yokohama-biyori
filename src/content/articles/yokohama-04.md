@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "みなとみらい・新港"
 date: "2026.12.25"
-image: "/images/photo-hall.jpg"
+image: "/images/photo-hotel-minatomirai.jpg"
 tags: ["#おでかけ", "#横浜", "#みなとみらい", "#雨の日OK"]
 isNew: true
 writerId: "sakura"
