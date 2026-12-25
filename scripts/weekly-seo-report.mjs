@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const GSC_JSON = process.env.GSC_SERVICE_ACCOUNT_JSON;
 const GSC_SITE = process.env.GSC_SITE_URL || 'sc-domain:yokohama-biyori.com';
 const rootDir = process.cwd();
@@ -85,7 +85,7 @@ async function queryGsc(accessToken, dimensions, rowLimit = 25) {
 
 let resolvedModel = MODEL;
 
-async function resolveWorkingFlashModel() {
+async function resolveCandidateModels() {
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${API_KEY}`, {
     signal: AbortSignal.timeout(15000),
   });
@@ -95,13 +95,13 @@ async function resolveWorkingFlashModel() {
     .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
     .map((m) => m.name.replace(/^models\//, ''))
     .filter((n) => !/(tts|image|audio|embedding|aqa|robotics|computer-use)/i.test(n));
-  const preferred = models.find((n) => n === 'gemini-2.5-flash')
-    || models.find((n) => n === 'gemini-2.0-flash')
-    || models.find((n) => n === 'gemini-flash-latest')
-    || models.find((n) => /gemini-.*flash/i.test(n))
-    || models[0];
-  if (!preferred) throw new Error('No generateContent model available');
-  return preferred;
+  const priority = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash', 'gemini-flash-latest'];
+  const ordered = [
+    ...priority.filter((p) => models.includes(p)),
+    ...models.filter((n) => /gemini-3.*flash/i.test(n) && !priority.includes(n)),
+    ...models.filter((n) => /flash/i.test(n) && !priority.includes(n)),
+  ];
+  return [...new Set(ordered)];
 }
 
 async function callGemini(prompt) {
@@ -119,9 +119,17 @@ async function callGemini(prompt) {
   };
   let res = await attempt(resolvedModel);
   if (res.status === 404) {
-    resolvedModel = await resolveWorkingFlashModel();
-    console.log(`Switched Gemini model to ${resolvedModel}`);
-    res = await attempt(resolvedModel);
+    const candidates = await resolveCandidateModels();
+    for (const cand of candidates) {
+      if (cand === resolvedModel) continue;
+      const tryRes = await attempt(cand);
+      if (tryRes.status !== 404) {
+        resolvedModel = cand;
+        console.log(`Switched Gemini model to ${resolvedModel}`);
+        res = tryRes;
+        break;
+      }
+    }
   }
   if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const data = await res.json();
