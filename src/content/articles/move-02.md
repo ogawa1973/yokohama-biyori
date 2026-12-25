@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "鶴ヶ峰"
 date: "2026.12.24"
-image: "/images/thumb-move-02.svg"
+image: "/images/photo-move-02.jpg"
 tags: ["#相鉄線", "#引っ越し", "#鶴ヶ峰", "#住みやすさ"]
 writerId: "takumi"
 guideType: "realestate"

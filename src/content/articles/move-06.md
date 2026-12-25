@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "瀬谷・上瀬谷周辺"
 date: "2026.12.24"
-image: "/images/thumb-move-06.svg"
+image: "/images/photo-move-06.jpg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "takumi"
 guideType: "realestate"

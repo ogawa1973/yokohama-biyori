@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "三ツ境"
 date: "2026.12.24"
-image: "/images/thumb-move-05.svg"
+image: "/images/photo-move-05.jpg"
 tags: ["#相鉄線", "#引っ越し", "#住みやすさ"]
 writerId: "sakura"
 guideType: "realestate"
