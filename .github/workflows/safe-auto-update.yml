@@ -1,0 +1,47 @@
+name: Safe AI Auto Update (Yokohama Biyori)
+
+on:
+  schedule:
+    # 毎日 10:00 JST (01:00 UTC) に実行
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  safe-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run 4-Stage Safe AI Pipeline
+        id: pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/auto-update-gemini.mjs
+
+      - name: Commit and Push Verified Updates
+        if: steps.pipeline.outputs.status == 'PASS_UPDATED'
+        run: |
+          git config user.name "yokohama-biyori-bot"
+          git config user.email "bot@yokohama-biyori.com"
+          git add "${{ steps.pipeline.outputs.file }}"
+          git commit -m "Auto-update verified official info (${{ steps.pipeline.outputs.file }})"
+          git push
+
+      - name: Notify Hold via GitHub Issue
+        if: steps.pipeline.outputs.status == 'HOLD'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "【自動更新・公開保留】ファクトチェックで要確認事項を検出" \
+            --body-file pipeline-runs/hold-report.md
