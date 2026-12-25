@@ -101,10 +101,12 @@ async function resolveWorkingFlashModel() {
   const data = await res.json();
   const models = (data.models || [])
     .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
-    .map((m) => m.name.replace(/^models\//, ''));
-  const preferred = models.find((n) => /gemini-2\.5-flash/.test(n))
-    || models.find((n) => /gemini-2\.0-flash/.test(n))
-    || models.find((n) => /flash/.test(n))
+    .map((m) => m.name.replace(/^models\//, ''))
+    .filter((n) => !/(tts|image|audio|embedding|aqa|robotics|computer-use)/i.test(n));
+  const preferred = models.find((n) => n === 'gemini-2.5-flash')
+    || models.find((n) => n === 'gemini-2.0-flash')
+    || models.find((n) => n === 'gemini-flash-latest')
+    || models.find((n) => /gemini-.*flash/i.test(n))
     || models[0];
   if (!preferred) throw new Error('No generateContent model available');
   return preferred;
