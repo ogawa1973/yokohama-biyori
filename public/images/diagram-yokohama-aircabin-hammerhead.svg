@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370">
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 19px; font-weight: 700; fill: #2c5e42; }
+      .sub { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12.5px; fill: #6e6a64; }
+      .card { fill: #ffffff; stroke: #d8d2c7; stroke-width: 1.5; rx: 12; }
+      .badge { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .head { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 14.5px; font-weight: 700; fill: #2b2b2b; }
+      .txt { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; fill: #4a4844; }
+      .accent { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #b85321; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="370" rx="14" />
+  <text x="28" y="38" class="title">桜木町〜新港エリア｜空中散歩＆海辺テラス夜景デート動線</text>
+  <text x="28" y="59" class="sub">YOKOHAMA AIR CABINで桜木町駅から運河パークへ直結！徒歩移動を減らして優雅に楽しむルート</text>
+
+  <rect class="card" x="28" y="82" width="234" height="176" />
+  <rect x="42" y="94" width="154" height="22" rx="11" fill="#345a8a" />
+  <text x="119" y="109" text-anchor="middle" class="badge">① AIR CABIN（片道約5分）</text>
+  <text x="42" y="138" class="head">桜木町駅→運河パーク駅</text>
+  <text x="42" y="160" class="txt">• 大人片道1,000円/往復1,800円</text>
+  <text x="42" y="179" class="txt">• 子ども(3歳〜小学生)半額</text>
+  <text x="42" y="198" class="txt">• 夕方〜夜の夜景が特におすすめ</text>
+  <text x="42" y="228" class="accent">所要：約5分の空中散歩</text>
+
+  <polygon points="266,165 280,165 280,158 292,170 280,182 280,175 266,175" fill="#b9d6c2" />
+
+  <rect class="card" x="296" y="82" width="230" height="176" />
+  <rect x="310" y="94" width="144" height="22" rx="11" fill="#b85321" />
+  <text x="382" y="109" text-anchor="middle" class="badge">② コスモワールド</text>
+  <text x="310" y="138" class="head">大観覧車＆入園無料</text>
+  <text x="310" y="160" class="txt">• 入園無料（アトラクション毎課金）</text>
+  <text x="310" y="179" class="txt">• 大観覧車「コスモクロック21」</text>
+  <text x="310" y="198" class="txt">• 光のアート＆夜景の定番</text>
+  <text x="310" y="228" class="accent">おすすめ：日没後〜夜</text>
+
+  <polygon points="530,165 544,165 544,158 556,170 544,182 544,175 530,175" fill="#b9d6c2" />
+
+  <rect class="card" x="560" y="82" width="212" height="176" />
+  <rect x="574" y="94" width="144" height="22" rx="11" fill="#2c5e42" />
+  <text x="646" y="109" text-anchor="middle" class="badge">③ ハンマーヘッド</text>
+  <text x="574" y="138" class="head">海辺テラス＆グルメ</text>
+  <text x="574" y="160" class="txt">• 運河パークから徒歩圏</text>
+  <text x="574" y="179" class="txt">• 客船ターミナル一体型施設</text>
+  <text x="574" y="198" class="txt">• スイーツ・クラフトビールも</text>
+  <text x="574" y="228" class="accent">おすすめ：カフェ・ディナー</text>
+
+  <rect x="28" y="274" width="744" height="74" rx="10" fill="#eef5f0" stroke="#b9d6c2" stroke-width="1.5" />
+  <text x="46" y="300" class="head" style="fill:#2c5e42;">組み合わせのコツ：セット券＆気象チェック</text>
+  <text x="46" y="324" class="txt">• AIR CABIN と大観覧車「コスモクロック21」のセット券や、強風時の運休情報を事前に公式サイトで確認すると安心です。</text>
+</svg>

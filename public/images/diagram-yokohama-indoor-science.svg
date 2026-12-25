@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350">
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 19px; font-weight: 700; fill: #2c5e42; }
+      .sub { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12.5px; fill: #6e6a64; }
+      .card { fill: #ffffff; stroke: #d8d2c7; stroke-width: 1.5; rx: 12; }
+      .badge { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .head { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 14.5px; font-weight: 700; fill: #2b2b2b; }
+      .txt { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; fill: #4a4844; }
+      .accent { font-family: 'Zen Kaku Gothic New', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #b85321; }
+    </style>
+  </defs>
+  <rect class="bg" width="800" height="350" rx="14" />
+  <text x="28" y="38" class="title">雨の日も安心！横浜の屋内体験・学びスポット比較</text>
+  <text x="28" y="59" class="sub">宇宙の不思議や防災体験を、天候に左右されず親子で楽しく学べる2施設</text>
+
+  <rect class="card" x="28" y="82" width="362" height="240" />
+  <rect x="44" y="96" width="210" height="24" rx="12" fill="#345a8a" />
+  <text x="149" y="112" text-anchor="middle" class="badge">はまぎん こども宇宙科学館</text>
+  <text x="44" y="142" class="head">プラネタリウム＆5階〜B2階の体験展示</text>
+  <text x="44" y="168" class="txt">• 場所：JR根岸線「洋光台駅」徒歩約3分</text>
+  <text x="44" y="188" class="txt">• 入館料：大人400円／小中学生200円（未就学児無料）</text>
+  <text x="44" y="208" class="txt">• 毎週土曜は小中高生入館無料（※要確認）</text>
+  <text x="44" y="228" class="txt">• 宇宙劇場（プラネタリウム）は別途観覧料</text>
+  <text x="44" y="256" class="accent">おすすめ：幼児〜小学生・自由研究にも◎</text>
+  <text x="44" y="280" class="txt">※第1・3火曜や年末年始等の休館日に注意</text>
+
+  <rect class="card" x="410" y="82" width="362" height="240" />
+  <rect x="426" y="96" width="190" height="24" rx="12" fill="#2c5e42" />
+  <text x="521" y="112" text-anchor="middle" class="badge">横浜市民防災センター</text>
+  <text x="426" y="142" class="head">入館無料！地震・火災・減災を体感</text>
+  <text x="426" y="168" class="txt">• 場所：横浜駅西口徒歩約10分（沢渡中央公園内）</text>
+  <text x="426" y="188" class="txt">• 入館・体験料：無料</text>
+  <text x="426" y="208" class="txt">• 時間：9:15〜17:00（月曜・年末年始休）</text>
+  <text x="426" y="228" class="txt">• 地震シミュレーター・煙避難体験ツアーあり</text>
+  <text x="426" y="256" class="accent">おすすめ：家族の防災見直し・相鉄線横浜駅すぐ</text>
+  <text x="426" y="280" class="txt">※体験ツアーは事前WEB/電話予約が確実</text>
+</svg>
