@@ -177,6 +177,43 @@ const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
             <Content />
           </div>
 
+          <aside class="source-trust-box" aria-label="参照元と情報の正確性について">
+            <div class="source-trust-head">
+              <span class="source-trust-eyebrow">SOURCE &amp; VERIFICATION</span>
+              <span class="source-trust-date">
+                最終取得・確認日：{article.sourceInfo?.lastChecked ?? article.date}
+              </span>
+            </div>
+            {(article.sourceInfo?.sources?.length || article.spotInfo?.officialUrl) && (
+              <div class="source-trust-links">
+                <span class="source-trust-label">参照公式ページ：</span>
+                <ul>
+                  {article.sourceInfo?.sources?.length ? (
+                    article.sourceInfo.sources.map((src) => (
+                      <li>
+                        <a href={src.url} target="_blank" rel="noopener noreferrer">
+                          {src.label} ↗
+                        </a>
+                      </li>
+                    ))
+                  ) : (
+                    article.spotInfo?.officialUrl && (
+                      <li>
+                        <a href={article.spotInfo.officialUrl} target="_blank" rel="noopener noreferrer">
+                          {article.spotInfo.officialLabel || article.spotInfo.officialUrl} ↗
+                        </a>
+                      </li>
+                    )
+                  )}
+                </ul>
+              </div>
+            )}
+            <p class="source-trust-note">
+              {article.sourceInfo?.disclaimer ??
+                '※本記事は最終確認日時点の自治体・事業者公式ページ等の公開情報をもとに整理しています。制度・料金・営業時間・開催日程等は変更される場合があるため、最新情報は必ず自治体・公式サイトへご確認ください。'}
+            </p>
+          </aside>
+
           {
             ctaInfo && (
               <aside class="cta-box" data-cta={article.ctaType}>
@@ -617,6 +654,70 @@ const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
   .spot-dl a {
     color: var(--color-primary-dark);
     text-decoration: underline;
+  }
+
+  .source-trust-box {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background-color: #f6f8f6;
+    border: 1px solid #d5e2d8;
+  }
+
+  .source-trust-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .source-trust-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+  }
+
+  .source-trust-date {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background-color: #e9f2eb;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .source-trust-links {
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+  }
+
+  .source-trust-label {
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .source-trust-links ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .source-trust-links a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    word-break: break-all;
+  }
+
+  .source-trust-note {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-muted);
   }
 
   .spot-note {

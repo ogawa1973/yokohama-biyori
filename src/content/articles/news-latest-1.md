@@ -16,6 +16,13 @@ spotInfo:
   access: "相鉄線「鶴ヶ峰駅」下車 徒歩約7分"
   officialUrl: "https://www.city.yokohama.lg.jp/asahi/"
   officialLabel: "横浜市旭区 公式ホームページ"
+sourceInfo:
+  lastChecked: "2026.12.24"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "横浜市資源循環局（年末年始のごみ収集案内）"
+      url: "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/gomi/"
 ---
 
 こんにちは、二俣川で子育て中の主婦ライター・咲良（さくら）です。いよいよ年の瀬ですね！年末年始はゴミ出しのタイミングや区役所のスケジュールが普段と変わるので、わが家でも冷蔵庫にメモを貼ってチェックしています。今回は、2026年末〜2027年1月にかけて旭区で暮らす方に役立つ最新情報をまとめました。

@@ -20,6 +20,13 @@ spotInfo:
   hours: "一般募集日：2027年3月6日(土) 9:30〜15:30 ／ 3月7日(日) 9:30〜19:30"
   officialUrl: "https://expo2027yokohama.or.jp/"
   officialLabel: "2027年国際園芸博覧会 公式ウェブサイト"
+sourceInfo:
+  lastChecked: "2026.12.25"
+  sources:
+    - label: "2027年国際園芸博覧会（GREEN×EXPO 2027）公式ウェブサイト"
+      url: "https://expo2027yokohama.or.jp/"
+    - label: "横浜市 公式ホームページ（GREEN×EXPO 2027 関連案内）"
+      url: "https://www.city.yokohama.lg.jp/"
 ---
 
 こんにちは、鶴ヶ峰在住の会社員ライター・健太（けんた）です。2027年3月19日の「GREEN×EXPO 2027（2027年国際園芸博覧会）」開幕を前に、本番さながらの動線や入場ゲート・シャトルバス運行を確認する**「運営リハーサル（テストラン）」**が **2027年3月5日（金）〜7日（日）** に実施されます。

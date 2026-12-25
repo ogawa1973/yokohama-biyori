@@ -31,6 +31,20 @@ const articles = defineCollection({
         officialLabel: z.string().optional(),
       })
       .optional(),
+    sourceInfo: z
+      .object({
+        lastChecked: z.string(),
+        sources: z
+          .array(
+            z.object({
+              label: z.string(),
+              url: z.string(),
+            })
+          )
+          .optional(),
+        disclaimer: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 

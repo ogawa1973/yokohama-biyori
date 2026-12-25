@@ -24,3 +24,4 @@ Thumbs.db
 # local-only overview doc
 site-overview.html
 article-stats.html
+pipeline-runs/
