@@ -91,21 +91,48 @@ async function fetchPages(targets, outDir) {
   return { sourceText, fetchedSources };
 }
 
-async function callGemini(prompt, expectJson = false) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`;
-  const body = {
-    contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: {
-      temperature: 0.2,
-      ...(expectJson ? { responseMimeType: 'application/json' } : {}),
-    },
-  };
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60000),
+let resolvedModel = MODEL;
+
+async function resolveWorkingFlashModel() {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${API_KEY}`, {
+    signal: AbortSignal.timeout(15000),
   });
+  if (!res.ok) throw new Error(`ListModels HTTP ${res.status}: ${await res.text()}`);
+  const data = await res.json();
+  const models = (data.models || [])
+    .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+    .map((m) => m.name.replace(/^models\//, ''));
+  const preferred = models.find((n) => /gemini-2\.5-flash/.test(n))
+    || models.find((n) => /gemini-2\.0-flash/.test(n))
+    || models.find((n) => /flash/.test(n))
+    || models[0];
+  if (!preferred) throw new Error('No generateContent model available');
+  return preferred;
+}
+
+async function callGemini(prompt, expectJson = false) {
+  const attempt = async (modelName) => {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${API_KEY}`;
+    const body = {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+        ...(expectJson ? { responseMimeType: 'application/json' } : {}),
+      },
+    };
+    return await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(60000),
+    });
+  };
+  let res = await attempt(resolvedModel);
+  if (res.status === 404) {
+    resolvedModel = await resolveWorkingFlashModel();
+    console.log(`Switched Gemini model to ${resolvedModel}`);
+    res = await attempt(resolvedModel);
+  }
   if (!res.ok) {
     const errText = await res.text();
     throw new Error(`Gemini API HTTP ${res.status}: ${errText.slice(0, 300)}`);
