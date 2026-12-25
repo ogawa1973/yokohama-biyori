@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区・瀬谷区・沿線"
 date: "2026.12.24"
-image: "/images/thumb-move-14.svg"
+image: "/images/photo-move-14.jpg"
 tags: ["#相鉄線", "#引っ越し", "#KAMISEYAPARK", "#将来性"]
 writerId: "takumi"
 guideType: "realestate"

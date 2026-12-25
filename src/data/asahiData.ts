@@ -100,7 +100,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: '【1/15締切】GREEN×EXPO 2027「運営リハーサル（テストラン）」参加者募集中！',
     subtitle: '2027年3月6日・7日開催！横浜市民枠1.4万人＆旭区・瀬谷区限定の徒歩来場枠1.2万人の無料応募方法をまとめました。',
     area: '上瀬谷（旭区・瀬谷区）',
-    image: '/images/photo-expo2027.jpg',
+    image: '/images/photo-expo-testrun.jpg',
     categoryLabel: 'EXPO 2027',
   },
   {

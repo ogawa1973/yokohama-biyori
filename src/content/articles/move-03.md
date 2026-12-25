@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "希望が丘"
 date: "2026.12.24"
-image: "/images/thumb-move-03.svg"
+image: "/images/photo-move-03.jpg"
 tags: ["#相鉄線", "#引っ越し", "#希望が丘", "#住みやすさ"]
 writerId: "miwa"
 guideType: "realestate"

@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "海老名"
 date: "2026.12.24"
-image: "/images/thumb-move-10.svg"
+image: "/images/photo-move-10.jpg"
 tags: ["#相鉄線", "#引っ越し", "#海老名", "#始発駅"]
 writerId: "sakura"
 guideType: "realestate"

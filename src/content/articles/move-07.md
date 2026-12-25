@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "緑園都市（いずみ野線）"
 date: "2026.12.24"
-image: "/images/thumb-move-07.svg"
+image: "/images/photo-move-07.jpg"
 tags: ["#相鉄線", "#引っ越し", "#緑園都市", "#住みやすさ"]
 writerId: "miwa"
 guideType: "realestate"

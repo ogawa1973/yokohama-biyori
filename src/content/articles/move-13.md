@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/thumb-move-13.svg"
+image: "/images/photo-move-13.jpg"
 tags: ["#相鉄線", "#引っ越し", "#一戸建て", "#マンション"]
 writerId: "takumi"
 guideType: "realestate"

@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/thumb-move-16.svg"
+image: "/images/photo-move-16.jpg"
 tags: ["#相鉄線", "#引っ越し", "#内見", "#坂道"]
 writerId: "sakura"
 guideType: "realestate"

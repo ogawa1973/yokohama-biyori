@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "大和"
 date: "2026.12.24"
-image: "/images/thumb-move-09.svg"
+image: "/images/photo-move-09.jpg"
 tags: ["#相鉄線", "#引っ越し", "#大和", "#2路線利用"]
 writerId: "kenta"
 guideType: "realestate"

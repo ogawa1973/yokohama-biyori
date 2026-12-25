@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "西谷・星川・天王町"
 date: "2026.12.24"
-image: "/images/thumb-move-11.svg"
+image: "/images/photo-move-11.jpg"
 tags: ["#相鉄線", "#引っ越し", "#西谷", "#星川", "#天王町"]
 writerId: "kenta"
 guideType: "realestate"

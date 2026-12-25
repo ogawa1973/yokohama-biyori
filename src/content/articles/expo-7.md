@@ -5,7 +5,7 @@ category: "news"
 categoryLabel: "EXPO 2027"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.25"
-image: "/images/photo-expo2027.jpg"
+image: "/images/photo-expo-testrun.jpg"
 tags: ["#GREEN×EXPO2027", "#国際園芸博覧会", "#二俣川", "#鶴ヶ峰"]
 isNew: true
 writerId: "kenta"

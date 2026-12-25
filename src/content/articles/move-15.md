@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "横浜市・相鉄線沿線"
 date: "2026.12.24"
-image: "/images/thumb-move-15.svg"
+image: "/images/photo-move-15.jpg"
 tags: ["#相鉄線", "#引っ越し", "#費用節約", "#見積もり"]
 writerId: "sakura"
 guideType: "realestate"

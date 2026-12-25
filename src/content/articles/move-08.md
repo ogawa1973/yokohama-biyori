@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "いずみ野・弥生台"
 date: "2026.12.24"
-image: "/images/thumb-move-08.svg"
+image: "/images/photo-move-08.jpg"
 tags: ["#相鉄線", "#引っ越し", "#いずみ野", "#弥生台"]
 writerId: "takumi"
 guideType: "realestate"

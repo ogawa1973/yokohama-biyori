@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "二俣川・鶴ヶ峰・西谷"
 date: "2026.12.24"
-image: "/images/thumb-move-17.svg"
+image: "/images/photo-move-17.jpg"
 tags: ["#相鉄線", "#引っ越し", "#共働き", "#DINKs"]
 writerId: "kenta"
 guideType: "realestate"
