@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-label="GREEN×EXPO 2027 同行者別・ホテル選びの重要ポイント図解">
+  <rect width="800" height="340" rx="16" fill="#faf9f6" stroke="#e8e4dc" stroke-width="2"/>
+  <text x="36" y="44" font-family="'Zen Kaku Gothic New', sans-serif" font-size="20" font-weight="700" fill="#2b2b2b">同行者・旅のスタイル別「ホテル選びのチェック軸」</text>
+  <text x="36" y="68" font-family="'Zen Kaku Gothic New', sans-serif" font-size="13.5" fill="#6e6a64">約100haの会場を歩き回ったあと、誰とどう休むかでベストな宿が変わります</text>
+
+  <!-- Family -->
+  <rect x="36" y="92" width="172" height="218" rx="12" fill="#fdf1ea" stroke="#d97742" stroke-width="2"/>
+  <rect x="36" y="92" width="172" height="36" rx="12" fill="#d97742"/>
+  <text x="122" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">子連れファミリー</text>
+  <text x="50" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#a84c1d">✓ 洗い場付き風呂・和洋室</text>
+  <text x="50" y="180" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・添い寝無料プラン確認</text>
+  <text x="50" y="204" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・靴を脱げる部屋が安心</text>
+  <text x="50" y="228" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・朝食ブッフェ付き◎</text>
+  <text x="50" y="274" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#6e6a64">推奨：みなとみらい／海老名</text>
+
+  <!-- Senior -->
+  <rect x="220" y="92" width="172" height="218" rx="12" fill="#eef5f0" stroke="#3b7a57" stroke-width="2"/>
+  <rect x="220" y="92" width="172" height="36" rx="12" fill="#3b7a57"/>
+  <text x="306" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">シニア・三世代</text>
+  <text x="234" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#2c5e42">✓ 駅直結＆乗換少なめ</text>
+  <text x="234" y="180" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・エレベーター動線確認</text>
+  <text x="234" y="204" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・屋根付き通路で雨天◎</text>
+  <text x="234" y="228" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・コネクティングルーム</text>
+  <text x="234" y="274" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#6e6a64">推奨：新横浜／横浜駅直結</text>
+
+  <!-- Solo -->
+  <rect x="404" y="92" width="172" height="218" rx="12" fill="#eef3f8" stroke="#345a8a" stroke-width="2"/>
+  <rect x="404" y="92" width="172" height="36" rx="12" fill="#345a8a"/>
+  <text x="490" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">一人旅・おひとり様</text>
+  <text x="418" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#223e63">✓ 大浴場付きビジホ</text>
+  <text x="418" y="180" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・駅徒歩5分以内＆早割</text>
+  <text x="418" y="204" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・夜遅いチェックイン可</text>
+  <text x="418" y="228" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・女性専用フロアも安心</text>
+  <text x="418" y="274" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#6e6a64">推奨：大和／横浜西口／町田</text>
+
+  <!-- Couple -->
+  <rect x="588" y="92" width="176" height="218" rx="12" fill="#ffffff" stroke="#6c4a7a" stroke-width="2"/>
+  <rect x="588" y="92" width="176" height="36" rx="12" fill="#6c4a7a"/>
+  <text x="676" y="116" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="14" font-weight="700" fill="#ffffff">カップル・ご夫婦</text>
+  <text x="602" y="154" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" font-weight="700" fill="#4b3157">✓ 夜景＆レイトチェック</text>
+  <text x="602" y="180" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・昼は博覧会、夜はベイ夜景</text>
+  <text x="602" y="204" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・荷物預け＆着替え導線</text>
+  <text x="602" y="228" font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="#2b2b2b">・翌朝ゆっくり朝食付き</text>
+  <text x="602" y="274" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11.5" font-weight="700" fill="#6e6a64">推奨：みなとみらい／横浜東口</text>
+</svg>
