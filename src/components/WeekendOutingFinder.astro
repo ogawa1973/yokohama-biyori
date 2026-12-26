@@ -63,7 +63,12 @@ const finderItems = candidateEntries.map((e) => {
           <span class="finder-eyebrow">WEEKEND OUTING FINDER</span>
           <h2 class="finder-title">2タップで決まる！今週末のおでかけ診断</h2>
         </div>
-        <p class="finder-sub">「誰と行くか」と「今日の気分」を選ぶだけで、ぴったりの3記事をご提案します。</p>
+        <p class="finder-sub">「誰と行くか」と「今日の気分」を選ぶだけで、横浜の天気予報もふまえてぴったりの3記事をご提案します。</p>
+      </div>
+
+      <div class="finder-weather-bar" id="finder-weather-bar" hidden>
+        <span class="weather-pill" id="finder-weather-pill"></span>
+        <span class="weather-advice" id="finder-weather-advice"></span>
       </div>
 
       <div class="finder-controls">
@@ -110,6 +115,74 @@ const finderItems = candidateEntries.map((e) => {
     let currentWho = 'family';
     let currentMood = 'nature';
     let offset = 0;
+    let userPickedMood = false;
+
+    function weatherIconAndText(code: number) {
+      if (code === 0) return { icon: '☀️', label: '快晴・晴れ', rainy: false };
+      if (code <= 3) return { icon: '⛅', label: '晴れ・くもり', rainy: false };
+      if (code === 45 || code === 48) return { icon: '🌫️', label: '霧・くもり', rainy: false };
+      if (code >= 51 && code <= 67) return { icon: '☔', label: '雨', rainy: true };
+      if (code >= 71 && code <= 77) return { icon: '❄️', label: '雪', rainy: true };
+      if (code >= 80) return { icon: '⛈️', label: 'にわか雨・雷雨', rainy: true };
+      return { icon: '🌤️', label: 'おだやか', rainy: false };
+    }
+
+    async function loadYokohamaWeather() {
+      const bar = document.getElementById('finder-weather-bar');
+      const pill = document.getElementById('finder-weather-pill');
+      const advice = document.getElementById('finder-weather-advice');
+      if (!bar || !pill || !advice) return;
+
+      try {
+        const res = await fetch(
+          'https://api.open-meteo.com/v1/forecast?latitude=35.466&longitude=139.622&daily=weather_code,temperature_max,temperature_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=7',
+          { signal: AbortSignal.timeout(5000) }
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        const daily = data?.daily;
+        if (!daily?.time?.length) return;
+
+        // Find today (index 0) and next Sat/Sun
+        const todayCode = daily.weather_code[0];
+        const todayMax = Math.round(daily.temperature_max[0]);
+        const todayPop = daily.precipitation_probability_max?.[0] ?? 0;
+        const todayInfo = weatherIconAndText(todayCode);
+
+        let weekendIdx = daily.time.findIndex((dateStr: string, idx: number) => {
+          if (idx === 0) return false;
+          const day = new Date(dateStr + 'T00:00:00+09:00').getDay();
+          return day === 6 || day === 0;
+        });
+        if (weekendIdx === -1) weekendIdx = Math.min(1, daily.time.length - 1);
+
+        const wkCode = daily.weather_code[weekendIdx];
+        const wkMax = Math.round(daily.temperature_max[weekendIdx]);
+        const wkPop = daily.precipitation_probability_max?.[weekendIdx] ?? 0;
+        const wkInfo = weatherIconAndText(wkCode);
+        const wkDate = new Date(daily.time[weekendIdx] + 'T00:00:00+09:00');
+        const wkDayLabel = wkDate.getDay() === 6 ? '土曜' : wkDate.getDay() === 0 ? '日曜' : '明日';
+
+        const isRainy = todayInfo.rainy || wkInfo.rainy || todayPop >= 50 || wkPop >= 50;
+
+        pill.textContent = `横浜の天気｜今日 ${todayInfo.icon} ${todayMax}°C（降水${todayPop}%） ／ ${wkDayLabel} ${wkInfo.icon} ${wkMax}°C（降水${wkPop}%）`;
+        advice.textContent = isRainy
+          ? '☔ 雨予報があるため「雨の日OK・屋内」を優先表示しています'
+          : '🌿 おでかけ日和！公園・街歩きも楽しめます';
+        bar.removeAttribute('hidden');
+
+        if (isRainy && !userPickedMood) {
+          currentMood = 'rain';
+          moodBtns.forEach((b) => {
+            b.classList.toggle('is-active', b.getAttribute('data-mood') === 'rain');
+          });
+          offset = 0;
+          renderFinder();
+        }
+      } catch {
+        // Silent fallback if offline/blocked
+      }
+    }
 
     function renderFinder() {
       if (!grid) return;
@@ -176,6 +249,7 @@ const finderItems = candidateEntries.map((e) => {
 
     moodBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
+        userPickedMood = true;
         moodBtns.forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         currentMood = btn.getAttribute('data-mood') || 'nature';
@@ -190,6 +264,7 @@ const finderItems = candidateEntries.map((e) => {
     });
 
     renderFinder();
+    loadYokohamaWeather();
   }
 </script>
 
@@ -234,6 +309,29 @@ const finderItems = candidateEntries.map((e) => {
     margin: 0;
     font-size: 0.85rem;
     color: var(--text-muted);
+  }
+
+  .finder-weather-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-md);
+    background-color: #ffffff;
+    border: 1px solid #d5e2d4;
+    font-size: 0.8rem;
+  }
+
+  .weather-pill {
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .weather-advice {
+    font-weight: 600;
+    color: var(--color-primary-dark);
   }
 
   .finder-controls {
