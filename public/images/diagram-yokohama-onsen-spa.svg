@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="横浜・日帰り温泉＆スパ施設3選 家族向け・大人向け比較図">
+  <rect width="800" height="360" rx="16" fill="#f7f5f0"/>
+  <rect x="24" y="20" width="752" height="44" rx="10" fill="#1e4d3b"/>
+  <text x="400" y="48" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">横浜・日帰り温泉＆スパ3選｜子連れファミリー vs 大人向け比較</text>
+
+  <!-- Card 1 -->
+  <rect x="34" y="86" width="224" height="196" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="34" y="86" width="224" height="36" rx="12" fill="#2d6a4f"/>
+  <text x="146" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">竜泉寺の湯（旭区・白根）</text>
+  <text x="50" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2d6a4f">【旭区地元・コスパ最強】</text>
+  <text x="50" y="168" font-family="sans-serif" font-size="11" fill="#555555">・営業：6:00〜深夜1:00</text>
+  <text x="50" y="188" font-family="sans-serif" font-size="11" fill="#555555">・大人：平日880円 / 休日980円</text>
+  <text x="50" y="208" font-family="sans-serif" font-size="11" fill="#555555">・小学生350円 / 幼児無料！</text>
+  <text x="50" y="228" font-family="sans-serif" font-size="11" fill="#555555">・朝風呂（6〜9時）：780円〜</text>
+  <text x="50" y="256" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2d6a4f">家族で普段使い＆ズーラシア帰り◎</text>
+
+  <!-- Card 2 -->
+  <rect x="288" y="86" width="224" height="196" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="288" y="86" width="224" height="36" rx="12" fill="#0077b6"/>
+  <text x="400" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">みなとみらい万葉倶楽部</text>
+  <text x="304" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0077b6">【観光＆夜景足湯リゾート】</text>
+  <text x="304" y="168" font-family="sans-serif" font-size="11" fill="#555555">・営業：24時間（年中無休）</text>
+  <text x="304" y="188" font-family="sans-serif" font-size="11" fill="#555555">・大人：3,500円（※別途入湯税等）</text>
+  <text x="304" y="208" font-family="sans-serif" font-size="11" fill="#555555">・小学生1,800円 / 幼児1,400円等</text>
+  <text x="304" y="228" font-family="sans-serif" font-size="11" fill="#555555">・浴衣・タオル込で手ぶらOK</text>
+  <text x="304" y="256" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0077b6">屋上展望足湯から観覧車を一望</text>
+
+  <!-- Card 3 -->
+  <rect x="542" y="86" width="224" height="196" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="542" y="86" width="224" height="36" rx="12" fill="#4a4e69"/>
+  <text x="654" y="110" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">SPA EAS（横浜駅西口）</text>
+  <text x="558" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#c0392b">【注意：16歳以上限定】</text>
+  <text x="558" y="168" font-family="sans-serif" font-size="11" fill="#555555">・営業：9:30〜23:00（最終21:00）</text>
+  <text x="558" y="188" font-family="sans-serif" font-size="11" fill="#555555">・一般：平日4,400円 / 休日5,200円</text>
+  <text x="558" y="208" font-family="sans-serif" font-size="11" fill="#555555">・館内着・タオル込（別途入湯税）</text>
+  <text x="558" y="228" font-family="sans-serif" font-size="11" fill="#555555">・2026年リノベの大人専用空間</text>
+  <text x="558" y="256" font-family="sans-serif" font-size="11" font-weight="bold" fill="#4a4e69">夫婦やカップルのご褒美休息に</text>
+
+  <rect x="34" y="298" width="732" height="44" rx="10" fill="#eef4f0" stroke="#b7d3c2"/>
+  <text x="400" y="325" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e4d3b">子連れで行くなら「竜泉寺の湯」か「万葉倶楽部」、大人だけで静かに過ごすなら「SPA EAS」がおすすめです</text>
+</svg>

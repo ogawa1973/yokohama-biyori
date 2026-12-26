@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="新横浜ラーメン博物館 入場料・アクセス・食べ歩き攻略ガイド">
+  <rect width="800" height="360" rx="16" fill="#f7f5f0"/>
+  <rect x="24" y="20" width="752" height="44" rx="10" fill="#8f3d29"/>
+  <text x="400" y="48" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">新横浜ラーメン博物館｜昭和レトロ街並み×ご当地ラーメン食べ比べ</text>
+
+  <!-- Left Card -->
+  <rect x="34" y="86" width="356" height="190" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="34" y="86" width="356" height="34" rx="12" fill="#b55239"/>
+  <text x="212" y="108" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">基本料金・営業時間（公式データ）</text>
+  <text x="50" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">入場料（当日券・税込）</text>
+  <text x="50" y="166" font-family="sans-serif" font-size="11" fill="#555555">・大人（中学生以上）：450円</text>
+  <text x="50" y="186" font-family="sans-serif" font-size="11" fill="#555555">・小・中学生 / 高校生（要学生証）：100円</text>
+  <text x="50" y="206" font-family="sans-serif" font-size="11" fill="#555555">・小学生未満：無料（年間パス500円〜もあり）</text>
+  <text x="50" y="234" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">営業時間・休館日</text>
+  <text x="50" y="256" font-family="sans-serif" font-size="11" fill="#555555">・平日11:00〜21:00 / 土日祝10:30〜21:00（LO20:30）</text>
+
+  <!-- Right Card -->
+  <rect x="410" y="86" width="356" height="190" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="410" y="86" width="356" height="34" rx="12" fill="#2d6a4f"/>
+  <text x="588" y="108" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2人で満喫！食べ比べ＆混雑回避術</text>
+  <text x="426" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2d6a4f">① 「ミニラーメン」で2〜3軒はしご！</text>
+  <text x="426" y="166" font-family="sans-serif" font-size="11" fill="#555555">・各店に少なめサイズがあり、全国の名店を食べ比べ</text>
+  <text x="426" y="196" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2d6a4f">② 相鉄新横浜線で旭区から直通アクセス！</text>
+  <text x="426" y="218" font-family="sans-serif" font-size="11" fill="#555555">・二俣川・西谷から新横浜駅へ乗り換えなし数分</text>
+  <text x="426" y="248" font-family="sans-serif" font-size="11" fill="#555555">・11:30前 or 14:30以降が待ち時間短めで狙い目</text>
+
+  <rect x="34" y="294" width="732" height="44" rx="10" fill="#eef4f0" stroke="#b7d3c2"/>
+  <text x="400" y="321" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e4d3b">完全屋内施設のため雨の日や真冬・真夏でも快適！昭和33年の夕暮れ空間は写真映えも抜群です</text>
+</svg>
