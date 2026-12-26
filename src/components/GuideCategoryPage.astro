@@ -2,7 +2,6 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
-import InteractiveMap from './InteractiveMap.astro';
 import ArticleCard from './ArticleCard.astro';
 import Footer from './Footer.astro';
 
@@ -14,7 +13,6 @@ interface Props {
   heroTitle: string;
   heroDescription: string;
   entries: CollectionEntry<'articles'>[];
-  mapVariant?: 'asahi' | 'yokohama';
 }
 
 const {
@@ -25,7 +23,6 @@ const {
   heroTitle,
   heroDescription,
   entries,
-  mapVariant,
 } = Astro.props;
 ---
 
@@ -49,8 +46,6 @@ const {
       </div>
     </section>
 
-    {mapVariant && <InteractiveMap variant={mapVariant} />}
-
     <section class="section-block">
       <div class="container">
         <div class="section-header">
@@ -61,7 +56,7 @@ const {
           <a href="/" class="section-more">トップページへ →</a>
         </div>
 
-        {mapVariant === 'yokohama' && (
+        {breadcrumbLabel === 'おでかけ・横浜' && (
           <div class="spot-filter-bar" role="group" aria-label="おでかけテーマ絞り込み">
             <button type="button" class="spot-filter-btn is-active" data-filter="all">すべて（{entries.length}）</button>
             <button type="button" class="spot-filter-btn" data-filter="date">デート・大人</button>
