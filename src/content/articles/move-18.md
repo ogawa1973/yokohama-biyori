@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/thumb-move-18.svg"
+image: "/images/photo-move-18.jpg"
 tags: ["#相鉄線", "#旭区", "#家賃相場", "#マンション", "#一戸建て"]
 isNew: true
 writerId: "kenta"
