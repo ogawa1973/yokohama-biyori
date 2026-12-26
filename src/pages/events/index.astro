@@ -1,0 +1,488 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { EVENTS } from '../../data/asahiData';
+
+interface EventEntry {
+  areaKey: 'pacifico' | 'minatomirai' | 'asahi';
+  areaLabel: string;
+  period: string;
+  title: string;
+  place: string;
+  summary: string;
+  href: string;
+  ctaLabel: string;
+}
+
+const YOKOHAMA_EVENTS: EventEntry[] = [
+  {
+    areaKey: 'asahi',
+    areaLabel: '旭区・EXPO 2027',
+    period: '〜2027.1.15（締切）',
+    title: 'GREEN×EXPO 2027 運営リハーサル（テストラン）参加者募集',
+    place: '旧上瀬谷通信施設（実施：2027年3月5日〜7日）',
+    summary: '本番前に会場を体験できるテストランの応募受付中。申込方法やアクセス・当日の注意点を整理しています。',
+    href: '/articles/expo-7',
+    ctaLabel: '詳細記事を読む →',
+  },
+  {
+    areaKey: 'minatomirai',
+    areaLabel: 'みなとみらい・臨海部',
+    period: '2026.12.4〜12.30',
+    title: 'ヨルノヨ 2026（光と音楽のスペクタクルショー）',
+    place: '大さん橋・山下公園・帆船日本丸ほか（17:00〜21:05 / 入場無料）',
+    summary: '過去最多50施設が連動する街全体のイルミネーションショーやプロジェクションマッピングを開催。',
+    href: '/articles/yokohama-02',
+    ctaLabel: '周辺散歩ガイド →',
+  },
+  {
+    areaKey: 'minatomirai',
+    areaLabel: '赤レンガ倉庫',
+    period: '2026.12.12〜2027.1.11',
+    title: 'パンどろぼう展（1号館2Fスペース）',
+    place: '横浜赤レンガ倉庫 1号館2F',
+    summary: '人気絵本『パンどろぼう』シリーズの原画・ラフスケッチ展示やフォトスポット、記念グッズが登場。',
+    href: '/articles/yokohama-01',
+    ctaLabel: '赤レンガ周辺ガイド →',
+  },
+  {
+    areaKey: 'minatomirai',
+    areaLabel: '赤レンガ倉庫',
+    period: '2026.11.28〜2027.2.14',
+    title: 'アートリンク in 横浜赤レンガ倉庫（アイススケート）',
+    place: '横浜赤レンガ倉庫 イベント広場（※2027.1.13休場）',
+    summary: '海辺の開放的な屋外空間でアートとアイススケートを楽しめる横浜の冬定番イベント。',
+    href: '/articles/yokohama-01',
+    ctaLabel: '赤レンガ周辺ガイド →',
+  },
+  {
+    areaKey: 'pacifico',
+    areaLabel: 'パシフィコ横浜',
+    period: '2027.1.9〜1.11',
+    title: 'Pet博2027 横浜',
+    place: 'パシフィコ横浜 展示ホールA',
+    summary: 'ペット同伴で入場できる日本最大級のペット総合イベント。家族で楽しめるステージやブースが充実。',
+    href: '/articles/yokohama-36',
+    ctaLabel: 'パシフィコ特集 →',
+  },
+  {
+    areaKey: 'pacifico',
+    areaLabel: 'パシフィコ横浜',
+    period: '2027.1.16〜1.17',
+    title: 'GCG EXPO 2027 in YOKOHAMA',
+    place: 'パシフィコ横浜 展示ホールC・D',
+    summary: 'ガンダムカードゲームの大型総合イベント・予選大会を開催。',
+    href: '/articles/yokohama-36',
+    ctaLabel: 'パシフィコ特集 →',
+  },
+  {
+    areaKey: 'minatomirai',
+    areaLabel: '赤レンガ倉庫',
+    period: '2027.1.16〜1.31',
+    title: '酒処 鍋小屋 2027 supported by ダイショー',
+    place: '横浜赤レンガ倉庫 イベント広場（入場無料・飲食別）',
+    summary: '全国各地のご当地鍋と100種類以上の日本酒が味わえる冬の人気グルメイベント。こたつ席も登場。',
+    href: '/articles/yokohama-01',
+    ctaLabel: '赤レンガ周辺ガイド →',
+  },
+  {
+    areaKey: 'minatomirai',
+    areaLabel: '横浜中華街・臨海部',
+    period: '2027.1.20〜2.28',
+    title: '横浜春節祭 2027（ランタンオブジェ・デジタルスタンプラリー）',
+    place: '横浜中華街・横浜駅・みなとみらい等 約65会場',
+    summary: '横浜中華街の旧正月（2027年2月6日）に合わせて都心臨海部一帯を彩る広域春節イベント。',
+    href: '/articles/yokohama-06',
+    ctaLabel: '横浜中華街ガイド →',
+  },
+  {
+    areaKey: 'pacifico',
+    areaLabel: 'パシフィコ横浜',
+    period: '2027.1.22〜1.24',
+    title: '釣りフェス2027 in Yokohama',
+    place: 'パシフィコ横浜 展示ホール',
+    summary: '釣具メーカー各社が出展する国内最大級のフィッシングショー。最新ギア展示や体験コーナーが人気。',
+    href: '/articles/yokohama-36',
+    ctaLabel: 'パシフィコ特集 →',
+  },
+  {
+    areaKey: 'minatomirai',
+    areaLabel: '赤レンガ倉庫',
+    period: '2027.2.4〜2.28',
+    title: 'Yokohama Strawberry Festival 2027',
+    place: '横浜赤レンガ倉庫 イベント広場',
+    summary: 'テーマ「VERY BERRY VACATION」。初登場の「出張いちご狩り」や限定スイーツが勢ぞろい。',
+    href: '/articles/yokohama-01',
+    ctaLabel: '赤レンガ周辺ガイド →',
+  },
+  {
+    areaKey: 'pacifico',
+    areaLabel: 'パシフィコ横浜',
+    period: '2027.2.20〜2.21',
+    title: 'Nostalgic 2days 2027 / 名探偵プリキュア！感謝祭',
+    place: '展示ホール（旧車） / 国立大ホール（ファミリー公演）',
+    summary: '同週末にクラシックカー博覧会と人気ファミリーステージ公演をそれぞれ開催。',
+    href: '/articles/yokohama-36',
+    ctaLabel: 'パシフィコ特集 →',
+  },
+  {
+    areaKey: 'pacifico',
+    areaLabel: 'パシフィコ横浜',
+    period: '2027.2.25〜2.28',
+    title: 'CP+2027（シーピープラス）',
+    place: 'パシフィコ横浜 展示ホールほか',
+    summary: 'カメラと写真・映像のワールドプレミアショー。最新カメラ体験や写真展示を楽しめます。',
+    href: '/articles/yokohama-36',
+    ctaLabel: 'パシフィコ特集 →',
+  },
+  {
+    areaKey: 'pacifico',
+    areaLabel: 'パシフィコ横浜',
+    period: '毎日 17:00〜24:00（〜2027.9.26）',
+    title: 'PACIFICO YOKOHAMA LIGHTSCAPE（イルミネーション）',
+    place: 'クイーンモール橋・国立大ホール横大階段・ぷかりさん橋',
+    summary: '海辺の開放的な夜景とともに毎晩楽しめる無料イルミネーション演出。',
+    href: '/articles/yokohama-36',
+    ctaLabel: 'パシフィコ特集 →',
+  },
+];
+
+const OFFICIAL_CALENDARS = [
+  { label: 'パシフィコ横浜 公式イベントカレンダー', url: 'https://www.pacifico.co.jp/event' },
+  { label: '横浜赤レンガ倉庫 公式イベント', url: 'https://www.yokohama-akarenga.jp/event/' },
+  { label: '横浜中華街 公式サイト（春節・行事）', url: 'https://www.chinatown.or.jp/' },
+  { label: '横浜春節祭 公式サイト', url: 'https://www.shunsetsu.jp/' },
+  { label: 'ヨルノヨ 公式ウェブサイト', url: 'https://yorunoyo.yokohama/' },
+  { label: 'GREEN×EXPO 2027 公式サイト', url: 'https://expo2027yokohama.or.jp/' },
+];
+---
+
+<BaseLayout
+  title="横浜・旭区イベントカレンダー | 横浜日和・旭便り"
+  description="パシフィコ横浜・横浜赤レンガ倉庫・横浜中華街・みなとみらいから旭区・GREEN×EXPO 2027まで、横浜エリアの注目イベントスケジュールをまとめて確認できます。"
+>
+  <Header />
+
+  <main class="events-page">
+    <section class="events-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span aria-hidden="true">/</span>
+          <span class="current">イベント</span>
+        </nav>
+
+        <div class="hero-box">
+          <span class="hero-eyebrow">YOKOHAMA &amp; ASAHI EVENTS CALENDAR</span>
+          <h1>横浜・旭区 イベントカレンダー</h1>
+          <p>
+            パシフィコ横浜の展示会・フェスをはじめ、横浜赤レンガ倉庫、横浜中華街（春節）、みなとみらいのイルミネーション、旭区・GREEN×EXPO 2027 関連の注目スケジュールをエリア別にまとめました。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="events-filter-bar" role="group" aria-label="イベントエリア絞り込み">
+          <button type="button" class="ev-filter-btn is-active" data-ev-area="all">すべて（{YOKOHAMA_EVENTS.length}）</button>
+          <button type="button" class="ev-filter-btn" data-ev-area="pacifico">パシフィコ横浜</button>
+          <button type="button" class="ev-filter-btn" data-ev-area="minatomirai">赤レンガ・みなとみらい・中華街</button>
+          <button type="button" class="ev-filter-btn" data-ev-area="asahi">旭区・EXPO 2027</button>
+        </div>
+
+        <div class="events-list-grid" id="events-list-grid">
+          {YOKOHAMA_EVENTS.map((ev) => (
+            <article class="ev-card" data-area={ev.areaKey}>
+              <div class="ev-card-top">
+                <span class="ev-area-badge" data-area={ev.areaKey}>{ev.areaLabel}</span>
+                <span class="ev-period">{ev.period}</span>
+              </div>
+              <h2 class="ev-title">{ev.title}</h2>
+              <p class="ev-place">会場：{ev.place}</p>
+              <p class="ev-summary">{ev.summary}</p>
+              <a href={ev.href} class="ev-link">{ev.ctaLabel}</a>
+            </article>
+          ))}
+        </div>
+
+        <div class="asahi-local-box">
+          <h2>旭区内の地域イベント・恒例行事</h2>
+          <div class="asahi-local-grid">
+            {EVENTS.map((ev) => (
+              <div class="asahi-ev-item">
+                <span class="asahi-ev-date">{ev.month}{ev.day}日（{ev.weekday}）</span>
+                <strong>{ev.title}</strong>
+                <span class="asahi-ev-place">{ev.place}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <aside class="official-links-box" aria-label="公式イベントカレンダーリンク">
+          <h3>各施設・主催者の公式イベントカレンダー（最新状況の確認）</h3>
+          <p>開催日時やチケット・入場条件は変更される場合があるため、お出かけ前に各公式サイトもあわせてご確認ください。</p>
+          <ul>
+            {OFFICIAL_CALENDARS.map((link) => (
+              <li>
+                <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll('.ev-filter-btn');
+  const cards = document.querySelectorAll('#events-list-grid .ev-card');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const area = btn.getAttribute('data-ev-area') || 'all';
+      cards.forEach((el) => {
+        const card = el as HTMLElement;
+        card.style.display = area === 'all' || card.getAttribute('data-area') === area ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .events-hero {
+    padding-top: 24px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .hero-box {
+    background: linear-gradient(135deg, #f0f6f8 0%, #fcfaf4 100%);
+    border: 1px solid #d2e2ea;
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #1b4965;
+  }
+
+  .hero-box h1 {
+    margin: 8px 0 10px;
+    font-size: 1.65rem;
+  }
+
+  .hero-box p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .events-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .ev-filter-btn {
+    appearance: none;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 8px 16px;
+    min-height: 40px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all var(--transition-base);
+  }
+
+  .ev-filter-btn.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .events-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .ev-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ev-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ev-area-badge {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+  }
+
+  .ev-area-badge[data-area='pacifico'] {
+    background: #e8f1f8;
+    color: #1b4965;
+  }
+
+  .ev-area-badge[data-area='minatomirai'] {
+    background: #fdf1ea;
+    color: #b85321;
+  }
+
+  .ev-period {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .ev-title {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+
+  .ev-place {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .ev-summary {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .ev-link {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .asahi-local-box {
+    background: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .asahi-local-box h2 {
+    margin: 0 0 14px;
+    font-size: 1.1rem;
+  }
+
+  .asahi-local-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .asahi-ev-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .asahi-ev-date {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .asahi-ev-place {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .official-links-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+  }
+
+  .official-links-box h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+
+  .official-links-box p {
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .official-links-box ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+  }
+
+  .official-links-box a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  @media (max-width: 820px) {
+    .events-list-grid,
+    .asahi-local-grid,
+    .official-links-box ul {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-box {
+      padding: 20px 16px;
+    }
+  }
+</style>

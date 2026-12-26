@@ -73,7 +73,8 @@ export interface NewsItem {
 }
 
 export const NAV_ITEMS = [
-  { label: '最新ニュース・イベント', href: '/#latest-news', filter: 'all' },
+  { label: '最新ニュース', href: '/#latest-news', filter: 'all' },
+  { label: 'イベント', href: '/events', filter: 'all' },
   { label: 'EXPO 2027', href: '/expo-2027', filter: 'all' },
   { label: '引っ越し・不動産', href: '/moving', filter: 'all' },
   { label: '子育て・習い事', href: '/education', filter: 'all' },

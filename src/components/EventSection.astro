@@ -43,25 +43,70 @@ const PACIFICO_EVENTS = [
     href: '/articles/yokohama-36',
   },
 ];
+const YOKOHAMA_CITY_EVENTS = [
+  {
+    id: 'yok-1',
+    month: '〜2/14',
+    day: '氷上',
+    weekday: 'WINTER',
+    category: '横浜赤レンガ倉庫',
+    title: 'アートリンク in 横浜赤レンガ倉庫（〜2027.2.14）',
+    place: '赤レンガ倉庫 イベント広場（※1/13休場）',
+    href: '/events',
+  },
+  {
+    id: 'yok-2',
+    month: '1月',
+    day: '16–31',
+    weekday: 'SAT–SUN',
+    category: '赤レンガ・グルメ',
+    title: '酒処 鍋小屋 2027（ご当地鍋＆日本酒フェス）',
+    place: '横浜赤レンガ倉庫 イベント広場',
+    href: '/events',
+  },
+  {
+    id: 'yok-3',
+    month: '1–2月',
+    day: '1/20〜',
+    weekday: 'CHINATOWN',
+    category: '横浜中華街・臨海部',
+    title: '横浜春節祭 2027（1/20〜2/28・旧正月2/6）',
+    place: '横浜中華街・みなとみらい等 約65会場',
+    href: '/events',
+  },
+  {
+    id: 'yok-4',
+    month: '2月',
+    day: '4–28',
+    weekday: 'THU–SUN',
+    category: '赤レンガ・スイーツ',
+    title: 'Yokohama Strawberry Festival 2027',
+    place: '横浜赤レンガ倉庫 イベント広場',
+    href: '/events',
+  },
+];
 ---
 
 <section class="section-block event-section" id="events">
   <div class="container">
     <div class="section-header">
       <div class="section-title-wrap">
-        <span class="section-eyebrow">LOCAL &amp; PACIFICO CALENDAR</span>
-        <h2 class="section-title">旭区＆パシフィコ横浜 イベント情報</h2>
+        <span class="section-eyebrow">YOKOHAMA &amp; ASAHI EVENTS</span>
+        <h2 class="section-title">横浜・旭区の注目イベント</h2>
       </div>
       <div class="event-header-actions">
         <div class="event-tabs" role="tablist" aria-label="イベントエリア切り替え">
           <button type="button" class="event-tab is-active" role="tab" aria-selected="true" data-event-tab="pacifico">
-            パシフィコ横浜（1〜2月）
+            パシフィコ横浜
+          </button>
+          <button type="button" class="event-tab" role="tab" aria-selected="false" data-event-tab="yokohama">
+            赤レンガ・中華街
           </button>
           <button type="button" class="event-tab" role="tab" aria-selected="false" data-event-tab="asahi">
             旭区ローカル
           </button>
         </div>
-        <a href="/articles/yokohama-36" class="section-more">パシフィコまとめ →</a>
+        <a href="/events" class="section-more">イベント一覧（/events） →</a>
       </div>
     </div>
 
@@ -70,6 +115,31 @@ const PACIFICO_EVENTS = [
         PACIFICO_EVENTS.map((ev) => (
           <a href={ev.href} class="event-card">
             <div class="event-date-box is-pacifico">
+              <span class="event-month">{ev.month}</span>
+              <span class="event-day event-day-range">{ev.day}</span>
+              <span class="event-weekday">{ev.weekday}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-cat">{ev.category}</span>
+              <h3 class="event-title">{ev.title}</h3>
+              <p class="event-place">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                {ev.place}
+              </p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="event-grid" data-event-pane="yokohama" hidden>
+      {
+        YOKOHAMA_CITY_EVENTS.map((ev) => (
+          <a href={ev.href} class="event-card">
+            <div class="event-date-box is-yokohama">
               <span class="event-month">{ev.month}</span>
               <span class="event-day event-day-range">{ev.day}</span>
               <span class="event-weekday">{ev.weekday}</span>
@@ -249,6 +319,11 @@ const PACIFICO_EVENTS = [
   .event-date-box.is-pacifico {
     background-color: #e8f1f8;
     color: #1b4965;
+  }
+
+  .event-date-box.is-yokohama {
+    background-color: #fdf1ea;
+    color: #b85321;
   }
 
   .event-day-range {
