@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="神奈川県立保土ケ谷公園＆かながわアートホール アクセス・駐車場案内">
+  <rect width="800" height="360" rx="16" fill="#f7f5f0"/>
+  <rect x="24" y="20" width="752" height="44" rx="10" fill="#1e4d3b"/>
+  <text x="400" y="48" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">神奈川県立保土ケ谷公園＆かながわアートホール｜旭区お隣の利用案内</text>
+
+  <!-- Card 1 -->
+  <rect x="34" y="86" width="356" height="192" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="34" y="86" width="356" height="34" rx="12" fill="#2d6a4f"/>
+  <text x="212" y="108" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">公園の遊び場＆かながわアートホール</text>
+  <text x="50" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">スポーツ・公園＋音楽文化の拠点</text>
+  <text x="50" y="168" font-family="sans-serif" font-size="11" fill="#555555">・保土ケ谷公園：噴水広場・遊び場・梅園・運動施設</text>
+  <text x="50" y="188" font-family="sans-serif" font-size="11" fill="#555555">・かながわアートホール：9:00〜21:00（受付17:00迄）</text>
+  <text x="50" y="208" font-family="sans-serif" font-size="11" fill="#555555">  休館日：年末年始（12/28〜1/4）</text>
+  <text x="50" y="236" font-family="sans-serif" font-size="11" fill="#555555">・コンサートや展示、練習室利用などで地域に親しまれる</text>
+  <text x="50" y="256" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2d6a4f">季節の梅や桜・イチョウ並木のお散歩にも◎</text>
+
+  <!-- Card 2 -->
+  <rect x="410" y="86" width="356" height="192" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="410" y="86" width="356" height="34" rx="12" fill="#1b3a4b"/>
+  <text x="588" y="108" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">相鉄線「星川駅」からのバス＆駐車場</text>
+  <text x="426" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">バス「明神台」下車 徒歩約3分</text>
+  <text x="426" y="168" font-family="sans-serif" font-size="11" fill="#555555">・相鉄線「星川駅」から市営バス25/125系統（徒歩約20分坂あり）</text>
+  <text x="426" y="188" font-family="sans-serif" font-size="11" fill="#555555">・JR「保土ケ谷駅」西口/「横浜駅」西口からもバス便あり</text>
+  <text x="426" y="216" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1b3a4b">有料駐車場（B駐車場など）</text>
+  <text x="426" y="236" font-family="sans-serif" font-size="11" fill="#555555">・5:00〜23:00｜普通車 1h 220円・以降30分110円（上限1,020円）</text>
+  <text x="426" y="256" font-family="sans-serif" font-size="11" font-weight="bold" fill="#c0392b">※高校野球など大会開催日は満車注意！</text>
+
+  <rect x="34" y="296" width="732" height="44" rx="10" fill="#eef4f0" stroke="#b7d3c2"/>
+  <text x="400" y="323" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e4d3b">旭区（二俣川・鶴ヶ峰）から相鉄線快速・各停で「星川駅」まで数分！週末の気軽な公園おでかけに最適</text>
+</svg>

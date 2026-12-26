@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" aria-label="横浜・雨の日おでかけ屋内施設 エリア＆年齢別早見マトリクス">
+  <rect width="800" height="380" rx="16" fill="#f7f5f0"/>
+  <rect x="24" y="20" width="752" height="44" rx="10" fill="#1b3a4b"/>
+  <text x="400" y="48" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">横浜「雨の日おでかけ」屋内施設ベストセレクション早見表</text>
+
+  <!-- Row 1: Kids / Free -->
+  <rect x="34" y="84" width="356" height="122" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="34" y="84" width="356" height="32" rx="12" fill="#2d6a4f"/>
+  <text x="212" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">無料〜ワンコイン！体験＆学び（子連れ）</text>
+  <text x="50" y="138" font-family="sans-serif" font-size="11" fill="#333333">・日産グローバル本社ギャラリー（横浜駅東口／無料）</text>
+  <text x="50" y="158" font-family="sans-serif" font-size="11" fill="#333333">・横浜市民防災センター（横浜駅西口／無料・予約体験）</text>
+  <text x="50" y="178" font-family="sans-serif" font-size="11" fill="#333333">・三菱みなとみらい技術館（大人500円・小学生200円）</text>
+  <text x="50" y="198" font-family="sans-serif" font-size="11" fill="#333333">・はまぎん こども宇宙科学館（洋光台／プラネタリウム）</text>
+
+  <!-- Row 1 Right: Kids / Theme Park -->
+  <rect x="410" y="84" width="356" height="122" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="410" y="84" width="356" height="32" rx="12" fill="#e07a5f"/>
+  <text x="588" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">1日たっぷり遊べる人気屋内施設（子連れ）</text>
+  <text x="426" y="138" font-family="sans-serif" font-size="11" fill="#333333">・カップヌードルミュージアム 横浜（高校生以下入館無料）</text>
+  <text x="426" y="158" font-family="sans-serif" font-size="11" fill="#333333">・横浜アンパンマンこどもミュージアム（1F無料エリアも）</text>
+  <text x="426" y="178" font-family="sans-serif" font-size="11" fill="#333333">・横浜・八景島シーパラダイス（屋内水族館エリア充実）</text>
+  <text x="426" y="198" font-family="sans-serif" font-size="11" fill="#333333">・横浜開港資料館＆シルク博物館（土曜小中高無料あり）</text>
+
+  <!-- Row 2 Left: Date / Station direct -->
+  <rect x="34" y="222" width="356" height="96" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="34" y="222" width="356" height="32" rx="12" fill="#0077b6"/>
+  <text x="212" y="243" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">駅直結・傘いらずの大人デート</text>
+  <text x="50" y="274" font-family="sans-serif" font-size="11" fill="#333333">・横浜駅西口（ニュウマン横浜・モアーズ・映画館）</text>
+  <text x="50" y="294" font-family="sans-serif" font-size="11" fill="#333333">・横浜美術館＆MARK IS みなとみらい（駅直結）</text>
+  <text x="50" y="312" font-family="sans-serif" font-size="11" fill="#333333">・新横浜ラーメン博物館（相鉄新横浜線直通）</text>
+
+  <!-- Row 2 Right: Relax / Indoor -->
+  <rect x="410" y="222" width="356" height="96" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="410" y="222" width="356" height="32" rx="12" fill="#4a4e69"/>
+  <text x="588" y="243" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">展望＆温泉でゆったり雨宿り</text>
+  <text x="426" y="274" font-family="sans-serif" font-size="11" fill="#333333">・横浜マリンタワー＆横浜人形の家（屋内展望＆展示）</text>
+  <text x="426" y="294" font-family="sans-serif" font-size="11" fill="#333333">・竜泉寺の湯（旭区）／みなとみらい万葉倶楽部</text>
+  <text x="426" y="312" font-family="sans-serif" font-size="11" fill="#333333">・SPA EAS（16歳以上限定・横浜駅西口）</text>
+
+  <rect x="34" y="330" width="732" height="36" rx="8" fill="#eef4f0" stroke="#b7d3c2"/>
+  <text x="400" y="353" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e4d3b">相鉄線直通（横浜駅・新横浜駅・みなとみらい線）を使えば、雨の日でも乗り換え少なく快適に移動できます</text>
+</svg>

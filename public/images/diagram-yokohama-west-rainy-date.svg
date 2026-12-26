@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="横浜駅西口・鶴屋町・横浜モアーズ 雨の日直結デート動線">
+  <rect width="800" height="360" rx="16" fill="#f7f5f0"/>
+  <rect x="24" y="20" width="752" height="44" rx="10" fill="#1b3a4b"/>
+  <text x="400" y="48" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">相鉄線横浜駅から雨に濡れずに満喫｜西口直結デート動線</text>
+
+  <!-- Node 1 -->
+  <rect x="34" y="88" width="224" height="190" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="34" y="88" width="224" height="36" rx="12" fill="#2d6a4f"/>
+  <text x="146" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">① ニュウマン横浜・CIAL</text>
+  <text x="50" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">横浜駅直結の洗練空間</text>
+  <text x="50" y="168" font-family="sans-serif" font-size="11" fill="#555555">・ショップ：平日11〜20 / 休日10〜20</text>
+  <text x="50" y="188" font-family="sans-serif" font-size="11" fill="#555555">・飲食：11:00〜22:00</text>
+  <text x="50" y="208" font-family="sans-serif" font-size="11" fill="#555555">・T・ジョイ横浜（映画館）も併設</text>
+  <text x="50" y="236" font-family="sans-serif" font-size="11" fill="#555555">・地下CIAL横浜でお惣菜やスイーツ</text>
+  <text x="50" y="256" font-family="sans-serif" font-size="11" font-weight="bold" fill="#2d6a4f">傘いらずで映画＆ランチが完結</text>
+
+  <line x1="258" y1="183" x2="286" y2="183" stroke="#1b3a4b" stroke-width="3"/>
+
+  <!-- Node 2 -->
+  <rect x="288" y="88" width="224" height="190" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="288" y="88" width="224" height="36" rx="12" fill="#0077b6"/>
+  <text x="400" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">② はまレールウォーク・鶴屋町</text>
+  <text x="304" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">線路沿いの屋根付き連絡デッキ</text>
+  <text x="304" y="168" font-family="sans-serif" font-size="11" fill="#555555">・ニュウマン2F奥から鶴屋町ビルへ</text>
+  <text x="304" y="188" font-family="sans-serif" font-size="11" fill="#555555">・通行無料（鉄道トレインビュー◎）</text>
+  <text x="304" y="208" font-family="sans-serif" font-size="11" fill="#555555">・鶴屋町エリアは隠れ家バルや</text>
+  <text x="304" y="226" font-family="sans-serif" font-size="11" fill="#555555">  落ち着いたディナー店が充実</text>
+  <text x="304" y="256" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0077b6">シァル横浜アネックスへも直結</text>
+
+  <line x1="512" y1="183" x2="540" y2="183" stroke="#1b3a4b" stroke-width="3"/>
+
+  <!-- Node 3 -->
+  <rect x="542" y="88" width="224" height="190" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="542" y="88" width="224" height="36" rx="12" fill="#4a4e69"/>
+  <text x="654" y="112" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">③ 横浜モアーズ（きた西口）</text>
+  <text x="558" y="144" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">ハンズ＆充実のレストラン街</text>
+  <text x="558" y="168" font-family="sans-serif" font-size="11" fill="#555555">・横浜駅西口/きた西口 徒歩約1分</text>
+  <text x="558" y="188" font-family="sans-serif" font-size="11" fill="#555555">・物販10〜21時 / 飲食11〜23時</text>
+  <text x="558" y="208" font-family="sans-serif" font-size="11" fill="#555555">・5〜7Fハンズで雑貨選びも楽しい</text>
+  <text x="558" y="228" font-family="sans-serif" font-size="11" fill="#555555">・8/9Fレストランは夜遅くまで◎</text>
+  <text x="558" y="256" font-family="sans-serif" font-size="11" font-weight="bold" fill="#4a4e69">相鉄線改札への帰り道もすぐ！</text>
+
+  <rect x="34" y="296" width="732" height="44" rx="10" fill="#eef4f0" stroke="#b7d3c2"/>
+  <text x="400" y="323" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e4d3b">相鉄線横浜駅「2階改札」や地下街ルートを活かせば、大雨の日も移動ストレス最小で楽しめます</text>
+</svg>
