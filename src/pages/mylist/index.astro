@@ -1,0 +1,516 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const allArticles = await getCollection('articles');
+const catalog = allArticles.map((e) => ({
+  id: e.id,
+  title: e.data.title,
+  excerpt: e.data.excerpt,
+  area: e.data.area,
+  category: e.data.category,
+  categoryLabel: e.data.categoryLabel,
+  image: e.data.image,
+  href: `/articles/${e.id}`,
+}));
+---
+
+<BaseLayout
+  title="マイリスト（お気に入り記事） | 横浜日和・旭便り"
+  description="気になったおでかけスポットや住まいの記事をログイン不要で保存できる、あなただけのマイリストページです（個人情報は一切取得・保存しません）。"
+>
+  <Header />
+
+  <main class="mylist-page">
+    <section class="mylist-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="/">ホーム</a>
+          <span aria-hidden="true">/</span>
+          <span class="current">マイリスト</span>
+        </nav>
+
+        <div class="hero-box">
+          <span class="hero-eyebrow">MY LIST（個人情報不要・ブラウザ保存）</span>
+          <h1>お気に入り記事マイリスト</h1>
+          <p>
+            各記事の「♡」ボタンで保存したお気に入り記事をまとめて確認できます。データは<strong>お使いの端末（ブラウザ内）にのみ保存</strong>され、会員登録や個人情報の送信は一切行いません。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container" id="mylist-root" data-catalog={JSON.stringify(catalog)}>
+        <div id="shared-banner" class="shared-banner" hidden>
+          <div>
+            <strong>共有されたマイリストを表示中です</strong>
+            <span>リンクから受け取ったおすすめ記事一覧です（自分の端末にはまだ保存されていません）。</span>
+          </div>
+          <div class="shared-actions">
+            <button type="button" id="import-shared-btn" class="btn-primary-pill">自分のマイリストに取り込む</button>
+            <a href="/mylist" class="btn-outline-pill">自分のリストに戻る</a>
+          </div>
+        </div>
+
+        <div class="mylist-toolbar">
+          <div class="mylist-count-wrap">
+            <strong id="mylist-count-label">保存済み：0件</strong>
+          </div>
+          <div class="mylist-actions">
+            <button type="button" id="mylist-share-btn" class="btn-primary-pill" hidden>URLで共有（コピー）</button>
+            <button type="button" id="mylist-clear-btn" class="btn-outline-pill" hidden>すべてクリア</button>
+          </div>
+        </div>
+
+        <div id="mylist-copy-toast" class="copy-toast" hidden>
+          共有用URLをコピーしました！ご家族やご友人にそのまま送信できます（個人情報は含まれません）。
+        </div>
+
+        <div id="mylist-grid" class="mylist-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const root = document.getElementById('mylist-root');
+  if (root) {
+    const STORAGE_KEY = 'yb_wishlist_v1';
+    const catalog: any[] = JSON.parse(root.getAttribute('data-catalog') || '[]');
+    const catalogMap = new Map(catalog.map((item) => [item.id, item]));
+
+    const grid = document.getElementById('mylist-grid');
+    const countLabel = document.getElementById('mylist-count-label');
+    const shareBtn = document.getElementById('mylist-share-btn');
+    const clearBtn = document.getElementById('mylist-clear-btn');
+    const toast = document.getElementById('mylist-copy-toast');
+    const sharedBanner = document.getElementById('shared-banner');
+    const importSharedBtn = document.getElementById('import-shared-btn');
+
+    const params = new URLSearchParams(window.location.search);
+    const sharedIdsRaw = params.get('ids');
+    const sharedIds = sharedIdsRaw
+      ? sharedIdsRaw
+          .split(',')
+          .map((s) => s.trim())
+          .filter((id) => catalogMap.has(id))
+      : [];
+
+    const isSharedView = sharedIds.length > 0;
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocal(list: any[]) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function getDisplayItems() {
+      if (isSharedView) {
+        return sharedIds.map((id) => catalogMap.get(id)).filter(Boolean);
+      }
+      return loadLocal().map((entry: any) => catalogMap.get(entry.id) || entry);
+    }
+
+    function renderMyList() {
+      if (!grid || !countLabel) return;
+      const items = getDisplayItems();
+
+      if (sharedBanner) sharedBanner.toggleAttribute('hidden', !isSharedView);
+      countLabel.textContent = isSharedView
+        ? `共有されたリスト：${items.length}件`
+        : `保存済み：${items.length}件`;
+
+      if (shareBtn) shareBtn.toggleAttribute('hidden', items.length === 0 || isSharedView);
+      if (clearBtn) clearBtn.toggleAttribute('hidden', items.length === 0 || isSharedView);
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="mylist-empty-box">
+            <p class="empty-lead">まだマイリストに記事が保存されていません。</p>
+            <p class="empty-sub">気になるおでかけ先や住まいガイドの「♡」ボタンを押すと、ここに自分だけのリストが作れます。</p>
+            <div class="empty-links">
+              <a href="/spot" class="btn-primary-pill">おでかけ・横浜ガイドを見る →</a>
+              <a href="/expo-2027" class="btn-outline-pill">EXPO 2027特集を見る</a>
+              <a href="/moving" class="btn-outline-pill">引っ越し・不動産ガイドを見る</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map(
+          (item: any) => `
+          <article class="mylist-card">
+            <a href="${item.href}" class="mylist-card-link">
+              <div class="mylist-thumb">
+                <img src="${item.image}" alt="${item.title}" loading="lazy" />
+                <span class="mylist-area">${item.area || ''}</span>
+              </div>
+              <div class="mylist-body">
+                ${item.categoryLabel ? `<span class="mylist-cat">${item.categoryLabel}</span>` : ''}
+                <h2 class="mylist-title">${item.title}</h2>
+                ${item.excerpt ? `<p class="mylist-excerpt">${item.excerpt}</p>` : ''}
+              </div>
+            </a>
+            <div class="mylist-card-footer">
+              <a href="${item.href}" class="mylist-read-link">記事を読む →</a>
+              ${
+                isSharedView
+                  ? ''
+                  : `<button type="button" class="mylist-del-btn" data-mylist-del="${item.id}">リストから外す</button>`
+              }
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    grid?.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const delBtn = target.closest('[data-mylist-del]');
+      if (!delBtn) return;
+      const id = delBtn.getAttribute('data-mylist-del');
+      const next = loadLocal().filter((i: any) => i.id !== id);
+      saveLocal(next);
+      if ((window as any).__ybSyncWishlistButtons) (window as any).__ybSyncWishlistButtons();
+      renderMyList();
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      saveLocal([]);
+      if ((window as any).__ybSyncWishlistButtons) (window as any).__ybSyncWishlistButtons();
+      renderMyList();
+    });
+
+    shareBtn?.addEventListener('click', async () => {
+      const list = loadLocal();
+      if (list.length === 0) return;
+      const ids = list.map((i: any) => i.id).join(',');
+      const shareUrl = `${window.location.origin}/mylist?ids=${encodeURIComponent(ids)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        if (toast) {
+          toast.removeAttribute('hidden');
+          setTimeout(() => toast.setAttribute('hidden', ''), 4000);
+        }
+      } catch {
+        window.prompt('こちらのURLをコピーして共有できます：', shareUrl);
+      }
+    });
+
+    importSharedBtn?.addEventListener('click', () => {
+      const current = loadLocal();
+      const existingIds = new Set(current.map((i: any) => i.id));
+      const toAdd = sharedIds
+        .filter((id) => !existingIds.has(id))
+        .map((id) => {
+          const c = catalogMap.get(id);
+          return { id, title: c.title, area: c.area, image: c.image, href: c.href };
+        });
+      saveLocal([...toAdd, ...current]);
+      if ((window as any).__ybSyncWishlistButtons) (window as any).__ybSyncWishlistButtons();
+      window.location.href = '/mylist';
+    });
+
+    renderMyList();
+  }
+</script>
+
+<style>
+  .mylist-hero {
+    padding-top: 24px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .hero-box {
+    background: linear-gradient(135deg, #f3f7f2 0%, #fcfaf4 100%);
+    border: 1px solid #d7e5dc;
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+  }
+
+  .hero-box h1 {
+    margin: 8px 0 10px;
+    font-size: 1.65rem;
+  }
+
+  .hero-box p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .shared-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #eef6f0;
+    border: 1px solid #b8d6c1;
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+
+  .shared-banner strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-primary-dark);
+  }
+
+  .shared-banner span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .shared-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mylist-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .mylist-count-wrap strong {
+    font-size: 1rem;
+    color: var(--text-main);
+  }
+
+  .mylist-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-primary-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    min-height: 38px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-primary);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-outline-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    min-height: 38px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .copy-toast {
+    background: #1e4d3b;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .mylist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  :global(.mylist-empty-box) {
+    grid-column: 1 / -1;
+    background: var(--bg-surface);
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 36px 24px;
+    text-align: center;
+  }
+
+  :global(.empty-lead) {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  :global(.empty-sub) {
+    margin: 0 0 20px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  :global(.empty-links) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  :global(.mylist-card) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+  }
+
+  :global(.mylist-card-link) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  :global(.mylist-thumb) {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-warm);
+  }
+
+  :global(.mylist-thumb img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  :global(.mylist-area) {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  :global(.mylist-body) {
+    padding: 14px 16px 10px;
+  }
+
+  :global(.mylist-cat) {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+  }
+
+  :global(.mylist-title) {
+    margin: 0 0 6px;
+    font-size: 0.96rem;
+    line-height: 1.48;
+    color: var(--text-main);
+  }
+
+  :global(.mylist-excerpt) {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  :global(.mylist-card-footer) {
+    padding: 10px 16px 14px;
+    border-top: 1px dashed var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  :global(.mylist-read-link) {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  :global(.mylist-del-btn) {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .mylist-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mylist-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-box {
+      padding: 20px 16px;
+    }
+  }
+</style>

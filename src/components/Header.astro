@@ -86,8 +86,9 @@ import { NAV_ITEMS } from '../data/asahiData';
   <div class="wishlist-drawer" id="wishlist-drawer" hidden>
     <div class="container wishlist-drawer-inner">
       <div class="wishlist-drawer-head">
-        <strong>♥ 行きたいリスト（保存した記事）</strong>
+        <strong>♥ マイリスト（端末内に保存）</strong>
         <div class="wishlist-drawer-actions">
+          <a href="/mylist" class="wishlist-page-link">専用ページで開く・共有 →</a>
           <button type="button" id="wishlist-clear-all" class="wishlist-clear-btn" hidden>すべてクリア</button>
           <button type="button" id="wishlist-close" class="wishlist-close-btn">閉じる</button>
         </div>
@@ -459,6 +460,17 @@ import { NAV_ITEMS } from '../data/asahiData';
     font-weight: 600;
     color: var(--text-muted);
     cursor: pointer;
+  }
+
+  .wishlist-page-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 700;
   }
 
   .wishlist-drawer-body {
