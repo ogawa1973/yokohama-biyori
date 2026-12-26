@@ -131,8 +131,8 @@ const yokohamaQuickLinks = [
         </div>
         <p class="map-sub">
           {variant === 'asahi'
-            ? '国土地理院の実際の地図上で、相鉄線各駅・ズーラシア・里山ガーデン・EXPO 2027の位置を確認できます。'
-            : '国土地理院の実際の地図上で、横浜全域のおでかけスポットの位置関係を確認・拡大できます。'}
+            ? 'すっきりした白地図と主な線路上で、相鉄線各駅・ズーラシア・里山ガーデン・EXPO 2027の位置を確認できます。'
+            : 'すっきりした白地図と主な線路上で、横浜全域のおでかけスポットの位置関係を確認・拡大できます。'}
         </p>
       </div>
 
@@ -202,10 +202,38 @@ const yokohamaQuickLinks = [
         scrollWheelZoom: false,
       });
 
-      L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
-        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル（国土地理院）</a>',
+      // Clean minimal "白地図" style tiles (no cluttered street labels)
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
+        subdomains: 'abcd',
         maxZoom: 18,
       }).addTo(map);
+
+      // Draw clean, subtle main railway lines (solid lines, no clutter)
+      const railLines = [
+        // 相鉄本線（三ツ境〜横浜）
+        { color: '#1e4b85', coords: [[35.4671, 139.4969], [35.4622, 139.5097], [35.4636, 139.5326], [35.4757, 139.5504], [35.4806, 139.5666], [35.4661, 139.6213]] },
+        // 相鉄いずみ野線（二俣川〜弥生台）
+        { color: '#2f7d57', coords: [[35.4636, 139.5326], [35.4518, 139.5205], [35.4449, 139.5142], [35.4366, 139.4979]] },
+        // 相鉄新横浜線（西谷〜新横浜）
+        { color: '#5e447a', coords: [[35.4806, 139.5666], [35.4820, 139.5865], [35.5075, 139.6176]] },
+        // 東横線〜みなとみらい線（白楽〜横浜〜元町・中華街）
+        { color: '#c85a32', coords: [[35.4904, 139.6275], [35.4661, 139.6213], [35.4572, 139.6305], [35.4488, 139.6378], [35.4440, 139.6510]] },
+        // JR根岸線（横浜〜桜木町〜根岸〜洋光台〜新杉田）
+        { color: '#3b82b6', coords: [[35.4661, 139.6213], [35.4508, 139.6311], [35.4237, 139.6378], [35.3779, 139.5955], [35.3865, 139.6197]] },
+        // シーサイドライン（新杉田〜並木中央〜海の公園〜八景島〜野島公園）
+        { color: '#0096c7', coords: [[35.3865, 139.6197], [35.3635, 139.6442], [35.3413, 139.6368], [35.3367, 139.6455], [35.3257, 139.6345]] },
+      ];
+
+      railLines.forEach((line) => {
+        L.polyline(line.coords, {
+          color: line.color,
+          weight: 2.5,
+          opacity: 0.45,
+        }).addTo(map);
+      });
+
+      const isAsahi = container.id.includes('asahi');
 
       pins.forEach((pin) => {
         const color = colorMap[pin.kind] || '#2c5e42';
@@ -218,7 +246,12 @@ const yokohamaQuickLinks = [
           fillOpacity: 0.94,
         }).addTo(map);
 
-        marker.bindTooltip(pin.name, { direction: 'top', offset: [0, -6] });
+        marker.bindTooltip(pin.name, {
+          direction: 'top',
+          offset: [0, -6],
+          permanent: isAsahi && (pin.kind === 'station' || pin.kind === 'expo'),
+          className: 'clean-map-tooltip',
+        });
         marker.bindPopup(
           `<div style="min-width:170px;font-family:sans-serif;line-height:1.5;">
             <strong style="display:block;font-size:13px;color:#1e293b;margin-bottom:3px;">${pin.name}</strong>
@@ -323,6 +356,17 @@ const yokohamaQuickLinks = [
     border: 1px solid var(--border-subtle);
     z-index: 1;
     background-color: #f4f6f4;
+  }
+
+  :global(.clean-map-tooltip) {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #d5cfc5;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    color: #1e293b;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 7px;
   }
 
   .map-quick-links {
