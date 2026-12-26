@@ -233,6 +233,34 @@ const yokohamaQuickLinks = [
         }).addTo(map);
       });
 
+      // Subtle ward name watermarks (like JA Yokohama blank map)
+      const wardLabels = [
+        { name: '旭 区', lat: 35.475, lng: 139.535 },
+        { name: '瀬谷区', lat: 35.468, lng: 139.492 },
+        { name: '緑 区', lat: 35.512, lng: 139.530 },
+        { name: '保土ケ谷区', lat: 35.458, lng: 139.585 },
+        { name: '青葉区', lat: 35.552, lng: 139.520 },
+        { name: '都筑区', lat: 35.545, lng: 139.575 },
+        { name: '港北区', lat: 35.522, lng: 139.625 },
+        { name: '神奈川区', lat: 35.485, lng: 139.625 },
+        { name: '西 区', lat: 35.458, lng: 139.620 },
+        { name: '中 区', lat: 35.438, lng: 139.645 },
+        { name: '磯子区', lat: 35.398, lng: 139.615 },
+        { name: '金沢区', lat: 35.345, lng: 139.618 },
+      ];
+
+      wardLabels.forEach((w) => {
+        L.marker([w.lat, w.lng], {
+          interactive: false,
+          icon: L.divIcon({
+            className: 'ward-watermark-label',
+            html: `<span>${w.name}</span>`,
+            iconSize: [80, 20],
+            iconAnchor: [40, 10],
+          }),
+        }).addTo(map);
+      });
+
       const isAsahi = container.id.includes('asahi');
 
       pins.forEach((pin) => {
@@ -367,6 +395,18 @@ const yokohamaQuickLinks = [
     font-size: 11.5px;
     font-weight: 700;
     padding: 2px 7px;
+  }
+
+  :global(.ward-watermark-label span) {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #3b7a57;
+    opacity: 0.65;
+    letter-spacing: 0.08em;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.95);
+    pointer-events: none;
+    white-space: nowrap;
   }
 
   .map-quick-links {
