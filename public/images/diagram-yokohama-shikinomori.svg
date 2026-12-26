@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="県立四季の森公園 ジャンボすべり台・じゃぶじゃぶ池・駐車場配置">
+  <rect width="800" height="360" rx="16" fill="#f7f5f0"/>
+  <rect x="24" y="20" width="752" height="44" rx="10" fill="#1e4d3b"/>
+  <text x="400" y="48" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">県立四季の森公園｜旭区お隣・緑区の無料ファミリー楽園ガイド</text>
+
+  <!-- Feature 1 -->
+  <rect x="34" y="88" width="224" height="192" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="34" y="88" width="224" height="36" rx="12" fill="#e07a5f"/>
+  <text x="146" y="112" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">全長54m ジャンボすべり台</text>
+  <text x="50" y="148" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">展望広場の名物ローラー滑台</text>
+  <text x="50" y="172" font-family="sans-serif" font-size="11" fill="#555555">・利用時間：9:00〜16:30（雨天中止）</text>
+  <text x="50" y="192" font-family="sans-serif" font-size="11" fill="#555555">・利用料金：無料</text>
+  <text x="50" y="212" font-family="sans-serif" font-size="11" fill="#c0392b">・6歳未満は大人と同伴必須</text>
+  <text x="50" y="232" font-family="sans-serif" font-size="11" fill="#c0392b">・段ボールや敷物の使用は禁止</text>
+  <text x="50" y="260" font-family="sans-serif" font-size="11" fill="#555555">遊具広場も近くにあり一日遊べる</text>
+
+  <!-- Feature 2 -->
+  <rect x="288" y="88" width="224" height="192" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="288" y="88" width="224" height="36" rx="12" fill="#0077b6"/>
+  <text x="400" y="112" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">じゃぶじゃぶ池（水遊び）</text>
+  <text x="304" y="148" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">水深10〜30cmの自然派水遊び場</text>
+  <text x="304" y="172" font-family="sans-serif" font-size="11" fill="#555555">・例年4月下旬〜9月上旬頃に開設</text>
+  <text x="304" y="192" font-family="sans-serif" font-size="11" fill="#555555">・平日10:00〜 / 土日祝9:00〜16:30</text>
+  <text x="304" y="212" font-family="sans-serif" font-size="11" fill="#c0392b">・おむつ（水遊び用含む）入水不可</text>
+  <text x="304" y="232" font-family="sans-serif" font-size="11" fill="#555555">・サンダル/ウォーターシューズ推奨</text>
+  <text x="304" y="260" font-family="sans-serif" font-size="11" fill="#555555">着替え・テント持参が安心</text>
+
+  <!-- Feature 3 -->
+  <rect x="542" y="88" width="224" height="192" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="542" y="88" width="224" height="36" rx="12" fill="#2d6a4f"/>
+  <text x="654" y="112" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">アクセス・南口駐車場</text>
+  <text x="558" y="148" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">車もバスも旭区からすぐ！</text>
+  <text x="558" y="172" font-family="sans-serif" font-size="11" fill="#555555">・駐車場は「南口側」のみ（165台）</text>
+  <text x="558" y="192" font-family="sans-serif" font-size="11" fill="#555555">・平日無料／土日祝 1回510円</text>
+  <text x="558" y="212" font-family="sans-serif" font-size="11" fill="#555555">・出庫時間：17:00（5〜9月は18:00）</text>
+  <text x="558" y="232" font-family="sans-serif" font-size="11" fill="#555555">・鶴ヶ峰駅からバス「長坂」下車も可</text>
+  <text x="558" y="260" font-family="sans-serif" font-size="11" fill="#555555">中山駅からは北口へ徒歩約15分</text>
+
+  <rect x="34" y="300" width="732" height="44" rx="10" fill="#eef4f0" stroke="#b7d3c2"/>
+  <text x="400" y="327" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e4d3b">入園無料！ズーラシア（上白根）からも車・バスで近く、旭区ファミリーの定番公園です</text>
+</svg>
