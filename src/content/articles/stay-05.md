@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "二俣川・鶴ヶ峰"
 date: "2026.12.24"
-image: "/images/photo-hotel-machida.jpg"
+image: "/images/photo-asahi-town.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#二俣川", "#鶴ヶ峰"]
 writerId: "takumi"
 guideType: "travel"

@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "みなとみらい・桜木町"
 date: "2026.12.24"
-image: "/images/photo-hotel-shinyokohama.jpg"
+image: "/images/photo-hotel-minatomirai.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#みなとみらい", "#桜木町"]
 writerId: "miwa"
 guideType: "travel"

@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "新横浜・横浜北部"
 date: "2026.12.24"
-image: "/images/photo-marche.jpg"
+image: "/images/photo-hotel-shinyokohama.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#新横浜"]
 writerId: "kenta"
 guideType: "travel"

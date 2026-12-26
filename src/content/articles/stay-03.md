@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "町田・南町田"
 date: "2026.12.24"
-image: "/images/photo-hotel-minatomirai.jpg"
+image: "/images/photo-hotel-machida.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#町田", "#南町田"]
 writerId: "sakura"
 guideType: "travel"

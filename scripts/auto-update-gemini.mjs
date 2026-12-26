@@ -93,6 +93,17 @@ async function fetchPages(targets, outDir) {
 
 let resolvedModel = MODEL;
 
+function parseGeminiFlashScore(name) {
+  if (name === 'gemini-flash-latest') return 999999;
+  const m = name.match(/^gemini-(\d+)(?:\.(\d+))?-flash(-lite)?/i);
+  if (!m) return 0;
+  const major = Number(m[1] || 0);
+  const minor = Number(m[2] || 0);
+  const isPreview = /(preview|exp)/i.test(name) ? -0.1 : 0;
+  const isLite = m[3] ? 0.05 : 0.02;
+  return major * 100 + minor + isLite + isPreview;
+}
+
 async function resolveCandidateModels() {
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${API_KEY}`, {
     signal: AbortSignal.timeout(15000),
@@ -102,14 +113,10 @@ async function resolveCandidateModels() {
   const models = (data.models || [])
     .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
     .map((m) => m.name.replace(/^models\//, ''))
-    .filter((n) => !/(tts|image|audio|embedding|aqa|robotics|computer-use)/i.test(n));
-  const priority = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash', 'gemini-flash-latest'];
-  const ordered = [
-    ...priority.filter((p) => models.includes(p)),
-    ...models.filter((n) => /gemini-3.*flash/i.test(n) && !priority.includes(n)),
-    ...models.filter((n) => /flash/i.test(n) && !priority.includes(n)),
-  ];
-  return [...new Set(ordered)];
+    .filter((n) => !/(tts|image|audio|embedding|aqa|robotics|computer-use)/i.test(n))
+    .filter((n) => /flash/i.test(n));
+  models.sort((a, b) => parseGeminiFlashScore(b) - parseGeminiFlashScore(a));
+  return [...new Set(models)];
 }
 
 async function callGemini(prompt, expectJson = false) {
