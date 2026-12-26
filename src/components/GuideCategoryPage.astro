@@ -61,8 +61,36 @@ const {
           <a href="/" class="section-more">トップページへ →</a>
         </div>
 
-        <div class="category-grid">
-          {entries.map((entry) => <ArticleCard entry={entry} />)}
+        {mapVariant === 'yokohama' && (
+          <div class="spot-filter-bar" role="group" aria-label="おでかけテーマ絞り込み">
+            <button type="button" class="spot-filter-btn is-active" data-filter="all">すべて（{entries.length}）</button>
+            <button type="button" class="spot-filter-btn" data-filter="date">デート・大人</button>
+            <button type="button" class="spot-filter-btn" data-filter="family">家族・子連れ</button>
+            <button type="button" class="spot-filter-btn" data-filter="rain">雨の日OK</button>
+            <button type="button" class="spot-filter-btn" data-filter="free">公園・無料</button>
+          </div>
+        )}
+
+        <div class="category-grid" id="category-article-grid">
+          {entries.map((entry) => {
+            const tagsStr = (entry.data.tags || []).join(' ');
+            const titleStr = entry.data.title || '';
+            const isDate = titleStr.includes('デート') || tagsStr.includes('#デート');
+            const isFamily = titleStr.includes('家族') || tagsStr.includes('#子連れ') || tagsStr.includes('#公園');
+            const isRain = tagsStr.includes('#雨の日OK') || titleStr.includes('雨の日');
+            const isFree = tagsStr.includes('#無料スポット') || tagsStr.includes('#公園');
+            return (
+              <div
+                class="category-card-wrap"
+                data-date={isDate ? '1' : '0'}
+                data-family={isFamily ? '1' : '0'}
+                data-rain={isRain ? '1' : '0'}
+                data-free={isFree ? '1' : '0'}
+              >
+                <ArticleCard entry={entry} />
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -70,6 +98,28 @@ const {
 
   <Footer />
 </BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll('.spot-filter-btn');
+  const cardWraps = document.querySelectorAll('#category-article-grid .category-card-wrap');
+  if (filterBtns.length && cardWraps.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const mode = btn.getAttribute('data-filter') || 'all';
+        cardWraps.forEach((el) => {
+          const card = el as HTMLElement;
+          if (mode === 'all' || card.getAttribute(`data-${mode}`) === '1') {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+</script>
 
 <style>
   .category-hero {
@@ -126,6 +176,38 @@ const {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+  }
+
+  .spot-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .spot-filter-btn {
+    appearance: none;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 8px 16px;
+    min-height: 40px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .spot-filter-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .spot-filter-btn.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
   }
 
   @media (max-width: 1024px) {
