@@ -202,11 +202,11 @@ const yokohamaQuickLinks = [
         scrollWheelZoom: false,
       });
 
-      // Clean minimal "白地図" style tiles (no cluttered street labels)
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 18,
+      // Official GSI (国土地理院) Blank Map tiles — zero API key, clean ward borders & coastlines
+      L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/blank/{z}/{x}/{y}.png', {
+        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル・白地図（国土地理院）</a>',
+        maxNativeZoom: 14,
+        maxZoom: 15,
       }).addTo(map);
 
       // Draw clean, subtle main railway lines (solid lines, no clutter)
@@ -274,9 +274,16 @@ const yokohamaQuickLinks = [
           fillOpacity: 0.94,
         }).addTo(map);
 
+        const tooltipDir = pin.name.includes('南万騎が原')
+          ? 'left'
+          : pin.name.includes('緑園都市') || pin.name.includes('希望が丘')
+            ? 'bottom'
+            : 'top';
+        const tooltipOffset = tooltipDir === 'left' ? [-8, 0] : tooltipDir === 'bottom' ? [0, 8] : [0, -6];
+
         marker.bindTooltip(pin.name, {
-          direction: 'top',
-          offset: [0, -6],
+          direction: tooltipDir,
+          offset: tooltipOffset,
           permanent: isAsahi && (pin.kind === 'station' || pin.kind === 'expo'),
           className: 'clean-map-tooltip',
         });
