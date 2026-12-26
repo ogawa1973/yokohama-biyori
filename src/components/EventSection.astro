@@ -1,18 +1,96 @@
 ---
 import { EVENTS } from '../data/asahiData';
+
+const PACIFICO_EVENTS = [
+  {
+    id: 'pac-1',
+    month: '1月',
+    day: '9–11',
+    weekday: 'SAT–MON',
+    category: '展示ホールA・ペット',
+    title: 'Pet博2027 横浜（ペット同伴OKの大型イベント）',
+    place: 'パシフィコ横浜 展示ホールA',
+    href: '/articles/yokohama-36',
+  },
+  {
+    id: 'pac-2',
+    month: '1月',
+    day: '22–24',
+    weekday: 'FRI–SUN',
+    category: '展示ホール・レジャー',
+    title: '釣りフェス2027 in Yokohama',
+    place: 'パシフィコ横浜 展示ホール',
+    href: '/articles/yokohama-36',
+  },
+  {
+    id: 'pac-3',
+    month: '2月',
+    day: '20–21',
+    weekday: 'SAT–SUN',
+    category: '旧車＆ファミリー公演',
+    title: 'Nostalgic 2days 2027 / プリキュア感謝祭',
+    place: '展示ホール・国立大ホール',
+    href: '/articles/yokohama-36',
+  },
+  {
+    id: 'pac-4',
+    month: '2月',
+    day: '25–28',
+    weekday: 'THU–SUN',
+    category: 'カメラ・写真映像ショー',
+    title: 'CP+2027（シーピープラス）ワールドプレミアショー',
+    place: 'パシフィコ横浜 展示ホールほか',
+    href: '/articles/yokohama-36',
+  },
+];
 ---
 
 <section class="section-block event-section" id="events">
   <div class="container">
     <div class="section-header">
       <div class="section-title-wrap">
-        <span class="section-eyebrow">LOCAL CALENDAR</span>
-        <h2 class="section-title">旭区のイベント情報</h2>
+        <span class="section-eyebrow">LOCAL &amp; PACIFICO CALENDAR</span>
+        <h2 class="section-title">旭区＆パシフィコ横浜 イベント情報</h2>
       </div>
-      <a href="#events" class="section-more">カレンダーを見る →</a>
+      <div class="event-header-actions">
+        <div class="event-tabs" role="tablist" aria-label="イベントエリア切り替え">
+          <button type="button" class="event-tab is-active" role="tab" aria-selected="true" data-event-tab="pacifico">
+            パシフィコ横浜（1〜2月）
+          </button>
+          <button type="button" class="event-tab" role="tab" aria-selected="false" data-event-tab="asahi">
+            旭区ローカル
+          </button>
+        </div>
+        <a href="/articles/yokohama-36" class="section-more">パシフィコまとめ →</a>
+      </div>
     </div>
 
-    <div class="event-grid">
+    <div class="event-grid" data-event-pane="pacifico">
+      {
+        PACIFICO_EVENTS.map((ev) => (
+          <a href={ev.href} class="event-card">
+            <div class="event-date-box is-pacifico">
+              <span class="event-month">{ev.month}</span>
+              <span class="event-day event-day-range">{ev.day}</span>
+              <span class="event-weekday">{ev.weekday}</span>
+            </div>
+            <div class="event-info">
+              <span class="event-cat">{ev.category}</span>
+              <h3 class="event-title">{ev.title}</h3>
+              <p class="event-place">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                {ev.place}
+              </p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="event-grid" data-event-pane="asahi" hidden>
       {
         EVENTS.map((ev) => (
           <a href={`#${ev.id}`} class="event-card">
@@ -134,4 +212,66 @@ import { EVENTS } from '../data/asahiData';
       grid-template-columns: 1fr;
     }
   }
+
+  .event-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .event-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .event-tab {
+    appearance: none;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 6px 13px;
+    min-height: 36px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all var(--transition-base);
+  }
+
+  .event-tab.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .event-date-box.is-pacifico {
+    background-color: #e8f1f8;
+    color: #1b4965;
+  }
+
+  .event-day-range {
+    font-size: 1.15rem;
+  }
 </style>
+
+<script>
+  const evTabs = document.querySelectorAll('[data-event-tab]');
+  const evPanes = document.querySelectorAll('[data-event-pane]');
+  evTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-event-tab');
+      evTabs.forEach((t) => {
+        const active = t.getAttribute('data-event-tab') === target;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      evPanes.forEach((p) => {
+        const active = p.getAttribute('data-event-pane') === target;
+        if (active) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
+      });
+    });
+  });
+</script>

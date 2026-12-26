@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="パシフィコ横浜 2027年1〜2月注目イベントとアクセス・周辺回遊図">
+  <rect width="800" height="360" rx="16" fill="#f7f5f0"/>
+  <rect x="24" y="20" width="752" height="44" rx="10" fill="#1b3a4b"/>
+  <text x="400" y="48" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">パシフィコ横浜｜2027年1〜2月注目イベント＆みなとみらいアクセス</text>
+
+  <!-- Jan Events -->
+  <rect x="34" y="84" width="356" height="196" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="34" y="84" width="356" height="34" rx="12" fill="#0077b6"/>
+  <text x="212" y="106" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2027年1月の主な一般向けイベント</text>
+  <text x="50" y="140" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0077b6">・1/9(土)〜11(月・祝)：Pet博2027 横浜</text>
+  <text x="64" y="158" font-family="sans-serif" font-size="11" fill="#555555">展示ホールA／ペット同伴OKの大型総合イベント</text>
+  <text x="50" y="184" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0077b6">・1/16(土)〜17(日)：GCG EXPO 2027</text>
+  <text x="64" y="202" font-family="sans-serif" font-size="11" fill="#555555">展示ホールC・D／ガンダムカードゲーム総合イベント</text>
+  <text x="50" y="228" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0077b6">・1/22(金)〜24(日)：釣りフェス2027</text>
+  <text x="64" y="246" font-family="sans-serif" font-size="11" fill="#555555">展示ホール／国内最大級のフィッシングショー</text>
+  <text x="50" y="268" font-family="sans-serif" font-size="11" fill="#777777">※ほかに学術会議・ライブ・DX展示会等も開催</text>
+
+  <!-- Feb Events -->
+  <rect x="410" y="84" width="356" height="196" rx="12" fill="#ffffff" stroke="#d5cfc5" stroke-width="2"/>
+  <rect x="410" y="84" width="356" height="34" rx="12" fill="#2d6a4f"/>
+  <text x="588" y="106" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2027年2月の主な一般向けイベント</text>
+  <text x="426" y="140" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2d6a4f">・2/20(土)〜21(日)：Nostalgic 2days 2027</text>
+  <text x="440" y="158" font-family="sans-serif" font-size="11" fill="#555555">日本最大級のクラシックカー＆旧車モーターショー</text>
+  <text x="426" y="184" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2d6a4f">・2/20(土)〜21(日)：名探偵プリキュア！感謝祭</text>
+  <text x="440" y="202" font-family="sans-serif" font-size="11" fill="#555555">国立大ホール／ファミリー・ファン向け公演</text>
+  <text x="426" y="228" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2d6a4f">・2/25(木)〜28(日)：CP+2027（シーピープラス）</text>
+  <text x="440" y="246" font-family="sans-serif" font-size="11" fill="#555555">カメラと写真・映像のワールドプレミアショー</text>
+  <text x="426" y="268" font-family="sans-serif" font-size="11" fill="#777777">※毎晩17〜24時は LIGHTSCAPE 夜景演出も開催</text>
+
+  <rect x="34" y="298" width="732" height="44" rx="10" fill="#eef4f0" stroke="#b7d3c2"/>
+  <text x="400" y="325" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e4d3b">アクセス：みなとみらい駅徒歩約5分（クイーンズスクエア連絡）／相鉄線横浜駅から約8分で到着！</text>
+</svg>
