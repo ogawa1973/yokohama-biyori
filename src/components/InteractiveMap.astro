@@ -5,6 +5,71 @@ interface Props {
 
 const { variant } = Astro.props;
 
+interface MapPin {
+  name: string;
+  desc: string;
+  lat: number;
+  lng: number;
+  href: string;
+  kind: 'station' | 'spot' | 'expo' | 'date' | 'family';
+}
+
+const asahiPins: MapPin[] = [
+  { name: '二俣川駅（拠点）', desc: '相鉄本線・いずみ野線の乗換拠点', lat: 35.4636, lng: 139.5326, href: '/articles/move-01', kind: 'station' },
+  { name: '鶴ヶ峰駅・旭区役所', desc: '区役所・商店街・ズーラシア方面バス', lat: 35.4757, lng: 139.5504, href: '/articles/move-02', kind: 'station' },
+  { name: '希望が丘駅', desc: '落ち着いた住宅街と商店街', lat: 35.4622, lng: 139.5097, href: '/articles/move-03', kind: 'station' },
+  { name: '南万騎が原駅', desc: 'こども自然公園の玄関口', lat: 35.4518, lng: 139.5205, href: '/articles/move-04', kind: 'station' },
+  { name: '三ツ境駅', desc: '相鉄ライフ直結・瀬谷/上瀬谷方面', lat: 35.4671, lng: 139.4969, href: '/articles/move-05', kind: 'station' },
+  { name: '西谷駅', desc: '相鉄新横浜線・JR直通の分岐駅', lat: 35.4806, lng: 139.5666, href: '/articles/move-11', kind: 'station' },
+  { name: '緑園都市駅', desc: '美しい街並みのいずみ野線駅', lat: 35.4449, lng: 139.5142, href: '/articles/move-07', kind: 'station' },
+  { name: 'GREEN×EXPO 2027 会場', desc: '旧上瀬谷通信施設（2027年国際園芸博覧会）', lat: 35.4855, lng: 139.4865, href: '/articles/expo-1', kind: 'expo' },
+  { name: 'よこはま動物園ズーラシア', desc: '上白根の日本最大級動物園', lat: 35.4952, lng: 139.5268, href: '/articles/art-5', kind: 'spot' },
+  { name: '里山ガーデン', desc: '春・秋の大花壇（入場無料）', lat: 35.4922, lng: 139.5335, href: '/articles/art-1', kind: 'spot' },
+  { name: 'こども自然公園（大池公園）', desc: 'ちびっこ動物園・アスレチック', lat: 35.4547, lng: 139.5266, href: '/articles/art-3', kind: 'spot' },
+  { name: '県立四季の森公園（隣接）', desc: '54mジャンボすべり台・じゃぶじゃぶ池', lat: 35.5025, lng: 139.5365, href: '/articles/yokohama-24', kind: 'spot' },
+  { name: '横濱スパヒルズ 竜泉寺の湯', desc: '白根の人気日帰り天然温泉', lat: 35.4848, lng: 139.5435, href: '/articles/yokohama-30', kind: 'spot' },
+];
+
+const yokohamaPins: MapPin[] = [
+  { name: '赤レンガ倉庫・臨港パーク', desc: 'みなとみらい海辺の王道デート', lat: 35.4526, lng: 139.6428, href: '/articles/yokohama-01', kind: 'date' },
+  { name: '山下公園・大さん橋・港の見える丘', desc: '横浜夜景＆バラ散策コース', lat: 35.4459, lng: 139.6498, href: '/articles/yokohama-02', kind: 'date' },
+  { name: '横浜中華街', desc: '食べ歩き＆関帝廟・媽祖廟散歩', lat: 35.4426, lng: 139.6456, href: '/articles/yokohama-06', kind: 'date' },
+  { name: '元町・山手西洋館', desc: '異国情緒あふれる街歩き', lat: 35.4378, lng: 139.6495, href: '/articles/yokohama-07', kind: 'date' },
+  { name: 'AIR CABIN・コスモワールド', desc: '都市型ロープウェイ＆大観覧車', lat: 35.4548, lng: 139.6368, href: '/articles/yokohama-11', kind: 'date' },
+  { name: '三溪園', desc: '国指定名勝の日本庭園', lat: 35.4167, lng: 139.6594, href: '/articles/yokohama-12', kind: 'date' },
+  { name: '横浜ハンマーヘッド', desc: '海辺のテラス・客船ターミナル', lat: 35.4563, lng: 139.6396, href: '/articles/yokohama-13', kind: 'date' },
+  { name: '横浜マリンタワー・人形の家', desc: '展望夜景＆世界の人形博物館', lat: 35.4440, lng: 139.6510, href: '/articles/yokohama-16', kind: 'date' },
+  { name: '横浜美術館・MARK IS', desc: 'みなとみらい駅直結アートデート', lat: 35.4572, lng: 139.6305, href: '/articles/yokohama-17', kind: 'date' },
+  { name: 'シーバス・ベイクォーター', desc: '横浜駅東口発・海上クルーズ移動', lat: 35.4664, lng: 139.6277, href: '/articles/yokohama-18', kind: 'date' },
+  { name: '馬車道・日本大通り', desc: '横浜三塔＆レトロ建築カフェ散歩', lat: 35.4488, lng: 139.6378, href: '/articles/yokohama-22', kind: 'date' },
+  { name: '横浜イングリッシュガーデン', desc: '相鉄線平沼橋駅徒歩圏のバラ庭園', lat: 35.4579, lng: 139.6138, href: '/articles/yokohama-26', kind: 'date' },
+  { name: '新横浜ラーメン博物館', desc: '相鉄新横浜線直通！昭和レトロ街', lat: 35.5096, lng: 139.6147, href: '/articles/yokohama-28', kind: 'date' },
+  { name: '横浜駅西口（ニュウマン・モアーズ）', desc: '雨の日直結ショッピング＆映画', lat: 35.4661, lng: 139.6213, href: '/articles/yokohama-31', kind: 'date' },
+  { name: '白楽・六角橋商店街', desc: '東横フラワー緑道＆昭和商店街', lat: 35.4904, lng: 139.6275, href: '/articles/yokohama-32', kind: 'date' },
+  { name: '八景島シーパラダイス', desc: '4つの水族館＆アトラクション', lat: 35.3367, lng: 139.6455, href: '/articles/yokohama-03', kind: 'family' },
+  { name: 'カップヌードルミュージアム', desc: 'マイカップヌードル作り体験', lat: 35.4555, lng: 139.6389, href: '/articles/yokohama-04', kind: 'family' },
+  { name: 'アンパンマンこどもミュージアム', desc: '1F無料エリア＆家族で1日満喫', lat: 35.4628, lng: 139.6279, href: '/articles/yokohama-05', kind: 'family' },
+  { name: '野毛山動物園', desc: '入園無料！桜木町駅近くの動物園', lat: 35.4472, lng: 139.6223, href: '/articles/yokohama-08', kind: 'family' },
+  { name: '金沢動物園', desc: 'コアラやオカピに会える丘の動物園', lat: 35.3490, lng: 139.5965, href: '/articles/yokohama-09', kind: 'family' },
+  { name: 'こどもの国（青葉区）', desc: '牧場・サイクリング・広場', lat: 35.5608, lng: 139.4886, href: '/articles/yokohama-10', kind: 'family' },
+  { name: 'はまぎん こども宇宙科学館', desc: '洋光台駅すぐ・プラネタリウム', lat: 35.3779, lng: 139.5955, href: '/articles/yokohama-14', kind: 'family' },
+  { name: '横浜市民防災センター', desc: '横浜駅西口徒歩10分・無料体験', lat: 35.4702, lng: 139.6152, href: '/articles/yokohama-15', kind: 'family' },
+  { name: '日産グローバル本社ギャラリー', desc: '入館無料・最新車に乗れるギャラリー', lat: 35.4616, lng: 139.6249, href: '/articles/yokohama-19', kind: 'family' },
+  { name: '三菱みなとみらい技術館', desc: 'しんかい6500＆ロケット展示', lat: 35.4557, lng: 139.6295, href: '/articles/yokohama-20', kind: 'family' },
+  { name: '海の公園（金沢区）', desc: '無料潮干狩り・ビーチ・BBQ', lat: 35.3413, lng: 139.6368, href: '/articles/yokohama-29', kind: 'family' },
+  { name: '県立保土ケ谷公園', desc: 'かながわアートホール＆広場', lat: 35.4547, lng: 139.5852, href: '/articles/yokohama-33', kind: 'family' },
+  { name: '野島公園・長浜公園', desc: '360度展望台＆野鳥観察', lat: 35.3257, lng: 139.6345, href: '/articles/yokohama-34', kind: 'family' },
+  { name: '根岸森林公園', desc: '広大な芝生広場でピクニック', lat: 35.4237, lng: 139.6378, href: '/articles/yokohama-25', kind: 'family' },
+  { name: 'ズーラシア・里山・四季の森', desc: '旭区・緑区の大自然エリア', lat: 35.4952, lng: 139.5268, href: '/articles/art-5', kind: 'family' },
+  { name: 'GREEN×EXPO 2027（上瀬谷）', desc: '2027年国際園芸博覧会会場', lat: 35.4855, lng: 139.4865, href: '/articles/expo-1', kind: 'expo' },
+];
+
+const pins = variant === 'asahi' ? asahiPins : yokohamaPins;
+const mapId = `leaflet-map-${variant}`;
+const centerLat = variant === 'asahi' ? 35.471 : 35.452;
+const centerLng = variant === 'asahi' ? 139.526 : 139.605;
+const defaultZoom = variant === 'asahi' ? 13 : 11;
+
 const asahiQuickLinks = [
   { label: '二俣川駅', href: '/articles/move-01', kind: 'station' },
   { label: '鶴ヶ峰駅', href: '/articles/move-02', kind: 'station' },
@@ -46,12 +111,13 @@ const yokohamaQuickLinks = [
   { label: '市民防災センター', href: '/articles/yokohama-15', kind: 'family' },
   { label: '日産ギャラリー（無料）', href: '/articles/yokohama-19', kind: 'family' },
   { label: '三菱みなとみらい技術館', href: '/articles/yokohama-20', kind: 'family' },
-  { label: '四季の森公園（54m滑台）', href: '/articles/yokohama-24', kind: 'family' },
   { label: '海の公園（潮干狩り）', href: '/articles/yokohama-29', kind: 'family' },
   { label: '日帰り温泉・スパ3選', href: '/articles/yokohama-30', kind: 'family' },
   { label: '雨の日屋内まとめ', href: '/articles/yokohama-35', kind: 'family' },
 ];
 ---
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
 <section class="map-section" aria-label={variant === 'asahi' ? '横浜市旭区・相鉄線沿線マップ' : '横浜おでかけエリアマップ'}>
   <div class="container">
@@ -60,214 +126,42 @@ const yokohamaQuickLinks = [
         <div>
           <span class="map-eyebrow">{variant === 'asahi' ? 'ASAHI-KU INTERACTIVE MAP' : 'YOKOHAMA AREA MAP'}</span>
           <h2 class="map-title">
-            {variant === 'asahi' ? '旭区・相鉄線沿線 ひとめマップ（クリックで記事へ）' : '横浜全体 おでかけエリアマップ（クリックで記事へ）'}
+            {variant === 'asahi' ? '旭区・相鉄線沿線 マップ（ピンをクリックで記事へ）' : '横浜全体 おでかけマップ（ピンをクリックで記事へ）'}
           </h2>
         </div>
         <p class="map-sub">
           {variant === 'asahi'
-            ? '相鉄線各駅・ズーラシア・里山ガーデン・EXPO 2027会場の位置関係が一目でわかります。'
-            : '旭区を起点に、横浜駅・みなとみらい・山下/山手・金沢・青葉エリアまで位置関係で探せます。'}
+            ? '国土地理院の実際の地図上で、相鉄線各駅・ズーラシア・里山ガーデン・EXPO 2027の位置を確認できます。'
+            : '国土地理院の実際の地図上で、横浜全域のおでかけスポットの位置関係を確認・拡大できます。'}
         </p>
       </div>
 
-      {variant === 'asahi' ? (
-        <div class="map-svg-wrap">
-          <svg viewBox="0 0 880 390" class="area-map-svg" role="img" aria-label="横浜市旭区と相鉄線沿線マップ">
-            <rect width="880" height="390" rx="14" fill="#f6f8f5" />
-            <!-- Subtle green hills / river -->
-            <path d="M0,120 Q220,90 460,130 T880,105 L880,390 L0,390 Z" fill="#edf4ee" opacity="0.7" />
-            <path d="M30,195 Q280,185 520,210 T860,190" fill="none" stroke="#a6cde0" stroke-width="5" stroke-linecap="round" opacity="0.75" />
-            <text x="640" y="182" font-size="11" fill="#4b7b94" font-weight="600">帷子川</text>
+      <div class="map-legend" aria-label="地図ピンの色分け凡例">
+        {variant === 'asahi' ? (
+          <>
+            <span class="legend-item"><i class="dot dot-station"></i>相鉄線 各駅</span>
+            <span class="legend-item"><i class="dot dot-spot"></i>公園・自然・温泉</span>
+            <span class="legend-item"><i class="dot dot-expo"></i>EXPO 2027会場</span>
+          </>
+        ) : (
+          <>
+            <span class="legend-item"><i class="dot dot-date"></i>デート・観光・街歩き</span>
+            <span class="legend-item"><i class="dot dot-family"></i>家族・子ども・公園</span>
+            <span class="legend-item"><i class="dot dot-expo"></i>EXPO 2027会場</span>
+          </>
+        )}
+      </div>
 
-            <!-- Sotetsu Main Line -->
-            <path d="M70,225 L790,225" stroke="#1e4b85" stroke-width="6" stroke-linecap="round" />
-            <text x="80" y="210" font-size="11.5" font-weight="700" fill="#1e4b85">← 海老名・大和方面（相鉄本線）</text>
-            <text x="690" y="210" font-size="11.5" font-weight="700" fill="#1e4b85">横浜・新横浜・都心へ →</text>
-
-            <!-- Sotetsu Izumino Line -->
-            <path d="M475,225 L475,315 L250,355" fill="none" stroke="#2f7d57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="270" y="372" font-size="11.5" font-weight="700" fill="#2f7d57">← いずみ野線（湘南台方面）</text>
-
-            <!-- EXPO 2027 Zone -->
-            <a href="/articles/expo-1" class="map-link-node">
-              <rect x="44" y="42" width="196" height="68" rx="12" fill="#e6f2ea" stroke="#2c5e42" stroke-width="2" />
-              <text x="142" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5e42">GREEN×EXPO 2027</text>
-              <text x="142" y="88" text-anchor="middle" font-size="11" fill="#4a4844">旧上瀬谷通信施設（旭区・瀬谷区）</text>
-            </a>
-            <line x1="142" y1="110" x2="115" y2="220" stroke="#2c5e42" stroke-width="2" stroke-dasharray="4 4" />
-            <line x1="190" y1="110" x2="235" y2="220" stroke="#2c5e42" stroke-width="2" stroke-dasharray="4 4" />
-
-            <!-- Zoorasia & Satoyama -->
-            <a href="/articles/art-5" class="map-link-node">
-              <rect x="420" y="34" width="178" height="58" rx="10" fill="#ffffff" stroke="#d97742" stroke-width="2" />
-              <text x="509" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#b85321">ズーラシア（上白根）</text>
-              <text x="509" y="78" text-anchor="middle" font-size="11" fill="#4a4844">鶴ヶ峰・三ツ境からバス15〜20分</text>
-            </a>
-            <a href="/articles/art-1" class="map-link-node">
-              <rect x="620" y="34" width="190" height="58" rx="10" fill="#ffffff" stroke="#3b7a57" stroke-width="2" />
-              <text x="715" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5e42">里山ガーデン</text>
-              <text x="715" y="78" text-anchor="middle" font-size="11" fill="#4a4844">春・秋の大花壇（入場無料）</text>
-            </a>
-            <line x1="560" y1="92" x2="625" y2="220" stroke="#d97742" stroke-width="1.8" stroke-dasharray="4 4" />
-
-            <!-- Kodomo Shizen Koen -->
-            <a href="/articles/art-3" class="map-link-node">
-              <rect x="520" y="294" width="214" height="58" rx="10" fill="#ffffff" stroke="#3b7a57" stroke-width="2" />
-              <text x="627" y="319" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5e42">こども自然公園（大池公園）</text>
-              <text x="627" y="338" text-anchor="middle" font-size="11" fill="#4a4844">南万騎が原駅 徒歩7分</text>
-            </a>
-
-            <!-- Station pins -->
-            <a href="/articles/move-06" class="map-link-node">
-              <circle cx="115" cy="225" r="10" fill="#ffffff" stroke="#1e4b85" stroke-width="3.5" />
-              <text x="115" y="253" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e4b85">瀬谷</text>
-            </a>
-            <a href="/articles/move-05" class="map-link-node">
-              <circle cx="235" cy="225" r="10" fill="#ffffff" stroke="#1e4b85" stroke-width="3.5" />
-              <text x="235" y="253" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e4b85">三ツ境</text>
-            </a>
-            <a href="/articles/move-03" class="map-link-node">
-              <circle cx="355" cy="225" r="10" fill="#ffffff" stroke="#1e4b85" stroke-width="3.5" />
-              <text x="355" y="253" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e4b85">希望が丘</text>
-            </a>
-            <a href="/articles/move-01" class="map-link-node">
-              <circle cx="475" cy="225" r="12" fill="#1e4b85" stroke="#ffffff" stroke-width="3" />
-              <text x="475" y="198" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e4b85">二俣川（拠点）</text>
-            </a>
-            <a href="/articles/move-02" class="map-link-node">
-              <circle cx="625" cy="225" r="10" fill="#ffffff" stroke="#1e4b85" stroke-width="3.5" />
-              <text x="625" y="253" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e4b85">鶴ヶ峰・区役所</text>
-            </a>
-            <a href="/articles/move-11" class="map-link-node">
-              <circle cx="755" cy="225" r="10" fill="#ffffff" stroke="#1e4b85" stroke-width="3.5" />
-              <text x="755" y="253" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e4b85">西谷</text>
-            </a>
-            <a href="/articles/move-04" class="map-link-node">
-              <circle cx="475" cy="315" r="10" fill="#ffffff" stroke="#2f7d57" stroke-width="3.5" />
-              <text x="410" y="319" text-anchor="end" font-size="12.5" font-weight="700" fill="#2f7d57">南万騎が原</text>
-            </a>
-            <a href="/articles/move-07" class="map-link-node">
-              <circle cx="345" cy="338" r="9" fill="#ffffff" stroke="#2f7d57" stroke-width="3" />
-              <text x="345" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#2f7d57">緑園都市</text>
-            </a>
-          </svg>
-        </div>
-      ) : (
-        <div class="map-svg-wrap">
-          <svg viewBox="0 0 880 420" class="area-map-svg" role="img" aria-label="横浜全体のおでかけエリアマップ">
-            <rect width="880" height="420" rx="14" fill="#f7f9fb" />
-            <!-- Tokyo Bay (Right side) -->
-            <path d="M620,0 Q660,110 610,190 Q580,260 660,330 Q720,380 710,420 L880,420 L880,0 Z" fill="#dceef8" />
-            <text x="780" y="65" font-size="13" font-weight="700" fill="#467693">東京湾・横浜港</text>
-
-            <!-- Zones -->
-            <rect x="26" y="130" width="210" height="170" rx="12" fill="#eef5f0" stroke="#b9d6c2" />
-            <text x="40" y="154" font-size="12.5" font-weight="700" fill="#2c5e42">西・旭区エリア</text>
-
-            <rect x="190" y="24" width="210" height="86" rx="12" fill="#f3eff7" stroke="#d8cbe5" />
-            <text x="204" y="48" font-size="12.5" font-weight="700" fill="#5e447a">北部（青葉区）</text>
-
-            <rect x="330" y="128" width="250" height="160" rx="12" fill="#fdf1ea" stroke="#f0d5c4" />
-            <text x="344" y="152" font-size="12.5" font-weight="700" fill="#b85321">横浜駅・みなとみらい・山手</text>
-
-            <rect x="330" y="302" width="320" height="98" rx="12" fill="#eef3fa" stroke="#c8d8ee" />
-            <text x="344" y="326" font-size="12.5" font-weight="700" fill="#345a8a">南部（本牧・洋光台・金沢・八景島）</text>
-
-            <!-- Rail lines -->
-            <path d="M130,220 L355,180 L500,220" fill="none" stroke="#1e4b85" stroke-width="3.5" stroke-dasharray="5 3" />
-            <path d="M355,180 L470,350 L620,370" fill="none" stroke="#345a8a" stroke-width="3" stroke-dasharray="4 3" />
-
-            <!-- Clickable Spot Pins -->
-            <a href="/articles/yokohama-10" class="map-link-node">
-              <rect x="196" y="60" width="174" height="36" rx="18" fill="#ffffff" stroke="#5e447a" stroke-width="1.8" />
-              <text x="283" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#5e447a">こどもの国（青葉区）</text>
-            </a>
-            <a href="/articles/yokohama-28" class="map-link-node">
-              <rect x="418" y="42" width="176" height="36" rx="18" fill="#ffffff" stroke="#5e447a" stroke-width="1.8" />
-              <text x="506" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#5e447a">新横浜ラーメン博物館</text>
-            </a>
-            <a href="/articles/yokohama-32" class="map-link-node">
-              <rect x="418" y="84" width="176" height="32" rx="16" fill="#ffffff" stroke="#5e447a" stroke-width="1.6" />
-              <text x="506" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5e447a">白楽・六角橋商店街</text>
-            </a>
-
-            <a href="/articles/art-5" class="map-link-node">
-              <rect x="40" y="168" width="182" height="34" rx="17" fill="#ffffff" stroke="#2c5e42" stroke-width="1.8" />
-              <text x="131" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#2c5e42">ズーラシア / 里山</text>
-            </a>
-            <a href="/articles/expo-1" class="map-link-node">
-              <rect x="40" y="210" width="182" height="34" rx="17" fill="#e6f2ea" stroke="#2c5e42" stroke-width="1.8" />
-              <text x="131" y="231" text-anchor="middle" font-size="12" font-weight="700" fill="#2c5e42">EXPO 2027（上瀬谷）</text>
-            </a>
-            <a href="/articles/art-3" class="map-link-node">
-              <rect x="40" y="252" width="182" height="34" rx="17" fill="#ffffff" stroke="#2c5e42" stroke-width="1.8" />
-              <text x="131" y="273" text-anchor="middle" font-size="12" font-weight="700" fill="#2c5e42">こども自然公園</text>
-            </a>
-
-            <a href="/articles/yokohama-15" class="map-link-node">
-              <rect x="344" y="164" width="110" height="32" rx="16" fill="#ffffff" stroke="#b85321" stroke-width="1.6" />
-              <text x="399" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b85321">横浜駅・防災</text>
-            </a>
-            <a href="/articles/yokohama-05" class="map-link-node">
-              <rect x="462" y="164" width="108" height="32" rx="16" fill="#ffffff" stroke="#b85321" stroke-width="1.6" />
-              <text x="516" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b85321">アンパンマン</text>
-            </a>
-            <a href="/articles/yokohama-01" class="map-link-node">
-              <rect x="590" y="135" width="150" height="34" rx="17" fill="#ffffff" stroke="#b85321" stroke-width="1.8" />
-              <text x="665" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#b85321">赤レンガ・臨港パーク</text>
-            </a>
-            <a href="/articles/yokohama-04" class="map-link-node">
-              <rect x="590" y="176" width="160" height="34" rx="17" fill="#ffffff" stroke="#b85321" stroke-width="1.8" />
-              <text x="670" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#b85321">カップヌードル・新港</text>
-            </a>
-            <a href="/articles/yokohama-11" class="map-link-node">
-              <rect x="344" y="204" width="114" height="32" rx="16" fill="#ffffff" stroke="#b85321" stroke-width="1.6" />
-              <text x="401" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b85321">AIR CABIN・観覧車</text>
-            </a>
-            <a href="/articles/yokohama-08" class="map-link-node">
-              <rect x="464" y="204" width="106" height="32" rx="16" fill="#ffffff" stroke="#b85321" stroke-width="1.6" />
-              <text x="517" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b85321">野毛山動物園</text>
-            </a>
-            <a href="/articles/yokohama-02" class="map-link-node">
-              <rect x="590" y="217" width="168" height="34" rx="17" fill="#ffffff" stroke="#b85321" stroke-width="1.8" />
-              <text x="674" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#b85321">山下公園・大さん橋・丘</text>
-            </a>
-            <a href="/articles/yokohama-06" class="map-link-node">
-              <rect x="344" y="244" width="108" height="32" rx="16" fill="#ffffff" stroke="#b85321" stroke-width="1.6" />
-              <text x="398" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b85321">横浜中華街</text>
-            </a>
-            <a href="/articles/yokohama-07" class="map-link-node">
-              <rect x="460" y="244" width="112" height="32" rx="16" fill="#ffffff" stroke="#b85321" stroke-width="1.6" />
-              <text x="516" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b85321">元町・山手西洋館</text>
-            </a>
-
-            <a href="/articles/yokohama-12" class="map-link-node">
-              <rect x="344" y="344" width="90" height="34" rx="17" fill="#ffffff" stroke="#345a8a" stroke-width="1.8" />
-              <text x="389" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#345a8a">三溪園</text>
-            </a>
-            <a href="/articles/yokohama-14" class="map-link-node">
-              <rect x="442" y="344" width="124" height="34" rx="17" fill="#ffffff" stroke="#345a8a" stroke-width="1.8" />
-              <text x="504" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#345a8a">こども宇宙科学館</text>
-            </a>
-            <a href="/articles/yokohama-09" class="map-link-node">
-              <rect x="574" y="344" width="98" height="34" rx="17" fill="#ffffff" stroke="#345a8a" stroke-width="1.8" />
-              <text x="623" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#345a8a">金沢動物園</text>
-            </a>
-            <a href="/articles/yokohama-03" class="map-link-node">
-              <rect x="682" y="344" width="166" height="34" rx="17" fill="#ffffff" stroke="#345a8a" stroke-width="1.8" />
-              <text x="765" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#345a8a">八景島シーパラダイス</text>
-            </a>
-            <a href="/articles/yokohama-29" class="map-link-node">
-              <rect x="682" y="302" width="166" height="34" rx="17" fill="#ffffff" stroke="#345a8a" stroke-width="1.8" />
-              <text x="765" y="323" text-anchor="middle" font-size="12" font-weight="700" fill="#345a8a">海の公園・野島公園</text>
-            </a>
-            <a href="/articles/yokohama-18" class="map-link-node">
-              <rect x="640" y="92" width="194" height="34" rx="17" fill="#e1f0f7" stroke="#0077b6" stroke-width="1.8" />
-              <text x="737" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#0077b6">シーバス・横浜港クルーズ</text>
-            </a>
-          </svg>
-        </div>
-      )}
+      <div
+        id={mapId}
+        class="real-leaflet-map"
+        data-pins={JSON.stringify(pins)}
+        data-lat={centerLat}
+        data-lng={centerLng}
+        data-zoom={defaultZoom}
+        role="region"
+        aria-label={variant === 'asahi' ? '旭区の地図' : '横浜市の地図'}
+      ></div>
 
       <div class="map-quick-links" aria-label="スポット別ショートカット">
         {(variant === 'asahi' ? asahiQuickLinks : yokohamaQuickLinks).map((item) => (
@@ -279,6 +173,63 @@ const yokohamaQuickLinks = [
     </div>
   </div>
 </section>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script is:inline>
+  (function initInteractiveMaps() {
+    if (typeof L === 'undefined') return;
+    const mapContainers = document.querySelectorAll('.real-leaflet-map');
+    const colorMap = {
+      station: '#1e4b85',
+      spot: '#2f7d57',
+      family: '#2f7d57',
+      date: '#c85a32',
+      expo: '#1e4d3b',
+    };
+
+    mapContainers.forEach((container) => {
+      if (container.getAttribute('data-initialized') === '1') return;
+      container.setAttribute('data-initialized', '1');
+
+      const lat = parseFloat(container.getAttribute('data-lat') || '35.46');
+      const lng = parseFloat(container.getAttribute('data-lng') || '139.55');
+      const zoom = parseInt(container.getAttribute('data-zoom') || '12', 10);
+      const pins = JSON.parse(container.getAttribute('data-pins') || '[]');
+
+      const map = L.map(container.id, {
+        center: [lat, lng],
+        zoom,
+        scrollWheelZoom: false,
+      });
+
+      L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル（国土地理院）</a>',
+        maxZoom: 18,
+      }).addTo(map);
+
+      pins.forEach((pin) => {
+        const color = colorMap[pin.kind] || '#2c5e42';
+        const marker = L.circleMarker([pin.lat, pin.lng], {
+          radius: pin.kind === 'expo' ? 10 : 8,
+          fillColor: color,
+          color: '#ffffff',
+          weight: 2.5,
+          opacity: 1,
+          fillOpacity: 0.94,
+        }).addTo(map);
+
+        marker.bindTooltip(pin.name, { direction: 'top', offset: [0, -6] });
+        marker.bindPopup(
+          `<div style="min-width:170px;font-family:sans-serif;line-height:1.5;">
+            <strong style="display:block;font-size:13px;color:#1e293b;margin-bottom:3px;">${pin.name}</strong>
+            <span style="display:block;font-size:11.5px;color:#555;margin-bottom:8px;">${pin.desc}</span>
+            <a href="${pin.href}" style="display:inline-block;padding:5px 10px;background:${color};color:#fff;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;">記事を読む →</a>
+          </div>`
+        );
+      });
+    });
+  })();
+</script>
 
 <style>
   .map-section {
@@ -299,7 +250,7 @@ const yokohamaQuickLinks = [
     align-items: flex-end;
     justify-content: space-between;
     gap: 10px 20px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .map-eyebrow {
@@ -323,26 +274,55 @@ const yokohamaQuickLinks = [
     color: var(--text-muted);
   }
 
-  .map-svg-wrap {
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  }
+
+  .dot-station {
+    background-color: #1e4b85;
+  }
+
+  .dot-spot,
+  .dot-family {
+    background-color: #2f7d57;
+  }
+
+  .dot-date {
+    background-color: #c85a32;
+  }
+
+  .dot-expo {
+    background-color: #1e4d3b;
+  }
+
+  .real-leaflet-map {
     width: 100%;
-    overflow: hidden;
+    height: 400px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
-  }
-
-  .area-map-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .map-link-node {
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-  }
-
-  .map-link-node:hover {
-    opacity: 0.8;
+    z-index: 1;
+    background-color: #f4f6f4;
   }
 
   .map-quick-links {
@@ -384,6 +364,10 @@ const yokohamaQuickLinks = [
 
     .map-title {
       font-size: 1.05rem;
+    }
+
+    .real-leaflet-map {
+      height: 320px;
     }
 
     .map-quick-links {
