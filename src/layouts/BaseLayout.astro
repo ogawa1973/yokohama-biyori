@@ -61,5 +61,128 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://yokohama
   </head>
   <body>
     <slot />
+    <script is:inline>
+      (function initWishlistSystem() {
+        const STORAGE_KEY = 'yb_wishlist_v1';
+
+        function loadList() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+          } catch {
+            return [];
+          }
+        }
+
+        function saveList(list) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          } catch {}
+        }
+
+        function syncButtons() {
+          const list = loadList();
+          const ids = new Set(list.map((i) => i.id));
+
+          document.querySelectorAll('[data-wishlist-id]').forEach((btn) => {
+            const id = btn.getAttribute('data-wishlist-id');
+            const saved = ids.has(id);
+            btn.classList.toggle('is-saved', saved);
+            btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+            if (btn.classList.contains('wishlist-inline-btn')) {
+              btn.textContent = saved ? '♥ 保存済み' : '♡ 行きたい';
+            } else if (btn.classList.contains('wishlist-article-btn')) {
+              btn.textContent = saved ? '♥ 行きたいリストに保存済み' : '♡ 行きたいリストに保存';
+            } else if (btn.classList.contains('wishlist-card-btn')) {
+              btn.textContent = saved ? '♥' : '♡';
+              btn.setAttribute('aria-label', saved ? '行きたいリストから外す' : '行きたいリストに保存');
+            }
+          });
+
+          const countEl = document.getElementById('wishlist-count');
+          if (countEl) {
+            countEl.textContent = String(list.length);
+            countEl.toggleAttribute('hidden', list.length === 0);
+          }
+
+          renderDrawer(list);
+        }
+
+        function renderDrawer(list) {
+          const body = document.getElementById('wishlist-drawer-body');
+          const clearBtn = document.getElementById('wishlist-clear-all');
+          if (!body) return;
+          if (clearBtn) clearBtn.toggleAttribute('hidden', list.length === 0);
+
+          if (list.length === 0) {
+            body.innerHTML =
+              '<p class="wishlist-empty">まだ保存された記事がありません。気になる記事の「♡」を押すと、ここにまとめて保存できます。</p>';
+            return;
+          }
+
+          body.innerHTML = list
+            .map(
+              (item) => `
+              <div class="wishlist-item">
+                <a href="${item.href}" class="wishlist-item-link">
+                  <img src="${item.image}" alt="" class="wishlist-item-thumb" loading="lazy" />
+                  <div class="wishlist-item-meta">
+                    <span class="wishlist-item-area">${item.area}</span>
+                    <strong class="wishlist-item-title">${item.title}</strong>
+                  </div>
+                </a>
+                <button type="button" class="wishlist-remove-btn" data-wishlist-remove="${item.id}" aria-label="削除">×</button>
+              </div>`
+            )
+            .join('');
+        }
+
+        document.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!(target instanceof Element)) return;
+
+          const saveBtn = target.closest('[data-wishlist-id]');
+          if (saveBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const id = saveBtn.getAttribute('data-wishlist-id');
+            if (!id) return;
+            const list = loadList();
+            const exists = list.some((i) => i.id === id);
+            const next = exists
+              ? list.filter((i) => i.id !== id)
+              : [
+                  {
+                    id,
+                    title: saveBtn.getAttribute('data-wishlist-title') || '',
+                    area: saveBtn.getAttribute('data-wishlist-area') || '',
+                    image: saveBtn.getAttribute('data-wishlist-image') || '',
+                    href: saveBtn.getAttribute('data-wishlist-href') || `/articles/${id}`,
+                  },
+                  ...list,
+                ];
+            saveList(next);
+            syncButtons();
+            return;
+          }
+
+          const removeBtn = target.closest('[data-wishlist-remove]');
+          if (removeBtn) {
+            const id = removeBtn.getAttribute('data-wishlist-remove');
+            const next = loadList().filter((i) => i.id !== id);
+            saveList(next);
+            syncButtons();
+          }
+        });
+
+        window.__ybSyncWishlistButtons = syncButtons;
+        window.__ybClearWishlist = () => {
+          saveList([]);
+          syncButtons();
+        };
+        document.addEventListener('DOMContentLoaded', syncButtons);
+        syncButtons();
+      })();
+    </script>
   </body>
 </html>

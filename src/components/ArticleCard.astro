@@ -21,6 +21,16 @@ const writer = WRITERS[article.writerId];
     <div class="card-thumb">
       <img src={article.image} alt={article.title} loading="lazy" />
       {article.isNew && <span class="new-badge">NEW</span>}
+      <button
+        type="button"
+        class="wishlist-card-btn"
+        aria-label="行きたいリストに保存"
+        data-wishlist-id={entry.id}
+        data-wishlist-title={article.title}
+        data-wishlist-area={article.area}
+        data-wishlist-image={article.image}
+        data-wishlist-href={`/articles/${entry.id}`}
+      >♡</button>
       <span class="area-chip">{article.area}</span>
     </div>
 
@@ -98,6 +108,38 @@ const writer = WRITERS[article.writerId];
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.08em;
+  }
+
+  .wishlist-card-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #6e6a64;
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transition: transform 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    z-index: 2;
+  }
+
+  .wishlist-card-btn:hover {
+    transform: scale(1.08);
+    color: #d94862;
+  }
+
+  .wishlist-card-btn.is-saved {
+    background-color: #fff0f2;
+    color: #d94862;
+    border-color: #f3b5be;
   }
 
   .area-chip {

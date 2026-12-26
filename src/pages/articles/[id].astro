@@ -162,6 +162,15 @@ const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
                 </svg>
                 約{readingMinutes}分で読めます
               </span>
+              <button
+                type="button"
+                class="wishlist-article-btn"
+                data-wishlist-id={entry.id}
+                data-wishlist-title={article.title}
+                data-wishlist-area={article.area}
+                data-wishlist-image={article.image}
+                data-wishlist-href={`/articles/${entry.id}`}
+              >♡ 行きたいリストに保存</button>
             </div>
 
             <div class="article-tags">
@@ -457,6 +466,33 @@ const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
     color: var(--color-primary-dark);
     font-size: 0.8rem;
     font-weight: 700;
+  }
+
+  .wishlist-article-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-base);
+  }
+
+  .wishlist-article-btn:hover {
+    border-color: #d94862;
+    color: #d94862;
+  }
+
+  .wishlist-article-btn.is-saved {
+    background-color: #fff0f2;
+    border-color: #f3b5be;
+    color: #c93b52;
   }
 
   .writer-avatar-sm {

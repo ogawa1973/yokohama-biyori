@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import HeroSlider from '../components/HeroSlider.astro';
 import NewsList from '../components/NewsList.astro';
+import WeekendOutingFinder from '../components/WeekendOutingFinder.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import EventSection from '../components/EventSection.astro';
@@ -44,6 +45,9 @@ const writerList = Object.values(WRITERS);
 
     <!-- 2.5 最新ニュース一覧 -->
     <NewsList />
+
+    <!-- 2.7 2タップで決まる！週末おでかけ診断 -->
+    <WeekendOutingFinder />
 
     <!-- 2.8 2027年国際園芸博覧会（GREEN×EXPO 2027）特集コーナー -->
     <Expo2027Section />
