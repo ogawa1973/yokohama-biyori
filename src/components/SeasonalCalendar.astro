@@ -1,0 +1,303 @@
+---
+const seasons = [
+  {
+    id: 'winter',
+    label: '冬（12〜2月）',
+    badge: 'NOW SEASON',
+    title: '冬の旭区・横浜｜テストラン募集・温浴スパ＆屋内グルメ',
+    summary:
+      '1月15日締切のGREEN×EXPO 2027運営リハーサル（テストラン）応募や年末年始のごみ収集・役所案内、寒い日に嬉しい温泉・屋内スポットをまとめました。',
+    picks: [
+      { tag: '注目募集', title: 'GREEN×EXPO 2027 テストラン募集（〜1/15）', href: '/articles/expo-7' },
+      { tag: '暮らし', title: '旭区役所・ごみ収集の年末年始＆1月トピック', href: '/articles/news-latest-1' },
+      { tag: '癒やし', title: '竜泉寺の湯・万葉倶楽部・SPA EAS 3選', href: '/articles/yokohama-30' },
+      { tag: '屋内グルメ', title: '新横浜ラーメン博物館｜ミニ食べ比べ攻略', href: '/articles/yokohama-28' },
+    ],
+  },
+  {
+    id: 'spring',
+    label: '春（3〜5月）',
+    badge: 'SPRING',
+    title: '春の旭区・横浜｜里山ガーデン・バラ＆無料潮干狩り',
+    summary:
+      '春限定の「里山ガーデン」大花壇や相鉄線平沼橋駅すぐの「横浜イングリッシュガーデン」、ゴールデンウィークに人気の「海の公園」潮干狩りが主役です。',
+    picks: [
+      { tag: '旭区・花', title: '里山ガーデン＆四季の森周辺さんぽ', href: '/articles/art-1' },
+      { tag: 'バラ庭園', title: '横浜イングリッシュガーデン｜平沼橋駅徒歩圏', href: '/articles/yokohama-26' },
+      { tag: '海あそび', title: '海の公園｜無料潮干狩り・BBQ＆駐車場対策', href: '/articles/yokohama-29' },
+      { tag: '芝生', title: '根岸森林公園＆芝生ピクニックガイド', href: '/articles/yokohama-25' },
+    ],
+  },
+  {
+    id: 'summer',
+    label: '夏（6〜8月）',
+    badge: 'SUMMER',
+    title: '夏の旭区・横浜｜じゃぶじゃぶ池・水族館＆夜クルーズ',
+    summary:
+      '水遊びが楽しい四季の森公園や、涼しい屋内で1日過ごせる八景島シーパラダイス・カップヌードルミュージアム、海風が心地よいシーバスがおすすめです。',
+    picks: [
+      { tag: '水遊び', title: '県立四季の森公園｜54m滑台＆じゃぶじゃぶ池', href: '/articles/yokohama-24' },
+      { tag: '涼しい屋内', title: '横浜・八景島シーパラダイス完全ガイド', href: '/articles/yokohama-03' },
+      { tag: '海上移動', title: 'シーバス（海上バス）クルーズ移動ガイド', href: '/articles/yokohama-18' },
+      { tag: '雨・猛暑OK', title: '横浜「雨の日おでかけ」屋内施設完全まとめ', href: '/articles/yokohama-35' },
+    ],
+  },
+  {
+    id: 'autumn',
+    label: '秋（9〜11月）',
+    badge: 'AUTUMN',
+    title: '秋の旭区・横浜｜イチョウ並木・日本庭園＆動物園さんぽ',
+    summary:
+      '気候が穏やかな秋は、馬車道・日本大通りのレトロ建築散歩や三溪園の紅葉、ズーラシア・こども自然公園でのびのび歩くのに最適な季節です。',
+    picks: [
+      { tag: '街歩き', title: '馬車道・日本大通りレトロ建築＆カフェ散歩', href: '/articles/yokohama-22' },
+      { tag: '日本庭園', title: '三溪園｜四季の花・歴史建築＆着物さんぽ', href: '/articles/yokohama-12' },
+      { tag: '動物園', title: 'よこはま動物園ズーラシア 1日さんぽ', href: '/articles/art-5' },
+      { tag: '公園', title: 'こども自然公園（大池公園）完全ガイド', href: '/articles/art-3' },
+    ],
+  },
+];
+---
+
+<section class="seasonal-section" aria-label="今月の旭区・横浜 旬カレンダー">
+  <div class="container">
+    <div class="seasonal-panel" id="seasonal-calendar">
+      <div class="seasonal-head">
+        <div>
+          <span class="seasonal-eyebrow">SEASONAL CALENDAR</span>
+          <h2 class="seasonal-title">季節でめぐる 旭区・横浜 旬カレンダー</h2>
+        </div>
+        <div class="seasonal-tabs" role="tablist" aria-label="季節を選ぶ">
+          {seasons.map((s, idx) => (
+            <button
+              type="button"
+              class={`season-tab${idx === 0 ? ' is-active' : ''}`}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-season-tab={s.id}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {seasons.map((s, idx) => (
+        <div class={`season-pane${idx === 0 ? ' is-active' : ''}`} data-season-pane={s.id} hidden={idx !== 0}>
+          <div class="season-lead">
+            <span class="season-badge">{s.badge}</span>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
+          </div>
+          <div class="season-picks">
+            {s.picks.map((pick) => (
+              <a href={pick.href} class="season-pick-card">
+                <span class="pick-tag">{pick.tag}</span>
+                <strong class="pick-title">{pick.title}</strong>
+                <span class="pick-arrow">記事を読む →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const calEl = document.getElementById('seasonal-calendar');
+  if (calEl) {
+    const tabs = calEl.querySelectorAll('[data-season-tab]');
+    const panes = calEl.querySelectorAll('[data-season-pane]');
+
+    function activateSeason(id: string) {
+      tabs.forEach((t) => {
+        const active = t.getAttribute('data-season-tab') === id;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panes.forEach((p) => {
+        const active = p.getAttribute('data-season-pane') === id;
+        p.classList.toggle('is-active', active);
+        if (active) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
+      });
+    }
+
+    const month = new Date().getMonth() + 1;
+    const autoSeason =
+      month >= 3 && month <= 5
+        ? 'spring'
+        : month >= 6 && month <= 8
+          ? 'summer'
+          : month >= 9 && month <= 11
+            ? 'autumn'
+            : 'winter';
+    activateSeason(autoSeason);
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-season-tab') || 'winter';
+        activateSeason(id);
+      });
+    });
+  }
+</script>
+
+<style>
+  .seasonal-section {
+    padding-block: 10px 24px;
+  }
+
+  .seasonal-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .seasonal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 18px;
+  }
+
+  .seasonal-eyebrow {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+  }
+
+  .seasonal-title {
+    margin: 4px 0 0;
+    font-size: 1.22rem;
+    color: var(--text-main);
+  }
+
+  .seasonal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .season-tab {
+    appearance: none;
+    background: var(--bg-body);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 6px 13px;
+    min-height: 36px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all var(--transition-base);
+  }
+
+  .season-tab:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .season-tab.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .season-lead {
+    background: linear-gradient(135deg, #f8f6f0 0%, #f1f6f1 100%);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+
+  .season-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .season-lead h3 {
+    margin: 6px 0 4px;
+    font-size: 1.05rem;
+    color: var(--text-main);
+  }
+
+  .season-lead p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .season-picks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .season-pick-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 15px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-body);
+    transition: transform var(--transition-base), border-color var(--transition-base);
+  }
+
+  .season-pick-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+
+  .pick-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .pick-title {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--text-main);
+  }
+
+  .pick-arrow {
+    margin-top: auto;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  @media (max-width: 960px) {
+    .season-picks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .seasonal-panel {
+      padding: 18px 14px;
+    }
+
+    .season-picks {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

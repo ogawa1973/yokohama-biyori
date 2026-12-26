@@ -5,6 +5,8 @@ import Header from '../components/Header.astro';
 import HeroSlider from '../components/HeroSlider.astro';
 import NewsList from '../components/NewsList.astro';
 import WeekendOutingFinder from '../components/WeekendOutingFinder.astro';
+import SeasonalCalendar from '../components/SeasonalCalendar.astro';
+import EditorialPicks from '../components/EditorialPicks.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import EventSection from '../components/EventSection.astro';
@@ -49,8 +51,14 @@ const writerList = Object.values(WRITERS);
     <!-- 2.7 2タップで決まる！週末おでかけ診断 -->
     <WeekendOutingFinder />
 
+    <!-- 2.75 季節でめぐる 旭区・横浜 旬カレンダー -->
+    <SeasonalCalendar />
+
     <!-- 2.8 2027年国際園芸博覧会（GREEN×EXPO 2027）特集コーナー -->
     <Expo2027Section />
+
+    <!-- 2.9 編集部4人の推しテーマ連載ピックアップ -->
+    <EditorialPicks />
 
     <!-- 3. 新着記事グリッド（カテゴリ＆タグ絞り込み対応） -->
     <section class="section-block" id="articles">

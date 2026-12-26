@@ -1,0 +1,176 @@
+---
+import { WRITERS } from '../data/writers';
+
+const columns = [
+  {
+    writer: WRITERS.sakura,
+    seriesTitle: '咲良の「子連れコスパ推し」連載',
+    comment:
+      '二俣川で子育て中の目線から、「入館無料・ワンコインでも1日笑顔になれる」「授乳室やおむつ替えも安心」なおでかけ先を厳選しました。',
+    links: [
+      { label: '日産ギャラリー＆ベイクォーター（無料）', href: '/articles/yokohama-19' },
+      { label: 'カップヌードルミュージアム（高校生以下無料）', href: '/articles/yokohama-04' },
+      { label: '県立四季の森公園（54m滑台＆水遊び）', href: '/articles/yokohama-24' },
+    ],
+  },
+  {
+    writer: WRITERS.miwa,
+    seriesTitle: '美和の「大人の夜さんぽ」連載',
+    comment:
+      '頑張った週の終わりや記念日にぴったりの、港の夜景と歴史ある街並みをゆっくり味わえるお散歩ルートを集めています。',
+    links: [
+      { label: 'YOKOHAMA AIR CABIN＆大観覧車', href: '/articles/yokohama-11' },
+      { label: '横浜マリンタワー＆横浜人形の家', href: '/articles/yokohama-16' },
+      { label: '横浜港クルーズ船サンセット＆ディナー', href: '/articles/yokohama-27' },
+    ],
+  },
+  {
+    writer: WRITERS.kenta,
+    seriesTitle: '健太の「雨の日＆交通攻略」連載',
+    comment:
+      '相鉄線（二俣川・鶴ヶ峰・西谷）を起点に、天気予報を気にせず駅直結で楽しめるスポットや混雑回避のコツを整理しました。',
+    links: [
+      { label: '横浜駅西口・ニュウマン＆モアーズ直結', href: '/articles/yokohama-31' },
+      { label: '横浜美術館＆MARK IS みなとみらい', href: '/articles/yokohama-17' },
+      { label: '横浜市民防災センター（無料体験）', href: '/articles/yokohama-15' },
+    ],
+  },
+  {
+    writer: WRITERS.takumi,
+    seriesTitle: '拓海の「地元・自然めぐり」連載',
+    comment:
+      '地元歴35年の視点で、旭区のおなじみ公園から金沢区の海辺・野鳥観察まで、季節の空気を感じられるスポットをご案内します。',
+    links: [
+      { label: 'よこはま動物園ズーラシア 1日さんぽ', href: '/articles/art-5' },
+      { label: 'こども自然公園（大池公園）ガイド', href: '/articles/art-3' },
+      { label: '野島公園（展望台）＆長浜公園（野鳥）', href: '/articles/yokohama-34' },
+    ],
+  },
+];
+---
+
+<section class="editorial-section" aria-label="編集部4人の推しテーマ連載">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">EDITORIAL SERIES</span>
+        <h2 class="section-title">編集部4人の「推しテーマ連載」ピックアップ</h2>
+      </div>
+    </div>
+
+    <div class="editorial-grid">
+      {columns.map((col) => (
+        <article class="editorial-card">
+          <div class="editorial-writer-head">
+            <span class="editorial-avatar" style={`background-color: ${col.writer.badgeColor};`}>
+              {col.writer.initials}
+            </span>
+            <div>
+              <span class="editorial-writer-name">{col.writer.name}・{col.writer.age}歳（{col.writer.role}）</span>
+              <h3 class="editorial-series-title">{col.seriesTitle}</h3>
+            </div>
+          </div>
+          <p class="editorial-comment">{col.comment}</p>
+          <ul class="editorial-links">
+            {col.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label} →</a>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .editorial-section {
+    padding-block: 14px 28px;
+  }
+
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .editorial-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .editorial-writer-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .editorial-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .editorial-writer-name {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .editorial-series-title {
+    margin: 2px 0 0;
+    font-size: 1.02rem;
+    color: var(--text-main);
+    line-height: 1.4;
+  }
+
+  .editorial-comment {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .editorial-links {
+    list-style: none;
+    margin: 0;
+    padding: 10px 0 0;
+    border-top: 1px dashed var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .editorial-links a {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    transition: color var(--transition-base);
+  }
+
+  .editorial-links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 820px) {
+    .editorial-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

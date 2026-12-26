@@ -99,6 +99,37 @@ const GUIDE_BACK_MAP = {
 } as const;
 
 const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
+
+const tagsStr = (article.tags || []).join(' ');
+const isSpotLike = article.category === 'spot' || article.isExpo;
+const isRainOk =
+  tagsStr.includes('#雨の日OK') ||
+  article.title.includes('雨の日') ||
+  article.title.includes('美術館') ||
+  article.title.includes('技術館') ||
+  article.title.includes('防災') ||
+  article.title.includes('ラーメン博物館');
+const sceneLabel = article.title.includes('デート') || tagsStr.includes('#デート')
+  ? 'カップル・大人デート'
+  : article.title.includes('家族') || tagsStr.includes('#子連れ')
+    ? '家族・子連れOK'
+    : tagsStr.includes('#無料スポット')
+      ? '無料・お得スポット'
+      : 'おでかけ・散策';
+
+const quickSpecs = isSpotLike
+  ? [
+      { label: 'エリア', value: article.area },
+      { label: '天気対応', value: isRainOk ? '雨の日OK（屋内中心）' : '屋外・散策中心' },
+      { label: 'シーン', value: sceneLabel },
+      { label: '読了目安', value: `約${readingMinutes}分` },
+    ]
+  : [
+      { label: '対象エリア', value: article.area },
+      { label: 'カテゴリ', value: article.categoryLabel },
+      { label: '読了目安', value: `約${readingMinutes}分` },
+      { label: '確認日', value: article.sourceInfo?.lastChecked || article.date },
+    ];
 ---
 
 <BaseLayout
@@ -182,6 +213,21 @@ const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
             <img src={article.image} alt={article.title} />
             <figcaption class="hero-caption">※掲載画像は記事テーマに合わせたイメージ写真です。</figcaption>
           </figure>
+
+          <aside class="quick-spec-box" aria-label="記事のざっくりスペック">
+            <div class="quick-spec-head">
+              <span class="quick-spec-eyebrow">QUICK SPEC</span>
+              <span class="quick-spec-note">ひと目でわかる基本スペック</span>
+            </div>
+            <div class="quick-spec-grid">
+              {quickSpecs.map((spec) => (
+                <div class="quick-spec-item">
+                  <span class="quick-spec-label">{spec.label}</span>
+                  <strong class="quick-spec-value">{spec.value}</strong>
+                </div>
+              ))}
+            </div>
+          </aside>
 
           {
             tocHeadings.length >= 2 && (
@@ -493,6 +539,68 @@ const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
     background-color: #fff0f2;
     border-color: #f3b5be;
     color: #c93b52;
+  }
+
+  .quick-spec-box {
+    margin: 18px 0 22px;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #f7f9f6 0%, #fcfaf4 100%);
+    border: 1px solid #d9e4d7;
+  }
+
+  .quick-spec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .quick-spec-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+  }
+
+  .quick-spec-note {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .quick-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .quick-spec-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .quick-spec-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .quick-spec-value {
+    font-size: 0.84rem;
+    color: var(--text-main);
+    line-height: 1.35;
+  }
+
+  @media (max-width: 720px) {
+    .quick-spec-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .writer-avatar-sm {
