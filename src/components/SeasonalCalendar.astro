@@ -96,59 +96,128 @@ const seasons = [
             </div>
             <div class="season-illust" aria-hidden="true">
               {s.id === 'winter' && (
-                <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="180" height="110" rx="12" fill="#e9f2fa" />
-                  <path d="M0 86 Q45 72 90 84 T180 80 L180 110 L0 110 Z" fill="#ffffff" />
-                  <circle cx="38" cy="30" r="14" fill="#fde68a" opacity="0.85" />
-                  <path d="M68 92 L82 48 L96 92 Z" fill="#2d6a4f" />
-                  <path d="M96 92 L114 38 L132 92 Z" fill="#1b4332" />
-                  <g stroke="#60a5fa" stroke-width="2" stroke-linecap="round">
-                    <line x1="142" y1="22" x2="142" y2="38" />
-                    <line x1="135" y1="26" x2="149" y2="34" />
-                    <line x1="149" y1="26" x2="135" y2="34" />
+                <svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g stroke="#5b9bd5" stroke-width="1.8" stroke-linecap="round" opacity="0.55">
+                    <path d="M138 22 V86 M110 38 L166 70 M166 38 L110 70" />
+                    <path d="M130 28 L138 35 L146 28 M130 80 L138 73 L146 80" />
+                    <path d="M114 48 L123 46 L120 37 M162 60 L153 62 L156 71" />
+                    <path d="M162 48 L153 46 L156 37 M114 60 L123 62 L120 71" />
+                    <polygon points="138,44 147,49 147,59 138,64 129,59 129,49" stroke-width="1.4" fill="#e0f2fe" fill-opacity="0.35" />
                   </g>
-                  <circle cx="114" cy="24" r="2.5" fill="#93c5fd" />
-                  <circle cx="62" cy="22" r="2" fill="#93c5fd" />
-                  <circle cx="158" cy="48" r="2" fill="#93c5fd" />
+                  <g stroke="#7bb3e0" stroke-width="1.4" stroke-linecap="round" opacity="0.45">
+                    <path d="M72 20 V46 M61 26.5 L83 39.5 M83 26.5 L61 39.5" />
+                    <path d="M188 76 V102 M177 82.5 L199 95.5 M199 82.5 L177 95.5" />
+                  </g>
+                  <g fill="#93c5fd" opacity="0.55">
+                    <circle cx="42" cy="56" r="3" />
+                    <circle cx="92" cy="96" r="3.5" />
+                    <circle cx="186" cy="28" r="2.5" />
+                    <circle cx="104" cy="18" r="2" />
+                    <circle cx="164" cy="108" r="2.5" />
+                    <circle cx="56" cy="104" r="2" />
+                  </g>
                 </svg>
               )}
               {s.id === 'spring' && (
-                <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="180" height="110" rx="12" fill="#fdf1f5" />
-                  <path d="M0 82 Q50 64 100 80 T180 76 L180 110 L0 110 Z" fill="#cfe8d5" />
-                  <path d="M0 94 Q60 80 120 92 T180 88 L180 110 L0 110 Z" fill="#8fd1a6" />
-                  <circle cx="46" cy="38" r="20" fill="#f9a8d4" opacity="0.85" />
-                  <circle cx="70" cy="30" r="15" fill="#fbcfe8" opacity="0.9" />
-                  <rect x="52" y="54" width="5" height="32" rx="2" fill="#8c6239" />
-                  <circle cx="136" cy="26" r="11" fill="#fde047" opacity="0.85" />
-                  <circle cx="112" cy="42" r="3" fill="#f472b6" />
-                  <circle cx="128" cy="54" r="2.5" fill="#f472b6" />
-                  <circle cx="150" cy="46" r="3" fill="#f472b6" />
+                <svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {/* 桜の花（大） */}
+                  <g transform="translate(148 54) rotate(12)" opacity="0.72">
+                    <path d="M0 -4 C-6 -14 -14 -26 -5 -30 C-1 -31 0 -24 0 -24 C0 -24 1 -31 5 -30 C14 -26 6 -14 0 -4 Z" fill="#f9a8d4" />
+                    <path d="M0 -4 C-6 -14 -14 -26 -5 -30 C-1 -31 0 -24 0 -24 C0 -24 1 -31 5 -30 C14 -26 6 -14 0 -4 Z" fill="#fbcfe8" transform="rotate(72)" />
+                    <path d="M0 -4 C-6 -14 -14 -26 -5 -30 C-1 -31 0 -24 0 -24 C0 -24 1 -31 5 -30 C14 -26 6 -14 0 -4 Z" fill="#f9a8d4" transform="rotate(144)" />
+                    <path d="M0 -4 C-6 -14 -14 -26 -5 -30 C-1 -31 0 -24 0 -24 C0 -24 1 -31 5 -30 C14 -26 6 -14 0 -4 Z" fill="#fbcfe8" transform="rotate(216)" />
+                    <path d="M0 -4 C-6 -14 -14 -26 -5 -30 C-1 -31 0 -24 0 -24 C0 -24 1 -31 5 -30 C14 -26 6 -14 0 -4 Z" fill="#f472b6" fill-opacity="0.55" transform="rotate(288)" />
+                    <circle cx="0" cy="0" r="3.5" fill="#be185d" opacity="0.45" />
+                  </g>
+                  {/* 舞う桜の花びら */}
+                  <path d="M74 34 C68 26 70 16 77 14 C79 18 82 18 85 15 C90 20 84 30 74 34 Z" fill="#f472b6" opacity="0.55" transform="rotate(-18 78 24)" />
+                  <path d="M104 82 C98 74 100 64 107 62 C109 66 112 66 115 63 C120 68 114 78 104 82 Z" fill="#f9a8d4" opacity="0.7" transform="rotate(28 108 72)" />
+                  <path d="M46 86 C41 80 43 72 48 70 C50 73 52 73 55 71 C59 75 54 83 46 86 Z" fill="#f472b6" opacity="0.45" transform="rotate(42 50 78)" />
+                  <path d="M192 94 C187 88 189 80 194 78 C196 81 198 81 201 79 C205 83 200 91 192 94 Z" fill="#f472b6" opacity="0.5" transform="rotate(-35 196 86)" />
+                  <path d="M106 28 C102 22 104 16 108 14 C110 17 112 17 114 15 C117 18 113 25 106 28 Z" fill="#fbcfe8" opacity="0.8" transform="rotate(15 110 21)" />
+                  <path d="M168 112 C164 106 166 100 170 98 C172 101 174 101 176 99 C179 102 175 109 168 112 Z" fill="#f9a8d4" opacity="0.6" transform="rotate(-10 172 105)" />
                 </svg>
               )}
               {s.id === 'summer' && (
-                <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="180" height="110" rx="12" fill="#e6f4fe" />
-                  <circle cx="142" cy="28" r="16" fill="#fbbf24" />
-                  <path d="M0 78 Q45 68 90 78 T180 76 L180 110 L0 110 Z" fill="#60a5fa" />
-                  <path d="M0 92 Q45 84 90 92 T180 90 L180 110 L0 110 Z" fill="#3b82f6" />
-                  <path d="M44 74 L60 40 L74 74 Z" fill="#ffffff" />
-                  <path d="M38 74 L82 74 L74 84 L46 84 Z" fill="#ef4444" />
-                  <circle cx="112" cy="58" r="10" fill="#facc15" />
-                  <circle cx="112" cy="58" r="5" fill="#78350f" />
+                <svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {/* 横浜の夏・花火 */}
+                  <g transform="translate(148 56)" opacity="0.72">
+                    <g stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round">
+                      <line x1="0" y1="-10" x2="0" y2="-36" />
+                      <line x1="0" y1="10" x2="0" y2="36" />
+                      <line x1="-10" y1="0" x2="-36" y2="0" />
+                      <line x1="10" y1="0" x2="36" y2="0" />
+                      <line x1="-7" y1="-7" x2="-26" y2="-26" />
+                      <line x1="7" y1="7" x2="26" y2="26" />
+                      <line x1="7" y1="-7" x2="26" y2="-26" />
+                      <line x1="-7" y1="7" x2="-26" y2="26" />
+                    </g>
+                    <g stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round">
+                      <line x1="4" y1="-14" x2="10" y2="-30" />
+                      <line x1="14" y1="-4" x2="30" y2="-10" />
+                      <line x1="14" y1="4" x2="30" y2="10" />
+                      <line x1="4" y1="14" x2="10" y2="30" />
+                      <line x1="-4" y1="14" x2="-10" y2="30" />
+                      <line x1="-14" y1="4" x2="-30" y2="10" />
+                      <line x1="-14" y1="-4" x2="-30" y2="-10" />
+                      <line x1="-4" y1="-14" x2="-10" y2="-30" />
+                    </g>
+                    <circle cx="0" cy="-41" r="2.2" fill="#f59e0b" />
+                    <circle cx="0" cy="41" r="2.2" fill="#f59e0b" />
+                    <circle cx="-41" cy="0" r="2.2" fill="#f59e0b" />
+                    <circle cx="41" cy="0" r="2.2" fill="#f59e0b" />
+                    <circle cx="-29" cy="-29" r="2" fill="#ef4444" />
+                    <circle cx="29" cy="29" r="2" fill="#ef4444" />
+                    <circle cx="29" cy="-29" r="2" fill="#ef4444" />
+                    <circle cx="-29" cy="29" r="2" fill="#ef4444" />
+                  </g>
+                  {/* 小花火 */}
+                  <g transform="translate(76 34)" opacity="0.55" stroke="#0ea5e9" stroke-width="1.4" stroke-linecap="round">
+                    <line x1="0" y1="-6" x2="0" y2="-18" />
+                    <line x1="0" y1="6" x2="0" y2="18" />
+                    <line x1="-6" y1="0" x2="-18" y2="0" />
+                    <line x1="6" y1="0" x2="18" y2="0" />
+                    <line x1="-4" y1="-4" x2="-13" y2="-13" />
+                    <line x1="4" y1="4" x2="13" y2="13" />
+                    <line x1="4" y1="-4" x2="13" y2="-13" />
+                    <line x1="-4" y1="4" x2="-13" y2="13" />
+                  </g>
+                  {/* 穏やかな波ライン */}
+                  <path d="M24 108 Q54 98 84 108 T144 108 T204 108" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+                  <path d="M44 118 Q74 110 104 118 T164 118" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" opacity="0.3" />
                 </svg>
               )}
               {s.id === 'autumn' && (
-                <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="180" height="110" rx="12" fill="#fdf3e7" />
-                  <path d="M0 84 Q55 72 110 86 T180 80 L180 110 L0 110 Z" fill="#f3d5b5" />
-                  <circle cx="52" cy="40" r="22" fill="#ea580c" opacity="0.85" />
-                  <circle cx="80" cy="46" r="16" fill="#f59e0b" opacity="0.9" />
-                  <rect x="60" y="58" width="6" height="30" rx="2" fill="#78350f" />
-                  <circle cx="132" cy="46" r="18" fill="#d97706" opacity="0.85" />
-                  <rect x="129" y="60" width="5" height="26" rx="2" fill="#78350f" />
-                  <ellipse cx="102" cy="24" rx="4" ry="2.5" fill="#ea580c" transform="rotate(-25 102 24)" />
-                  <ellipse cx="154" cy="28" rx="4" ry="2.5" fill="#f59e0b" transform="rotate(20 154 28)" />
+                <svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {/* もみじ（大） */}
+                  <path
+                    d="M150 20 L155 40 L174 34 L161 49 L180 56 L160 61 L168 78 L152 67 L150 86 L148 67 L132 78 L140 61 L120 56 L139 49 L126 34 L145 40 Z"
+                    fill="#ea580c"
+                    opacity="0.62"
+                    transform="rotate(-14 150 54)"
+                  />
+                  {/* もみじ（小） */}
+                  <path
+                    d="M78 24 L81 36 L92 32 L85 41 L96 45 L84 48 L89 58 L79 52 L78 63 L77 52 L67 58 L72 48 L60 45 L71 41 L64 32 L75 36 Z"
+                    fill="#dc2626"
+                    opacity="0.5"
+                    transform="rotate(22 78 44)"
+                  />
+                  {/* イチョウの葉 */}
+                  <path
+                    d="M106 86 C94 74 88 86 92 98 L106 96 L108 110 L110 96 L124 98 C128 86 122 74 110 86 Z"
+                    fill="#f59e0b"
+                    opacity="0.65"
+                    transform="rotate(-24 108 92)"
+                  />
+                  <path
+                    d="M188 86 C179 77 174 86 177 95 L188 94 L190 104 L191 94 L201 95 C204 86 199 77 190 86 Z"
+                    fill="#d97706"
+                    opacity="0.5"
+                    transform="rotate(18 189 92)"
+                  />
+                  <circle cx="52" cy="88" r="2.5" fill="#ea580c" opacity="0.4" />
+                  <circle cx="122" cy="24" r="2" fill="#f59e0b" opacity="0.5" />
                 </svg>
               )}
             </div>
@@ -277,38 +346,43 @@ const seasons = [
   }
 
   .season-lead {
+    position: relative;
+    overflow: hidden;
     display: grid;
-    grid-template-columns: 1fr 180px;
+    grid-template-columns: 1fr 220px;
     align-items: center;
     gap: 18px;
     background: linear-gradient(135deg, #f8f6f0 0%, #f1f6f1 100%);
     border-radius: var(--radius-md);
-    padding: 16px 20px;
+    padding: 18px 22px;
     margin-bottom: 14px;
   }
 
+  .season-lead-text {
+    position: relative;
+    z-index: 1;
+  }
+
   .season-lead[data-season='winter'] {
-    background: linear-gradient(135deg, #f1f6fb 0%, #f7f9fc 100%);
+    background: linear-gradient(135deg, #eff6fc 0%, #f8fbff 100%);
   }
 
   .season-lead[data-season='spring'] {
-    background: linear-gradient(135deg, #fdf3f6 0%, #f2f8f4 100%);
+    background: linear-gradient(135deg, #fef2f6 0%, #f4faf6 100%);
   }
 
   .season-lead[data-season='summer'] {
-    background: linear-gradient(135deg, #eef7fe 0%, #fef9eb 100%);
+    background: linear-gradient(135deg, #edf7fe 0%, #fefae9 100%);
   }
 
   .season-lead[data-season='autumn'] {
-    background: linear-gradient(135deg, #fdf4eb 0%, #faf6ee 100%);
+    background: linear-gradient(135deg, #fdf3e8 0%, #faf6ee 100%);
   }
 
   .season-illust {
-    width: 180px;
-    height: 110px;
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    width: 220px;
+    height: 130px;
+    pointer-events: none;
   }
 
   .season-illust svg {
@@ -320,14 +394,16 @@ const seasons = [
   @media (max-width: 720px) {
     .season-lead {
       grid-template-columns: 1fr;
-      gap: 12px;
+      padding: 16px;
     }
 
     .season-illust {
-      width: 100%;
-      max-width: 240px;
-      height: auto;
-      aspect-ratio: 180 / 110;
+      position: absolute;
+      right: -12px;
+      top: -6px;
+      width: 170px;
+      height: 100px;
+      opacity: 0.45;
     }
   }
 
