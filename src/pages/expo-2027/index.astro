@@ -7,6 +7,21 @@ import Footer from '../../components/Footer.astro';
 const expoEntries = (await getCollection('articles'))
   .filter((entry) => entry.data.isExpo || entry.data.guideType === 'travel')
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const TOPIC_META = [
+  { key: 'overview', label: '基本・見どころ', desc: '会場概要・テストラン・パビリオン情報' },
+  { key: 'access', label: '交通案内', desc: 'シャトルバス・チケット・アクセス情報' },
+  { key: 'stay', label: '宿泊・遠征', desc: '新横浜・横浜・周辺駅のホテルガイド' },
+  { key: 'legacy', label: '跡地利用予定', desc: 'KAMISEYA PARK・2030年代以降の将来構想' },
+  { key: 'local', label: '周辺連携', desc: 'ズーラシア・里山ガーデン・旭区周辺連携' },
+] as const;
+
+const topicGroups = TOPIC_META.map((meta) => ({
+  ...meta,
+  entries: expoEntries.filter(
+    (entry) => (entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview')) === meta.key
+  ),
+})).filter((g) => g.entries.length > 0);
 ---
 
 <BaseLayout
@@ -62,33 +77,48 @@ const expoEntries = (await getCollection('articles'))
           </div>
         </div>
 
-        <div class="expo-articles-grid" id="expo-articles-grid">
+        <div class="expo-topic-groups" id="expo-articles-grid">
           {
-            expoEntries.map((entry, index) => {
-              const topic = entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview');
-              const topicLabel = entry.data.expoTopicLabel ?? (entry.data.guideType === 'travel' ? '宿泊・遠征' : '基本・見どころ');
-              return (
-              <article class="expo-article-card" data-topic={topic}>
-                <a href={`/articles/${entry.id}`} class="card-link">
-                  <div class="card-thumb">
-                    <img src={entry.data.image} alt={entry.data.title} loading="lazy" />
-                    <span class="num-badge">#{String(index + 1).padStart(2, '0')}</span>
-                  </div>
-                  <div class="card-body">
-                    <div class="card-topic-row">
-                      <span class="topic-pill" data-topic={topic}>{topicLabel}</span>
-                      <time class="date-text">{entry.data.date}</time>
-                    </div>
-                    <div class="card-meta">
-                      <span class="area-text">{entry.data.area}</span>
-                    </div>
-                    <h3 class="card-title">{entry.data.title}</h3>
-                    <p class="card-excerpt">{entry.data.excerpt}</p>
-                  </div>
-                </a>
-              </article>
-              );
-            })
+            topicGroups.map((group) => (
+              <div class="expo-topic-group" data-topic-group={group.key}>
+                <div class="topic-group-head">
+                  <span class="topic-pill" data-topic={group.key}>{group.label}</span>
+                  <h2 class="topic-group-title">{group.label}</h2>
+                  <span class="topic-group-desc">{group.desc}</span>
+                  <span class="topic-group-count">{group.entries.length}記事</span>
+                </div>
+
+                <div class="expo-articles-grid">
+                  {
+                    group.entries.map((entry, index) => {
+                      const topic = entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview');
+                      const topicLabel = entry.data.expoTopicLabel ?? (entry.data.guideType === 'travel' ? '宿泊・遠征' : '基本・見どころ');
+                      return (
+                        <article class="expo-article-card" data-topic={topic}>
+                          <a href={`/articles/${entry.id}`} class="card-link">
+                            <div class="card-thumb">
+                              <img src={entry.data.image} alt={entry.data.title} loading="lazy" />
+                              <span class="num-badge">#{String(index + 1).padStart(2, '0')}</span>
+                            </div>
+                            <div class="card-body">
+                              <div class="card-topic-row">
+                                <span class="topic-pill" data-topic={topic}>{topicLabel}</span>
+                                <time class="date-text">{entry.data.date}</time>
+                              </div>
+                              <div class="card-meta">
+                                <span class="area-text">{entry.data.area}</span>
+                              </div>
+                              <h3 class="card-title">{entry.data.title}</h3>
+                              <p class="card-excerpt">{entry.data.excerpt}</p>
+                            </div>
+                          </a>
+                        </article>
+                      );
+                    })
+                  }
+                </div>
+              </div>
+            ))
           }
         </div>
       </div>
@@ -206,6 +236,44 @@ const expoEntries = (await getCollection('articles'))
     background-color: var(--color-primary);
     border-color: var(--color-primary);
     color: #ffffff;
+  }
+
+  .expo-topic-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .expo-topic-group[hidden] {
+    display: none;
+  }
+
+  .topic-group-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+
+  .topic-group-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .topic-group-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .topic-group-count {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
   }
 
   .expo-articles-grid {
@@ -346,7 +414,45 @@ const expoEntries = (await getCollection('articles'))
       padding: 24px 20px;
     }
 
-    .expo-articles-grid {
+    .expo-topic-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .expo-topic-group[hidden] {
+    display: none;
+  }
+
+  .topic-group-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+
+  .topic-group-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .topic-group-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .topic-group-count {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .expo-articles-grid {
       grid-template-columns: 1fr;
     }
   }
@@ -384,15 +490,16 @@ const expoEntries = (await getCollection('articles'))
 
 <script>
   const tabs = Array.from(document.querySelectorAll('.expo-tab'));
-  const cards = Array.from(document.querySelectorAll('#expo-articles-grid .expo-article-card')) as HTMLElement[];
+  const groups = Array.from(document.querySelectorAll('.expo-topic-group')) as HTMLElement[];
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const topic = (tab as HTMLElement).dataset.topic || 'all';
       tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
-      cards.forEach((card) => {
-        const match = topic === 'all' || card.dataset.topic === topic;
-        card.style.display = match ? '' : 'none';
+      groups.forEach((group) => {
+        const match = topic === 'all' || group.dataset.topicGroup === topic;
+        if (match) group.removeAttribute('hidden');
+        else group.setAttribute('hidden', '');
       });
     });
   });
