@@ -286,26 +286,55 @@ const featuredPicks = expoEntries.slice(0, 4);
 
     .expo-visual {
       min-height: auto;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 8;
+      max-height: 200px;
     }
 
     .expo-body {
-      padding: 22px 18px;
-      gap: 12px;
+      padding: 18px 16px;
+      gap: 10px;
     }
 
     .expo-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
+    }
+
+    .expo-lead {
+      font-size: 0.84rem;
+      line-height: 1.55;
     }
 
     .expo-picks {
-      padding: 16px 18px 20px;
+      padding: 14px 16px 18px;
     }
   }
 
-  @media (max-width: 540px) {
+  @media (max-width: 768px) {
+    .expo-section {
+      padding-block: 12px 10px;
+    }
+
+    .expo-visual {
+      aspect-ratio: 16 / 7;
+      max-height: 168px;
+    }
+
     .picks-grid {
-      grid-template-columns: 1fr;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 10px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .picks-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pick-item {
+      flex: 0 0 76%;
+      scroll-snap-align: start;
     }
   }
 </style>

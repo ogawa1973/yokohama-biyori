@@ -73,12 +73,14 @@ const expoEntries = (await getCollection('articles'))
                   <div class="card-thumb">
                     <img src={entry.data.image} alt={entry.data.title} loading="lazy" />
                     <span class="num-badge">#{String(index + 1).padStart(2, '0')}</span>
-                    <span class="topic-badge">{topicLabel}</span>
                   </div>
                   <div class="card-body">
+                    <div class="card-topic-row">
+                      <span class="topic-pill" data-topic={topic}>{topicLabel}</span>
+                      <time class="date-text">{entry.data.date}</time>
+                    </div>
                     <div class="card-meta">
                       <span class="area-text">{entry.data.area}</span>
-                      <time class="date-text">{entry.data.date}</time>
                     </div>
                     <h3 class="card-title">{entry.data.title}</h3>
                     <p class="card-excerpt">{entry.data.excerpt}</p>
@@ -257,16 +259,48 @@ const expoEntries = (await getCollection('articles'))
     font-weight: 700;
   }
 
-  .topic-badge {
-    position: absolute;
-    left: 10px;
-    bottom: 10px;
+  .card-topic-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .topic-pill {
+    display: inline-flex;
+    align-items: center;
     padding: 3px 10px;
     border-radius: var(--radius-pill);
-    background-color: rgba(255, 255, 255, 0.94);
-    color: var(--color-primary-dark);
     font-size: 0.72rem;
     font-weight: 700;
+    background-color: #e8f3ec;
+    color: #265c3b;
+  }
+
+  .topic-pill[data-topic='access'] {
+    background-color: #e8f1f8;
+    color: #1b4965;
+  }
+
+  .topic-pill[data-topic='stay'] {
+    background-color: #fdf1ea;
+    color: #b85321;
+  }
+
+  .topic-pill[data-topic='legacy'] {
+    background-color: #f1eef7;
+    color: #553c8b;
+  }
+
+  .topic-pill[data-topic='local'] {
+    background-color: #fdf6e3;
+    color: #8a6116;
+  }
+
+  .date-text {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-family: var(--font-display);
   }
 
   .card-body {

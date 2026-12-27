@@ -221,7 +221,7 @@ const quickSpecs = isSpotLike
           <aside class="quick-spec-box" aria-label="記事のざっくりスペック">
             <div class="quick-spec-head">
               <span class="quick-spec-eyebrow">QUICK SPEC</span>
-              <span class="quick-spec-note">ひと目でわかる基本スペック</span>
+              <span class="quick-spec-note">電車・昼休みに30秒で要点チェック</span>
             </div>
             <div class="quick-spec-grid">
               {quickSpecs.map((spec) => (
@@ -235,9 +235,9 @@ const quickSpecs = isSpotLike
 
           {
             tocHeadings.length >= 2 && (
-              <details class="article-toc">
+              <details class="article-toc" open>
                 <summary class="article-toc-summary">
-                  <span>目次（この記事のポイント）</span>
+                  <span>目次（この記事でわかること）</span>
                   <span class="article-toc-count">{tocHeadings.length}項目</span>
                 </summary>
                 <ol class="article-toc-list">
@@ -1083,20 +1083,44 @@ const quickSpecs = isSpotLike
 
   @media (max-width: 768px) {
     .article-page {
-      padding-block: 18px 36px;
+      padding-block: 14px 32px;
     }
 
     .article-main {
-      padding: 22px 16px;
+      padding: 18px 15px;
       border-radius: var(--radius-md);
     }
 
     .article-title {
-      font-size: 1.32rem;
+      font-size: 1.26rem;
+      line-height: 1.4;
+    }
+
+    .article-lead {
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .wishlist-article-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+    }
+
+    .article-hero-img img {
+      max-height: 220px;
+      width: 100%;
+      object-fit: cover;
     }
 
     .article-markdown :global(h2) {
       font-size: 1.12rem;
+    }
+
+    .article-markdown :global(table) {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
     }
 
     .spot-info-box {
