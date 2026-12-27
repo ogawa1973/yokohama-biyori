@@ -134,6 +134,16 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: '/images/photo-stroll.jpg',
     categoryLabel: '人物',
   },
+  {
+    id: 'slide-5',
+    articleId: 'yokohama-36',
+    eyebrow: 'YOKOHAMA EVENTS',
+    title: '【パシフィコ横浜イベントガイド】2027年1〜2月注目イベント＆アクセスまとめ',
+    subtitle: 'Pet博・釣りフェス・Nostalgic 2days・CP+2027から毎晩の夜景演出まで一挙整理。',
+    area: 'みなとみらい',
+    image: '/images/photo-hotel-minatomirai.jpg',
+    categoryLabel: 'イベント',
+  },
 ];
 
 export const ARTICLES: Article[] = [
