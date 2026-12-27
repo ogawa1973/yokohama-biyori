@@ -3,8 +3,9 @@
  * Weekly SEO Analysis Runner (Sunday 09:00 JST)
  * - Checks article health (chars, sourceInfo, SVG diagrams)
  * - If GSC_SERVICE_ACCOUNT_JSON is set, fetches last 28 days Search Console data
- *   (queries & pages) via zero-dependency JWT OAuth2 + Search Analytics API
- * - Calls Gemini for top 5 actionable SEO improvements and writes pipeline-runs/weekly-seo-report.md
+ *   (queries, pages, and high-impression / low-CTR title-improvement candidates)
+ * - Picks timely articles to share on X/SNS (upcoming events, deadlines, seasonal/municipal news)
+ * - Calls Gemini for top 5 actionable SEO improvements, title rewrites, and ready-to-post X copy
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -151,28 +152,63 @@ async function main() {
     const fm = parts[1] || '';
     const body = parts.slice(2).join('---');
     const title = fm.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] || file;
+    const area = fm.match(/^area:\s*["']?(.+?)["']?\s*$/m)?.[1] || '';
+    const category = fm.match(/^category:\s*["']?(.+?)["']?\s*$/m)?.[1] || '';
+    const isNew = /^isNew:\s*true\s*$/m.test(fm);
     const plain = body.replace(/[#>*`\-|\[\]()]/g, '').replace(/\s+/g, '');
     const hasSource = /sourceInfo:/m.test(fm) || /officialUrl:/m.test(fm);
     const svgCount = (body.match(/\.svg\)/g) || []).length;
-    return { file, title, chars: plain.length, hasSource, svgCount };
+    const id = file.replace(/\.md$/, '');
+    const url = `https://yokohama-biyori.com/articles/${id}`;
+    return { id, file, title, area, category, isNew, url, chars: plain.length, hasSource, svgCount };
   });
 
   const under5 = stats.filter((s) => s.chars < 2001);
   const noSource = stats.filter((s) => !s.hasSource);
   const noSvg = stats.filter((s) => s.svgCount === 0);
 
+  // Pick timely articles for X/SNS sharing (deadlines, upcoming events, municipal/seasonal news)
+  const shareCandidates = stats
+    .filter(
+      (s) =>
+        s.id.startsWith('event-') ||
+        s.id === 'expo-7' ||
+        s.id === 'news-latest-1' ||
+        s.category === 'news' ||
+        s.isNew
+    )
+    .slice(0, 12);
+
   let gscSection = '※ `GSC_SERVICE_ACCOUNT_JSON` 未設定のため Search Console データは未取得です。';
+  let lowCtrSection = '※ Search Console API 連携後に自動で「高表示・低CTRページ」を抽出します。';
   let gscPromptData = '';
   if (GSC_JSON) {
     try {
       const sa = JSON.parse(GSC_JSON);
       const token = await getGscAccessToken(sa);
       const topQueries = await queryGsc(token, ['query'], 20);
-      const topPages = await queryGsc(token, ['page'], 20);
-      const qLines = topQueries.map((r) => `- ${r.keys[0]}: clicks=${r.clicks}, imp=${r.impressions}, pos=${r.position.toFixed(1)}`);
-      const pLines = topPages.map((r) => `- ${r.keys[0]}: clicks=${r.clicks}, imp=${r.impressions}, pos=${r.position.toFixed(1)}`);
+      const topPages = await queryGsc(token, ['page'], 50);
+      const qLines = topQueries.map(
+        (r) => `- ${r.keys[0]}: clicks=${r.clicks}, imp=${r.impressions}, ctr=${(r.ctr * 100).toFixed(1)}%, pos=${r.position.toFixed(1)}`
+      );
+      const pLines = topPages.slice(0, 20).map(
+        (r) => `- ${r.keys[0]}: clicks=${r.clicks}, imp=${r.impressions}, ctr=${(r.ctr * 100).toFixed(1)}%, pos=${r.position.toFixed(1)}`
+      );
+
+      // Extract high-impression / low-CTR pages for title optimization
+      const lowCtrRows = topPages
+        .filter((r) => r.impressions >= 10 && r.ctr < 0.04)
+        .sort((a, b) => b.impressions - a.impressions)
+        .slice(0, 10);
+      const lowCtrLines = lowCtrRows.map(
+        (r) => `- ${r.keys[0]}: imp=${r.impressions}, clicks=${r.clicks}, ctr=${(r.ctr * 100).toFixed(1)}%, pos=${r.position.toFixed(1)}`
+      );
+      lowCtrSection = lowCtrLines.length
+        ? lowCtrLines.join('\n')
+        : '（現在、高表示・低CTRの該当ページはありません／データ蓄積中）';
+
       gscSection = `取得期間: 過去28日間（${todayJst(-28)} 〜 ${todayJst(-1)}）\n\n### 上位クエリ（最大20件）\n${qLines.length ? qLines.join('\n') : '（データ蓄積中）'}\n\n### 上位ページ（最大20件）\n${pLines.length ? pLines.join('\n') : '（データ蓄積中）'}`;
-      gscPromptData = `\n【Search Console 過去28日データ】\n${gscSection}\n`;
+      gscPromptData = `\n【Search Console 過去28日データ】\n${gscSection}\n\n【高表示・低CTR（タイトル改善候補）】\n${lowCtrSection}\n`;
     } catch (err) {
       gscSection = `⚠️ Search Console API 取得エラー: ${err.message}`;
     }
@@ -183,20 +219,33 @@ async function main() {
     const summaryText = stats
       .map((s) => `- ${s.file}: ${s.chars}字 | source=${s.hasSource} | svg=${s.svgCount} | ${s.title}`)
       .join('\n');
+    const shareText = shareCandidates.map((s) => `- ${s.file} (${s.url}): ${s.title}`).join('\n');
     aiAdvice = await callGemini(
-      `あなたは地域メディア「横浜日和・旭便り」のSEOアナリストです。
-以下の全${stats.length}記事のステータスと Search Console データをもとに、今週優先して取り組むべき **改善TOP5（具体的な記事ID・理由・改善アクション）** をMarkdown形式で簡潔に提案してください。
+      `あなたは地域メディア「横浜日和・旭便り」のSEO・SNS運用アナリストです。
+本日（${todayJst()}）時点で、以下の全${stats.length}記事のステータス・Search Console データ・タイムリー記事候補をもとに、以下の3セクションをMarkdown形式で簡潔かつ実践的に提案してください。
+
+### 1. 今週の改善優先 TOP5
+- 具体的な記事ID・理由・改善アクションを5つ提案する。
+
+### 2. タイトル前半改善案（駅名・数字・最新年号の挿入）
+- Search Console の「表示回数が多いのにクリック率（CTR）が低い記事」（データ未連携・蓄積中の場合は検索需要が高い記事から3本選定）について、**タイトル前半に「駅名・数字・最新年号（2027等）」を入れたクリック率改善タイトル案**（Before → After）を提案する。
+
+### 3. 今週の外部シェア（X / SNS 拡散）おすすめ＆コピペ投稿案
+- 「テストラン締切」「開催直前のイベント」「年末年始・区役所・ごみ収集」「季節のおでかけ」などタイムリーな記事から2〜3本選び、指名検索・被リンク獲得につながる **そのまま X にコピペできる投稿文（120字前後＋ハッシュタグ＋記事URL）** を作成する。
 
 - 5分未満（2,001字未満）: ${under5.length}件
 - 一次ソース未明記: ${noSource.length}件
 - 本文SVG図解なし: ${noSvg.length}件
 ${gscPromptData}
-【記事一覧】
+【今週のSNSシェア候補記事】
+${shareText}
+
+【全記事一覧】
 ${summaryText}`
     );
   }
 
-  const report = `# 週次SEO分析レポート（${todayJst()}）
+  const report = `# 週次SEO分析＆SNS運用レポート（${todayJst()}）
 
 ## サイト全体ヘルスチェック
 * **総記事数**: ${stats.length} 記事
@@ -207,7 +256,10 @@ ${summaryText}`
 ## Google Search Console データ
 ${gscSection}
 
-## 今週のAI改善提案 TOP5
+### 高表示・低CTRページ（タイトル改善候補）
+${lowCtrSection}
+
+## 今週のAI改善提案・タイトル改善案・Xシェア文案
 ${aiAdvice}
 `;
 
