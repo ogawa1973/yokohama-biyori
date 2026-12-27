@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import WeekendOutingFinder from './WeekendOutingFinder.astro';
+import SeasonalCalendar from './SeasonalCalendar.astro';
 import ArticleCard from './ArticleCard.astro';
 import Footer from './Footer.astro';
 
@@ -47,7 +48,12 @@ const {
       </div>
     </section>
 
-    {breadcrumbLabel === 'おでかけ・横浜' && <WeekendOutingFinder />}
+    {breadcrumbLabel === 'おでかけ・横浜' && (
+      <>
+        <WeekendOutingFinder />
+        <SeasonalCalendar />
+      </>
+    )}
 
     <section class="section-block">
       <div class="container">
