@@ -8,16 +8,72 @@ import WeekendOutingFinder from '../components/WeekendOutingFinder.astro';
 import SeasonalCalendar from '../components/SeasonalCalendar.astro';
 import EditorialPicks from '../components/EditorialPicks.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import EventSection from '../components/EventSection.astro';
 import SidebarRanking from '../components/SidebarRanking.astro';
 import Footer from '../components/Footer.astro';
 import { FEATURES, LOCAL_TAGS } from '../data/asahiData';
 import { WRITERS } from '../data/writers';
 
-const mainEntries = (await getCollection('articles'))
-  .filter((entry) => !entry.data.isExpo && !entry.data.guideType)
-  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const allEntries = (await getCollection('articles')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+
+const categorySections = [
+  {
+    key: 'news',
+    eyebrow: 'NEWS & EVENTS',
+    title: '最新ニュース・イベント',
+    moreHref: '/events',
+    moreLabel: 'イベント一覧へ →',
+    entries: allEntries.filter((e) => e.data.category === 'news').slice(0, 5),
+  },
+  {
+    key: 'spot',
+    eyebrow: 'YOKOHAMA SPOTS',
+    title: 'おでかけ・横浜',
+    moreHref: '/spot',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.data.category === 'spot' && !e.data.isExpo && !e.data.guideType)
+      .slice(0, 5),
+  },
+  {
+    key: 'people',
+    eyebrow: 'CULTURE & PEOPLE',
+    title: '文化・エンタメ',
+    moreHref: '/culture',
+    moreLabel: 'すべて見る →',
+    entries: allEntries.filter((e) => e.data.category === 'people').slice(0, 5),
+  },
+  {
+    key: 'living',
+    eyebrow: 'MOVING & LIVING',
+    title: '暮らし・引っ越し',
+    moreHref: '/moving',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.data.guideType === 'realestate' || (e.data.category === 'living' && !e.data.guideType))
+      .slice(0, 5),
+  },
+  {
+    key: 'education',
+    eyebrow: 'KIDS & EDUCATION',
+    title: '子育て・習い事',
+    moreHref: '/education',
+    moreLabel: 'すべて見る →',
+    entries: allEntries.filter((e) => e.data.guideType === 'education').slice(0, 5),
+  },
+  {
+    key: 'expo',
+    eyebrow: 'GREEN×EXPO 2027',
+    title: 'GREEN×EXPO 2027・宿泊',
+    moreHref: '/expo-2027',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.data.isExpo || e.data.guideType === 'travel')
+      .slice(0, 5),
+  },
+];
 
 const writerList = Object.values(WRITERS);
 ---
@@ -60,28 +116,49 @@ const writerList = Object.values(WRITERS);
     <!-- 2.9 編集部4人の推しテーマ連載ピックアップ -->
     <EditorialPicks />
 
-    <!-- 3. 新着記事グリッド（カテゴリ＆タグ絞り込み対応） -->
+    <!-- 3. カテゴリ別記事一覧（上から下に各カテゴリ5記事を行表示） -->
     <section class="section-block" id="articles">
       <div class="container two-col-layout">
         <div class="main-col">
-          <div class="section-header">
-            <div class="section-title-wrap">
-              <span class="section-eyebrow">POPULAR & LATEST</span>
-              <h2 class="section-title">旭区の人気・注目記事</h2>
-            </div>
-
-            <div class="filter-tabs" role="tablist" aria-label="カテゴリ絞り込み">
-              <button type="button" class="filter-tab is-active" data-filter="all">すべて</button>
-              <button type="button" class="filter-tab" data-filter="news">最新ニュース・イベント</button>
-              <button type="button" class="filter-tab" data-filter="people">文化・エンタメ</button>
-              <button type="button" class="filter-tab" data-filter="spot">おでかけ・横浜</button>
-            </div>
-          </div>
-
           <p class="filter-status" id="filter-status" hidden></p>
 
-          <div class="articles-grid" id="articles-grid">
-            {mainEntries.map((entry) => <ArticleCard entry={entry} />)}
+          <div class="cat-stacks" id="articles-grid">
+            {
+              categorySections.map((sec) => (
+                <section class="cat-panel" data-section-category={sec.key}>
+                  <div class="cat-panel-head">
+                    <div class="section-title-wrap">
+                      <span class="section-eyebrow">{sec.eyebrow}</span>
+                      <h2 class="cat-panel-title">{sec.title}</h2>
+                    </div>
+                    <a href={sec.moreHref} class="section-more">
+                      {sec.moreLabel}
+                    </a>
+                  </div>
+
+                  <ul class="cat-list">
+                    {sec.entries.map((entry) => (
+                      <li
+                        class="cat-row"
+                        data-category={sec.key}
+                        data-tags={entry.data.tags.join(',')}
+                        data-search={`${entry.data.title} ${entry.data.excerpt} ${entry.data.area} ${entry.data.tags.join(' ')}`.toLowerCase()}
+                      >
+                        <a href={`/articles/${entry.id}`} class="cat-link">
+                          <div class="cat-meta">
+                            <time class="cat-date">{entry.data.date}</time>
+                            {entry.data.isNew && <span class="cat-new">NEW</span>}
+                            <span class="cat-area">{entry.data.area}</span>
+                          </div>
+                          <p class="cat-item-title">{entry.data.title}</p>
+                          <span class="cat-arrow" aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))
+            }
           </div>
         </div>
 
@@ -545,11 +622,133 @@ const writerList = Object.values(WRITERS);
       align-items: flex-start;
     }
   }
+  .cat-stacks {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cat-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 22px 26px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .cat-panel-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cat-panel-title {
+    margin: 0;
+    font-size: 1.22rem;
+    font-weight: 700;
+  }
+
+  .cat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cat-row + .cat-row {
+    border-top: 1px dashed var(--border-subtle);
+  }
+
+  .cat-link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding-block: 12px;
+    transition: background-color var(--transition-base);
+  }
+
+  .cat-link:hover .cat-item-title {
+    color: var(--color-primary);
+  }
+
+  .cat-link:hover .cat-arrow {
+    transform: translateX(4px);
+    color: var(--color-primary);
+  }
+
+  .cat-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .cat-date {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    color: var(--text-light);
+    min-width: 76px;
+  }
+
+  .cat-new {
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .cat-area {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-warm);
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  .cat-item-title {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-main);
+    transition: color var(--transition-base);
+  }
+
+  .cat-arrow {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    transition: transform var(--transition-base), color var(--transition-base);
+  }
+
+  @media (max-width: 900px) {
+    .cat-panel {
+      padding: 18px 16px;
+    }
+
+    .cat-link {
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+    }
+
+    .cat-meta {
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+    }
+  }
 </style>
 
 <script>
-  const cards = Array.from(document.querySelectorAll('#articles-grid .article-card')) as HTMLElement[];
-  const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
+  const panels = Array.from(document.querySelectorAll('.cat-panel')) as HTMLElement[];
+  const rows = Array.from(document.querySelectorAll('#articles-grid .cat-row')) as HTMLElement[];
   const tagPills = Array.from(document.querySelectorAll('.tag-pill'));
   const navLinks = Array.from(document.querySelectorAll('[data-nav-filter]'));
   const searchInput = document.getElementById('site-search-input') as HTMLInputElement | null;
@@ -562,18 +761,25 @@ const writerList = Object.values(WRITERS);
   function applyFilters() {
     let visibleCount = 0;
 
-    cards.forEach((card) => {
-      const cat = card.dataset.category || '';
-      const tags = card.dataset.tags || '';
-      const searchText = card.dataset.search || '';
+    rows.forEach((row) => {
+      const cat = row.dataset.category || '';
+      const tags = row.dataset.tags || '';
+      const searchText = row.dataset.search || '';
 
       const matchCat = activeCategory === 'all' || cat === activeCategory;
       const matchTag = !activeTag || tags.split(',').includes(activeTag);
       const matchSearch = !searchQuery || searchText.includes(searchQuery);
 
       const isVisible = matchCat && matchTag && matchSearch;
-      card.style.display = isVisible ? '' : 'none';
+      row.style.display = isVisible ? '' : 'none';
       if (isVisible) visibleCount += 1;
+    });
+
+    panels.forEach((panel) => {
+      const hasVisible = Array.from(panel.querySelectorAll('.cat-row')).some(
+        (r) => (r as HTMLElement).style.display !== 'none'
+      );
+      panel.style.display = hasVisible ? '' : 'none';
     });
 
     if (filterStatus) {
@@ -586,16 +792,6 @@ const writerList = Object.values(WRITERS);
     }
   }
 
-  filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      activeCategory = (tab as HTMLElement).dataset.filter || 'all';
-      activeTag = '';
-      tagPills.forEach((p) => p.classList.remove('is-active'));
-      filterTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
-      applyFilters();
-    });
-  });
-
   tagPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const clickedTag = (pill as HTMLElement).dataset.tag || '';
@@ -605,7 +801,6 @@ const writerList = Object.values(WRITERS);
       } else {
         activeTag = clickedTag;
         activeCategory = 'all';
-        filterTabs.forEach((t) => t.classList.toggle('is-active', (t as HTMLElement).dataset.filter === 'all'));
         tagPills.forEach((p) => p.classList.toggle('is-active', p === pill));
       }
       applyFilters();
@@ -620,7 +815,6 @@ const writerList = Object.values(WRITERS);
       activeCategory = filter;
       activeTag = '';
       tagPills.forEach((p) => p.classList.remove('is-active'));
-      filterTabs.forEach((t) => t.classList.toggle('is-active', (t as HTMLElement).dataset.filter === filter));
       applyFilters();
     });
   });
