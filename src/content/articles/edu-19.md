@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "子育て・習い事"
 area: "横浜・山手・相鉄線沿線"
 date: "2026.12.27"
-image: "/images/photo-study-desk.jpg"
+image: "/images/school-seiko.jpg"
 tags: ["#中学受験", "#聖光学院", "#神奈川男子御三家", "#山手", "#相鉄線"]
 isNew: true
 writerId: "kenta"

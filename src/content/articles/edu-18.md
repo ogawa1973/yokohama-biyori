@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "子育て・習い事"
 area: "鎌倉・大船・相鉄線沿線"
 date: "2026.12.27"
-image: "/images/photo-study-desk.jpg"
+image: "/images/school-eiko.jpg"
 tags: ["#中学受験", "#栄光学園", "#神奈川男子御三家", "#大船", "#相鉄線"]
 isNew: true
 writerId: "kenta"
