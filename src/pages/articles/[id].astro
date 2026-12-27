@@ -43,6 +43,9 @@ const relatedEntries = allEntries
   .slice(0, 2);
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
+const articleUrl = new URL(`/articles/${entry.id}`, siteOrigin).toString();
+const encodedUrl = encodeURIComponent(articleUrl);
+const encodedTitle = encodeURIComponent(`${article.title} | 横浜日和・旭便り`);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -251,6 +254,44 @@ const quickSpecs = isSpotLike
             {article.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
           </div>
 
+          <div class="article-share-box" aria-label="この記事をシェアする">
+            <span class="article-share-label">この記事をシェア</span>
+            <div class="article-share-actions">
+              <a
+                href={`https://social-plugins.line.me/lineit/share?url=${encodedUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="share-btn is-line"
+              >
+                LINEで送る
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="share-btn is-x"
+              >
+                Xでシェア
+              </a>
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="share-btn is-fb"
+              >
+                Facebook
+              </a>
+              <button
+                type="button"
+                class="share-btn is-copy"
+                id="copy-article-url"
+                data-copy-url={articleUrl}
+              >
+                URLをコピー
+              </button>
+            </div>
+          </div>
+
           <aside class="source-trust-box" aria-label="参照元と情報の正確性について">
             <div class="source-trust-head">
               <span class="source-trust-eyebrow">SOURCE &amp; VERIFICATION</span>
@@ -388,6 +429,22 @@ const quickSpecs = isSpotLike
 </BaseLayout>
 
 <script>
+  const copyBtn = document.getElementById('copy-article-url') as HTMLButtonElement | null;
+  copyBtn?.addEventListener('click', async () => {
+    const url = copyBtn.dataset.copyUrl || window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      copyBtn.textContent = 'コピーしました ✓';
+      copyBtn.classList.add('is-copied');
+      setTimeout(() => {
+        copyBtn.textContent = 'URLをコピー';
+        copyBtn.classList.remove('is-copied');
+      }, 2200);
+    } catch {
+      window.prompt('以下のURLをコピーしてください', url);
+    }
+  });
+
   const backToTop = document.getElementById('back-to-top');
   if (backToTop) {
     window.addEventListener(
@@ -1215,5 +1272,83 @@ const quickSpecs = isSpotLike
     .related-grid {
       grid-template-columns: 1fr;
     }
+  }
+  .article-tags-bottom {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-subtle);
+  }
+
+  .article-share-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .article-share-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .article-share-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .share-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform var(--transition-base), opacity var(--transition-base), background-color var(--transition-base);
+  }
+
+  .share-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .share-btn.is-line {
+    background-color: #06c755;
+    color: #ffffff;
+  }
+
+  .share-btn.is-x {
+    background-color: #1f2937;
+    color: #ffffff;
+  }
+
+  .share-btn.is-fb {
+    background-color: #1877f2;
+    color: #ffffff;
+  }
+
+  .share-btn.is-copy {
+    background-color: #ffffff;
+    border-color: var(--border-strong);
+    color: var(--text-main);
+  }
+
+  .share-btn.is-copy.is-copied {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
   }
 </style>
