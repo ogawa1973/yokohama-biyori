@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * 4-Stage Safe AI Automation Runner (GitHub Actions - Daily 10:00 JST)
- * Supports two modes (or "both"):
+ * Supports modes ("both" runs all 3 stages):
  *   - official: Check official pages for updates to news-latest-1.md / expo-7.md
  *   - demand:   Pick 1 non-duplicate high-demand topic, fetch official sources, extract JSON (null-strict),
  *               write 2100+ char article with writer voice rules, run separate AI fact-check.
+ *   - events:   Check future/ongoing event articles (event-*.md) against their official URLs for schedule/fee changes.
  * Outputs to GITHUB_OUTPUT:
  *   status = PASS_CHANGED | NO_CHANGES | HOLD | SKIPPED_NO_KEY
  *   files  = space-separated list of changed/created article paths
@@ -448,6 +449,158 @@ ${JSON.stringify(extracted, null, 2)}`;
   console.log(`DEMAND_CREATED: ${targetRel} (${mech.chars} chars)`);
 }
 
+function getEventEndDate(rawMd, fileName) {
+  const fm = rawMd.split(/^---\s*$/m)[1] || '';
+  const closedLine = fm.match(/^\s*closed:\s*["']?(.+?)["']?\s*$/m)?.[1] || '';
+  const titleLine = fm.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] || '';
+  const searchText = `${closedLine} ${titleLine}`;
+
+  const yearHint =
+    Number(searchText.match(/(20\d{2})年/)?.[1]) ||
+    Number(fileName.match(/(20\d{2})/)?.[1]) ||
+    new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCFullYear();
+
+  const dates = [];
+  for (const m of searchText.matchAll(/(?:(20\d{2})年)?(\d{1,2})月(\d{1,2})日/g)) {
+    const y = m[1] ? Number(m[1]) : yearHint;
+    dates.push(new Date(Date.UTC(y, Number(m[2]) - 1, Number(m[3]))));
+  }
+  for (const m of searchText.matchAll(/(\d{1,2})\/(\d{1,2})/g)) {
+    dates.push(new Date(Date.UTC(yearHint, Number(m[1]) - 1, Number(m[2]))));
+  }
+  if (dates.length === 0) return null;
+  dates.sort((a, b) => b.getTime() - a.getTime());
+  return dates[0];
+}
+
+function extractArticleOfficialUrls(rawMd) {
+  const fm = rawMd.split(/^---\s*$/m)[1] || '';
+  const urls = [];
+  for (const m of fm.matchAll(/^\s*url:\s*["']?(https?:\/\/[^"'\s]+)["']?\s*$/gm)) {
+    urls.push({ label: m[1], url: m[1] });
+  }
+  const officialUrl = fm.match(/^\s*officialUrl:\s*["']?(https?:\/\/[^"'\s]+)["']?\s*$/m)?.[1];
+  if (officialUrl && !urls.some((u) => u.url === officialUrl)) {
+    urls.unshift({ label: officialUrl, url: officialUrl });
+  }
+  return urls.slice(0, 2);
+}
+
+async function runFutureEventsCheck(fetchedAt, holds, changedFiles) {
+  const jstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  const todayUtc = new Date(Date.UTC(jstNow.getUTCFullYear(), jstNow.getUTCMonth(), jstNow.getUTCDate()));
+
+  const eventFiles = fs
+    .readdirSync(articlesDir)
+    .filter((f) => f.startsWith('event-') && f.endsWith('.md'))
+    .sort();
+
+  const futureEvents = [];
+  for (const f of eventFiles) {
+    const absPath = path.join(articlesDir, f);
+    const rawMd = fs.readFileSync(absPath, 'utf8');
+    const endDate = getEventEndDate(rawMd, f);
+    if (!endDate || endDate.getTime() >= todayUtc.getTime()) {
+      const urls = extractArticleOfficialUrls(rawMd);
+      if (urls.length > 0) {
+        futureEvents.push({ file: f, absPath, rawMd, urls });
+      }
+    }
+  }
+
+  console.log(`FUTURE_EVENTS_CHECK: Checking ${futureEvents.length} future/ongoing event articles.`);
+
+  for (const ev of futureEvents) {
+    const slug = ev.file.replace(/\.md$/, '');
+    const runDir = path.join(rootDir, 'pipeline-runs', `event-check-${slug}`);
+    const { sourceText, fetchedSources } = await fetchPages(ev.urls, runDir);
+    if (fetchedSources.length === 0) {
+      console.warn(`FUTURE_EVENTS_CHECK [${slug}]: Could not fetch official URLs, skipping.`);
+      continue;
+    }
+
+    const extractPrompt = `あなたは地域メディアの厳格なイベント情報チェッカーです。
+以下の「公式ページ原文」と「既存のイベント記事」を比較し、開催日程の変更・延期・中止・開催時間の変更・入場料金の変更・重要な新企画の公式発表など、記事を更新すべき明確な変更点があるか判定してください。
+
+厳格ルール:
+- 原文に明記されていない項目・数値・日程・料金は絶対に推測せず、必ず null を出力すること。
+- 記事内の情報がすでに公式と一致している場合、または些細な表現の違いだけの場合は hasNewUpdate を false にすること。
+- 汎用一覧ページ（特定のイベント詳細が記載されていない場合）でも、記載がなければ無理に更新せず hasNewUpdate: false にすること。
+
+出力JSONスキーマ:
+{
+  "hasNewUpdate": boolean,
+  "summary": string | null,
+  "facts": [
+    {
+      "topic": string,
+      "dateOrPeriod": string | null,
+      "feeOrRule": string | null,
+      "locationOrTarget": string | null,
+      "sourceUrl": string
+    }
+  ]
+}
+
+【既存イベント記事: ${ev.file}】
+${ev.rawMd.slice(0, 4500)}
+
+【公式ページ原文（取得日: ${fetchedAt}）】
+${sourceText}`;
+
+    const extracted = await callGemini(extractPrompt, true);
+    fs.writeFileSync(
+      path.join(runDir, 'facts.json'),
+      JSON.stringify({ fetchedAt, sources: fetchedSources, ...extracted }, null, 2),
+      'utf8'
+    );
+
+    if (!extracted.hasNewUpdate || !Array.isArray(extracted.facts) || extracted.facts.length === 0) {
+      console.log(`FUTURE_EVENTS_CHECK [${slug}]: NO_CHANGES`);
+      continue;
+    }
+
+    const writePrompt = `あなたは「横浜日和・旭便り」の編集者です。
+以下の「既存イベント記事」に対し、「抽出済みJSON（facts.json）」で検出された変更点（日程・時間・料金・中止・新情報等）だけを正確に反映して更新した完全なMarkdownファイル全文を出力してください。
+
+厳格ルール:
+- 出力はMarkdown本文（先頭の --- から始まるfrontmatterを含む）のみ。コードブロック(\`\`\`)で囲まないこと。
+- facts.json にない数値・日程・料金・体験談は絶対に書かないこと（null の項目は推測しない）。
+- frontmatter の date と sourceInfo.lastChecked を "${fetchedAt}" に更新すること。
+- 本文プレーンテキストは 2,050文字以上を維持すること。
+
+【既存イベント記事】
+${ev.rawMd}
+
+【抽出済みJSON (facts.json)】
+${JSON.stringify(extracted, null, 2)}`;
+
+    let updatedMd = (await callGemini(writePrompt, false)).trim();
+    updatedMd = updatedMd.replace(/^```(?:markdown|md)?\r?\n/i, '').replace(/\r?\n```$/i, '').trim() + '\n';
+
+    const mech = mechanicalCheck(updatedMd);
+    if (!mech.ok) {
+      recordHold(holds, `未来イベント更新(${ev.file})`, `機械チェック不合格: ${mech.errors.join(', ')}`);
+      continue;
+    }
+
+    const checkResult = await aiFactCheck(sourceText, updatedMd);
+    if (!checkResult.pass) {
+      recordHold(
+        holds,
+        `未来イベント更新(${ev.file})`,
+        `別AIファクトチェック不合格: ${(checkResult.issues || []).join(' / ')}`
+      );
+      continue;
+    }
+
+    fs.writeFileSync(ev.absPath, updatedMd, 'utf8');
+    const targetRel = `src/content/articles/${ev.file}`;
+    changedFiles.push(targetRel);
+    console.log(`FUTURE_EVENT_UPDATED: ${targetRel} (${mech.chars} chars)`);
+  }
+}
+
 async function main() {
   if (!API_KEY) {
     console.log('GEMINI_API_KEY is not set; skipping run.');
@@ -464,6 +617,9 @@ async function main() {
   }
   if (MODE === 'demand' || MODE === 'both') {
     await runDemandCreation(fetchedAt, holds, changedFiles);
+  }
+  if (MODE === 'events' || MODE === 'both') {
+    await runFutureEventsCheck(fetchedAt, holds, changedFiles);
   }
 
   if (holds.length > 0) {
