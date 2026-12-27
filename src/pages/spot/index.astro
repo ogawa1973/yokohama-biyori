@@ -9,10 +9,10 @@ const entries = (await getCollection('articles'))
 const groups = [
   {
     key: 'asahi-spots',
-    label: '旭区のおでかけ',
-    desc: 'ズーラシア・里山ガーデン・こども自然公園など地元の自然スポット',
+    label: '旭区のおでかけ・グルメ',
+    desc: 'ズーラシア・里山ガーデン・こども自然公園・二俣川ランチ等',
     tone: 'green' as const,
-    entries: entries.filter((e) => e.id.startsWith('art-')),
+    entries: entries.filter((e) => e.id.startsWith('art-') || e.id.startsWith('gourmet-')),
   },
   {
     key: 'yokohama-events',
