@@ -4,7 +4,7 @@ import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'education')
-  .sort((a, b) => a.id.localeCompare(b.id));
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id));
 
 const juniorExamIds = new Set(['edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09']);
 const cramIds = new Set(['edu-01']);

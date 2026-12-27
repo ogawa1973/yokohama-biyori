@@ -11,7 +11,7 @@ isNew: true
 writerId: "miwa"
 guideType: "education"
 ctaType: "education"
-order: 308
+order: 316
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
@@ -84,7 +84,7 @@ sourceInfo:
 
 ## あわせて読みたい関連ガイド
 
-* [【神奈川女子御三家 完全比較】フェリス・横浜雙葉・横浜共立学園ガイド](/articles/edu-17)
+* [【神奈川女子御三家 完全比較】フェリス女学院・横浜共立学園・横浜雙葉ガイド](/articles/edu-17)
 * [【フェリス女学院中学校・高等学校】「For Others」と自由闊達な学びガイド](/articles/edu-21)
 * [【横浜雙葉中学校・高等学校】カトリックの気品と完全中高一貫ガイド](/articles/edu-22)
 

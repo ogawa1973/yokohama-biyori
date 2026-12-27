@@ -11,7 +11,7 @@ isNew: true
 writerId: "kenta"
 guideType: "education"
 ctaType: "education"
-order: 303
+order: 312
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
@@ -86,7 +86,7 @@ sourceInfo:
 
 ## あわせて読みたい関連ガイド
 
-* [【神奈川男子御三家 完全比較】栄光学園・聖光学院・浅野ガイド](/articles/edu-16)
+* [【神奈川男子御三家 完全比較】聖光学院・栄光学園・浅野ガイド](/articles/edu-16)
 * [【聖光学院中学校・高等学校】「紳士たれ」の指導と全国屈指の進学力ガイド](/articles/edu-19)
 * [【浅野中学校・高等学校】文武両道と広大なキャンパスガイド](/articles/edu-20)
 
