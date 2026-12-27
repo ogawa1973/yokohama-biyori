@@ -57,16 +57,6 @@ const categorySections = [
       .filter((e) => e.data.category === 'spot' && !e.data.isExpo && !e.data.guideType)
       .slice(0, 5),
   },
-  {
-    key: 'expo',
-    eyebrow: 'GREEN×EXPO 2027',
-    title: 'GREEN×EXPO 2027・宿泊',
-    moreHref: '/expo-2027',
-    moreLabel: 'すべて見る →',
-    entries: allEntries
-      .filter((e) => e.data.isExpo || e.data.guideType === 'travel')
-      .slice(0, 5),
-  },
 ];
 ---
 
@@ -143,42 +133,6 @@ const categorySections = [
         </div>
 
         <SidebarRanking />
-      </div>
-    </section>
-
-    <!-- 3.5 目的別ガイド（3カテゴリ分割） -->
-    <section class="section-block guides-banner-section" aria-label="目的別お役立ちガイド">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-eyebrow">PURPOSE GUIDES</span>
-            <h2 class="section-title">目的別のお役立ちガイド</h2>
-          </div>
-          <a href="/guides" class="section-more">全50記事をまとめて見る →</a>
-        </div>
-
-        <div class="purpose-grid">
-          <a href="/expo-2027" class="purpose-card" data-kind="stay">
-            <span class="purpose-eyebrow">HOTEL & TRAVEL</span>
-            <h3 class="purpose-title">EXPO宿泊ガイド</h3>
-            <p class="purpose-desc">新横浜・横浜・海老名・大和など遠征ホテルの選び方（18記事）</p>
-            <span class="purpose-link">記事一覧を見る →</span>
-          </a>
-
-          <a href="/moving" class="purpose-card" data-kind="moving">
-            <span class="purpose-eyebrow">MOVING & REAL ESTATE</span>
-            <h3 class="purpose-title">引っ越し・不動産</h3>
-            <p class="purpose-desc">二俣川・鶴ヶ峰など相鉄線各駅の住みやすさ・内見術（17記事）</p>
-            <span class="purpose-link">記事一覧を見る →</span>
-          </a>
-
-          <a href="/education" class="purpose-card" data-kind="education">
-            <span class="purpose-eyebrow">KIDS & EDUCATION</span>
-            <h3 class="purpose-title">子育て・習い事</h3>
-            <p class="purpose-desc">旭区周辺の学習塾・英語・水泳・プログラミング比較（15記事）</p>
-            <span class="purpose-link">記事一覧を見る →</span>
-          </a>
-        </div>
       </div>
     </section>
 
