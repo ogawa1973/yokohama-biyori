@@ -15,6 +15,7 @@ const TOPIC_META = [
   { key: 'stay', label: '宿泊・遠征', desc: '新横浜・横浜・周辺駅のホテルガイド' },
   { key: 'legacy', label: '跡地利用予定', desc: 'KAMISEYA PARK・2030年代以降の将来構想' },
   { key: 'local', label: '周辺連携', desc: 'ズーラシア・里山ガーデン・旭区周辺連携' },
+  { key: 'history', label: '歴史・つながり', desc: '1989年横浜博覧会（YES\'89）など横浜の博覧会史' },
 ] as const;
 
 const topicGroups = TOPIC_META.map((meta) => ({
@@ -86,6 +87,7 @@ const topicGroups = TOPIC_META.map((meta) => ({
             <button type="button" class="expo-tab" data-topic="stay">宿泊・遠征</button>
             <button type="button" class="expo-tab" data-topic="legacy">跡地利用予定</button>
             <button type="button" class="expo-tab" data-topic="local">周辺連携</button>
+            <button type="button" class="expo-tab" data-topic="history">歴史・つながり</button>
           </div>
         </div>
 
@@ -450,6 +452,11 @@ const topicGroups = TOPIC_META.map((meta) => ({
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .topic-pill[data-topic='history'] {
+    background-color: #f9eef4;
+    color: #8f355d;
   }
 
   .card-meta {

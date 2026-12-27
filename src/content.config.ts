@@ -15,7 +15,7 @@ const articles = defineCollection({
     isNew: z.boolean().optional(),
     writerId: z.enum(['sakura', 'kenta', 'miwa', 'takumi']),
     isExpo: z.boolean().optional(),
-    expoTopic: z.enum(['overview', 'access', 'legacy', 'local']).optional(),
+    expoTopic: z.enum(['overview', 'access', 'legacy', 'local', 'history']).optional(),
     expoTopicLabel: z.string().optional(),
     guideType: z.enum(['travel', 'realestate', 'education']).optional(),
     ctaType: z.enum(['hotel', 'moving', 'education']).optional(),
