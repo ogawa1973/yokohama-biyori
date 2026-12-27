@@ -115,12 +115,14 @@ const categorySections = [
                         data-search={`${entry.data.title} ${entry.data.excerpt} ${entry.data.area} ${entry.data.tags.join(' ')}`.toLowerCase()}
                       >
                         <a href={`/articles/${entry.id}`} class="cat-link">
-                          <div class="cat-meta">
-                            <time class="cat-date">{entry.data.date}</time>
-                            {entry.data.isNew && <span class="cat-new">NEW</span>}
-                            <span class="cat-area">{entry.data.area}</span>
+                          <time class="cat-date">{entry.data.date}</time>
+                          <div class="cat-main">
+                            <div class="cat-badges">
+                              {entry.data.isNew && <span class="cat-new">NEW</span>}
+                              <span class="cat-area">{entry.data.area}</span>
+                            </div>
+                            <p class="cat-item-title">{entry.data.title}</p>
                           </div>
-                          <p class="cat-item-title">{entry.data.title}</p>
                           <span class="cat-arrow" aria-hidden="true">→</span>
                         </a>
                       </li>
@@ -539,10 +541,10 @@ const categorySections = [
 
   .cat-link {
     display: grid;
-    grid-template-columns: 235px 1fr auto;
-    align-items: center;
-    gap: 14px;
-    padding-block: 12px;
+    grid-template-columns: 82px 1fr auto;
+    align-items: start;
+    gap: 6px 14px;
+    padding-block: 11px;
     transition: background-color var(--transition-base);
   }
 
@@ -555,18 +557,25 @@ const categorySections = [
     color: var(--color-primary);
   }
 
-  .cat-meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
   .cat-date {
     font-family: var(--font-display);
     font-size: 0.82rem;
     color: var(--text-light);
-    min-width: 76px;
+    padding-top: 2px;
+  }
+
+  .cat-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .cat-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
   .cat-new {
@@ -587,10 +596,6 @@ const categorySections = [
     color: var(--text-muted);
     font-size: 0.72rem;
     font-weight: 500;
-    max-width: 112px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .cat-item-title {
@@ -605,6 +610,7 @@ const categorySections = [
   .cat-arrow {
     font-size: 0.9rem;
     color: var(--text-light);
+    align-self: center;
     transition: transform var(--transition-base), color var(--transition-base);
   }
 
@@ -615,12 +621,21 @@ const categorySections = [
 
     .cat-link {
       grid-template-columns: 1fr auto;
-      gap: 6px 12px;
+      gap: 4px 10px;
     }
 
-    .cat-meta {
+    .cat-date {
       grid-column: 1 / -1;
-      flex-wrap: wrap;
+      padding-top: 0;
+    }
+
+    .cat-main {
+      grid-column: 1;
+    }
+
+    .cat-arrow {
+      grid-column: 2;
+      grid-row: 2;
     }
   }
 </style>
