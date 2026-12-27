@@ -1,5 +1,7 @@
 ---
 import { LATEST_NEWS } from '../data/asahiData';
+
+const sortedNews = [...LATEST_NEWS].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
 <section class="news-section" id="latest-news" aria-label="最新ニュース一覧">
@@ -15,7 +17,7 @@ import { LATEST_NEWS } from '../data/asahiData';
 
       <ul class="news-list">
         {
-          LATEST_NEWS.map((item) => (
+          sortedNews.map((item) => (
             <li class="news-item">
               <a href={item.href} class="news-link">
                 <div class="news-meta">

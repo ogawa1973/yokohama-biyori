@@ -191,21 +191,26 @@ const YOKOHAMA_CITY_EVENTS = [
   .event-section {
     background-color: var(--bg-warm);
     border-block: 1px solid var(--border-subtle);
+    padding-block: 24px;
+  }
+
+  .event-section .section-header {
+    margin-bottom: 14px;
   }
 
   .event-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 10px;
   }
 
   .event-card {
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 18px 20px;
+    gap: 12px;
+    padding: 10px 14px;
     background-color: var(--bg-surface);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
     transition: transform var(--transition-base), box-shadow var(--transition-base);
   }
@@ -220,8 +225,8 @@ const YOKOHAMA_CITY_EVENTS = [
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 70px;
-    height: 76px;
+    min-width: 58px;
+    height: 56px;
     border-radius: var(--radius-sm);
     background-color: var(--bg-accent-soft);
     color: var(--color-primary-dark);
@@ -229,42 +234,45 @@ const YOKOHAMA_CITY_EVENTS = [
   }
 
   .event-month {
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-
-  .event-day {
-    font-family: var(--font-display);
-    font-size: 1.55rem;
+    font-size: 0.68rem;
     font-weight: 700;
     line-height: 1.1;
   }
 
+  .event-day {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
   .event-weekday {
     font-family: var(--font-display);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
     color: var(--color-primary);
+    line-height: 1.1;
   }
 
   .event-info {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 2px;
+    min-width: 0;
   }
 
   .event-cat {
     display: inline-block;
     align-self: flex-start;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     color: var(--color-accent);
   }
 
   .event-title {
     margin: 0;
-    font-size: 0.98rem;
-    line-height: 1.45;
+    font-size: 0.88rem;
+    line-height: 1.35;
     font-weight: 700;
   }
 
@@ -272,8 +280,8 @@ const YOKOHAMA_CITY_EVENTS = [
     margin: 0;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 0.82rem;
+    gap: 4px;
+    font-size: 0.76rem;
     color: var(--text-muted);
   }
 
@@ -327,7 +335,7 @@ const YOKOHAMA_CITY_EVENTS = [
   }
 
   .event-day-range {
-    font-size: 1.15rem;
+    font-size: 0.95rem;
   }
 </style>
 
