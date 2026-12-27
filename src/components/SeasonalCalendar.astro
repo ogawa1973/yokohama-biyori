@@ -2,6 +2,7 @@
 const seasons = [
   {
     id: 'winter',
+    icon: '❄️',
     label: '冬（12〜2月）',
     badge: 'NOW SEASON',
     title: '冬の旭区・横浜｜テストラン募集・温浴スパ＆屋内グルメ',
@@ -16,6 +17,7 @@ const seasons = [
   },
   {
     id: 'spring',
+    icon: '🌸',
     label: '春（3〜5月）',
     badge: 'SPRING',
     title: '春の旭区・横浜｜里山ガーデン・バラ＆無料潮干狩り',
@@ -30,6 +32,7 @@ const seasons = [
   },
   {
     id: 'summer',
+    icon: '🌻',
     label: '夏（6〜8月）',
     badge: 'SUMMER',
     title: '夏の旭区・横浜｜じゃぶじゃぶ池・水族館＆夜クルーズ',
@@ -44,6 +47,7 @@ const seasons = [
   },
   {
     id: 'autumn',
+    icon: '🍁',
     label: '秋（9〜11月）',
     badge: 'AUTUMN',
     title: '秋の旭区・横浜｜イチョウ並木・日本庭園＆動物園さんぽ',
@@ -76,7 +80,7 @@ const seasons = [
               aria-selected={idx === 0 ? 'true' : 'false'}
               data-season-tab={s.id}
             >
-              {s.label}
+              {s.icon} {s.label}
             </button>
           ))}
         </div>
@@ -84,14 +88,74 @@ const seasons = [
 
       {seasons.map((s, idx) => (
         <div class={`season-pane${idx === 0 ? ' is-active' : ''}`} data-season-pane={s.id} hidden={idx !== 0}>
-          <div class="season-lead">
-            <span class="season-badge">{s.badge}</span>
-            <h3>{s.title}</h3>
-            <p>{s.summary}</p>
+          <div class="season-lead" data-season={s.id}>
+            <div class="season-lead-text">
+              <span class="season-badge">{s.badge}</span>
+              <h3>{s.title}</h3>
+              <p>{s.summary}</p>
+            </div>
+            <div class="season-illust" aria-hidden="true">
+              {s.id === 'winter' && (
+                <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="180" height="110" rx="12" fill="#e9f2fa" />
+                  <path d="M0 86 Q45 72 90 84 T180 80 L180 110 L0 110 Z" fill="#ffffff" />
+                  <circle cx="38" cy="30" r="14" fill="#fde68a" opacity="0.85" />
+                  <path d="M68 92 L82 48 L96 92 Z" fill="#2d6a4f" />
+                  <path d="M96 92 L114 38 L132 92 Z" fill="#1b4332" />
+                  <g stroke="#60a5fa" stroke-width="2" stroke-linecap="round">
+                    <line x1="142" y1="22" x2="142" y2="38" />
+                    <line x1="135" y1="26" x2="149" y2="34" />
+                    <line x1="149" y1="26" x2="135" y2="34" />
+                  </g>
+                  <circle cx="114" cy="24" r="2.5" fill="#93c5fd" />
+                  <circle cx="62" cy="22" r="2" fill="#93c5fd" />
+                  <circle cx="158" cy="48" r="2" fill="#93c5fd" />
+                </svg>
+              )}
+              {s.id === 'spring' && (
+                <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="180" height="110" rx="12" fill="#fdf1f5" />
+                  <path d="M0 82 Q50 64 100 80 T180 76 L180 110 L0 110 Z" fill="#cfe8d5" />
+                  <path d="M0 94 Q60 80 120 92 T180 88 L180 110 L0 110 Z" fill="#8fd1a6" />
+                  <circle cx="46" cy="38" r="20" fill="#f9a8d4" opacity="0.85" />
+                  <circle cx="70" cy="30" r="15" fill="#fbcfe8" opacity="0.9" />
+                  <rect x="52" y="54" width="5" height="32" rx="2" fill="#8c6239" />
+                  <circle cx="136" cy="26" r="11" fill="#fde047" opacity="0.85" />
+                  <circle cx="112" cy="42" r="3" fill="#f472b6" />
+                  <circle cx="128" cy="54" r="2.5" fill="#f472b6" />
+                  <circle cx="150" cy="46" r="3" fill="#f472b6" />
+                </svg>
+              )}
+              {s.id === 'summer' && (
+                <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="180" height="110" rx="12" fill="#e6f4fe" />
+                  <circle cx="142" cy="28" r="16" fill="#fbbf24" />
+                  <path d="M0 78 Q45 68 90 78 T180 76 L180 110 L0 110 Z" fill="#60a5fa" />
+                  <path d="M0 92 Q45 84 90 92 T180 90 L180 110 L0 110 Z" fill="#3b82f6" />
+                  <path d="M44 74 L60 40 L74 74 Z" fill="#ffffff" />
+                  <path d="M38 74 L82 74 L74 84 L46 84 Z" fill="#ef4444" />
+                  <circle cx="112" cy="58" r="10" fill="#facc15" />
+                  <circle cx="112" cy="58" r="5" fill="#78350f" />
+                </svg>
+              )}
+              {s.id === 'autumn' && (
+                <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="180" height="110" rx="12" fill="#fdf3e7" />
+                  <path d="M0 84 Q55 72 110 86 T180 80 L180 110 L0 110 Z" fill="#f3d5b5" />
+                  <circle cx="52" cy="40" r="22" fill="#ea580c" opacity="0.85" />
+                  <circle cx="80" cy="46" r="16" fill="#f59e0b" opacity="0.9" />
+                  <rect x="60" y="58" width="6" height="30" rx="2" fill="#78350f" />
+                  <circle cx="132" cy="46" r="18" fill="#d97706" opacity="0.85" />
+                  <rect x="129" y="60" width="5" height="26" rx="2" fill="#78350f" />
+                  <ellipse cx="102" cy="24" rx="4" ry="2.5" fill="#ea580c" transform="rotate(-25 102 24)" />
+                  <ellipse cx="154" cy="28" rx="4" ry="2.5" fill="#f59e0b" transform="rotate(20 154 28)" />
+                </svg>
+              )}
+            </div>
           </div>
           <div class="season-picks">
             {s.picks.map((pick) => (
-              <a href={pick.href} class="season-pick-card">
+              <a href={`${pick.href}?season=${s.id}`} class="season-pick-card">
                 <span class="pick-tag">{pick.tag}</span>
                 <strong class="pick-title">{pick.title}</strong>
                 <span class="pick-arrow">記事を読む →</span>
@@ -213,10 +277,58 @@ const seasons = [
   }
 
   .season-lead {
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    align-items: center;
+    gap: 18px;
     background: linear-gradient(135deg, #f8f6f0 0%, #f1f6f1 100%);
     border-radius: var(--radius-md);
     padding: 16px 20px;
     margin-bottom: 14px;
+  }
+
+  .season-lead[data-season='winter'] {
+    background: linear-gradient(135deg, #f1f6fb 0%, #f7f9fc 100%);
+  }
+
+  .season-lead[data-season='spring'] {
+    background: linear-gradient(135deg, #fdf3f6 0%, #f2f8f4 100%);
+  }
+
+  .season-lead[data-season='summer'] {
+    background: linear-gradient(135deg, #eef7fe 0%, #fef9eb 100%);
+  }
+
+  .season-lead[data-season='autumn'] {
+    background: linear-gradient(135deg, #fdf4eb 0%, #faf6ee 100%);
+  }
+
+  .season-illust {
+    width: 180px;
+    height: 110px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .season-illust svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @media (max-width: 720px) {
+    .season-lead {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .season-illust {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      aspect-ratio: 180 / 110;
+    }
   }
 
   .season-badge {

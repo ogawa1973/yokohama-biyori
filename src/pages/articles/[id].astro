@@ -213,6 +213,14 @@ const quickSpecs = isSpotLike
             </div>
           </header>
 
+          <figure class="seasonal-context-visual" id="seasonal-context-visual" hidden>
+            <img id="seasonal-context-img" src="" alt="" />
+            <figcaption class="seasonal-context-caption">
+              <span id="seasonal-context-text"></span>
+              <a href="/spot#seasonal-calendar" class="seasonal-back-link">季節カレンダーへ →</a>
+            </figcaption>
+          </figure>
+
           <aside class="quick-spec-box" aria-label="記事のざっくりスペック">
             <div class="quick-spec-head">
               <span class="quick-spec-eyebrow">QUICK SPEC</span>
@@ -429,6 +437,43 @@ const quickSpecs = isSpotLike
 </BaseLayout>
 
 <script>
+  const seasonParam = new URLSearchParams(window.location.search).get('season');
+  const SEASON_VISUALS: Record<string, { img: string; alt: string; text: string }> = {
+    winter: {
+      img: '/images/photo-yokohama-16.jpg',
+      alt: '冬の横浜・みなとみらいのイルミネーション風景',
+      text: '❄️ 冬の旭区・横浜 旬カレンダー（12〜2月）おすすめ記事',
+    },
+    spring: {
+      img: '/images/photo-flower-walk.jpg',
+      alt: '春の横浜・花咲く散策路の風景',
+      text: '🌸 春の旭区・横浜 旬カレンダー（3〜5月）おすすめ記事',
+    },
+    summer: {
+      img: '/images/photo-river.jpg',
+      alt: '夏の横浜・水辺と緑の爽やかな風景',
+      text: '🌻 夏の旭区・横浜 旬カレンダー（6〜8月）おすすめ記事',
+    },
+    autumn: {
+      img: '/images/photo-park.jpg',
+      alt: '秋の旭区・横浜 穏やかな公園の風景',
+      text: '🍁 秋の旭区・横浜 旬カレンダー（9〜11月）おすすめ記事',
+    },
+  };
+
+  if (seasonParam && SEASON_VISUALS[seasonParam]) {
+    const box = document.getElementById('seasonal-context-visual');
+    const imgEl = document.getElementById('seasonal-context-img') as HTMLImageElement | null;
+    const textEl = document.getElementById('seasonal-context-text');
+    const info = SEASON_VISUALS[seasonParam];
+    if (box && imgEl && textEl) {
+      imgEl.src = info.img;
+      imgEl.alt = info.alt;
+      textEl.textContent = info.text;
+      box.removeAttribute('hidden');
+    }
+  }
+
   const copyBtn = document.getElementById('copy-article-url') as HTMLButtonElement | null;
   copyBtn?.addEventListener('click', async () => {
     const url = copyBtn.dataset.copyUrl || window.location.href;
@@ -1273,6 +1318,42 @@ const quickSpecs = isSpotLike
       grid-template-columns: 1fr;
     }
   }
+  .seasonal-context-visual {
+    margin: 0 0 18px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-warm);
+  }
+
+  .seasonal-context-visual[hidden] {
+    display: none;
+  }
+
+  .seasonal-context-visual img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .seasonal-context-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .seasonal-back-link {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+  }
+
   .article-tags-bottom {
     margin-top: 24px;
     padding-top: 16px;
