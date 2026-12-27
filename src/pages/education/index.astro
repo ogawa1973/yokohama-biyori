@@ -6,7 +6,7 @@ const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'education')
   .sort((a, b) => a.id.localeCompare(b.id));
 
-const cramIds = new Set(['edu-01', 'edu-09']);
+const cramIds = new Set(['edu-01', 'edu-09', 'edu-16']);
 const lessonIds = new Set(['edu-03', 'edu-05']);
 
 const groups = [
