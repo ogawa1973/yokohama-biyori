@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import HeroSlider from '../components/HeroSlider.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
 import EventSection from '../components/EventSection.astro';
 import SidebarRanking from '../components/SidebarRanking.astro';
@@ -65,9 +64,6 @@ const categorySections = [
   <Header />
 
   <main>
-    <!-- 0. フル幅スライドビュー -->
-    <HeroSlider />
-
     <!-- 1. 2027年国際園芸博覧会（GREEN×EXPO 2027）特集コーナー -->
     <Expo2027Section />
 
