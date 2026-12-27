@@ -8,6 +8,9 @@ date: "2026.12.27"
 image: "/images/photo-yokohama-17.jpg"
 tags: ["#横浜の歴史", "#みなとみらい", "#GREEN×EXPO2027", "#横浜", "#おでかけ"]
 isNew: true
+isExpo: true
+expoTopic: "legacy"
+expoTopicLabel: "歴史・つながり"
 writerId: "miwa"
 order: 12
 sourceInfo:

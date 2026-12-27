@@ -5,7 +5,9 @@ const expoEntries = (await getCollection('articles'))
   .filter((entry) => entry.data.isExpo)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
-const featuredPicks = expoEntries.slice(0, 4);
+const hist2 = expoEntries.find((e) => e.id === 'hist-2');
+const topThree = expoEntries.filter((e) => e.id !== 'hist-2').slice(0, 3);
+const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
 ---
 
 <section class="section-block expo-section" id="expo2027" aria-label="2027年国際園芸博覧会 特集">
@@ -22,7 +24,7 @@ const featuredPicks = expoEntries.slice(0, 4);
             <div class="expo-title-group">
               <div class="expo-eyebrow-row">
                 <span class="expo-eyebrow">SPECIAL CORNER</span>
-                <span class="expo-area-pill">厳選7記事特集</span>
+                <span class="expo-area-pill">厳選{expoEntries.length}記事特集</span>
               </div>
 
               <h2 class="expo-title">
@@ -47,7 +49,7 @@ const featuredPicks = expoEntries.slice(0, 4);
 
           <div class="expo-actions">
             <a href="/expo-2027" class="expo-btn-primary">
-              特集一覧（全7記事）を見る →
+              特集一覧（全{expoEntries.length}記事）を見る →
             </a>
             <a
               href="https://expo2027yokohama.or.jp/"
