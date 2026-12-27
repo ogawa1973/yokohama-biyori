@@ -26,7 +26,7 @@ const encodedTitle = encodeURIComponent(shareTitle);
           rel="noopener noreferrer"
           class="share-btn is-line"
         >
-          LINEで送る
+          LINE
         </a>
         <a
           href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
@@ -34,7 +34,7 @@ const encodedTitle = encodeURIComponent(shareTitle);
           rel="noopener noreferrer"
           class="share-btn is-x"
         >
-          Xでシェア
+          X
         </a>
         <a
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
@@ -49,7 +49,7 @@ const encodedTitle = encodeURIComponent(shareTitle);
           class="share-btn is-copy"
           data-share-copy={pageUrl}
         >
-          URLをコピー
+          コピー
         </button>
       </div>
     </div>
@@ -133,6 +133,27 @@ const encodedTitle = encodeURIComponent(shareTitle);
     border-color: var(--color-primary);
     color: #ffffff;
   }
+
+  @media (max-width: 600px) {
+    .share-bar-box {
+      padding: 12px 14px;
+      gap: 8px;
+    }
+
+    .share-bar-actions {
+      width: 100%;
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+
+    .share-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 6px 4px;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+  }
 </style>
 
 <script>
@@ -142,10 +163,10 @@ const encodedTitle = encodeURIComponent(shareTitle);
       const url = el.dataset.shareCopy || window.location.href;
       try {
         await navigator.clipboard.writeText(url);
-        el.textContent = 'コピーしました ✓';
+        el.textContent = 'コピー ✓';
         el.classList.add('is-copied');
         setTimeout(() => {
-          el.textContent = 'URLをコピー';
+          el.textContent = 'コピー';
           el.classList.remove('is-copied');
         }, 2200);
       } catch {

@@ -319,22 +319,8 @@ const featuredPicks = expoEntries.slice(0, 4);
       max-height: 168px;
     }
 
-    .picks-grid {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: 10px;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .picks-grid::-webkit-scrollbar {
+    .expo-picks {
       display: none;
-    }
-
-    .pick-item {
-      flex: 0 0 76%;
-      scroll-snap-align: start;
     }
   }
 </style>
