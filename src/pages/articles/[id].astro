@@ -46,23 +46,6 @@ const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').rep
 const articleUrl = new URL(`/articles/${entry.id}`, siteOrigin).toString();
 const encodedUrl = encodeURIComponent(articleUrl);
 const encodedTitle = encodeURIComponent(`${article.title} | 横浜日和・旭便り`);
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: article.title,
-  description: article.excerpt,
-  datePublished: article.date.replaceAll('.', '-'),
-  image: [new URL(article.image, siteOrigin).toString()],
-  mainEntityOfPage: new URL(`/articles/${entry.id}`, siteOrigin).toString(),
-  author: {
-    '@type': 'Person',
-    name: `${writer.name}（${writer.role}）`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: '横浜日和・旭便り',
-  },
-};
 
 const CTA_MAP = {
   hotel: {
@@ -122,6 +105,59 @@ const categoryHref = CATEGORY_HREF_MAP[article.category] || '/';
 const isEventPage = entry.id.startsWith('event-');
 const xSearchQuery = (titleKicker || article.title).replace(/【.*?】/g, '').trim();
 const xSearchUrl = `https://x.com/search?q=${encodeURIComponent(xSearchQuery)}&src=typed_query`;
+
+const parentCrumb = article.isExpo
+  ? { name: 'GREEN×EXPO 2027 特集', href: `${siteOrigin}/expo-2027` }
+  : guideBack
+    ? { name: guideBack.label, href: `${siteOrigin}${guideBack.href}` }
+    : { name: article.categoryLabel, href: `${siteOrigin}${categoryHref}` };
+
+const articleJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.excerpt,
+  datePublished: article.date.replaceAll('.', '-'),
+  dateModified: (article.sourceInfo?.lastChecked || article.date).replaceAll('.', '-'),
+  image: [new URL(article.image, siteOrigin).toString()],
+  mainEntityOfPage: articleUrl,
+  author: {
+    '@type': 'Person',
+    name: `${writer.name}（${writer.role}）`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: '横浜日和・旭便り',
+  },
+};
+
+const breadcrumbJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${siteOrigin}/` },
+    { '@type': 'ListItem', position: 2, name: parentCrumb.name, item: parentCrumb.href },
+    { '@type': 'ListItem', position: 3, name: article.area, item: articleUrl },
+  ],
+};
+
+const jsonLd: Record<string, unknown>[] = [articleJsonLd, breadcrumbJsonLd];
+
+if (isEventPage && article.spotInfo) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: titleKicker || article.title,
+    description: article.excerpt,
+    image: [new URL(article.image, siteOrigin).toString()],
+    location: {
+      '@type': 'Place',
+      name: article.spotInfo.name,
+      address: article.spotInfo.address,
+    },
+    url: article.spotInfo.officialUrl || articleUrl,
+  });
+}
 
 const tagsStr = (article.tags || []).join(' ');
 const isSpotLike = article.category === 'spot' || article.isExpo;

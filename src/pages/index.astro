@@ -59,9 +59,22 @@ const categorySections = [
       .slice(0, 3),
   },
 ];
+const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '横浜日和・旭便り',
+  alternateName: 'yokohama-biyori',
+  url: `${siteOrigin}/`,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${siteOrigin}/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={homeJsonLd}>
   <Header />
 
   <main>
