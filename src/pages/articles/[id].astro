@@ -110,6 +110,15 @@ const GUIDE_BACK_MAP = {
 
 const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
 
+const CATEGORY_HREF_MAP: Record<string, string> = {
+  spot: '/spot',
+  news: '/news',
+  living: '/moving',
+  people: '/culture',
+  gourmet: '/spot',
+};
+const categoryHref = CATEGORY_HREF_MAP[article.category] || '/';
+
 const tagsStr = (article.tags || []).join(' ');
 const isSpotLike = article.category === 'spot' || article.isExpo;
 const isRainOk =
@@ -169,7 +178,7 @@ const quickSpecs = isSpotLike
             </>
           ) : (
             <>
-              <span>{article.categoryLabel}</span>
+              <a href={categoryHref}>{article.categoryLabel}</a>
               <span aria-hidden="true">/</span>
             </>
           )
