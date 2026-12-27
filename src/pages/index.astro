@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import NewsList from '../components/NewsList.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
 import EventSection from '../components/EventSection.astro';
 import SidebarRanking from '../components/SidebarRanking.astro';
@@ -18,32 +17,14 @@ const categorySections = [
     key: 'news',
     eyebrow: 'NEWS',
     title: 'ニュース',
-    moreHref: '/#latest-news',
-    moreLabel: 'ニュース欄へ →',
+    moreHref: '/guides',
+    moreLabel: '記事一覧へ →',
     entries: allEntries.filter((e) => e.data.category === 'news').slice(0, 5),
-  },
-  {
-    key: 'spot',
-    eyebrow: 'YOKOHAMA SPOTS',
-    title: 'おでかけ・横浜',
-    moreHref: '/spot',
-    moreLabel: 'すべて見る →',
-    entries: allEntries
-      .filter((e) => e.data.category === 'spot' && !e.data.isExpo && !e.data.guideType)
-      .slice(0, 5),
-  },
-  {
-    key: 'people',
-    eyebrow: 'CULTURE & PEOPLE',
-    title: '文化・エンタメ',
-    moreHref: '/culture',
-    moreLabel: 'すべて見る →',
-    entries: allEntries.filter((e) => e.data.category === 'people').slice(0, 5),
   },
   {
     key: 'living',
     eyebrow: 'MOVING & LIVING',
-    title: '暮らし・引っ越し',
+    title: '暮らし・住まい',
     moreHref: '/moving',
     moreLabel: 'すべて見る →',
     entries: allEntries
@@ -57,6 +38,24 @@ const categorySections = [
     moreHref: '/education',
     moreLabel: 'すべて見る →',
     entries: allEntries.filter((e) => e.data.guideType === 'education').slice(0, 5),
+  },
+  {
+    key: 'people',
+    eyebrow: 'CULTURE & PEOPLE',
+    title: '文化・エンタメ',
+    moreHref: '/culture',
+    moreLabel: 'すべて見る →',
+    entries: allEntries.filter((e) => e.data.category === 'people').slice(0, 5),
+  },
+  {
+    key: 'spot',
+    eyebrow: 'YOKOHAMA SPOTS',
+    title: 'おでかけ・横浜',
+    moreHref: '/spot',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.data.category === 'spot' && !e.data.isExpo && !e.data.guideType)
+      .slice(0, 5),
   },
   {
     key: 'expo',
@@ -97,9 +96,6 @@ const categorySections = [
     <!-- 2.5 横浜・旭区の注目イベント -->
     <EventSection />
 
-    <!-- 2.6 ニュース一覧 -->
-    <NewsList />
-
     <!-- 3. カテゴリ別記事一覧（上から下に各カテゴリ5記事を行表示） -->
     <section class="section-block" id="articles">
       <div class="container two-col-layout">
@@ -109,7 +105,7 @@ const categorySections = [
           <div class="cat-stacks" id="articles-grid">
             {
               categorySections.map((sec) => (
-                <section class="cat-panel" data-section-category={sec.key}>
+                <section class="cat-panel" id={sec.key === 'news' ? 'latest-news' : undefined} data-section-category={sec.key}>
                   <div class="cat-panel-head">
                     <div class="section-title-wrap">
                       <span class="section-eyebrow">{sec.eyebrow}</span>
