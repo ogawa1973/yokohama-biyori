@@ -21,6 +21,7 @@ const featuredPicks = expoEntries.slice(0, 4);
           <div class="expo-eyebrow-row">
             <span class="expo-eyebrow">SPECIAL CORNER</span>
             <span class="expo-area-pill">厳選7記事特集</span>
+            <span class="expo-countdown-pill" id="home-expo-countdown">⏳ 開幕まであと -- 日</span>
           </div>
 
           <h2 class="expo-title">
@@ -142,6 +143,24 @@ const featuredPicks = expoEntries.slice(0, 4);
     color: #ffffff;
     font-size: 0.74rem;
     font-weight: 700;
+  }
+
+  .expo-countdown-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 11px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .expo-countdown-pill strong {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    margin-inline: 1px;
   }
 
   .expo-title {
@@ -324,3 +343,24 @@ const featuredPicks = expoEntries.slice(0, 4);
     }
   }
 </style>
+
+<script>
+  const homeCountdownEl = document.getElementById('home-expo-countdown');
+  if (homeCountdownEl) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const openDate = new Date(2027, 2, 19);
+    const closeDate = new Date(2027, 8, 26);
+    const msPerDay = 1000 * 60 * 60 * 24;
+
+    if (today < openDate) {
+      const daysLeft = Math.ceil((openDate.getTime() - today.getTime()) / msPerDay);
+      homeCountdownEl.innerHTML = `⏳ 開幕まであと <strong>${daysLeft}</strong> 日`;
+    } else if (today <= closeDate) {
+      const daysRemaining = Math.ceil((closeDate.getTime() - today.getTime()) / msPerDay);
+      homeCountdownEl.innerHTML = `🌿 開催中（あと <strong>${daysRemaining}</strong> 日）`;
+    } else {
+      homeCountdownEl.textContent = '✅ 会期終了';
+    }
+  }
+</script>
