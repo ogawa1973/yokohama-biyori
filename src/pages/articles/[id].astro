@@ -26,6 +26,10 @@ const writer = WRITERS[article.writerId];
 const { Content, headings } = await render(entry);
 const tocHeadings = headings.filter((h) => h.depth === 2);
 
+const titleMatch = article.title.match(/^【([^】]+)】\s*(.+)$/);
+const titleKicker = titleMatch ? titleMatch[1] : null;
+const titleMain = titleMatch ? titleMatch[2] : article.title;
+
 // 日本語の平均読書速度（約500文字/分）で読了目安時間を算出
 const plainText = (entry.body ?? '')
   .replace(/[#>*`\-|\[\]()]/g, '')
@@ -172,7 +176,7 @@ const quickSpecs = isSpotLike
 
       <div class="article-layout">
         <article class="article-main">
-          <header class="article-header">
+          <header class="article-header" data-category={article.category}>
             <div class="article-meta">
               <span class="category-badge" data-category={article.category}>
                 {article.categoryLabel}
@@ -180,7 +184,10 @@ const quickSpecs = isSpotLike
               <span class="article-area">{article.area}</span>
               <time class="article-date">{article.date}</time>
             </div>
-            <h1 class="article-title">{article.title}</h1>
+            <h1 class="article-title">
+              {titleKicker && <span class="article-title-kicker">{titleKicker}</span>}
+              <span class="article-title-main">{titleMain}</span>
+            </h1>
             <p class="article-lead">{article.excerpt}</p>
 
             <div class="article-writer-row">
@@ -466,12 +473,80 @@ const quickSpecs = isSpotLike
     margin-left: auto;
   }
 
+  .article-header {
+    background: linear-gradient(135deg, #f3f8f5 0%, #fcfaf5 100%);
+    border: 1px solid #dce8e0;
+    border-left: 5px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: 22px 24px 18px;
+    margin-bottom: 22px;
+  }
+
+  .article-header[data-category='living'] {
+    background: linear-gradient(135deg, #f2f6fa 0%, #fcfaf5 100%);
+    border-color: #d6e2ee;
+    border-left-color: #345a8a;
+  }
+
+  .article-header[data-category='news'] {
+    background: linear-gradient(135deg, #fdf5ef 0%, #fcfaf5 100%);
+    border-color: #f0dfd1;
+    border-left-color: var(--color-accent);
+  }
+
+  .article-header[data-category='people'] {
+    background: linear-gradient(135deg, #f7f4ef 0%, #fcfaf5 100%);
+    border-color: #e6dfd4;
+    border-left-color: #7a5c3b;
+  }
+
   .article-title {
     margin: 0 0 14px;
-    font-size: 1.75rem;
-    line-height: 1.45;
+    font-size: 1.72rem;
+    line-height: 1.4;
     font-weight: 700;
-    color: var(--text-main);
+    color: #1b4332;
+    letter-spacing: -0.01em;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .article-header[data-category='living'] .article-title {
+    color: #1b3b5f;
+  }
+
+  .article-header[data-category='news'] .article-title {
+    color: #8c3b13;
+  }
+
+  .article-header[data-category='people'] .article-title {
+    color: #543e26;
+  }
+
+  .article-title-kicker {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+
+  .article-header[data-category='living'] .article-title-kicker {
+    background-color: #345a8a;
+  }
+
+  .article-header[data-category='spot'] .article-title-kicker {
+    background-color: var(--color-primary);
+  }
+
+  .article-title-main {
+    display: block;
   }
 
   .article-lead {
@@ -1086,9 +1161,20 @@ const quickSpecs = isSpotLike
       border-radius: var(--radius-md);
     }
 
+    .article-header {
+      padding: 16px 15px 14px;
+      margin-bottom: 16px;
+    }
+
     .article-title {
-      font-size: 1.26rem;
-      line-height: 1.4;
+      font-size: 1.24rem;
+      line-height: 1.38;
+      gap: 6px;
+    }
+
+    .article-title-kicker {
+      font-size: 0.74rem;
+      padding: 3px 10px;
     }
 
     .article-lead {
