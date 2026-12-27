@@ -5,6 +5,48 @@ import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.category === 'spot')
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const groups = [
+  {
+    key: 'asahi-spots',
+    label: '旭区のおでかけ',
+    desc: 'ズーラシア・里山ガーデン・こども自然公園など地元の自然スポット',
+    tone: 'green' as const,
+    entries: entries.filter((e) => e.id.startsWith('art-')),
+  },
+  {
+    key: 'yokohama-events',
+    label: '横浜・イベント・展示',
+    desc: 'パシフィコ横浜・赤レンガ倉庫・中華街の注目イベント',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => e.id.startsWith('event-') || e.id === 'yokohama-36'),
+  },
+  {
+    key: 'yokohama-family',
+    label: '横浜・家族・公園・体験',
+    desc: '動物園・公園・科学館・温泉などファミリーで楽しめるスポット',
+    tone: 'blue' as const,
+    entries: entries.filter(
+      (e) => e.id.startsWith('yokohama-') && e.id !== 'yokohama-36' && (e.data.title.includes('家族') || e.data.title.includes('雨の日'))
+    ),
+  },
+  {
+    key: 'yokohama-date',
+    label: '横浜・デート・街歩き',
+    desc: 'みなとみらい・三溪園・クルーズ・夜景・レトロ街歩き',
+    tone: 'rose' as const,
+    entries: entries.filter(
+      (e) => e.id.startsWith('yokohama-') && e.id !== 'yokohama-36' && !e.data.title.includes('家族') && !e.data.title.includes('雨の日')
+    ),
+  },
+  {
+    key: 'expo-stay',
+    label: 'EXPO 2027・宿泊案内',
+    desc: '周辺連携・新横浜・横浜・沿線ホテルガイド',
+    tone: 'indigo' as const,
+    entries: entries.filter((e) => e.id.startsWith('expo-') || e.id.startsWith('stay-')),
+  },
+];
 ---
 
 <GuideCategoryPage
@@ -15,4 +57,5 @@ const entries = (await getCollection('articles'))
   heroTitle="おでかけ（横浜エリア）"
   heroDescription="ズーラシアや里山ガーデン、こども自然公園など旭区の自然スポットから、横浜駅・みなとみらい・ベイエリアを含む横浜全体のおでかけ情報をまとめています。"
   entries={entries}
+  groups={groups}
 />

@@ -5,6 +5,33 @@ import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'education')
   .sort((a, b) => a.id.localeCompare(b.id));
+
+const cramIds = new Set(['edu-01', 'edu-02', 'edu-08', 'edu-09', 'edu-10']);
+const lessonIds = new Set(['edu-03', 'edu-04', 'edu-05', 'edu-06', 'edu-07']);
+
+const groups = [
+  {
+    key: 'cram',
+    label: '学習塾・受験対策',
+    desc: '塾選び・通塾動線・通信教育・中学/高校受験ガイド',
+    tone: 'indigo' as const,
+    entries: entries.filter((e) => cramIds.has(e.id)),
+  },
+  {
+    key: 'lesson',
+    label: '習い事・スキル',
+    desc: 'プログラミング・英語・水泳・ピアノ・スポーツ教室の比較',
+    tone: 'green' as const,
+    entries: entries.filter((e) => lessonIds.has(e.id)),
+  },
+  {
+    key: 'support',
+    label: '幼児・放課後・地域支援',
+    desc: '幼児スタート・学童・掛け持ち・駅近活用・無料子育て支援',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => !cramIds.has(e.id) && !lessonIds.has(e.id)),
+  },
+];
 ---
 
 <GuideCategoryPage
@@ -15,4 +42,5 @@ const entries = (await getCollection('articles'))
   heroTitle="旭区の子育て・習い事ガイド"
   heroDescription="二俣川・鶴ヶ峰・希望が丘周辺での塾選びや習い事の比較ポイント、体験レッスン時のチェック項目を年齢・目的別に整理しています。"
   entries={entries}
+  groups={groups}
 />

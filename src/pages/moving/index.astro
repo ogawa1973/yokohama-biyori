@@ -5,6 +5,28 @@ import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'realestate')
   .sort((a, b) => a.id.localeCompare(b.id));
+
+const stationIds = new Set([
+  'move-01', 'move-02', 'move-03', 'move-04', 'move-05',
+  'move-06', 'move-07', 'move-08', 'move-09', 'move-10', 'move-11',
+]);
+
+const groups = [
+  {
+    key: 'stations',
+    label: '駅・エリア別の住みやすさ',
+    desc: '二俣川・鶴ヶ峰・希望が丘・南万騎が原・いずみ野線など沿線ガイド',
+    tone: 'blue' as const,
+    entries: entries.filter((e) => stationIds.has(e.id)),
+  },
+  {
+    key: 'tips',
+    label: '通勤・住み替え・価格相場',
+    desc: '直通線通勤・物件比較・内見チェック・引っ越し費用のコツ',
+    tone: 'green' as const,
+    entries: entries.filter((e) => !stationIds.has(e.id)),
+  },
+];
 ---
 
 <GuideCategoryPage
@@ -15,4 +37,5 @@ const entries = (await getCollection('articles'))
   heroTitle="旭区の暮らし・住まいガイド"
   heroDescription="二俣川・鶴ヶ峰・希望が丘・南万騎が原など旭区を中心に、相鉄線沿線の「住んでからの楽しい日常」とJR・東急直通線の通勤利便性、住み替え・不動産選びや引っ越し準備のコツをまとめています。"
   entries={entries}
+  groups={groups}
 />

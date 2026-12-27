@@ -8,6 +8,14 @@ import ArticleCard from './ArticleCard.astro';
 import ShareBar from './ShareBar.astro';
 import Footer from './Footer.astro';
 
+export interface CategoryGroup {
+  key: string;
+  label: string;
+  desc?: string;
+  tone?: 'green' | 'blue' | 'amber' | 'rose' | 'indigo';
+  entries: CollectionEntry<'articles'>[];
+}
+
 interface Props {
   pageTitle: string;
   pageDescription: string;
@@ -16,6 +24,7 @@ interface Props {
   heroTitle: string;
   heroDescription: string;
   entries: CollectionEntry<'articles'>[];
+  groups?: CategoryGroup[];
 }
 
 const {
@@ -26,7 +35,10 @@ const {
   heroTitle,
   heroDescription,
   entries,
+  groups,
 } = Astro.props;
+
+const activeGroups = groups ? groups.filter((g) => g.entries.length > 0) : null;
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
@@ -76,27 +88,64 @@ const {
           </div>
         )}
 
-        <div class="category-grid" id="category-article-grid">
-          {entries.map((entry) => {
-            const tagsStr = (entry.data.tags || []).join(' ');
-            const titleStr = entry.data.title || '';
-            const isDate = titleStr.includes('デート') || tagsStr.includes('#デート');
-            const isFamily = titleStr.includes('家族') || tagsStr.includes('#子連れ') || tagsStr.includes('#公園');
-            const isRain = tagsStr.includes('#雨の日OK') || titleStr.includes('雨の日');
-            const isFree = tagsStr.includes('#無料スポット') || tagsStr.includes('#公園');
-            return (
-              <div
-                class="category-card-wrap"
-                data-date={isDate ? '1' : '0'}
-                data-family={isFamily ? '1' : '0'}
-                data-rain={isRain ? '1' : '0'}
-                data-free={isFree ? '1' : '0'}
-              >
-                <ArticleCard entry={entry} />
+        {activeGroups ? (
+          <div class="cat-topic-groups" id="category-article-grid">
+            {activeGroups.map((group) => (
+              <div class="cat-topic-group" data-topic-group={group.key}>
+                <div class="topic-group-head">
+                  <span class="topic-pill" data-tone={group.tone ?? 'green'}>{group.label}</span>
+                  <h2 class="topic-group-title">{group.label}</h2>
+                  {group.desc && <span class="topic-group-desc">{group.desc}</span>}
+                  <span class="topic-group-count">{group.entries.length}記事</span>
+                </div>
+
+                <div class="category-grid">
+                  {group.entries.map((entry) => {
+                    const tagsStr = (entry.data.tags || []).join(' ');
+                    const titleStr = entry.data.title || '';
+                    const isDate = titleStr.includes('デート') || tagsStr.includes('#デート');
+                    const isFamily = titleStr.includes('家族') || tagsStr.includes('#子連れ') || tagsStr.includes('#公園');
+                    const isRain = tagsStr.includes('#雨の日OK') || titleStr.includes('雨の日');
+                    const isFree = tagsStr.includes('#無料スポット') || tagsStr.includes('#公園');
+                    return (
+                      <div
+                        class="category-card-wrap"
+                        data-date={isDate ? '1' : '0'}
+                        data-family={isFamily ? '1' : '0'}
+                        data-rain={isRain ? '1' : '0'}
+                        data-free={isFree ? '1' : '0'}
+                      >
+                        <ArticleCard entry={entry} />
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div class="category-grid" id="category-article-grid">
+            {entries.map((entry) => {
+              const tagsStr = (entry.data.tags || []).join(' ');
+              const titleStr = entry.data.title || '';
+              const isDate = titleStr.includes('デート') || tagsStr.includes('#デート');
+              const isFamily = titleStr.includes('家族') || tagsStr.includes('#子連れ') || tagsStr.includes('#公園');
+              const isRain = tagsStr.includes('#雨の日OK') || titleStr.includes('雨の日');
+              const isFree = tagsStr.includes('#無料スポット') || tagsStr.includes('#公園');
+              return (
+                <div
+                  class="category-card-wrap"
+                  data-date={isDate ? '1' : '0'}
+                  data-family={isFamily ? '1' : '0'}
+                  data-rain={isRain ? '1' : '0'}
+                  data-free={isFree ? '1' : '0'}
+                >
+                  <ArticleCard entry={entry} />
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
 
@@ -122,6 +171,12 @@ const {
           } else {
             card.style.display = 'none';
           }
+        });
+        document.querySelectorAll('#category-article-grid .cat-topic-group').forEach((grp) => {
+          const hasVisible = Array.from(grp.querySelectorAll('.category-card-wrap')).some(
+            (c) => (c as HTMLElement).style.display !== 'none'
+          );
+          (grp as HTMLElement).style.display = hasVisible ? '' : 'none';
         });
       });
     });
@@ -179,6 +234,70 @@ const {
     line-height: 1.75;
   }
 
+  .cat-topic-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .topic-group-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+
+  .topic-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background-color: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+  }
+
+  .topic-pill[data-tone='blue'] {
+    background-color: #eef4fa;
+    color: #2f5580;
+  }
+
+  .topic-pill[data-tone='amber'] {
+    background-color: #fdf0e6;
+    color: #a8561e;
+  }
+
+  .topic-pill[data-tone='rose'] {
+    background-color: #f9eef4;
+    color: #8f355d;
+  }
+
+  .topic-pill[data-tone='indigo'] {
+    background-color: #efeef8;
+    color: #493f82;
+  }
+
+  .topic-group-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .topic-group-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .topic-group-count {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
   .category-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -218,13 +337,141 @@ const {
   }
 
   @media (max-width: 1024px) {
-    .category-grid {
+    .cat-topic-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .topic-group-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+
+  .topic-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background-color: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+  }
+
+  .topic-pill[data-tone='blue'] {
+    background-color: #eef4fa;
+    color: #2f5580;
+  }
+
+  .topic-pill[data-tone='amber'] {
+    background-color: #fdf0e6;
+    color: #a8561e;
+  }
+
+  .topic-pill[data-tone='rose'] {
+    background-color: #f9eef4;
+    color: #8f355d;
+  }
+
+  .topic-pill[data-tone='indigo'] {
+    background-color: #efeef8;
+    color: #493f82;
+  }
+
+  .topic-group-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .topic-group-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .topic-group-count {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .category-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 680px) {
-    .category-grid {
+    .cat-topic-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .topic-group-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+
+  .topic-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background-color: var(--bg-accent-soft);
+    color: var(--color-primary-dark);
+  }
+
+  .topic-pill[data-tone='blue'] {
+    background-color: #eef4fa;
+    color: #2f5580;
+  }
+
+  .topic-pill[data-tone='amber'] {
+    background-color: #fdf0e6;
+    color: #a8561e;
+  }
+
+  .topic-pill[data-tone='rose'] {
+    background-color: #f9eef4;
+    color: #8f355d;
+  }
+
+  .topic-pill[data-tone='indigo'] {
+    background-color: #efeef8;
+    color: #493f82;
+  }
+
+  .topic-group-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .topic-group-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .topic-group-count {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .category-grid {
       grid-template-columns: 1fr;
     }
 

@@ -5,6 +5,23 @@ import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.category === 'people')
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const groups = [
+  {
+    key: 'history-people',
+    label: '歴史・ゆかりの人物',
+    desc: '畠山重忠公の古戦場から旭区出身・ゆかりの著名人まで',
+    tone: 'indigo' as const,
+    entries: entries.filter((e) => e.id !== 'ent-1'),
+  },
+  {
+    key: 'ent-pilgrimage',
+    label: 'エンタメ・聖地巡礼',
+    desc: '旭区が舞台・ロケ地となったドラマ・映画・小説まとめ',
+    tone: 'rose' as const,
+    entries: entries.filter((e) => e.id === 'ent-1'),
+  },
+];
 ---
 
 <GuideCategoryPage
@@ -15,4 +32,5 @@ const entries = (await getCollection('articles'))
   heroTitle="旭区の文化・エンタメガイド"
   heroDescription="鎌倉時代の武将・畠山重忠ゆかりの歴史や地域の著名人、旭区が舞台・ロケ地となったドラマ・映画・小説を紹介しています。"
   entries={entries}
+  groups={groups}
 />
