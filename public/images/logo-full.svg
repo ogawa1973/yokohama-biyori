@@ -7,24 +7,18 @@
     </linearGradient>
   </defs>
 
-  <!-- 左側：シンプルな太陽＋山並みライン＋海ライン -->
+  <!-- 左側：太陽＋Y（Yokohama）＋海のシンボルマーク -->
   <rect x="4" y="4" width="60" height="60" rx="16" fill="#FAF6EE" stroke="#E5DDD0" stroke-width="2"/>
-  <circle cx="34" cy="20" r="11.5" fill="#E3A83B" opacity="0.22"/>
-  <circle cx="34" cy="20" r="8" fill="#E3A83B"/>
+  <circle cx="34" cy="19" r="12" fill="#E3A83B" opacity="0.22"/>
+  <circle cx="34" cy="19" r="8.5" fill="#E3A83B"/>
   <g stroke="#D97742" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
-    <line x1="34" y1="7.5" x2="34" y2="9.5"/>
-    <line x1="23.5" y1="11.2" x2="25.2" y2="12.8"/>
-    <line x1="44.5" y1="11.2" x2="42.8" y2="12.8"/>
+    <line x1="34" y1="7" x2="34" y2="8.8"/>
+    <line x1="23.5" y1="10.8" x2="25.2" y2="12.4"/>
+    <line x1="44.5" y1="10.8" x2="42.8" y2="12.4"/>
   </g>
-  <path
-    d="M 14 43 C 20 31, 27 29, 34 38 C 40 31, 46 31, 54 43"
-    fill="none"
-    stroke="#3B7A57"
-    stroke-width="5.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <path d="M 14 53 Q 24 49 34 53 T 54 52" fill="none" stroke="#5A9BC2" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 18 19 L 34 35 L 50 19" fill="none" stroke="#3B7A57" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 34 35 L 34 48" fill="none" stroke="#2F6A49" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M 14 55 Q 24 51 34 55 T 54 54" fill="none" stroke="#5A9BC2" stroke-width="2.6" stroke-linecap="round"/>
 
   <!-- 右側：横浜日和 タイポグラフィ -->
   <text
