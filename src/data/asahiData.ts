@@ -84,13 +84,13 @@ export const NAV_ITEMS = [
 
 export const LOCAL_TAGS = [
   '#GREEN×EXPO2027',
-  '#ズーラシア',
-  '#里山ガーデン',
-  '#こども自然公園',
+  '#みなとみらい',
+  '#中学受験',
+  '#パシフィコ横浜',
+  '#デート',
+  '#雨の日OK',
+  '#住みやすさ',
   '#二俣川',
-  '#鶴ヶ峰',
-  '#旭区出身有名人',
-  '#跡地利用',
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [

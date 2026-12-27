@@ -13,6 +13,17 @@ const allEntries = (await getCollection('articles')).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
 );
 
+const searchableArticles = allEntries.map((entry) => ({
+  id: entry.id,
+  title: entry.data.title,
+  date: entry.data.date,
+  area: entry.data.area,
+  categoryLabel: entry.data.categoryLabel,
+  isNew: Boolean(entry.data.isNew),
+  tags: entry.data.tags || [],
+  search: `${entry.data.title} ${entry.data.excerpt} ${entry.data.area} ${(entry.data.tags || []).join(' ')}`.toLowerCase(),
+}));
+
 const categorySections = [
   {
     key: 'news',
@@ -113,6 +124,19 @@ const homeJsonLd = [
     <section class="section-block" id="articles">
       <div class="container two-col-layout">
         <div class="main-col">
+          <section class="cat-panel" id="search-results-panel" hidden>
+            <div class="cat-panel-head">
+              <div class="section-title-wrap">
+                <span class="section-eyebrow">SEARCH & TAG RESULTS</span>
+                <h2 class="cat-panel-title" id="search-results-title">該当する記事</h2>
+              </div>
+              <button type="button" class="section-more clear-filter-btn" id="clear-filter-btn">
+                絞り込みを解除 ✕
+              </button>
+            </div>
+            <ul class="cat-list" id="search-results-list"></ul>
+          </section>
+
           <p class="filter-status" id="filter-status" hidden></p>
 
           <div class="cat-stacks" id="articles-grid">
@@ -166,6 +190,8 @@ const homeJsonLd = [
 
   <Footer />
 </BaseLayout>
+
+<script id="all-articles-json" type="application/json" set:html={JSON.stringify(searchableArticles)}></script>
 
 <style>
   .tags-bar {
@@ -669,52 +695,195 @@ const homeJsonLd = [
       grid-row: 2;
     }
   }
+
+  .clear-filter-btn {
+    background: #ffffff;
+    border: 1px solid #d5ddd6;
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+  }
+
+  .clear-filter-btn:hover {
+    background: #eef6f0;
+    border-color: var(--color-primary);
+  }
+
+  #search-results-list :global(.cat-row) {
+    border-bottom: 1px solid #f0ece4;
+  }
+
+  #search-results-list :global(.cat-row:last-child) {
+    border-bottom: none;
+  }
+
+  #search-results-list :global(.cat-link) {
+    display: grid;
+    grid-template-columns: 88px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.16s ease;
+    border-radius: 10px;
+  }
+
+  #search-results-list :global(.cat-link:hover) {
+    background-color: #f8fbf9;
+  }
+
+  #search-results-list :global(.cat-date) {
+    font-size: 0.78rem;
+    color: var(--color-text-light);
+    font-family: var(--font-en);
+  }
+
+  #search-results-list :global(.cat-badges) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+  }
+
+  #search-results-list :global(.cat-new) {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #fff;
+    background: #d97742;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  #search-results-list :global(.cat-area) {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    background: #eef5f0;
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+
+  #search-results-list :global(.cat-item-title) {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.48;
+    margin: 0;
+  }
+
+  #search-results-list :global(.cat-arrow) {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 680px) {
+    #search-results-list :global(.cat-link) {
+      grid-template-columns: 1fr auto;
+      gap: 4px 10px;
+    }
+
+    #search-results-list :global(.cat-date) {
+      grid-column: 1 / -1;
+    }
+  }
 </style>
 
 <script>
-  const panels = Array.from(document.querySelectorAll('.cat-panel')) as HTMLElement[];
-  const rows = Array.from(document.querySelectorAll('#articles-grid .cat-row')) as HTMLElement[];
+  interface SearchArticle {
+    id: string;
+    title: string;
+    date: string;
+    area: string;
+    categoryLabel: string;
+    isNew: boolean;
+    tags: string[];
+    search: string;
+  }
+
+  const allArticlesEl = document.getElementById('all-articles-json');
+  const allArticles: SearchArticle[] = allArticlesEl ? JSON.parse(allArticlesEl.textContent || '[]') : [];
+
+  const articlesGrid = document.getElementById('articles-grid');
+  const resultsPanel = document.getElementById('search-results-panel');
+  const resultsTitle = document.getElementById('search-results-title');
+  const resultsList = document.getElementById('search-results-list');
+  const clearFilterBtn = document.getElementById('clear-filter-btn');
   const tagPills = Array.from(document.querySelectorAll('.tag-pill'));
-  const navLinks = Array.from(document.querySelectorAll('[data-nav-filter]'));
   const searchInput = document.getElementById('site-search-input') as HTMLInputElement | null;
   const filterStatus = document.getElementById('filter-status');
 
-  let activeCategory = 'all';
   let activeTag = '';
   let searchQuery = '';
 
+  function escapeHtml(str: string) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function applyFilters() {
-    let visibleCount = 0;
+    const isFiltering = Boolean(activeTag || searchQuery);
 
-    rows.forEach((row) => {
-      const cat = row.dataset.category || '';
-      const tags = row.dataset.tags || '';
-      const searchText = row.dataset.search || '';
+    if (!isFiltering) {
+      if (articlesGrid) articlesGrid.removeAttribute('hidden');
+      if (resultsPanel) resultsPanel.setAttribute('hidden', '');
+      if (filterStatus) filterStatus.setAttribute('hidden', '');
+      return;
+    }
 
-      const matchCat = activeCategory === 'all' || cat === activeCategory;
-      const matchTag = !activeTag || tags.split(',').includes(activeTag);
-      const matchSearch = !searchQuery || searchText.includes(searchQuery);
-
-      const isVisible = matchCat && matchTag && matchSearch;
-      row.style.display = isVisible ? '' : 'none';
-      if (isVisible) visibleCount += 1;
+    const matched = allArticles.filter((a) => {
+      const matchTag = !activeTag || a.tags.includes(activeTag);
+      const matchSearch = !searchQuery || a.search.includes(searchQuery);
+      return matchTag && matchSearch;
     });
 
-    panels.forEach((panel) => {
-      const hasVisible = Array.from(panel.querySelectorAll('.cat-row')).some(
-        (r) => (r as HTMLElement).style.display !== 'none'
-      );
-      panel.style.display = hasVisible ? '' : 'none';
-    });
+    if (articlesGrid) articlesGrid.setAttribute('hidden', '');
+    if (resultsPanel) resultsPanel.removeAttribute('hidden');
+    if (filterStatus) filterStatus.setAttribute('hidden', '');
 
-    if (filterStatus) {
-      if (activeTag || searchQuery || activeCategory !== 'all') {
-        filterStatus.removeAttribute('hidden');
-        filterStatus.textContent = `該当する記事: ${visibleCount}件`;
+    if (resultsTitle) {
+      const label = [activeTag, searchQuery ? `「${searchQuery}」` : ''].filter(Boolean).join(' × ');
+      resultsTitle.textContent = `${label} の記事（全${matched.length}件）`;
+    }
+
+    if (resultsList) {
+      if (matched.length === 0) {
+        resultsList.innerHTML =
+          '<li class="cat-row" style="padding:20px 0;color:#6c6c6c;">該当する記事が見つかりませんでした。別のキーワードやタグをお試しください。</li>';
       } else {
-        filterStatus.setAttribute('hidden', '');
+        resultsList.innerHTML = matched
+          .map(
+            (a) => `
+          <li class="cat-row">
+            <a href="/articles/${encodeURIComponent(a.id)}" class="cat-link">
+              <time class="cat-date">${escapeHtml(a.date)}</time>
+              <div class="cat-main">
+                <div class="cat-badges">
+                  ${a.isNew ? '<span class="cat-new">NEW</span>' : ''}
+                  <span class="cat-area">${escapeHtml(a.categoryLabel)}・${escapeHtml(a.area)}</span>
+                </div>
+                <p class="cat-item-title">${escapeHtml(a.title)}</p>
+              </div>
+              <span class="cat-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>`
+          )
+          .join('');
       }
     }
+  }
+
+  function resetAllFilters() {
+    activeTag = '';
+    searchQuery = '';
+    if (searchInput) searchInput.value = '';
+    tagPills.forEach((p) => p.classList.remove('is-active'));
+    applyFilters();
   }
 
   tagPills.forEach((pill) => {
@@ -725,7 +894,6 @@ const homeJsonLd = [
         pill.classList.remove('is-active');
       } else {
         activeTag = clickedTag;
-        activeCategory = 'all';
         tagPills.forEach((p) => p.classList.toggle('is-active', p === pill));
       }
       applyFilters();
@@ -733,16 +901,7 @@ const homeJsonLd = [
     });
   });
 
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      const filter = (link as HTMLElement).dataset.navFilter;
-      if (!filter || filter === 'people') return;
-      activeCategory = filter;
-      activeTag = '';
-      tagPills.forEach((p) => p.classList.remove('is-active'));
-      applyFilters();
-    });
-  });
+  clearFilterBtn?.addEventListener('click', resetAllFilters);
 
   searchInput?.addEventListener('input', () => {
     searchQuery = searchInput.value.trim().toLowerCase();
