@@ -119,6 +119,17 @@ const CATEGORY_HREF_MAP: Record<string, string> = {
 };
 const categoryHref = CATEGORY_HREF_MAP[article.category] || '/';
 
+const primarySource = article.sourceInfo?.sources?.[0];
+const officialUrl = primarySource?.url || article.spotInfo?.officialUrl || '';
+const officialLabel = primarySource?.label || article.spotInfo?.officialLabel || '公式サイトを見る';
+let officialDomain = '';
+try {
+  if (officialUrl) officialDomain = new URL(officialUrl).hostname.replace(/^www\./, '');
+} catch {}
+const isEventPage = entry.id.startsWith('event-');
+const xSearchQuery = (titleKicker || article.title).replace(/【.*?】/g, '').trim();
+const xSearchUrl = `https://x.com/search?q=${encodeURIComponent(xSearchQuery)}&src=typed_query`;
+
 const tagsStr = (article.tags || []).join(' ');
 const isSpotLike = article.category === 'spot' || article.isExpo;
 const isRainOk =
@@ -244,6 +255,45 @@ const quickSpecs = isSpotLike
               ))}
             </div>
           </aside>
+
+          {
+            (isEventPage || officialUrl) && (
+              <aside class="official-link-card" aria-label="公式サイト・最新情報案内">
+                <div class="official-link-info">
+                  <span class="official-link-eyebrow">
+                    {isEventPage ? 'OFFICIAL EVENT & SNS' : 'OFFICIAL INFO'}
+                  </span>
+                  <strong class="official-link-title">
+                    {officialLabel}
+                    {officialDomain && <span class="official-link-domain">（{officialDomain}）</span>}
+                  </strong>
+                  <p class="official-link-desc">
+                    会場マップ・チケット・公式ビジュアルや当日の最新情報は、公式サイトおよび公式SNS検索から確認できます。
+                  </p>
+                </div>
+                <div class="official-link-actions">
+                  {officialUrl && (
+                    <a
+                      href={officialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="official-btn-primary"
+                    >
+                      公式サイトへ ↗
+                    </a>
+                  )}
+                  <a
+                    href={xSearchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="official-btn-x"
+                  >
+                    Xで最新情報を見る ↗
+                  </a>
+                </div>
+              </aside>
+            )
+          }
 
           {
             tocHeadings.length >= 2 && (
@@ -1217,6 +1267,108 @@ const quickSpecs = isSpotLike
     margin-top: 28px;
     padding-top: 24px;
     border-top: 1px solid var(--border-subtle);
+  }
+
+  .official-link-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #f4f8f5 0%, #ffffff 100%);
+    border: 1px solid #d7e5dc;
+    box-shadow: var(--shadow-card);
+  }
+
+  .official-link-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .official-link-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+  }
+
+  .official-link-title {
+    font-size: 0.96rem;
+    color: var(--text-main);
+    line-height: 1.4;
+  }
+
+  .official-link-domain {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .official-link-desc {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .official-link-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .official-btn-primary,
+  .official-btn-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform var(--transition-base), opacity var(--transition-base);
+  }
+
+  .official-btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .official-btn-x {
+    background-color: #1f2937;
+    color: #ffffff;
+  }
+
+  .official-btn-primary:hover,
+  .official-btn-x:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  @media (max-width: 720px) {
+    .official-link-card {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 14px 16px;
+      gap: 12px;
+    }
+
+    .official-link-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .official-btn-primary,
+    .official-btn-x {
+      flex: 1 1 130px;
+    }
   }
 
   .back-btn {

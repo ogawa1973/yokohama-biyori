@@ -17,11 +17,13 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "開催日により異なる（公式サイト要確認）"
   closed: "会期：2027年1月22日(金)〜1月24日(日)"
-  officialUrl: "https://www.pacifico.co.jp/event"
-  officialLabel: "パシフィコ横浜 公式イベントカレンダー"
+  officialUrl: "https://www.tsurifest.com/"
+  officialLabel: "釣りフェス 公式サイト"
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
+    - label: "釣りフェス 公式サイト"
+      url: "https://www.tsurifest.com/"
     - label: "パシフィコ横浜 公式イベントカレンダー"
       url: "https://www.pacifico.co.jp/event"
 ---
