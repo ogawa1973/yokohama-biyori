@@ -156,4 +156,4 @@ sourceInfo:
 ### あわせて読みたい関連ガイド
 * [【完全ガイド】GREEN×EXPO 2027（2027年国際園芸博覧会）とは？会期・テーマ・見どころまとめ](/articles/expo-1)
 * [【跡地利用まとめ】2030年代前半「KAMISEYA PARK」開業予定と上瀬谷の将来構想](/articles/expo-5)
-* [【横浜デート⑤】YOKOHAMA AIR CABIN＆よこはまコスモワールド完全ガイド](/articles/yokohama-11)
+* [【横浜デート】YOKOHAMA AIR CABIN＆よこはまコスモワールド完全ガイド](/articles/yokohama-11)
