@@ -6,31 +6,33 @@ const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.category === 'people')
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
+const entIds = new Set(['ent-1', 'ent-2']);
+
 const groups = [
   {
     key: 'history-people',
     label: '歴史・ゆかりの人物',
-    desc: '畠山重忠公の古戦場から旭区出身・ゆかりの著名人まで',
+    desc: '横浜開港1859〜YES’89・旧東海道3大宿場町・横浜の有名人から旭区の史跡まで',
     tone: 'indigo' as const,
-    entries: entries.filter((e) => e.id !== 'ent-1'),
+    entries: entries.filter((e) => !entIds.has(e.id)),
   },
   {
     key: 'ent-pilgrimage',
     label: 'エンタメ・聖地巡礼',
-    desc: '旭区が舞台・ロケ地となったドラマ・映画・小説まとめ',
+    desc: '横浜が舞台の名作ドラマ・映画・アニメ（逃げ恥・あぶデカ・コクリコ坂・文スト等）聖地めぐり',
     tone: 'rose' as const,
-    entries: entries.filter((e) => e.id === 'ent-1'),
+    entries: entries.filter((e) => entIds.has(e.id)),
   },
 ];
 ---
 
 <GuideCategoryPage
   pageTitle="文化・エンタメガイド | 横浜日和"
-  pageDescription="横浜市旭区の歴史・ゆかりの人物から、希望が丘・二俣川・鶴ヶ峰が舞台となったドラマ・映画・小説の聖地巡礼までまとめました。"
+  pageDescription="横浜開港の歴史・旧東海道3大宿場町・横浜博覧会1989・横浜出身有名人から、名作ドラマ・映画・アニメの聖地巡礼まで読み応え満点の特集をまとめました。"
   breadcrumbLabel="文化・エンタメ"
   eyebrow="CULTURE & ENTERTAINMENT"
   heroTitle="文化・エンタメガイド"
-  heroDescription="鎌倉時代の武将・畠山重忠ゆかりの歴史や地域の著名人、旭区が舞台・ロケ地となったドラマ・映画・小説を紹介しています。"
+  heroDescription="1859年の横浜開港や旧東海道3大宿場町、横浜出身・ゆかりの有名人、名作ドラマ・映画・アニメの聖地巡礼まで、電車やお昼休みにじっくり読める特集記事をまとめています。"
   entries={entries}
   groups={groups}
 />
