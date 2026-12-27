@@ -48,6 +48,7 @@ const topicGroups = TOPIC_META.map((meta) => ({
               2027年3月19日〜9月26日に旧上瀬谷通信施設（旭区・瀬谷区）で開催される「GREEN×EXPO 2027」。基本情報・見どころ、4駅シャトルバス等の交通案内、遠方からの宿泊・ホテルガイド、そして2030年代に向けた跡地利用計画までまとめています。
             </p>
             <div class="hero-meta-pills">
+              <span class="countdown-pill" id="expo-countdown">⏳ 開幕まであと -- 日</span>
               <span>📅 2027.3.19 - 9.26（192日間）</span>
               <span>📍 旧上瀬谷通信施設（旭区・瀬谷区）</span>
               <span>🌿 テーマ：幸せを創る明日の風景</span>
@@ -279,6 +280,19 @@ const topicGroups = TOPIC_META.map((meta) => ({
     color: var(--color-primary-dark);
   }
 
+  .countdown-pill {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+
+  .countdown-pill strong {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    margin-inline: 2px;
+  }
+
   .expo-articles-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -455,6 +469,19 @@ const topicGroups = TOPIC_META.map((meta) => ({
     color: var(--color-primary-dark);
   }
 
+  .countdown-pill {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+
+  .countdown-pill strong {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    margin-inline: 2px;
+  }
+
   .expo-articles-grid {
       grid-template-columns: 1fr;
     }
@@ -492,6 +519,25 @@ const topicGroups = TOPIC_META.map((meta) => ({
 </style>
 
 <script>
+  const countdownEl = document.getElementById('expo-countdown');
+  if (countdownEl) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const openDate = new Date(2027, 2, 19);
+    const closeDate = new Date(2027, 8, 26);
+    const msPerDay = 1000 * 60 * 60 * 24;
+
+    if (today < openDate) {
+      const daysLeft = Math.ceil((openDate.getTime() - today.getTime()) / msPerDay);
+      countdownEl.innerHTML = `⏳ 開幕まであと <strong>${daysLeft}</strong> 日`;
+    } else if (today <= closeDate) {
+      const daysRemaining = Math.ceil((closeDate.getTime() - today.getTime()) / msPerDay);
+      countdownEl.innerHTML = `🌿 開催中（閉幕まであと <strong>${daysRemaining}</strong> 日）`;
+    } else {
+      countdownEl.textContent = '✅ 会期終了（2027.3.19 - 9.26）';
+    }
+  }
+
   const tabs = Array.from(document.querySelectorAll('.expo-tab'));
   const groups = Array.from(document.querySelectorAll('.expo-topic-group')) as HTMLElement[];
 
