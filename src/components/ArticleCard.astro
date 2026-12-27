@@ -19,7 +19,7 @@ const writer = WRITERS[article.writerId];
 >
   <a href={`/articles/${entry.id}`} class="card-link">
     <div class="card-thumb">
-      <img src={article.image} alt={article.title} loading="lazy" />
+      <img src={article.image} alt={article.title} width="640" height="400" loading="lazy" decoding="async" />
       {article.isNew && <span class="new-badge">NEW</span>}
       <button
         type="button"

@@ -12,11 +12,30 @@ const guideEntries = (await getCollection('articles'))
 const travelCount = guideEntries.filter((e) => e.data.guideType === 'travel').length;
 const realestateCount = guideEntries.filter((e) => e.data.guideType === 'realestate').length;
 const educationCount = guideEntries.filter((e) => e.data.guideType === 'education').length;
+
+const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
+const guidesJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'EXPO宿泊・相鉄線引っ越し・子育て習い事ガイド（全50記事）',
+    url: `${siteOrigin}/guides`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: '暮らし・お出かけガイド', item: `${siteOrigin}/guides` },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="EXPO宿泊・相鉄線引っ越し・子育て習い事ガイド（全50記事） | 横浜日和・旭便り"
   description="GREEN×EXPO 2027遠征のホテル選び、相鉄線沿線への引っ越し・不動産、旭区の子育て・習い事選びをまとめた50本のガイド記事一覧。"
+  jsonLd={guidesJsonLd}
 >
   <Header />
 

@@ -27,12 +27,8 @@ export const GET: APIRoute = async ({ site }) => {
     '/moving',
     '/education',
     '/spot',
-    '/stay',
     '/culture',
     '/guides',
-    '/mylist',
-    '/privacy',
-    '/contact',
   ];
 
   const entries = [

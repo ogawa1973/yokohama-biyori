@@ -37,10 +37,29 @@ const plainText = (entry.body ?? '')
 const readingMinutes = Math.max(1, Math.ceil(plainText.length / 500));
 
 const allEntries = await getCollection('articles');
+const articleTagsSet = new Set(article.tags || []);
 const relatedEntries = allEntries
-  .filter((item) => item.id !== entry.id && Boolean(item.data.isExpo) === Boolean(article.isExpo))
-  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
-  .slice(0, 2);
+  .filter((item) => item.id !== entry.id)
+  .map((item) => {
+    let score = 0;
+    if (item.data.category === article.category) score += 3;
+    if (Boolean(item.data.isExpo) === Boolean(article.isExpo)) score += 2;
+    if (item.data.area === article.area) score += 3;
+    else if (
+      article.area
+        .split(/[・（）\s]+/)
+        .some((part) => part.length >= 2 && item.data.area.includes(part))
+    ) {
+      score += 2;
+    }
+    for (const t of item.data.tags || []) {
+      if (articleTagsSet.has(t)) score += 1;
+    }
+    return { item, score };
+  })
+  .sort((a, b) => b.score - a.score || (a.item.data.order ?? 99) - (b.item.data.order ?? 99))
+  .slice(0, 4)
+  .map((x) => x.item);
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const articleUrl = new URL(`/articles/${entry.id}`, siteOrigin).toString();
@@ -128,6 +147,10 @@ const articleJsonLd: Record<string, unknown> = {
   publisher: {
     '@type': 'Organization',
     name: '横浜日和・旭便り',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteOrigin}/images/logo-yokohama-biyori.svg`,
+    },
   },
 };
 

@@ -7,6 +7,7 @@ interface Props {
   description?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -15,6 +16,7 @@ const {
   description = '横浜市旭区（二俣川・鶴ヶ峰・希望が丘・南万騎が原・ズーラシア周辺）と相鉄線沿線、GREEN×EXPO 2027の最新情報を発信するローカルWEBマガジン「横浜日和・旭便り」。',
   ogType = 'website',
   ogImage = '/images/photo-expo2027.jpg',
+  noindex = false,
   jsonLd,
 } = Astro.props;
 
@@ -29,6 +31,7 @@ const ogImageUrl = new URL(ogImage, siteOrigin).toString();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
