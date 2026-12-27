@@ -38,12 +38,15 @@ const relatedEntries = allEntries
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   .slice(0, 2);
 
+const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: article.title,
   description: article.excerpt,
   datePublished: article.date.replaceAll('.', '-'),
+  image: [new URL(article.image, siteOrigin).toString()],
+  mainEntityOfPage: new URL(`/articles/${entry.id}`, siteOrigin).toString(),
   author: {
     '@type': 'Person',
     name: `${writer.name}（${writer.role}）`,
@@ -136,6 +139,7 @@ const quickSpecs = isSpotLike
   title={`${article.title} | 横浜日和・旭便り`}
   description={article.excerpt}
   ogType="article"
+  ogImage={article.image}
   jsonLd={jsonLd}
 >
   <Header />

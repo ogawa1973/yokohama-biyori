@@ -6,6 +6,7 @@ interface Props {
   title?: string;
   description?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -13,10 +14,13 @@ const {
   title = '横浜日和・旭便り｜横浜・旭区からはじめる街のWEBマガジン',
   description = '横浜市旭区（二俣川・鶴ヶ峰・希望が丘・南万騎が原・ズーラシア周辺）と相鉄線沿線、GREEN×EXPO 2027の最新情報を発信するローカルWEBマガジン「横浜日和・旭便り」。',
   ogType = 'website',
+  ogImage = '/images/photo-expo2027.jpg',
   jsonLd,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://yokohama-biyori.com').toString();
+const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL(ogImage, siteOrigin).toString();
 ---
 
 <!doctype html>
@@ -30,6 +34,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://yokohama
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/images/logo-yokohama-biyori.svg" />
     {
