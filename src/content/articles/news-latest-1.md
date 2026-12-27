@@ -5,7 +5,7 @@ category: "news"
 categoryLabel: "最新ニュース"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-hall.jpg"
+image: "/images/asahi-ward-office.jpg"
 tags: ["#二俣川", "#GREEN×EXPO2027"]
 isNew: true
 writerId: "sakura"
@@ -27,6 +27,9 @@ sourceInfo:
 こんにちは、二俣川で子育て中の主婦ライター・咲良（さくら）です。いよいよ年の瀬ですね！年末年始はゴミ出しのタイミングや区役所のスケジュールが普段と変わるので、わが家でも冷蔵庫にメモを貼ってチェックしています。今回は、2026年末〜2027年1月にかけて旭区で暮らす方に役立つ最新情報をまとめました。
 
 ## 1. 旭区役所（窓口）の年末年始スケジュール
+
+![横浜市旭区役所（旭区総合庁舎）の外観](/images/asahi-ward-office.jpg)
+*横浜市旭区役所・旭区総合庁舎（出典：Wikimedia Commons / Waka77 / CC0）*
 
 まずは手続き関係からチェックしておきましょう。旭区役所の窓口は、以下の期間がお休みになります。
 
