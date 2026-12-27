@@ -33,6 +33,8 @@ const ogImageUrl = new URL(ogImage, siteOrigin).toString();
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content="横浜日和・旭便り" />
+    <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
