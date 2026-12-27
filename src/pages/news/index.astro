@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+
+const entries = (await getCollection('articles'))
+  .filter((entry) => entry.data.category === 'news')
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<GuideCategoryPage
+  pageTitle="ニュース | 横浜日和・旭便り"
+  pageDescription="横浜市旭区・GREEN×EXPO 2027・市内の暮らし・行政・交通に関する最新ニュースと注目トピックをまとめました。"
+  breadcrumbLabel="ニュース"
+  eyebrow="NEWS & TOPICS"
+  heroTitle="ニュース"
+  heroDescription="横浜市旭区の行政・暮らしの案内から、GREEN×EXPO 2027・交通情報まで最新トピックを日付順にまとめています。"
+  entries={entries}
+/>
