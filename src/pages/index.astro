@@ -16,10 +16,10 @@ const allEntries = (await getCollection('articles')).sort(
 const categorySections = [
   {
     key: 'news',
-    eyebrow: 'NEWS & EVENTS',
-    title: '最新ニュース・イベント',
-    moreHref: '/events',
-    moreLabel: 'イベント一覧へ →',
+    eyebrow: 'NEWS',
+    title: 'ニュース',
+    moreHref: '/#latest-news',
+    moreLabel: 'ニュース欄へ →',
     entries: allEntries.filter((e) => e.data.category === 'news').slice(0, 5),
   },
   {
@@ -94,11 +94,11 @@ const categorySections = [
       </div>
     </section>
 
-    <!-- 2.5 最新ニュース一覧 -->
-    <NewsList />
-
-    <!-- 2.6 横浜・旭区の注目イベント -->
+    <!-- 2.5 横浜・旭区の注目イベント -->
     <EventSection />
+
+    <!-- 2.6 ニュース一覧 -->
+    <NewsList />
 
     <!-- 3. カテゴリ別記事一覧（上から下に各カテゴリ5記事を行表示） -->
     <section class="section-block" id="articles">
