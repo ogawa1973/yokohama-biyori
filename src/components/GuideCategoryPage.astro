@@ -90,13 +90,15 @@ const categoryJsonLd = [
 
     <section class="section-block">
       <div class="container">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-eyebrow">ARTICLES</span>
-            <h2 class="section-title">{breadcrumbLabel} 一覧</h2>
+        {breadcrumbLabel === 'おでかけ・グルメ' && (
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <span class="section-eyebrow">ARTICLES</span>
+              <h2 class="section-title">記事一覧</h2>
+            </div>
+            <a href="/" class="section-more">トップページへ →</a>
           </div>
-          <a href="/" class="section-more">トップページへ →</a>
-        </div>
+        )}
 
         {activeGroups && activeGroups.length > 1 && (
           <div class="category-filter-bar" role="tablist" aria-label="サブカテゴリ絞り込み">
