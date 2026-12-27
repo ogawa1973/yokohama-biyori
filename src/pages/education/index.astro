@@ -6,28 +6,28 @@ const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'education')
   .sort((a, b) => a.id.localeCompare(b.id));
 
-const cramIds = new Set(['edu-01', 'edu-02', 'edu-08', 'edu-09', 'edu-10']);
-const lessonIds = new Set(['edu-03', 'edu-04', 'edu-05', 'edu-06', 'edu-07']);
+const cramIds = new Set(['edu-01', 'edu-09']);
+const lessonIds = new Set(['edu-03', 'edu-05']);
 
 const groups = [
   {
     key: 'cram',
     label: '学習塾・受験対策',
-    desc: '塾選び・通塾動線・通信教育・中学/高校受験ガイド',
+    desc: '二俣川・鶴ヶ峰・希望が丘の塾比較＆中学・高校受験ガイド',
     tone: 'indigo' as const,
     entries: entries.filter((e) => cramIds.has(e.id)),
   },
   {
     key: 'lesson',
     label: '習い事・スキル',
-    desc: 'プログラミング・英語・水泳・ピアノ・スポーツ教室の比較',
+    desc: 'プログラミング・英会話・スイミング・ピアノ・スポーツ比較',
     tone: 'green' as const,
     entries: entries.filter((e) => lessonIds.has(e.id)),
   },
   {
     key: 'support',
     label: '幼児・放課後・地域支援',
-    desc: '幼児スタート・学童・掛け持ち・駅近活用・無料子育て支援',
+    desc: '幼児スタート・学童・ひなたぼっこ・旭図書館・公園活用',
     tone: 'amber' as const,
     entries: entries.filter((e) => !cramIds.has(e.id) && !lessonIds.has(e.id)),
   },
