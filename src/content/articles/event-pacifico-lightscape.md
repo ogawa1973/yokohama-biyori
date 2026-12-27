@@ -17,11 +17,13 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "毎日 17:00〜24:00"
   closed: "通期開催（〜2027年9月26日予定）"
-  officialUrl: "https://www.pacifico.co.jp/event"
-  officialLabel: "パシフィコ横浜 公式イベントカレンダー"
+  officialUrl: "https://www.pacifico.co.jp/event/illumination"
+  officialLabel: "PACIFICO YOKOHAMA LIGHTSCAPE 公式ページ"
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
+    - label: "PACIFICO YOKOHAMA LIGHTSCAPE 公式ページ"
+      url: "https://www.pacifico.co.jp/event/illumination"
     - label: "パシフィコ横浜 公式イベントカレンダー"
       url: "https://www.pacifico.co.jp/event"
 ---

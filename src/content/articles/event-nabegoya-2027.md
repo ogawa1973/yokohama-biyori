@@ -17,11 +17,13 @@ spotInfo:
   access: "みなとみらい線「馬車道駅」「日本大通り駅」徒歩約6分／JR「桜木町駅」徒歩約15分"
   hours: "平日・土日祝により異なる（公式サイト要確認）"
   closed: "会期：2027年1月16日(土)〜1月31日(日)"
-  officialUrl: "https://www.yokohama-akarenga.jp/"
-  officialLabel: "横浜赤レンガ倉庫 公式サイト"
+  officialUrl: "https://www.yokohama-akarenga.jp/events/"
+  officialLabel: "横浜赤レンガ倉庫 イベント公式ページ"
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
+    - label: "横浜赤レンガ倉庫 イベント公式ページ"
+      url: "https://www.yokohama-akarenga.jp/events/"
     - label: "横浜赤レンガ倉庫 公式サイト"
       url: "https://www.yokohama-akarenga.jp/"
 ---

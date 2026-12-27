@@ -17,11 +17,13 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "開催日・プログラムにより異なる（公式サイト要確認）"
   closed: "会期：2027年1月16日(土)〜1月17日(日)"
-  officialUrl: "https://www.pacifico.co.jp/event"
-  officialLabel: "パシフィコ横浜 公式イベントカレンダー"
+  officialUrl: "https://www.gundam-gcg.com/jp/"
+  officialLabel: "GUNDAM CARD GAME 公式サイト"
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
+    - label: "GUNDAM CARD GAME 公式サイト"
+      url: "https://www.gundam-gcg.com/jp/"
     - label: "パシフィコ横浜 公式イベントカレンダー"
       url: "https://www.pacifico.co.jp/event"
 ---

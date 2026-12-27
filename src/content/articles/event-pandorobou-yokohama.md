@@ -16,11 +16,13 @@ spotInfo:
   access: "みなとみらい線「馬車道駅」「日本大通り駅」徒歩約6分／JR・市営地下鉄「桜木町駅」徒歩約15分"
   hours: "開催時間・入場区分は公式サイト要確認"
   closed: "会期：2026年12月12日(土)〜2027年1月11日(月・祝)"
-  officialUrl: "https://www.yokohama-akarenga.jp/"
-  officialLabel: "横浜赤レンガ倉庫 公式サイト"
+  officialUrl: "https://www.pandorobou-ten.com/"
+  officialLabel: "パンどろぼう展 公式サイト"
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
+    - label: "パンどろぼう展 公式サイト"
+      url: "https://www.pandorobou-ten.com/"
     - label: "横浜赤レンガ倉庫 公式サイト"
       url: "https://www.yokohama-akarenga.jp/"
 ---

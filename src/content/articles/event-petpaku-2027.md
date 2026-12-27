@@ -17,11 +17,13 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "10:00〜17:00（予定・最新時間は公式サイト要確認）"
   closed: "会期：2027年1月9日(土)〜1月11日(月・祝)"
-  officialUrl: "https://www.pacifico.co.jp/event"
-  officialLabel: "パシフィコ横浜 公式イベントカレンダー"
+  officialUrl: "http://www.pethaku.com/"
+  officialLabel: "Pet博 公式サイト"
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
+    - label: "Pet博 公式サイト"
+      url: "http://www.pethaku.com/"
     - label: "パシフィコ横浜 公式イベントカレンダー"
       url: "https://www.pacifico.co.jp/event"
 ---

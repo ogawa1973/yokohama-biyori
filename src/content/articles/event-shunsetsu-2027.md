@@ -17,11 +17,13 @@ spotInfo:
   access: "みなとみらい線「元町・中華街駅」徒歩1分／JR「石川町駅」徒歩5分"
   hours: "会場・ランタン点灯時間はスポットにより異なる（例：17:00〜22:00頃）"
   closed: "会期：2027年1月20日(水)〜2月28日(日)（旧正月：2月6日）"
-  officialUrl: "https://www.chinatown.or.jp/"
-  officialLabel: "横浜中華街 公式サイト"
+  officialUrl: "https://www.shunsetsu.jp/"
+  officialLabel: "横浜春節祭 公式サイト"
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
+    - label: "横浜春節祭 公式サイト"
+      url: "https://www.shunsetsu.jp/"
     - label: "横浜中華街 公式サイト"
       url: "https://www.chinatown.or.jp/"
     - label: "横浜市 公式ホームページ"

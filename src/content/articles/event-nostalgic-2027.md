@@ -17,11 +17,13 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "イベントにより異なる（公式サイト要確認）"
   closed: "会期：2027年2月20日(土)〜2月21日(日)"
-  officialUrl: "https://www.pacifico.co.jp/event"
-  officialLabel: "パシフィコ横浜 公式イベントカレンダー"
+  officialUrl: "https://nos2days.com/"
+  officialLabel: "Nostalgic 2days 公式サイト"
 sourceInfo:
   lastChecked: "2026.12.27"
   sources:
+    - label: "Nostalgic 2days 公式サイト"
+      url: "https://nos2days.com/"
     - label: "パシフィコ横浜 公式イベントカレンダー"
       url: "https://www.pacifico.co.jp/event"
 ---
