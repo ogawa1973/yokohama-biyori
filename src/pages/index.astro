@@ -539,7 +539,7 @@ const categorySections = [
 
   .cat-link {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 235px 1fr auto;
     align-items: center;
     gap: 14px;
     padding-block: 12px;
@@ -587,6 +587,10 @@ const categorySections = [
     color: var(--text-muted);
     font-size: 0.72rem;
     font-weight: 500;
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .cat-item-title {
