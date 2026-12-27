@@ -1,0 +1,156 @@
+---
+interface Props {
+  label?: string;
+  shareTitle?: string;
+}
+
+const {
+  label = 'このページをシェア',
+  shareTitle = '横浜日和・旭便り｜横浜・旭区からはじめる街のWEBマガジン',
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const encodedUrl = encodeURIComponent(pageUrl);
+const encodedTitle = encodeURIComponent(shareTitle);
+---
+
+<section class="share-bar-section" aria-label={label}>
+  <div class="container">
+    <div class="share-bar-box">
+      <span class="share-bar-label">{label}</span>
+      <div class="share-bar-actions">
+        <a
+          href={`https://social-plugins.line.me/lineit/share?url=${encodedUrl}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="share-btn is-line"
+        >
+          LINEで送る
+        </a>
+        <a
+          href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="share-btn is-x"
+        >
+          Xでシェア
+        </a>
+        <a
+          href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="share-btn is-fb"
+        >
+          Facebook
+        </a>
+        <button
+          type="button"
+          class="share-btn is-copy"
+          data-share-copy={pageUrl}
+        >
+          URLをコピー
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .share-bar-section {
+    padding-block: 8px 20px;
+  }
+
+  .share-bar-box {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .share-bar-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .share-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .share-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform var(--transition-base), opacity var(--transition-base), background-color var(--transition-base);
+  }
+
+  .share-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .share-btn.is-line {
+    background-color: #06c755;
+    color: #ffffff;
+  }
+
+  .share-btn.is-x {
+    background-color: #1f2937;
+    color: #ffffff;
+  }
+
+  .share-btn.is-fb {
+    background-color: #1877f2;
+    color: #ffffff;
+  }
+
+  .share-btn.is-copy {
+    background-color: #ffffff;
+    border-color: var(--border-strong);
+    color: var(--text-main);
+  }
+
+  .share-btn.is-copy.is-copied {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-share-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const el = btn as HTMLButtonElement;
+      const url = el.dataset.shareCopy || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        el.textContent = 'コピーしました ✓';
+        el.classList.add('is-copied');
+        setTimeout(() => {
+          el.textContent = 'URLをコピー';
+          el.classList.remove('is-copied');
+        }, 2200);
+      } catch {
+        window.prompt('以下のURLをコピーしてください', url);
+      }
+    });
+  });
+</script>

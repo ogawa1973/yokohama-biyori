@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
+import ShareBar from '../../components/ShareBar.astro';
 import Footer from '../../components/Footer.astro';
 import { EVENTS } from '../../data/asahiData';
 
@@ -243,6 +244,8 @@ const OFFICIAL_CALENDARS = [
         </aside>
       </div>
     </section>
+
+    <ShareBar label="このページをシェア" shareTitle="イベント（横浜エリア） | 横浜日和・旭便り" />
   </main>
 
   <Footer />

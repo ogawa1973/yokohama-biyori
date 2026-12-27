@@ -5,6 +5,7 @@ import Header from './Header.astro';
 import WeekendOutingFinder from './WeekendOutingFinder.astro';
 import SeasonalCalendar from './SeasonalCalendar.astro';
 import ArticleCard from './ArticleCard.astro';
+import ShareBar from './ShareBar.astro';
 import Footer from './Footer.astro';
 
 interface Props {
@@ -98,6 +99,8 @@ const {
         </div>
       </div>
     </section>
+
+    <ShareBar label="このページをシェア" shareTitle={pageTitle} />
   </main>
 
   <Footer />

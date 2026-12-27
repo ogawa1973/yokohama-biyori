@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
+import ShareBar from '../../components/ShareBar.astro';
 import Footer from '../../components/Footer.astro';
 
 const expoEntries = (await getCollection('articles'))
@@ -123,6 +124,8 @@ const topicGroups = TOPIC_META.map((meta) => ({
         </div>
       </div>
     </section>
+
+    <ShareBar label="この特集をシェア" shareTitle="GREEN×EXPO 2027（2027年国際園芸博覧会）特集 | 横浜日和・旭便り" />
   </main>
 
   <Footer />
