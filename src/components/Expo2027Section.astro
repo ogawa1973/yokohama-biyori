@@ -21,13 +21,24 @@ const featuredPicks = expoEntries.slice(0, 4);
           <div class="expo-eyebrow-row">
             <span class="expo-eyebrow">SPECIAL CORNER</span>
             <span class="expo-area-pill">厳選7記事特集</span>
-            <span class="expo-countdown-pill" id="home-expo-countdown">⏳ 開幕まであと -- 日</span>
           </div>
 
           <h2 class="expo-title">
             2027年国際園芸博覧会<br />
             <span>GREEN×EXPO 2027 特集</span>
           </h2>
+
+          <div class="expo-countdown-box" id="home-expo-countdown">
+            <div class="cd-info">
+              <span class="cd-eyebrow">COUNTDOWN TO OPENING</span>
+              <span class="cd-caption">2027年3月19日 開幕まで</span>
+            </div>
+            <div class="cd-value">
+              <span class="cd-prefix">あと</span>
+              <strong class="cd-days" data-cd-days>--</strong>
+              <span class="cd-unit">日</span>
+            </div>
+          </div>
 
           <p class="expo-lead">
             旧上瀬谷通信施設（旭区・瀬谷区）で開催される国際園芸博覧会。3月テストラン応募情報や会場の見どころから、4駅シャトルバス・チケット予約、2030年代に向けた跡地利用計画まで厳選7記事で詳しく解説します。
@@ -145,22 +156,77 @@ const featuredPicks = expoEntries.slice(0, 4);
     font-weight: 700;
   }
 
-  .expo-countdown-pill {
-    display: inline-flex;
+  .expo-countdown-box {
+    display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 3px 11px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-primary);
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #2c5e42 0%, #3b7a57 100%);
     color: #ffffff;
-    font-size: 0.76rem;
-    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(44, 94, 66, 0.22);
   }
 
-  .expo-countdown-pill strong {
+  .cd-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cd-eyebrow {
     font-family: var(--font-display);
-    font-size: 0.9rem;
-    margin-inline: 1px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #fde68a;
+  }
+
+  .cd-caption {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .cd-value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--radius-sm);
+    padding: 4px 14px;
+    flex-shrink: 0;
+  }
+
+  .cd-prefix,
+  .cd-unit {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ecfdf5;
+  }
+
+  .cd-days {
+    font-family: var(--font-display);
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #fde047;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 520px) {
+    .expo-countdown-box {
+      padding: 10px 14px;
+    }
+
+    .cd-caption {
+      font-size: 0.82rem;
+    }
+
+    .cd-days {
+      font-size: 1.65rem;
+    }
   }
 
   .expo-title {
@@ -345,8 +411,13 @@ const featuredPicks = expoEntries.slice(0, 4);
 </style>
 
 <script>
-  const homeCountdownEl = document.getElementById('home-expo-countdown');
-  if (homeCountdownEl) {
+  const homeCountdownBox = document.getElementById('home-expo-countdown');
+  if (homeCountdownBox) {
+    const daysEl = homeCountdownBox.querySelector('[data-cd-days]');
+    const captionEl = homeCountdownBox.querySelector('.cd-caption');
+    const prefixEl = homeCountdownBox.querySelector('.cd-prefix');
+    const unitEl = homeCountdownBox.querySelector('.cd-unit');
+
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const openDate = new Date(2027, 2, 19);
@@ -355,12 +426,18 @@ const featuredPicks = expoEntries.slice(0, 4);
 
     if (today < openDate) {
       const daysLeft = Math.ceil((openDate.getTime() - today.getTime()) / msPerDay);
-      homeCountdownEl.innerHTML = `⏳ 開幕まであと <strong>${daysLeft}</strong> 日`;
+      if (daysEl) daysEl.textContent = String(daysLeft);
     } else if (today <= closeDate) {
       const daysRemaining = Math.ceil((closeDate.getTime() - today.getTime()) / msPerDay);
-      homeCountdownEl.innerHTML = `🌿 開催中（あと <strong>${daysRemaining}</strong> 日）`;
+      if (captionEl) captionEl.textContent = 'ただいま開催中！（閉幕まで）';
+      if (prefixEl) prefixEl.textContent = 'あと';
+      if (daysEl) daysEl.textContent = String(daysRemaining);
+      if (unitEl) unitEl.textContent = '日';
     } else {
-      homeCountdownEl.textContent = '✅ 会期終了';
+      if (captionEl) captionEl.textContent = '会期終了（2027.3.19 - 9.26）';
+      if (prefixEl) prefixEl.textContent = '';
+      if (daysEl) daysEl.textContent = '閉幕';
+      if (unitEl) unitEl.textContent = '';
     }
   }
 </script>

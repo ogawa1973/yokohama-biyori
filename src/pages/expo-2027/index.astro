@@ -47,8 +47,18 @@ const topicGroups = TOPIC_META.map((meta) => ({
             <p>
               2027年3月19日〜9月26日に旧上瀬谷通信施設（旭区・瀬谷区）で開催される「GREEN×EXPO 2027」。基本情報・見どころ、4駅シャトルバス等の交通案内、遠方からの宿泊・ホテルガイド、そして2030年代に向けた跡地利用計画までまとめています。
             </p>
+            <div class="expo-countdown-box" id="expo-countdown">
+              <div class="cd-info">
+                <span class="cd-eyebrow">COUNTDOWN TO OPENING</span>
+                <span class="cd-caption">2027年3月19日 開幕まで</span>
+              </div>
+              <div class="cd-value">
+                <span class="cd-prefix">あと</span>
+                <strong class="cd-days" data-cd-days>--</strong>
+                <span class="cd-unit">日</span>
+              </div>
+            </div>
             <div class="hero-meta-pills">
-              <span class="countdown-pill" id="expo-countdown">⏳ 開幕まであと -- 日</span>
               <span>📅 2027.3.19 - 9.26（192日間）</span>
               <span>📍 旧上瀬谷通信施設（旭区・瀬谷区）</span>
               <span>🌿 テーマ：幸せを創る明日の風景</span>
@@ -280,17 +290,64 @@ const topicGroups = TOPIC_META.map((meta) => ({
     color: var(--color-primary-dark);
   }
 
-  .countdown-pill {
-    background-color: var(--color-primary) !important;
-    border-color: var(--color-primary) !important;
-    color: #ffffff !important;
-    font-weight: 700 !important;
+  .expo-countdown-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 18px;
+    margin: 14px 0 6px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #2c5e42 0%, #3b7a57 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(44, 94, 66, 0.22);
   }
 
-  .countdown-pill strong {
+  .cd-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cd-eyebrow {
     font-family: var(--font-display);
-    font-size: 0.96rem;
-    margin-inline: 2px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #fde68a;
+  }
+
+  .cd-caption {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .cd-value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--radius-sm);
+    padding: 4px 14px;
+    flex-shrink: 0;
+  }
+
+  .cd-prefix,
+  .cd-unit {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ecfdf5;
+  }
+
+  .cd-days {
+    font-family: var(--font-display);
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #fde047;
+    letter-spacing: -0.02em;
   }
 
   .expo-articles-grid {
@@ -469,17 +526,64 @@ const topicGroups = TOPIC_META.map((meta) => ({
     color: var(--color-primary-dark);
   }
 
-  .countdown-pill {
-    background-color: var(--color-primary) !important;
-    border-color: var(--color-primary) !important;
-    color: #ffffff !important;
-    font-weight: 700 !important;
+  .expo-countdown-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 18px;
+    margin: 14px 0 6px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #2c5e42 0%, #3b7a57 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(44, 94, 66, 0.22);
   }
 
-  .countdown-pill strong {
+  .cd-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cd-eyebrow {
     font-family: var(--font-display);
-    font-size: 0.96rem;
-    margin-inline: 2px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #fde68a;
+  }
+
+  .cd-caption {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .cd-value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--radius-sm);
+    padding: 4px 14px;
+    flex-shrink: 0;
+  }
+
+  .cd-prefix,
+  .cd-unit {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ecfdf5;
+  }
+
+  .cd-days {
+    font-family: var(--font-display);
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #fde047;
+    letter-spacing: -0.02em;
   }
 
   .expo-articles-grid {
@@ -521,6 +625,11 @@ const topicGroups = TOPIC_META.map((meta) => ({
 <script>
   const countdownEl = document.getElementById('expo-countdown');
   if (countdownEl) {
+    const daysEl = countdownEl.querySelector('[data-cd-days]');
+    const captionEl = countdownEl.querySelector('.cd-caption');
+    const prefixEl = countdownEl.querySelector('.cd-prefix');
+    const unitEl = countdownEl.querySelector('.cd-unit');
+
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const openDate = new Date(2027, 2, 19);
@@ -529,12 +638,18 @@ const topicGroups = TOPIC_META.map((meta) => ({
 
     if (today < openDate) {
       const daysLeft = Math.ceil((openDate.getTime() - today.getTime()) / msPerDay);
-      countdownEl.innerHTML = `⏳ 開幕まであと <strong>${daysLeft}</strong> 日`;
+      if (daysEl) daysEl.textContent = String(daysLeft);
     } else if (today <= closeDate) {
       const daysRemaining = Math.ceil((closeDate.getTime() - today.getTime()) / msPerDay);
-      countdownEl.innerHTML = `🌿 開催中（閉幕まであと <strong>${daysRemaining}</strong> 日）`;
+      if (captionEl) captionEl.textContent = 'ただいま開催中！（閉幕まで）';
+      if (prefixEl) prefixEl.textContent = 'あと';
+      if (daysEl) daysEl.textContent = String(daysRemaining);
+      if (unitEl) unitEl.textContent = '日';
     } else {
-      countdownEl.textContent = '✅ 会期終了（2027.3.19 - 9.26）';
+      if (captionEl) captionEl.textContent = '会期終了（2027.3.19 - 9.26）';
+      if (prefixEl) prefixEl.textContent = '';
+      if (daysEl) daysEl.textContent = '閉幕';
+      if (unitEl) unitEl.textContent = '';
     }
   }
 
