@@ -6,13 +6,11 @@ import HeroSlider from '../components/HeroSlider.astro';
 import NewsList from '../components/NewsList.astro';
 import WeekendOutingFinder from '../components/WeekendOutingFinder.astro';
 import SeasonalCalendar from '../components/SeasonalCalendar.astro';
-import EditorialPicks from '../components/EditorialPicks.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
 import EventSection from '../components/EventSection.astro';
 import SidebarRanking from '../components/SidebarRanking.astro';
 import Footer from '../components/Footer.astro';
-import { FEATURES, LOCAL_TAGS } from '../data/asahiData';
-import { WRITERS } from '../data/writers';
+import { LOCAL_TAGS } from '../data/asahiData';
 
 const allEntries = (await getCollection('articles')).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
@@ -74,8 +72,6 @@ const categorySections = [
       .slice(0, 5),
   },
 ];
-
-const writerList = Object.values(WRITERS);
 ---
 
 <BaseLayout>
@@ -115,9 +111,6 @@ const writerList = Object.values(WRITERS);
 
     <!-- 2.8 2027年国際園芸博覧会（GREEN×EXPO 2027）特集コーナー -->
     <Expo2027Section />
-
-    <!-- 2.9 編集部4人の推しテーマ連載ピックアップ -->
-    <EditorialPicks />
 
     <!-- 3. カテゴリ別記事一覧（上から下に各カテゴリ5記事を行表示） -->
     <section class="section-block" id="articles">
@@ -201,63 +194,6 @@ const writerList = Object.values(WRITERS);
             <p class="purpose-desc">旭区周辺の学習塾・英語・水泳・プログラミング比較（15記事）</p>
             <span class="purpose-link">記事一覧を見る →</span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3.6 あさひ日和 編集部ライター紹介 -->
-    <section class="section-block writers-section" aria-label="編集部ライター紹介">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-eyebrow">EDITORIAL TEAM</span>
-            <h2 class="section-title">横浜日和・旭便り 編集部ライター</h2>
-          </div>
-        </div>
-        <div class="writers-grid">
-          {
-            writerList.map((w) => (
-              <div class="writer-box">
-                <div class="writer-box-head">
-                  <span class="writer-avatar-md" style={`background-color: ${w.badgeColor};`}>{w.initials}</span>
-                  <div>
-                    <h3 class="writer-box-name">{w.name}</h3>
-                    <p class="writer-box-meta">{w.age}歳・{w.role}</p>
-                  </div>
-                </div>
-                <p class="writer-box-desc">{w.personality}</p>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 編集部ピックアップ特集 -->
-    <section class="section-block feature-section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-eyebrow">EXPO GUIDES</span>
-            <h2 class="section-title">アクセス・跡地利用の注目ガイド</h2>
-          </div>
-        </div>
-
-        <div class="feature-grid">
-          {
-            FEATURES.map((feat) => (
-              <a href={`/articles/${feat.articleId}`} class="feature-card">
-                <div class="feature-img">
-                  <img src={feat.image} alt={feat.title} loading="lazy" />
-                </div>
-                <div class="feature-body">
-                  <span class="feature-label">{feat.label}</span>
-                  <h3 class="feature-title">{feat.title}</h3>
-                  <p class="feature-desc">{feat.description}</p>
-                </div>
-              </a>
-            ))
-          }
         </div>
       </div>
     </section>
