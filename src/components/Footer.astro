@@ -11,6 +11,10 @@ import { NAV_ITEMS, AREA_LIST } from '../data/asahiData';
       <p class="footer-desc">
         横浜市旭区（二俣川・鶴ヶ峰・希望が丘・南万騎が原・上白根・若葉台）および相鉄線沿線・GREEN×EXPO 2027の暮らしと街をつなぐローカルWEBマガジンです。
       </p>
+      <a href="/contact?type=web-it" class="footer-dev-box">
+        <span class="footer-dev-label">制作・システム開発のご相談</span>
+        <span class="footer-dev-title">ホームページ制作・ITツール・システム構築依頼はこちら →</span>
+      </a>
     </div>
 
     <div class="footer-col">
@@ -42,6 +46,7 @@ import { NAV_ITEMS, AREA_LIST } from '../data/asahiData';
         <li><a href="/contact">運営者情報・お問い合わせ</a></li>
         <li><a href="/contact">情報提供・取材依頼</a></li>
         <li><a href="/contact">広告掲載について</a></li>
+        <li><a href="/contact?type=web-it">HP制作・ITツール構築依頼</a></li>
         <li><a href="/privacy">プライバシーポリシー・免責事項</a></li>
       </ul>
     </div>
@@ -109,6 +114,36 @@ import { NAV_ITEMS, AREA_LIST } from '../data/asahiData';
     font-size: 0.85rem;
     line-height: 1.75;
     color: #b7b3ab;
+  }
+
+  .footer-dev-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: background-color var(--transition-base), border-color var(--transition-base);
+  }
+
+  .footer-dev-box:hover {
+    background-color: rgba(255, 255, 255, 0.11);
+    border-color: var(--color-primary-light, #6ea882);
+  }
+
+  .footer-dev-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #9ecbb0;
+  }
+
+  .footer-dev-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.45;
   }
 
   .footer-sns {
