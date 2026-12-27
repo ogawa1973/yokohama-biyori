@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import HeroSlider from '../components/HeroSlider.astro';
 import NewsList from '../components/NewsList.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
 import EventSection from '../components/EventSection.astro';
@@ -76,8 +75,8 @@ const categorySections = [
   <Header />
 
   <main>
-    <!-- 1. ヒーロー特集スライダー -->
-    <HeroSlider />
+    <!-- 1. 2027年国際園芸博覧会（GREEN×EXPO 2027）特集コーナー -->
+    <Expo2027Section />
 
     <!-- 2. ローカルキーワード・タグバー -->
     <section class="tags-bar" aria-label="旭区の注目キーワード">
@@ -100,9 +99,6 @@ const categorySections = [
 
     <!-- 2.6 横浜・旭区の注目イベント -->
     <EventSection />
-
-    <!-- 2.8 2027年国際園芸博覧会（GREEN×EXPO 2027）特集コーナー -->
-    <Expo2027Section />
 
     <!-- 3. カテゴリ別記事一覧（上から下に各カテゴリ5記事を行表示） -->
     <section class="section-block" id="articles">
