@@ -18,25 +18,26 @@ const featuredPicks = expoEntries.slice(0, 4);
         </div>
 
         <div class="expo-body">
-          <div class="expo-eyebrow-row">
-            <span class="expo-eyebrow">SPECIAL CORNER</span>
-            <span class="expo-area-pill">厳選7記事特集</span>
-          </div>
+          <div class="expo-header-top">
+            <div class="expo-title-group">
+              <div class="expo-eyebrow-row">
+                <span class="expo-eyebrow">SPECIAL CORNER</span>
+                <span class="expo-area-pill">厳選7記事特集</span>
+              </div>
 
-          <h2 class="expo-title">
-            2027年国際園芸博覧会<br />
-            <span>GREEN×EXPO 2027 特集</span>
-          </h2>
-
-          <div class="expo-countdown-box" id="home-expo-countdown">
-            <div class="cd-info">
-              <span class="cd-eyebrow">COUNTDOWN TO OPENING</span>
-              <span class="cd-caption">2027年3月19日 開幕まで</span>
+              <h2 class="expo-title">
+                2027年国際園芸博覧会<br />
+                <span>GREEN×EXPO 2027 特集</span>
+              </h2>
             </div>
-            <div class="cd-value">
-              <span class="cd-prefix">あと</span>
-              <strong class="cd-days" data-cd-days>--</strong>
-              <span class="cd-unit">日</span>
+
+            <div class="expo-countdown-box" id="home-expo-countdown">
+              <span class="cd-caption">開幕まで</span>
+              <div class="cd-value">
+                <span class="cd-prefix">あと</span>
+                <strong class="cd-days" data-cd-days>--</strong>
+                <span class="cd-unit">日</span>
+              </div>
             </div>
           </div>
 
@@ -156,59 +157,60 @@ const featuredPicks = expoEntries.slice(0, 4);
     font-weight: 700;
   }
 
-  .expo-countdown-box {
+  .expo-header-top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 14px;
-    padding: 12px 18px;
+  }
+
+  .expo-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .expo-countdown-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 10px 16px;
     border-radius: var(--radius-md);
     background: linear-gradient(135deg, #2c5e42 0%, #3b7a57 100%);
     color: #ffffff;
     box-shadow: 0 6px 18px rgba(44, 94, 66, 0.22);
-  }
-
-  .cd-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .cd-eyebrow {
-    font-family: var(--font-display);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #fde68a;
+    flex-shrink: 0;
+    text-align: center;
   }
 
   .cd-caption {
-    font-size: 0.88rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: #ffffff;
+    letter-spacing: 0.06em;
+    color: #fde68a;
+    white-space: nowrap;
   }
 
   .cd-value {
     display: inline-flex;
     align-items: baseline;
-    gap: 4px;
-    background-color: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: var(--radius-sm);
-    padding: 4px 14px;
-    flex-shrink: 0;
+    gap: 3px;
+    white-space: nowrap;
   }
 
   .cd-prefix,
   .cd-unit {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: #ecfdf5;
   }
 
   .cd-days {
     font-family: var(--font-display);
-    font-size: 1.95rem;
+    font-size: 2rem;
     font-weight: 800;
     line-height: 1;
     color: #fde047;
@@ -216,16 +218,24 @@ const featuredPicks = expoEntries.slice(0, 4);
   }
 
   @media (max-width: 520px) {
+    .expo-header-top {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
     .expo-countdown-box {
-      padding: 10px 14px;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 8px 14px;
     }
 
     .cd-caption {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .cd-days {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
     }
   }
 
