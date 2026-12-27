@@ -191,12 +191,6 @@ const quickSpecs = isSpotLike
             <p class="article-lead">{article.excerpt}</p>
 
             <div class="article-writer-row">
-              <div class="article-writer-inline">
-                <span class="writer-avatar-sm" style={`background-color: ${writer.badgeColor};`}>
-                  {writer.initials}
-                </span>
-                <span>執筆：{writer.name}（{writer.age}歳・{writer.role}）</span>
-              </div>
               <span class="reading-time-badge">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10"></circle>
@@ -213,10 +207,6 @@ const quickSpecs = isSpotLike
                 data-wishlist-image={article.image}
                 data-wishlist-href={`/articles/${entry.id}`}
               >♡ 行きたいリストに保存</button>
-            </div>
-
-            <div class="article-tags">
-              {article.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
             </div>
           </header>
 
@@ -255,6 +245,10 @@ const quickSpecs = isSpotLike
 
           <div class="article-markdown">
             <Content />
+          </div>
+
+          <div class="article-tags article-tags-bottom">
+            {article.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
           </div>
 
           <aside class="source-trust-box" aria-label="参照元と情報の正確性について">
