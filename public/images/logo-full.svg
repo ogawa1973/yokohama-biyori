@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 68" role="img" aria-label="横浜日和・旭便り ロゴ">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 68" role="img" aria-label="横浜日和 ロゴ">
   <defs>
     <linearGradient id="yStemFull" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#3B7A57"/>
@@ -7,7 +7,7 @@
     </linearGradient>
     <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#2C5E42"/>
-      <stop offset="60%" stop-color="#3B7A57"/>
+      <stop offset="55%" stop-color="#3B7A57"/>
       <stop offset="100%" stop-color="#345A8A"/>
     </linearGradient>
   </defs>
@@ -25,32 +25,22 @@
   <path d="M 34 36 L 34 50" fill="none" stroke="url(#yStemFull)" stroke-width="7" stroke-linecap="round"/>
   <path d="M 14 54 Q 24 50 34 54 T 54 53" fill="none" stroke="#5A9BC2" stroke-width="2.5" stroke-linecap="round"/>
 
-  <!-- 右側：横浜日和・旭便り タイポグラフィ -->
+  <!-- 右側：横浜日和 タイポグラフィ -->
   <text
     x="78"
     y="37"
     font-family="'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif"
-    font-size="25"
+    font-size="29"
     font-weight="700"
-    letter-spacing="1.2"
+    letter-spacing="2.2"
     fill="url(#titleGrad)"
   >横浜日和</text>
 
-  <!-- 太陽イメージのつなぎドット -->
-  <circle cx="195" cy="28" r="3.8" fill="#D97742"/>
-
-  <text
-    x="206"
-    y="37"
-    font-family="'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif"
-    font-size="23"
-    font-weight="700"
-    letter-spacing="1"
-    fill="#2B2B2B"
-  >旭便り</text>
+  <!-- 太陽イメージのアクセントドット -->
+  <circle cx="212" cy="27" r="4" fill="#D97742"/>
 
   <!-- サブテキスト＆穏やかな波ライン -->
-  <path d="M 78 44 Q 145 41 212 44 T 288 43" fill="none" stroke="#A5CCB2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 78 44 Q 130 41 182 44 T 236 43" fill="none" stroke="#A5CCB2" stroke-width="2" stroke-linecap="round"/>
   <text
     x="79"
     y="58"

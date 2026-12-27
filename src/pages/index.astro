@@ -51,7 +51,7 @@ const categorySections = [
   {
     key: 'spot',
     eyebrow: 'YOKOHAMA SPOTS',
-    title: 'おでかけ（横浜エリア）',
+    title: 'おでかけ・グルメ',
     moreHref: '/spot',
     moreLabel: 'すべて見る →',
     entries: allEntries
@@ -64,7 +64,7 @@ const homeJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: '横浜日和・旭便り',
+    name: '横浜日和',
     alternateName: 'yokohama-biyori',
     url: `${siteOrigin}/`,
     potentialAction: {
@@ -76,7 +76,7 @@ const homeJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: '横浜日和・旭便り',
+    name: '横浜日和',
     url: `${siteOrigin}/`,
     logo: `${siteOrigin}/images/logo-yokohama-biyori.svg`,
   },
@@ -91,7 +91,7 @@ const homeJsonLd = [
     <Expo2027Section />
 
     <!-- 2. ローカルキーワード・タグバー -->
-    <section class="tags-bar" aria-label="旭区の注目キーワード">
+    <section class="tags-bar" aria-label="横浜の注目キーワード">
       <div class="container tags-inner">
         <span class="tags-label">話題のタグ</span>
         <div class="tags-list" id="tag-filter-list">

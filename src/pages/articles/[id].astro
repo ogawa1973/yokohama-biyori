@@ -64,7 +64,7 @@ const relatedEntries = allEntries
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const articleUrl = new URL(`/articles/${entry.id}`, siteOrigin).toString();
 const encodedUrl = encodeURIComponent(articleUrl);
-const encodedTitle = encodeURIComponent(`${article.title} | 横浜日和・旭便り`);
+const encodedTitle = encodeURIComponent(`${article.title} | 横浜日和`);
 
 const CTA_MAP = {
   hotel: {
@@ -146,7 +146,7 @@ const articleJsonLd: Record<string, unknown> = {
   },
   publisher: {
     '@type': 'Organization',
-    name: '横浜日和・旭便り',
+    name: '横浜日和',
     logo: {
       '@type': 'ImageObject',
       url: `${siteOrigin}/images/logo-yokohama-biyori.svg`,
@@ -215,7 +215,7 @@ const quickSpecs = isSpotLike
 ---
 
 <BaseLayout
-  title={`${article.title} | 横浜日和・旭便り`}
+  title={`${article.title} | 横浜日和`}
   description={article.excerpt}
   ogType="article"
   ogImage={article.image}

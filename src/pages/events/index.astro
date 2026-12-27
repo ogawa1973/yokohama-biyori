@@ -172,7 +172,7 @@ const eventsJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: '横浜・旭区イベントカレンダー',
+    name: '横浜イベントカレンダー',
     url: `${siteOrigin}/events`,
   },
   {
@@ -180,14 +180,14 @@ const eventsJsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${siteOrigin}/` },
-      { '@type': 'ListItem', position: 2, name: 'イベント（横浜エリア）', item: `${siteOrigin}/events` },
+      { '@type': 'ListItem', position: 2, name: 'イベント', item: `${siteOrigin}/events` },
     ],
   },
 ];
 ---
 
 <BaseLayout
-  title="横浜・旭区イベントカレンダー | 横浜日和・旭便り"
+  title="横浜イベントカレンダー | 横浜日和"
   description="パシフィコ横浜・横浜赤レンガ倉庫・横浜中華街・みなとみらいから旭区・GREEN×EXPO 2027まで、横浜エリアの注目イベントスケジュールをまとめて確認できます。"
   jsonLd={eventsJsonLd}
 >
@@ -199,12 +199,12 @@ const eventsJsonLd = [
         <nav class="breadcrumb" aria-label="パンくずリスト">
           <a href="/">ホーム</a>
           <span aria-hidden="true">/</span>
-          <span class="current">イベント（横浜エリア）</span>
+          <span class="current">イベント</span>
         </nav>
 
         <div class="hero-box">
           <span class="hero-eyebrow">YOKOHAMA &amp; ASAHI EVENTS CALENDAR</span>
-          <h1>イベント（横浜エリア）</h1>
+          <h1>イベント</h1>
           <p>
             パシフィコ横浜の展示会・フェスをはじめ、横浜赤レンガ倉庫、横浜中華街（春節）、みなとみらいのイルミネーション、旭区・GREEN×EXPO 2027 関連の注目スケジュールをエリア別にまとめました。
           </p>
@@ -263,7 +263,7 @@ const eventsJsonLd = [
       </div>
     </section>
 
-    <ShareBar label="このページをシェア" shareTitle="イベント（横浜エリア） | 横浜日和・旭便り" />
+    <ShareBar label="このページをシェア" shareTitle="イベント | 横浜日和" />
   </main>
 
   <Footer />

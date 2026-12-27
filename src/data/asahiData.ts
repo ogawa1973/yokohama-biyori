@@ -74,12 +74,12 @@ export interface NewsItem {
 
 export const NAV_ITEMS = [
   { label: 'EXPO 2027', href: '/expo-2027', filter: 'all' },
-  { label: 'イベント（横浜エリア）', href: '/events', filter: 'all' },
+  { label: 'イベント', href: '/events', filter: 'all' },
   { label: 'ニュース', href: '/news', filter: 'all' },
   { label: '暮らし・住まい', href: '/moving', filter: 'all' },
   { label: '子育て・習い事', href: '/education', filter: 'all' },
   { label: '文化・エンタメ', href: '/culture', filter: 'all' },
-  { label: 'おでかけ（横浜エリア）', href: '/spot', filter: 'all' },
+  { label: 'おでかけ・グルメ', href: '/spot', filter: 'all' },
 ] as const;
 
 export const LOCAL_TAGS = [

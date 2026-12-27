@@ -12,8 +12,8 @@ interface Props {
 }
 
 const {
-  title = '横浜日和・旭便り｜横浜・旭区からはじめる街のWEBマガジン',
-  description = '横浜市旭区（二俣川・鶴ヶ峰・希望が丘・南万騎が原・ズーラシア周辺）と相鉄線沿線、GREEN×EXPO 2027の最新情報を発信するローカルWEBマガジン「横浜日和・旭便り」。',
+  title = '横浜日和｜横浜の暮らし・おでかけ・イベントWEBマガジン',
+  description = '横浜全域のおでかけ・イベント・グルメ・中学受験・住まい情報から、GREEN×EXPO 2027や相鉄線沿線の最新トピックまで発信する地域WEBマガジン「横浜日和」。',
   ogType = 'website',
   ogImage = '/images/photo-expo2027.jpg',
   noindex = false,
@@ -33,7 +33,7 @@ const ogImageUrl = new URL(ogImage, siteOrigin).toString();
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:site_name" content="横浜日和・旭便り" />
+    <meta property="og:site_name" content="横浜日和" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
