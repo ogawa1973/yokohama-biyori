@@ -19,7 +19,7 @@ const categorySections = [
     title: 'ニュース',
     moreHref: '/guides',
     moreLabel: 'すべて見る →',
-    entries: allEntries.filter((e) => e.data.category === 'news').slice(0, 5),
+    entries: allEntries.filter((e) => e.data.category === 'news').slice(0, 3),
   },
   {
     key: 'living',
@@ -29,7 +29,7 @@ const categorySections = [
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.data.guideType === 'realestate' || (e.data.category === 'living' && !e.data.guideType))
-      .slice(0, 5),
+      .slice(0, 3),
   },
   {
     key: 'education',
@@ -37,7 +37,7 @@ const categorySections = [
     title: '子育て・習い事',
     moreHref: '/education',
     moreLabel: 'すべて見る →',
-    entries: allEntries.filter((e) => e.data.guideType === 'education').slice(0, 5),
+    entries: allEntries.filter((e) => e.data.guideType === 'education').slice(0, 3),
   },
   {
     key: 'people',
@@ -45,7 +45,7 @@ const categorySections = [
     title: '文化・エンタメ',
     moreHref: '/culture',
     moreLabel: 'すべて見る →',
-    entries: allEntries.filter((e) => e.data.category === 'people').slice(0, 5),
+    entries: allEntries.filter((e) => e.data.category === 'people').slice(0, 3),
   },
   {
     key: 'spot',
@@ -55,7 +55,7 @@ const categorySections = [
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.data.category === 'spot' && !e.data.isExpo && !e.data.guideType)
-      .slice(0, 5),
+      .slice(0, 3),
   },
 ];
 ---

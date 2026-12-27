@@ -1,5 +1,4 @@
 ---
-import { EVENTS } from '../data/asahiData';
 
 const PACIFICO_EVENTS = [
   {
@@ -11,6 +10,16 @@ const PACIFICO_EVENTS = [
     title: 'Pet博2027 横浜（ペット同伴OKの大型イベント）',
     place: 'パシフィコ横浜 展示ホールA',
     href: '/articles/event-petpaku-2027',
+  },
+  {
+    id: 'pac-5',
+    month: '1月',
+    day: '16–17',
+    weekday: 'SAT–SUN',
+    category: '展示ホールC・D',
+    title: 'GCG EXPO 2027 in YOKOHAMA',
+    place: 'パシフィコ横浜 展示ホールC・D',
+    href: '/articles/yokohama-36',
   },
   {
     id: 'pac-2',
@@ -42,8 +51,38 @@ const PACIFICO_EVENTS = [
     place: 'パシフィコ横浜 展示ホールほか',
     href: '/articles/event-cpplus-2027',
   },
+  {
+    id: 'pac-6',
+    month: '通期',
+    day: '毎日',
+    weekday: '17:00–24:00',
+    category: '海辺のイルミネーション',
+    title: 'PACIFICO YOKOHAMA LIGHTSCAPE',
+    place: 'クイーンモール橋・ぷかりさん橋 等',
+    href: '/articles/yokohama-36',
+  },
 ];
 const YOKOHAMA_CITY_EVENTS = [
+  {
+    id: 'yok-5',
+    month: '12月',
+    day: '4–30',
+    weekday: 'ILLUMINATION',
+    category: 'みなとみらい・臨海部',
+    title: 'ヨルノヨ 2026（光と音楽のスペクタクルショー）',
+    place: '大さん橋・山下公園・帆船日本丸ほか',
+    href: '/articles/yokohama-02',
+  },
+  {
+    id: 'yok-6',
+    month: '〜1/11',
+    day: '開催中',
+    weekday: 'EXHIBITION',
+    category: '横浜赤レンガ倉庫',
+    title: 'パンどろぼう展（1号館2Fスペース）',
+    place: '横浜赤レンガ倉庫 1号館2F',
+    href: '/articles/yokohama-01',
+  },
   {
     id: 'yok-1',
     month: '〜2/14',
@@ -83,6 +122,68 @@ const YOKOHAMA_CITY_EVENTS = [
     title: 'Yokohama Strawberry Festival 2027',
     place: '横浜赤レンガ倉庫 イベント広場',
     href: '/articles/event-strawberry-2027',
+  },
+];
+const ASAHI_EVENTS = [
+  {
+    id: 'ev-1',
+    month: '12–1',
+    day: '29–3',
+    weekday: 'YEAR-END',
+    category: '暮らし・行政',
+    title: '旭区役所窓口休業（12/29〜1/3）・ごみ収集休止',
+    place: '旭区全域',
+    href: '/articles/news-latest-1',
+  },
+  {
+    id: 'ev-2',
+    month: '2027',
+    day: '1/15',
+    weekday: 'DEADLINE',
+    category: 'EXPO 2027',
+    title: 'GREEN×EXPO 2027 運営リハーサル参加者募集締切',
+    place: '旧上瀬谷通信施設会場',
+    href: '/articles/expo-7',
+  },
+  {
+    id: 'ev-3',
+    month: '2027',
+    day: '1/19',
+    weekday: 'NEW RULE',
+    category: '暮らし・行政',
+    title: '横浜市「屋外公共空間の原則禁煙化」条例 施行開始',
+    place: '横浜市内全域（駅前・道路等）',
+    href: '/articles/news-latest-1',
+  },
+  {
+    id: 'ev-4',
+    month: '2027',
+    day: '3/19',
+    weekday: 'OPENING',
+    category: 'EXPO 2027',
+    title: 'GREEN×EXPO 2027（国際園芸博覧会）開幕（〜9/26）',
+    place: '旧上瀬谷通信施設（旭区・瀬谷区）',
+    href: '/articles/expo-1',
+  },
+  {
+    id: 'ev-5',
+    month: '春',
+    day: '花巡り',
+    weekday: 'GARDEN',
+    category: '旭区・自然',
+    title: '里山ガーデン・四季の森公園 春のおでかけシーズン',
+    place: '上白根町・寺山町（旭区周辺）',
+    href: '/articles/yokohama-04',
+  },
+  {
+    id: 'ev-6',
+    month: '通年',
+    day: '週末',
+    weekday: 'FAMILY',
+    category: '旭区・レジャー',
+    title: 'よこはま動物園ズーラシア＆こども自然公園ガイド',
+    place: '上白根町・大池町（旭区）',
+    href: '/articles/yokohama-03',
   },
 ];
 ---
@@ -162,11 +263,11 @@ const YOKOHAMA_CITY_EVENTS = [
 
     <div class="event-grid" data-event-pane="asahi" hidden>
       {
-        EVENTS.map((ev) => (
-          <a href={`#${ev.id}`} class="event-card">
+        ASAHI_EVENTS.map((ev) => (
+          <a href={ev.href} class="event-card">
             <div class="event-date-box">
               <span class="event-month">{ev.month}</span>
-              <span class="event-day">{ev.day}</span>
+              <span class="event-day event-day-range">{ev.day}</span>
               <span class="event-weekday">{ev.weekday}</span>
             </div>
             <div class="event-info">
