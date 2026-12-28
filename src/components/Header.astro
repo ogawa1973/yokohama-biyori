@@ -38,6 +38,13 @@ import { NAV_ITEMS } from '../data/asahiData';
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="home-loc-btn" id="home-loc-toggle" aria-label="自宅・出発地を設定" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span id="home-loc-label">自宅設定</span>
+        </button>
         <button type="button" class="icon-btn wishlist-header-btn" id="wishlist-toggle" aria-label="行きたいリストを開く" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -64,6 +71,50 @@ import { NAV_ITEMS } from '../data/asahiData';
           </svg>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- 自宅・出発地設定ドロワー -->
+  <div class="home-loc-drawer" id="home-loc-drawer" hidden>
+    <div class="container home-loc-inner">
+      <div class="home-loc-head">
+        <div>
+          <strong>📍 自宅・出発地の登録</strong>
+          <span class="home-loc-current" id="home-loc-current">未登録</span>
+        </div>
+        <div class="home-loc-head-actions">
+          <button type="button" id="home-loc-clear" class="wishlist-clear-btn" hidden>登録を解除</button>
+          <button type="button" id="home-loc-close" class="wishlist-close-btn">閉じる</button>
+        </div>
+      </div>
+
+      <div class="home-loc-form">
+        <input
+          type="text"
+          id="home-loc-input"
+          class="search-input"
+          placeholder="住所や最寄り駅を入力（例：横浜市旭区二俣川、みなとみらい駅）"
+          aria-label="自宅の住所または最寄り駅"
+        />
+        <button type="button" id="home-loc-search-btn" class="search-submit-btn">検索して登録</button>
+        <button type="button" id="home-loc-gps-btn" class="home-gps-btn">現在地を使う</button>
+      </div>
+      <p class="home-loc-msg" id="home-loc-msg" hidden></p>
+
+      <div class="home-presets">
+        <span class="home-presets-label">主要駅からワンタップ設定：</span>
+        <button type="button" class="home-preset-chip" data-preset-label="横浜駅" data-preset-lat="35.4658" data-preset-lng="139.6223">横浜駅</button>
+        <button type="button" class="home-preset-chip" data-preset-label="二俣川駅" data-preset-lat="35.4638" data-preset-lng="139.5324">二俣川</button>
+        <button type="button" class="home-preset-chip" data-preset-label="鶴ヶ峰駅" data-preset-lat="35.4751" data-preset-lng="139.5520">鶴ヶ峰</button>
+        <button type="button" class="home-preset-chip" data-preset-label="たまプラーザ駅" data-preset-lat="35.5774" data-preset-lng="139.5582">たまプラーザ</button>
+        <button type="button" class="home-preset-chip" data-preset-label="センター北駅" data-preset-lat="35.5531" data-preset-lng="139.5790">センター北</button>
+        <button type="button" class="home-preset-chip" data-preset-label="日吉駅" data-preset-lat="35.5533" data-preset-lng="139.6469">日吉</button>
+        <button type="button" class="home-preset-chip" data-preset-label="新横浜駅" data-preset-lat="35.5075" data-preset-lng="139.6176">新横浜</button>
+        <button type="button" class="home-preset-chip" data-preset-label="上大岡駅" data-preset-lat="35.4083" data-preset-lng="139.5964">上大岡</button>
+        <button type="button" class="home-preset-chip" data-preset-label="戸塚駅" data-preset-lat="35.4004" data-preset-lng="139.5342">戸塚</button>
+        <button type="button" class="home-preset-chip" data-preset-label="関内駅" data-preset-lat="35.4437" data-preset-lng="139.6368">関内</button>
+      </div>
+      <p class="home-loc-privacy">※登録した位置情報はお使いのブラウザ内（localStorage）のみに保存され、当サイトのサーバーへは一切送信されません。</p>
     </div>
   </div>
 
@@ -264,6 +315,134 @@ import { NAV_ITEMS } from '../data/asahiData';
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .home-loc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: var(--radius-pill);
+    border: 1px solid #cfe0d5;
+    background-color: #f4faf6;
+    color: var(--color-primary-dark);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all var(--transition-base);
+  }
+
+  .home-loc-btn:hover,
+  .home-loc-btn.is-set {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .home-loc-drawer {
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+    padding-block: 16px;
+  }
+
+  .home-loc-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .home-loc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+  }
+
+  .home-loc-current {
+    margin-left: 8px;
+    font-size: 0.78rem;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+  }
+
+  .home-loc-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .home-loc-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .home-gps-btn {
+    padding: 9px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid #c9d9ce;
+    background-color: #f4faf6;
+    color: var(--color-primary-dark);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .home-gps-btn:hover {
+    background-color: #e6f3eb;
+  }
+
+  .home-loc-msg {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #b54708;
+    font-weight: 600;
+  }
+
+  .home-presets {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .home-presets-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .home-preset-chip {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .home-preset-chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: #f4faf6;
+  }
+
+  .home-loc-privacy {
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--text-light);
   }
 
   .icon-btn {
@@ -585,6 +764,14 @@ import { NAV_ITEMS } from '../data/asahiData';
 <script>
   const searchToggle = document.getElementById('search-toggle');
   const searchDrawer = document.getElementById('search-drawer');
+  const homeToggle = document.getElementById('home-loc-toggle');
+  const homeDrawer = document.getElementById('home-loc-drawer');
+  const homeClose = document.getElementById('home-loc-close');
+  const homeClear = document.getElementById('home-loc-clear');
+  const homeInput = document.getElementById('home-loc-input') as HTMLInputElement | null;
+  const homeSearchBtn = document.getElementById('home-loc-search-btn');
+  const homeGpsBtn = document.getElementById('home-loc-gps-btn');
+  const homeMsg = document.getElementById('home-loc-msg');
   const wishlistToggle = document.getElementById('wishlist-toggle');
   const wishlistDrawer = document.getElementById('wishlist-drawer');
   const wishlistClose = document.getElementById('wishlist-close');
@@ -619,6 +806,8 @@ import { NAV_ITEMS } from '../data/asahiData';
     if (!searchDrawer) return;
     wishlistDrawer?.setAttribute('hidden', '');
     wishlistToggle?.setAttribute('aria-expanded', 'false');
+    homeDrawer?.setAttribute('hidden', '');
+    homeToggle?.setAttribute('aria-expanded', 'false');
     const isHidden = searchDrawer.hasAttribute('hidden');
     if (isHidden) {
       searchDrawer.removeAttribute('hidden');
@@ -628,9 +817,122 @@ import { NAV_ITEMS } from '../data/asahiData';
     }
   });
 
+  function showHomeMsg(text: string) {
+    if (!homeMsg) return;
+    if (!text) {
+      homeMsg.setAttribute('hidden', '');
+      homeMsg.textContent = '';
+    } else {
+      homeMsg.textContent = text;
+      homeMsg.removeAttribute('hidden');
+    }
+  }
+
+  function openHomeDrawer() {
+    if (!homeDrawer) return;
+    searchDrawer?.setAttribute('hidden', '');
+    wishlistDrawer?.setAttribute('hidden', '');
+    wishlistToggle?.setAttribute('aria-expanded', 'false');
+    homeDrawer.removeAttribute('hidden');
+    homeToggle?.setAttribute('aria-expanded', 'true');
+    showHomeMsg('');
+    homeInput?.focus();
+  }
+  (window as any).__ybOpenHomeDrawer = openHomeDrawer;
+
+  homeToggle?.addEventListener('click', () => {
+    if (!homeDrawer) return;
+    if (homeDrawer.hasAttribute('hidden')) openHomeDrawer();
+    else {
+      homeDrawer.setAttribute('hidden', '');
+      homeToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  homeClose?.addEventListener('click', () => {
+    homeDrawer?.setAttribute('hidden', '');
+    homeToggle?.setAttribute('aria-expanded', 'false');
+  });
+
+  homeClear?.addEventListener('click', () => {
+    (window as any).__ybHomeLocation?.clear();
+    showHomeMsg('登録を解除しました。');
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.home-preset-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const label = chip.dataset.presetLabel || '';
+      const lat = parseFloat(chip.dataset.presetLat || '');
+      const lng = parseFloat(chip.dataset.presetLng || '');
+      if (!label || Number.isNaN(lat) || Number.isNaN(lng)) return;
+      (window as any).__ybHomeLocation?.set({ label, lat, lng });
+      homeDrawer?.setAttribute('hidden', '');
+      homeToggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  async function geocodeAddress() {
+    const q = (homeInput?.value || '').trim();
+    if (!q) {
+      showHomeMsg('住所または最寄り駅名を入力してください。');
+      return;
+    }
+    showHomeMsg('位置情報を検索中...');
+    try {
+      const res = await fetch(`https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0 && data[0]?.geometry?.coordinates) {
+        const [lng, lat] = data[0].geometry.coordinates;
+        const shortLabel = q.replace(/^神奈川県/, '').replace(/^横浜市/, '').trim() || q;
+        (window as any).__ybHomeLocation?.set({ label: shortLabel, lat, lng });
+        showHomeMsg('');
+        homeDrawer?.setAttribute('hidden', '');
+        homeToggle?.setAttribute('aria-expanded', 'false');
+      } else {
+        showHomeMsg('該当する住所が見つかりませんでした。「横浜市〇〇区〇〇」や下の主要駅ボタンをお試しください。');
+      }
+    } catch {
+      showHomeMsg('通信エラーが発生しました。下の主要駅ボタンから設定をお試しください。');
+    }
+  }
+
+  homeSearchBtn?.addEventListener('click', geocodeAddress);
+  homeInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      geocodeAddress();
+    }
+  });
+
+  homeGpsBtn?.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      showHomeMsg('お使いのブラウザは現在地取得に対応していません。');
+      return;
+    }
+    showHomeMsg('現在地を取得中...');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        (window as any).__ybHomeLocation?.set({
+          label: '現在地',
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+        });
+        showHomeMsg('');
+        homeDrawer?.setAttribute('hidden', '');
+        homeToggle?.setAttribute('aria-expanded', 'false');
+      },
+      () => {
+        showHomeMsg('現在地の取得が許可されませんでした。住所入力または主要駅ボタンをご利用ください。');
+      },
+      { timeout: 8000 }
+    );
+  });
+
   wishlistToggle?.addEventListener('click', () => {
     if (!wishlistDrawer) return;
     searchDrawer?.setAttribute('hidden', '');
+    homeDrawer?.setAttribute('hidden', '');
+    homeToggle?.setAttribute('aria-expanded', 'false');
     const isHidden = wishlistDrawer.hasAttribute('hidden');
     if (isHidden) {
       wishlistDrawer.removeAttribute('hidden');

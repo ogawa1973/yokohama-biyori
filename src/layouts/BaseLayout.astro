@@ -207,6 +207,130 @@ const ogImageUrl = new URL(ogImage, siteOrigin).toString();
         document.addEventListener('DOMContentLoaded', syncButtons);
         syncButtons();
       })();
+
+      (function initHomeLocationSystem() {
+        const HOME_KEY = 'yb_home_location_v1';
+
+        function loadHome() {
+          try {
+            const raw = localStorage.getItem(HOME_KEY);
+            return raw ? JSON.parse(raw) : null;
+          } catch {
+            return null;
+          }
+        }
+
+        function saveHome(loc) {
+          try {
+            if (loc) localStorage.setItem(HOME_KEY, JSON.stringify(loc));
+            else localStorage.removeItem(HOME_KEY);
+          } catch {}
+        }
+
+        function calcRouteEstimate(lat1, lng1, lat2, lng2) {
+          const toRad = (d) => (d * Math.PI) / 180;
+          const R = 6371;
+          const dLat = toRad(lat2 - lat1);
+          const dLng = toRad(lng2 - lng1);
+          const a =
+            Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+          const straightKm = 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+          const roadKm = Math.max(0.1, straightKm * 1.25);
+          const kmText = roadKm < 10 ? roadKm.toFixed(1) : Math.round(roadKm).toString();
+          const carMin = Math.max(5, Math.round((roadKm / 24) * 60));
+          const walkMin = Math.max(2, Math.round((roadKm / 4.5) * 60));
+          return { roadKm, kmText, carMin, walkMin };
+        }
+
+        function syncHomeUI() {
+          const home = loadHome();
+
+          // 1. ヘッダーボタン表示
+          const headerBtn = document.getElementById('home-loc-toggle');
+          const headerLabel = document.getElementById('home-loc-label');
+          const statusEl = document.getElementById('home-loc-current');
+          const clearBtn = document.getElementById('home-loc-clear');
+
+          if (headerBtn && headerLabel) {
+            if (home) {
+              headerBtn.classList.add('is-set');
+              headerLabel.textContent = home.label.length > 7 ? home.label.slice(0, 7) + '…' : home.label;
+            } else {
+              headerBtn.classList.remove('is-set');
+              headerLabel.textContent = '自宅設定';
+            }
+          }
+          if (statusEl) {
+            statusEl.textContent = home ? `登録中：${home.label}` : '未登録（自宅・最寄り駅を登録すると全記事に移動目安を表示します）';
+          }
+          if (clearBtn) {
+            if (home) clearBtn.removeAttribute('hidden');
+            else clearBtn.setAttribute('hidden', '');
+          }
+
+          // 2. 記事カードの距離・時間チップ
+          document.querySelectorAll('[data-spot-lat][data-spot-lng]').forEach((el) => {
+            const chip = el.querySelector('[data-home-distance]');
+            if (!chip) return;
+            if (!home) {
+              chip.setAttribute('hidden', '');
+              return;
+            }
+            const lat = parseFloat(el.getAttribute('data-spot-lat') || '');
+            const lng = parseFloat(el.getAttribute('data-spot-lng') || '');
+            if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+            const est = calcRouteEstimate(home.lat, home.lng, lat, lng);
+            const timeStr = est.roadKm <= 1.8 ? `徒歩約${est.walkMin}分` : `車目安約${est.carMin}分`;
+            chip.textContent = `📍 約${est.kmText}km・${timeStr}`;
+            chip.removeAttribute('hidden');
+          });
+
+          // 3. 記事詳細ページの移動目安バー
+          const artBox = document.getElementById('article-home-route');
+          if (artBox) {
+            const lat = parseFloat(artBox.getAttribute('data-dest-lat') || '');
+            const lng = parseFloat(artBox.getAttribute('data-dest-lng') || '');
+            const textEl = document.getElementById('article-home-route-text');
+            const gmapsEl = document.getElementById('article-home-gmaps');
+            const setupBtn = document.getElementById('article-home-setup-btn');
+            if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+              if (home && textEl && gmapsEl) {
+                const est = calcRouteEstimate(home.lat, home.lng, lat, lng);
+                const walkPart = est.roadKm <= 3.5 ? ` ／ 徒歩 約${est.walkMin}分` : '';
+                textEl.textContent = `${home.label}から 約${est.kmText}km（車・電車目安 約${est.carMin}分${walkPart}）`;
+                gmapsEl.setAttribute(
+                  'href',
+                  `https://www.google.com/maps/dir/?api=1&origin=${home.lat},${home.lng}&destination=${lat},${lng}`
+                );
+                gmapsEl.removeAttribute('hidden');
+                setupBtn?.setAttribute('hidden', '');
+              } else if (textEl) {
+                textEl.textContent = '自宅・最寄り駅を登録すると、ここまでの距離・移動時間目安を表示できます';
+                gmapsEl?.setAttribute('hidden', '');
+                setupBtn?.removeAttribute('hidden');
+              }
+            }
+          }
+        }
+
+        window.__ybHomeLocation = {
+          get: loadHome,
+          set: (loc) => {
+            saveHome(loc);
+            syncHomeUI();
+          },
+          clear: () => {
+            saveHome(null);
+            syncHomeUI();
+          },
+          sync: syncHomeUI,
+          calc: calcRouteEstimate,
+        };
+
+        document.addEventListener('DOMContentLoaded', syncHomeUI);
+        syncHomeUI();
+      })();
     </script>
   </body>
 </html>
