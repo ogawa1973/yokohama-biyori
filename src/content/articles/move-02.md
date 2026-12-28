@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】鶴ヶ峰駅の住みやすさ完全ガイド｜区役所・親水緑道と生活コストのバランス"
 excerpt: "旭区役所の最寄り駅であり、駅前の商店街やスーパー、帷子川親水緑道がそろう鶴ヶ峰駅。二俣川との比較やファミリー・単身者それぞれの暮らしやすさを詳しく解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "鶴ヶ峰"
 date: "2026.12.24"
 image: "/images/asahi-ward-office.jpg"

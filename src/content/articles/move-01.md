@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】二俣川駅の住みやすさ完全ガイド｜駅直結商業施設と直通線の利便性・注意点"
 excerpt: "相鉄本線といずみ野線が分岐する旭区の中核駅・二俣川。駅直結の商業施設、JR・東急直通線の通勤利便、子育て環境や内見時の注意点まで徹底解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "二俣川"
 date: "2026.12.24"
 image: "/images/photo-living.jpg"

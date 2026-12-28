@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】相鉄線沿線への引っ越し費用を抑えるコツ｜時期選びと一括見積もりの手順"
 excerpt: "3〜4月の繁忙期は引っ越し料金が2倍近くに跳ね上がることも！横浜市旭区・相鉄線沿線への引っ越しで数万円単位の差がつく時期選び・荷物整理・見積もり比較の手順を図解付きで解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "横浜市・相鉄線沿線"
 date: "2026.12.24"
 image: "/images/station-kibogaoka.jpg"

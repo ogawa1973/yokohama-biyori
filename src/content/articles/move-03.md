@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】希望が丘駅の住みやすさ｜温かい商店街と文教・住宅エリアの魅力"
 excerpt: "「希望が丘」という明るい駅名でも親しまれる住宅街。南北に伸びる昔ながらの商店街、落ち着いた戸建て街、山田太一ドラマの聖地としても愛される街の魅力と住み替え時の注意点をまとめました。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "希望が丘"
 date: "2026.12.24"
 image: "/images/station-kibogaoka.jpg"

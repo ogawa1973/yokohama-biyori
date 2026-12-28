@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】2030年代「KAMISEYA PARK」開業を見据えた相鉄線沿線の将来性"
 excerpt: "2027年のGREEN×EXPO 2027、そして2030年代前半の次世代テーマパーク「KAMISEYA PARK」構想。長期的な住まい選びとして相鉄線沿線・旭区周辺が注目される背景を解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "旭区・瀬谷区・沿線"
 date: "2026.12.24"
 image: "/images/station-tsurugamine.jpg"

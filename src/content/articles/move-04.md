@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】南万騎が原駅の住みやすさ｜こども自然公園徒歩圏の子育て環境"
 excerpt: "相鉄いずみ野線で二俣川駅のすぐ隣。駅前に整備された歩道と緑が広がり、市内最大級の「こども自然公園（大池公園）」へ徒歩約7分で歩ける子育てファミリーに人気の街を徹底解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "南万騎が原"
 date: "2026.12.24"
 image: "/images/station-futamatagawa.jpg"

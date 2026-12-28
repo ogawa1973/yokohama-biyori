@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】西谷・星川・天王町エリアの住みやすさ｜横浜駅至近＆直通線乗換の快適さ"
 excerpt: "横浜駅まで数分〜10分以内の保土ケ谷区エリア。JR＆東急直通線の分岐点「西谷駅」や、高架下空間「星天qlay」が誕生した星川〜天王町の住みやすさ・家賃比較を解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "西谷・星川・天王町"
 date: "2026.12.24"
 image: "/images/station-nishiya.jpg"

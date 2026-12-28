@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】旭区への移住で「内見時に必ずチェックすべき5つのポイント」"
 excerpt: "ネットの物件情報だけでは絶対にわからない「坂のきつさ」「バス本数」「夜道の明るさ」「スーパーまでの帰り道」。横浜市旭区での部屋探し・家探しに失敗しない内見術をまとめました。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "旭区全域"
 date: "2026.12.24"
 image: "/images/station-ryokuentoshi.jpg"

@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】共働き・DINKs世帯が相鉄線沿線を選ぶ理由｜新横浜×横浜のダブルアクセス"
 excerpt: "平日忙しい共働き・DINKs世帯こそ「二俣川・鶴ヶ峰・西谷」がちょうどいい理由を解説。新横浜駅への直結アクセス、駅ビルでの時短買い物、住居費の余裕まで徹底整理。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "二俣川・鶴ヶ峰・西谷"
 date: "2026.12.24"
 image: "/images/station-nishiya.jpg"

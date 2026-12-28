@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】海老名駅の住みやすさ｜3路線利用＆大型商業施設が集まる成長都市"
 excerpt: "相鉄本線・小田急小田原線・JR相模線の3路線が乗り入れ、ららぽーと海老名やViNA GARDENSがそろう海老名駅。始発駅で座れる通勤メリットや家賃相場感、旭区との比較を解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "海老名"
 date: "2026.12.24"
 image: "/images/station-nishiya.jpg"

@@ -2,7 +2,7 @@
 title: "【旭区の歴史】鎌倉・畠山重忠公の古戦場から1969年の分区誕生まで"
 excerpt: "鶴ヶ峰・帷子川親水緑道に残る畠山重忠公ゆかりの史跡めぐりと、1969年10月1日に保土ケ谷区から分区した旭区の歩み、徒歩1〜2時間の史跡散策コースをまとめました。"
 category: "people"
-categoryLabel: "歴史・史跡"
+categoryLabel: "歴史"
 area: "鶴ヶ峰・旭区全域"
 date: "2026.12.24"
 image: "/images/photo-river.jpg"

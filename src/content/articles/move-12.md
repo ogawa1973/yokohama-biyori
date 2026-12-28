@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】相鉄・JR＆東急直通線で変わる都心通勤｜渋谷・目黒・新宿アクセスのリアル"
 excerpt: "「横浜に出ないと東京へ行けない」は過去の話！二俣川・鶴ヶ峰から渋谷・目黒・新宿・新横浜方面への直通利便と、通勤・住宅費のバランスを徹底解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "相鉄線沿線全域"
 date: "2026.12.24"
 image: "/images/station-futamatagawa.jpg"

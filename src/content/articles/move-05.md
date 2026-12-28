@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】三ツ境駅の住みやすさ｜駅ビル直結＆GREEN×EXPO・ズーラシア玄関口"
 excerpt: "旭区と瀬谷区の境に位置し、駅ビル直結の買い物利便とバス便の豊富さが魅力の三ツ境駅。GREEN×EXPO 2027 シャトルバス発着駅としての注目度や、暮らしの注意点を解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "三ツ境"
 date: "2026.12.24"
 image: "/images/station-futamatagawa.jpg"

@@ -2,7 +2,7 @@
 title: "【フェリス女学院中学校・高等学校】「For Others」と自由闊達な学び・週5日制｜山手アクセス＆相鉄線通学ガイド"
 excerpt: "1870年創立・日本最古のキリスト教女学校であり神奈川女子御三家の筆頭「フェリス女学院中学校・高等学校」。「For Others」の理念、自主自立の自由な校風、週5日制、2月1日入試、相鉄線（二俣川・鶴ヶ峰）からの2路線通学ルートをまとめました。"
 category: "living"
-categoryLabel: "子育て・習い事"
+categoryLabel: "教育"
 area: "横浜・山手・相鉄線沿線"
 date: "2026.12.27"
 image: "/images/school-ferris.jpg"

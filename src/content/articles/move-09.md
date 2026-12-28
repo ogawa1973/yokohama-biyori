@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】大和駅の住みやすさ｜相鉄線×小田急江ノ島線の2路線交差が生む機動力"
 excerpt: "横浜・新横浜方面にも、新宿・町田・藤沢（湘南）方面にも1本で出られる大和駅。2路線交差の交通機動力、文化創造拠点シリウス、旭区（三ツ境・二俣川）との比較を詳しく解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "大和"
 date: "2026.12.24"
 image: "/images/station-ryokuentoshi.jpg"

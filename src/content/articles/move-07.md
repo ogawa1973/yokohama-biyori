@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】緑園都市駅の住みやすさ｜美しい街並みとファミリーに愛される住環境"
 excerpt: "南万騎が原の隣駅・緑園都市（横浜市泉区）。相鉄いずみ野線の計画都市として整備された美しい街路樹とゆとりある歩道、教育環境や旭区との行き来のしやすさを解説します。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "緑園都市（いずみ野線）"
 date: "2026.12.24"
 image: "/images/station-ryokuentoshi.jpg"

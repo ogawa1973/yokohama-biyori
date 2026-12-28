@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】旭区で「一戸建て」と「マンション」どっちを選ぶ？後悔しない比較軸"
 excerpt: "丘陵地や緑が多い横浜市旭区だからこそ知っておきたい、一戸建て・マンションそれぞれの初期費用・維持費・坂道・駐車場・ハザードマップの比較軸を図解付きで徹底整理。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "旭区全域"
 date: "2026.12.24"
 image: "/images/station-futamatagawa.jpg"

@@ -2,7 +2,7 @@
 title: "【旭区・習い事】二俣川・鶴ヶ峰のプログラミング＆英会話教室徹底比較｜QUREO・ECCジュニア等"
 excerpt: "二俣川・鶴ヶ峰エリアで人気の子ども向けプログラミング教室（QUREO・イーネオキッズ）と英会話教室（ECCジュニア・セイハ等）を比較！教材タイプ・月謝の考え方・無料体験で見るべき5項目をまとめました。"
 category: "living"
-categoryLabel: "子育て・習い事"
+categoryLabel: "子育て"
 area: "二俣川・鶴ヶ峰・旭区"
 date: "2026.12.27"
 image: "/images/station-futamatagawa.jpg"

@@ -2,7 +2,7 @@
 title: "【相鉄線住み替え】いずみ野・弥生台エリアの住みやすさ｜ゆとりある広さと自然を求める住まい選び"
 excerpt: "都心や横浜中心部から少しだけ足を伸ばして、広い間取りと静かな環境・始発着席通勤を手に入れたい方へ。いずみ野・弥生台エリアの住みやすさと注意点を徹底整理しました。"
 category: "living"
-categoryLabel: "住まい・引っ越し"
+categoryLabel: "暮らし"
 area: "いずみ野・弥生台"
 date: "2026.12.24"
 image: "/images/station-kibogaoka.jpg"
