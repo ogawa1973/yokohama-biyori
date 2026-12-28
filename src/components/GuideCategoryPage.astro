@@ -45,6 +45,9 @@ const mapPins: MapPin[] = entries
   .map((entry) => {
     const coord = resolveArticleCoord(entry.id, entry.data.area);
     if (!coord) return null;
+    const matchedGroups = activeGroups
+      ? activeGroups.filter((g) => g.entries.some((e) => e.id === entry.id)).map((g) => g.key)
+      : [];
     return {
       id: entry.id,
       title: entry.data.title,
@@ -52,6 +55,7 @@ const mapPins: MapPin[] = entries
       lat: coord.lat,
       lng: coord.lng,
       href: `/articles/${entry.id}`,
+      groups: matchedGroups,
     };
   })
   .filter((p): p is MapPin => Boolean(p));
@@ -241,6 +245,9 @@ const categoryJsonLd = [
       const isMatch = target === 'all' || el.getAttribute('data-topic-group') === target;
       el.style.display = isMatch ? '' : 'none';
     });
+
+    (window as any).__ybActiveTopic = target;
+    window.dispatchEvent(new CustomEvent('yb:topic-change', { detail: { topic: target } }));
 
     if (shouldScroll) {
       document.getElementById('category-articles-top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

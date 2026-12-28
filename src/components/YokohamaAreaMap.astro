@@ -6,7 +6,7 @@ export interface MapPin {
   lat: number;
   lng: number;
   href: string;
-  group?: string;
+  groups?: string[];
 }
 
 interface Props {
@@ -23,7 +23,7 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
     <div class="area-map-head">
       <div class="area-map-head-left">
         <span class="area-map-badge">MAP</span>
-        <strong class="area-map-title">{title}（{pins.length}スポット）</strong>
+        <strong class="area-map-title">{title}（<span data-map-count>{pins.length}</span>スポット）</strong>
         <span class="area-map-hint">番号ピン・右の凡例をタップすると場所と記事を確認できます</span>
       </div>
       <button type="button" class="area-map-close-btn" data-yb-map-close aria-label="マップを閉じる">
@@ -403,20 +403,111 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
 
   const mapInstances = new WeakMap<
     HTMLElement,
-    { map: any; bounds: [number, number][]; markers: any[] }
+    {
+      L: any;
+      map: any;
+      pins: Array<{
+        id: string;
+        title: string;
+        place: string;
+        lat: number;
+        lng: number;
+        href: string;
+        groups?: string[];
+      }>;
+      markers: any[];
+      drawer: HTMLElement;
+    }
   >();
 
-  async function ensureMapInitialized(el: HTMLElement, drawer: HTMLElement) {
-    const existing = mapInstances.get(el);
-    if (existing) {
+  function applyTopicFilterToMap(el: HTMLElement, drawer: HTMLElement, topic: string) {
+    const pins = JSON.parse(el.dataset.pins || '[]') as Array<{
+      id: string;
+      title: string;
+      place: string;
+      lat: number;
+      lng: number;
+      href: string;
+      groups?: string[];
+    }>;
+    const legendItems = drawer.querySelectorAll<HTMLElement>('.area-map-legend-item');
+    const countEl = drawer.querySelector<HTMLElement>('[data-map-count]');
+    const inst = mapInstances.get(el);
+
+    let visibleNum = 0;
+    const visibleBounds: [number, number][] = [];
+
+    pins.forEach((pin, idx) => {
+      const matched =
+        !topic || topic === 'all' || !pin.groups || pin.groups.length === 0 || pin.groups.includes(topic);
+      const li = legendItems[idx];
+
+      if (matched) {
+        visibleNum++;
+        visibleBounds.push([pin.lat, pin.lng]);
+        if (li) {
+          li.hidden = false;
+          li.classList.remove('is-active');
+          const numSpan = li.querySelector('.legend-num');
+          if (numSpan) numSpan.textContent = String(visibleNum);
+        }
+        if (inst) {
+          const marker = inst.markers[idx];
+          if (marker) {
+            const numIcon = inst.L.divIcon({
+              className: 'yb-cute-pin',
+              html: `<div class="yb-cute-pin-inner"><span class="yb-cute-pin-num">${visibleNum}</span></div>`,
+              iconSize: [30, 34],
+              iconAnchor: [15, 32],
+              popupAnchor: [0, -30],
+            });
+            marker.setIcon(numIcon);
+            const safeTitle = pin.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safePlace = pin.place.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            marker.setPopupContent(
+              `<div class="yb-map-popup">
+                <span class="yb-map-popup-place">${visibleNum}. ${safePlace}</span>
+                <p class="yb-map-popup-title">${safeTitle}</p>
+                <a class="yb-map-popup-link" href="${pin.href}">記事を読む →</a>
+              </div>`
+            );
+            if (!inst.map.hasLayer(marker)) marker.addTo(inst.map);
+          }
+        }
+      } else {
+        if (li) {
+          li.hidden = true;
+          li.classList.remove('is-active');
+        }
+        if (inst) {
+          const marker = inst.markers[idx];
+          if (marker && inst.map.hasLayer(marker)) {
+            marker.closePopup();
+            marker.remove();
+          }
+        }
+      }
+    });
+
+    if (countEl) countEl.textContent = String(visibleNum);
+
+    if (inst && !drawer.hasAttribute('hidden')) {
       setTimeout(() => {
-        existing.map.invalidateSize();
-        if (existing.bounds.length === 1) {
-          existing.map.setView(existing.bounds[0], 14);
-        } else if (existing.bounds.length > 1) {
-          existing.map.fitBounds(existing.bounds, { padding: [34, 34], maxZoom: 14 });
+        inst.map.invalidateSize();
+        if (visibleBounds.length === 1) {
+          inst.map.setView(visibleBounds[0], 14);
+        } else if (visibleBounds.length > 1) {
+          inst.map.fitBounds(visibleBounds, { padding: [34, 34], maxZoom: 14 });
         }
       }, 60);
+    }
+  }
+
+  async function ensureMapInitialized(el: HTMLElement, drawer: HTMLElement) {
+    const activeTopic = (window as any).__ybActiveTopic || 'all';
+    const existing = mapInstances.get(el);
+    if (existing) {
+      applyTopicFilterToMap(el, drawer, activeTopic);
       return;
     }
 
@@ -434,6 +525,7 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
       lat: number;
       lng: number;
       href: string;
+      groups?: string[];
     }>;
     if (!pins.length) return;
 
@@ -445,7 +537,6 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
       maxZoom: 18,
     }).addTo(map);
 
-    const bounds: [number, number][] = [];
     const markers: any[] = [];
     const legendItems = drawer.querySelectorAll<HTMLElement>('.area-map-legend-item');
 
@@ -456,7 +547,6 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
     }
 
     pins.forEach((pin, idx) => {
-      bounds.push([pin.lat, pin.lng]);
       const numIcon = L.divIcon({
         className: 'yb-cute-pin',
         html: `<div class="yb-cute-pin-inner"><span class="yb-cute-pin-num">${idx + 1}</span></div>`,
@@ -493,16 +583,8 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
       });
     });
 
-    mapInstances.set(el, { map, bounds, markers });
-
-    setTimeout(() => {
-      map.invalidateSize();
-      if (bounds.length === 1) {
-        map.setView(bounds[0], 14);
-      } else if (bounds.length > 1) {
-        map.fitBounds(bounds, { padding: [34, 34], maxZoom: 14 });
-      }
-    }, 60);
+    mapInstances.set(el, { L, map, pins, markers, drawer });
+    applyTopicFilterToMap(el, drawer, activeTopic);
   }
 
   function setupMapToggles() {
@@ -535,6 +617,11 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
     });
 
     closeBtn?.addEventListener('click', () => setOpen(false));
+
+    window.addEventListener('yb:topic-change', (e: any) => {
+      const topic = e?.detail?.topic || 'all';
+      if (canvas) applyTopicFilterToMap(canvas, drawer, topic);
+    });
   }
 
   setupMapToggles();
