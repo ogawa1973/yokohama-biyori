@@ -11,7 +11,8 @@ const entries = (await getCollection('articles'))
       !entry.id.startsWith('stay-') &&
       !entry.id.startsWith('event-') &&
       !entry.id.startsWith('sports-') &&
-      entry.id !== 'yokohama-36'
+      entry.id !== 'yokohama-36' &&
+      entry.id !== 'yokohama-40'
   )
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
@@ -26,14 +27,13 @@ const museumIds = new Set([
   'yokohama-04', 'yokohama-14', 'yokohama-15', 'yokohama-17',
   'yokohama-19', 'yokohama-20', 'yokohama-23',
 ]);
-const cinemaIds = new Set(['yokohama-40']);
 const bowlingIds = new Set(['yokohama-37']);
 const sportsIds = new Set(['yokohama-37', 'yokohama-38', 'yokohama-39']);
 const onsenIds = new Set(['yokohama-30']);
 
 const classifiedIds = new Set([
   ...parkIds, ...amusementIds, ...aquariumIds, ...zooIds, ...museumIds,
-  ...cinemaIds, ...bowlingIds, ...sportsIds, ...onsenIds,
+  ...bowlingIds, ...sportsIds, ...onsenIds,
 ]);
 
 const groups = [
@@ -73,13 +73,6 @@ const groups = [
     entries: entries.filter((e) => museumIds.has(e.id)),
   },
   {
-    key: 'cinema',
-    label: '映画館',
-    desc: 'T・ジョイ横浜・横浜ブルク13・109シネマズゆめが丘・STYLE-Sみなとみらいほか',
-    tone: 'indigo' as const,
-    entries: entries.filter((e) => cinemaIds.has(e.id)),
-  },
-  {
     key: 'bowling',
     label: 'ボウリング場',
     desc: 'ハマボール・ラウンドワン・アカフーボウル・スポルト八景・横浜ヤングボウル',
@@ -116,7 +109,7 @@ const groups = [
   breadcrumbLabel="おでかけ"
   eyebrow="YOKOHAMA OUTING & SPOTS"
   heroTitle="おでかけ"
-  heroDescription="横浜の公園・動物園・水族館・博物館・映画館・温泉など、週末に行きたいおでかけスポットまとめ。"
+  heroDescription="横浜の公園・動物園・水族館・博物館・ボウリング場・温泉など、週末に行きたいおでかけスポットまとめ。"
   entries={entries}
   groups={groups}
 />

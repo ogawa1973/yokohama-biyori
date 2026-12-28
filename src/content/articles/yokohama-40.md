@@ -1,8 +1,8 @@
 ---
 title: "【横浜の映画館一覧】営業中シネコン＆ミニシアター完全ガイド｜T・ジョイ横浜・ブルク13・109シネマズゆめが丘・STYLE-S比較"
 excerpt: "横浜駅・みなとみらい・桜木町・ゆめが丘・港北ニュータウン・上大岡・鴨居・関内の営業中映画館（シネコン＆ミニシアター）を徹底比較！IMAX・Dolby Cinema・4DX・ScreenX対応状況や、2026年9月末閉館の相鉄ムービル注意点まで完全網羅しました。"
-category: "spot"
-categoryLabel: "おでかけ"
+category: "people"
+categoryLabel: "エンタメ鑑賞"
 area: "横浜全域（横浜駅・みなとみらい・ゆめが丘・港北・上大岡）"
 date: "2026.12.28"
 image: "/images/spot-cinema-colletmare.jpg"
