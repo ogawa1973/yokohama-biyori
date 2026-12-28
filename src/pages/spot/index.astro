@@ -38,13 +38,6 @@ const classifiedIds = new Set([
 
 const groups = [
   {
-    key: 'parks',
-    label: '公園',
-    desc: 'こども自然公園・里山ガーデン・こどもの国・三溪園・四季の森・海の公園ほか',
-    tone: 'green' as const,
-    entries: entries.filter((e) => parkIds.has(e.id)),
-  },
-  {
     key: 'amusement',
     label: '遊園地',
     desc: '八景島シーパラダイス・よこはまコスモワールド・アンパンマンこどもミュージアム',
@@ -92,6 +85,13 @@ const groups = [
     desc: '竜泉寺の湯・万葉倶楽部・SPA EASなど横浜の日帰り温泉＆スパ',
     tone: 'amber' as const,
     entries: entries.filter((e) => onsenIds.has(e.id)),
+  },
+  {
+    key: 'parks',
+    label: '公園',
+    desc: 'こども自然公園・里山ガーデン・こどもの国・三溪園・四季の森・海の公園ほか',
+    tone: 'green' as const,
+    entries: entries.filter((e) => parkIds.has(e.id)),
   },
   {
     key: 'stroll',
