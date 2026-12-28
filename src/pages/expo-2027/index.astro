@@ -374,8 +374,8 @@ const expoJsonLd = [
 
   .expo-articles-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
   }
 
   .expo-article-card {
@@ -393,15 +393,16 @@ const expoJsonLd = [
   }
 
   .card-link {
-    display: grid;
-    grid-template-columns: 0.88fr 1.12fr;
+    display: flex;
+    flex-direction: column;
     height: 100%;
   }
 
   .card-thumb {
     position: relative;
     background-color: var(--bg-warm);
-    min-height: 190px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
   }
 
   .card-thumb img {
@@ -614,17 +615,17 @@ const expoJsonLd = [
   }
 
   .expo-articles-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 600px) {
-    .hero-text h1 {
-      font-size: 1.38rem;
+  @media (max-width: 680px) {
+    .expo-articles-grid {
+      grid-template-columns: 1fr;
     }
 
-    .card-link {
-      grid-template-columns: 1fr;
+    .hero-text h1 {
+      font-size: 1.38rem;
     }
 
     .card-thumb {

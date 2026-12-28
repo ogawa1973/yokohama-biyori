@@ -510,23 +510,43 @@ const categoryJsonLd = [
     color: #ffffff;
   }
 
-  .category-grid {
+  /* 右サイドバーなしの一覧ページ：PCは3列（2行＝6記事上限） */
+  .single-col .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 7) {
+    display: none;
+  }
+
+  .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-desktop .topic-more-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-desktop .topic-more-footer {
+    display: block;
+  }
+
+  /* 右サイドバーあり（おでかけ）：PC・タブレットは2列（2行＝4記事上限） */
+  .spot-two-col .category-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
-  /* サマリーモード（すべて表示）：PC・タブレット2列時は2行＝4記事を上限 */
-  .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 5) {
+  .spot-two-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 5) {
     display: none;
   }
 
-  .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-btn {
+  .spot-two-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-btn {
     display: inline-flex;
     align-items: center;
   }
 
-  .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-footer {
+  .spot-two-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-footer {
     display: block;
   }
 
@@ -543,23 +563,48 @@ const categoryJsonLd = [
     }
   }
 
-  /* スマホ1列時：2行＝2記事を上限 */
-  @media (max-width: 680px) {
-    .category-grid {
-      grid-template-columns: 1fr;
-      gap: 14px;
+  /* タブレット（1024px以下）：右サイドバーなしページも2列（2行＝4記事上限） */
+  @media (max-width: 1024px) {
+    .single-col .category-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 3) {
+    .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 5) {
       display: none;
     }
 
-    .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-mobile .topic-more-btn {
+    .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-btn {
       display: inline-flex;
       align-items: center;
     }
 
-    .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-mobile .topic-more-footer {
+    .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-footer {
+      display: block;
+    }
+  }
+
+  /* スマホ1列時：2行＝2記事を上限 */
+  @media (max-width: 680px) {
+    .single-col .category-grid,
+    .spot-two-col .category-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 3),
+    .spot-two-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 3) {
+      display: none;
+    }
+
+    .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-mobile .topic-more-btn,
+    .spot-two-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-mobile .topic-more-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-mobile .topic-more-footer,
+    .spot-two-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-mobile .topic-more-footer {
       display: block;
     }
 

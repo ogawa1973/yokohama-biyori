@@ -355,7 +355,7 @@ const eventsJsonLd = [
 
   .events-list-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 28px;
   }
@@ -505,7 +505,13 @@ const eventsJsonLd = [
     color: var(--color-primary-dark);
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 1024px) {
+    .events-list-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
     .events-list-grid,
     .asahi-local-grid,
     .official-links-box ul {
