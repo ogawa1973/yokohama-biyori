@@ -308,26 +308,38 @@ const quickSpecs = isSpotLike
                 data-dest-lng={spotCoord.lng}
               >
                 <span class="article-home-route-text" id="article-home-route-text">
-                  自宅・最寄り駅を登録すると、ここまでの距離・移動時間目安を表示できます
+                  自宅・最寄り駅を登録すると、ここまでの距離・車/電車の経路を確認できます
                 </span>
-                <button
-                  type="button"
-                  class="article-home-route-btn"
-                  id="article-home-setup-btn"
-                  onclick="window.__ybOpenHomeDrawer && window.__ybOpenHomeDrawer()"
-                >
-                  📍 自宅を設定
-                </button>
-                <a
-                  id="article-home-gmaps"
-                  class="article-home-route-btn is-primary"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  hidden
-                >
-                  Googleマップで経路を見る →
-                </a>
+                <div class="article-home-route-actions">
+                  <button
+                    type="button"
+                    class="article-home-route-btn"
+                    id="article-home-setup-btn"
+                    onclick="window.__ybOpenHomeDrawer && window.__ybOpenHomeDrawer()"
+                  >
+                    📍 自宅を設定
+                  </button>
+                  <a
+                    id="article-home-gmaps-drive"
+                    class="article-home-route-btn is-primary"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                  >
+                    🚗 車ルート →
+                  </a>
+                  <a
+                    id="article-home-gmaps-transit"
+                    class="article-home-route-btn"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                  >
+                    🚃 電車・バス →
+                  </a>
+                </div>
               </div>
             )}
           </header>
@@ -851,6 +863,13 @@ const quickSpecs = isSpotLike
     font-size: 0.82rem;
     font-weight: 600;
     color: #214e36;
+  }
+
+  .article-home-route-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .article-home-route-btn {
