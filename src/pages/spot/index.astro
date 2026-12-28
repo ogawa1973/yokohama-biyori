@@ -3,7 +3,13 @@ import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
 const entries = (await getCollection('articles'))
-  .filter((entry) => entry.data.category === 'spot' && !entry.id.startsWith('gourmet-'))
+  .filter(
+    (entry) =>
+      entry.data.category === 'spot' &&
+      !entry.id.startsWith('gourmet-') &&
+      !entry.id.startsWith('expo-') &&
+      !entry.id.startsWith('stay-')
+  )
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
 const groups = [
@@ -16,14 +22,14 @@ const groups = [
   },
   {
     key: 'yokohama-events',
-    label: '横浜・イベント・展示',
+    label: 'イベント・展示',
     desc: 'パシフィコ横浜・赤レンガ倉庫・中華街の注目イベント',
     tone: 'amber' as const,
     entries: entries.filter((e) => e.id.startsWith('event-') || e.id === 'yokohama-36'),
   },
   {
     key: 'yokohama-family',
-    label: '横浜・家族・公園・体験',
+    label: '家族・公園・体験',
     desc: '動物園・公園・科学館・温泉などファミリーで楽しめるスポット',
     tone: 'blue' as const,
     entries: entries.filter(
@@ -32,19 +38,12 @@ const groups = [
   },
   {
     key: 'yokohama-date',
-    label: '横浜・デート・街歩き',
+    label: 'デート・街歩き',
     desc: 'みなとみらい・三溪園・クルーズ・夜景・レトロ街歩き',
     tone: 'rose' as const,
     entries: entries.filter(
       (e) => e.id.startsWith('yokohama-') && e.id !== 'yokohama-36' && !e.data.title.includes('家族') && !e.data.title.includes('雨の日')
     ),
-  },
-  {
-    key: 'expo-stay',
-    label: 'EXPO 2027・宿泊案内',
-    desc: '周辺連携・新横浜・横浜・沿線ホテルガイド',
-    tone: 'indigo' as const,
-    entries: entries.filter((e) => e.id.startsWith('expo-') || e.id.startsWith('stay-')),
   },
 ];
 ---
