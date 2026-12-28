@@ -906,10 +906,14 @@ import { NAV_ITEMS } from '../data/asahiData';
 
   homeGpsBtn?.addEventListener('click', () => {
     if (!navigator.geolocation) {
-      showHomeMsg('お使いのブラウザは現在地取得に対応していません。');
+      showHomeMsg('お使いのブラウザは現在地取得に対応していません。住所入力または主要駅ボタンをご利用ください。');
       return;
     }
-    showHomeMsg('現在地を取得中...');
+    if (!window.isSecureContext) {
+      showHomeMsg('現在地取得はHTTPS接続時のみ利用できます。');
+      return;
+    }
+    showHomeMsg('現在地を取得中...（許可ダイアログが出たら「許可」を押してください）');
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         (window as any).__ybHomeLocation?.set({
@@ -921,10 +925,16 @@ import { NAV_ITEMS } from '../data/asahiData';
         homeDrawer?.setAttribute('hidden', '');
         homeToggle?.setAttribute('aria-expanded', 'false');
       },
-      () => {
-        showHomeMsg('現在地の取得が許可されませんでした。住所入力または主要駅ボタンをご利用ください。');
+      (err) => {
+        if (err.code === 1) {
+          showHomeMsg('位置情報の利用が拒否されています。スマホの「設定 → 位置情報サービス → Safari/Chrome」が許可になっているかご確認ください。');
+        } else if (err.code === 2) {
+          showHomeMsg('現在地を特定できませんでした（室内・地下など）。窓際でお試しいただくか、住所・主要駅ボタンをご利用ください。');
+        } else {
+          showHomeMsg('現在地の取得がタイムアウトしました。もう一度お試しいただくか、住所・主要駅ボタンをご利用ください。');
+        }
       },
-      { timeout: 8000 }
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
     );
   });
 
