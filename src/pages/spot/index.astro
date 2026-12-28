@@ -27,9 +27,13 @@ const museumIds = new Set([
   'yokohama-04', 'yokohama-14', 'yokohama-15', 'yokohama-17',
   'yokohama-19', 'yokohama-20', 'yokohama-23',
 ]);
-const bowlingIds = new Set(['yokohama-37']);
+const bowlingIds = new Set([
+  'yokohama-37', 'bowling-1', 'bowling-2', 'bowling-3', 'bowling-4', 'bowling-5', 'bowling-6',
+]);
 const sportsIds = new Set(['yokohama-37', 'yokohama-38', 'yokohama-39']);
-const onsenIds = new Set(['yokohama-30']);
+const onsenIds = new Set([
+  'yokohama-30', 'onsen-1', 'onsen-2', 'onsen-3', 'onsen-4', 'onsen-5',
+]);
 
 const classifiedIds = new Set([
   ...parkIds, ...amusementIds, ...aquariumIds, ...zooIds, ...museumIds,
@@ -81,8 +85,8 @@ const groups = [
   },
   {
     key: 'onsen',
-    label: '温泉',
-    desc: '竜泉寺の湯・万葉倶楽部・SPA EASなど横浜の日帰り温泉＆スパ',
+    label: '温泉・銭湯',
+    desc: '竜泉寺の湯・満天の湯・RAKU SPA鶴見・おふろの王様・港北の湯・万葉倶楽部ほか',
     tone: 'amber' as const,
     entries: entries.filter((e) => onsenIds.has(e.id)),
   },

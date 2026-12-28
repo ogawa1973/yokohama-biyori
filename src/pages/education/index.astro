@@ -13,6 +13,13 @@ const entries = (await getCollection('articles'))
 
 const groups = [
   {
+    key: 'lesson',
+    label: '習い事',
+    desc: 'プログラミング・英会話・水泳・ピアノ・幼児＆学童・地域子育て支援',
+    tone: 'green' as const,
+    entries: entries.filter((e) => !juniorExamIds.has(e.id) && !cramIds.has(e.id)),
+  },
+  {
     key: 'junior-exam',
     label: '中学受験',
     desc: '神奈川男子・女子御三家や公立中高一貫校の比較・学園祭・通学・塾戦略',
@@ -25,13 +32,6 @@ const groups = [
     desc: '横浜翠嵐・希望ケ丘・YSFHなど代表校の偏差値・進学実績と塾・特色検査対策',
     tone: 'indigo' as const,
     entries: entries.filter((e) => cramIds.has(e.id)),
-  },
-  {
-    key: 'lesson',
-    label: '習い事',
-    desc: 'プログラミング・英会話・水泳・ピアノ・幼児＆学童・地域子育て支援',
-    tone: 'green' as const,
-    entries: entries.filter((e) => !juniorExamIds.has(e.id) && !cramIds.has(e.id)),
   },
 ];
 ---
