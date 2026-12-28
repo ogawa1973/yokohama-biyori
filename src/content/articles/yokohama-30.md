@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "旭区・みなとみらい・横浜駅"
 date: "2026.12.27"
-image: "/images/hub-minatomirai.jpg"
+image: "/images/spot-manyo-club.jpg"
 tags: ["#おでかけ", "#横浜", "#旭区", "#温泉", "#スパ"]
 isNew: true
 writerId: "kenta"

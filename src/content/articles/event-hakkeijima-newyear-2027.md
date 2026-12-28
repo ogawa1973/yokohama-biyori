@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "金沢区・八景島"
 date: "2026.12.28"
-image: "/images/spot-hakkeijima.jpg"
+image: "/images/event-hakkeijima-dolphin.jpg"
 tags: ["#横浜", "#イベント", "#八景島シーパラダイス", "#年末年始", "#ファミリー", "#おでかけ"]
 isNew: true
 writerId: "kenta"

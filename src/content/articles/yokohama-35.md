@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "横浜全域"
 date: "2026.12.27"
-image: "/images/spot-yma.jpg"
+image: "/images/spot-markis.jpg"
 tags: ["#おでかけ", "#横浜", "#雨の日OK", "#まとめ", "#子連れ"]
 isNew: true
 writerId: "sakura"

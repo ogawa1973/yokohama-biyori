@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "相鉄線沿線全域"
 date: "2026.12.24"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/train-sotetsu-20000.jpg"
 tags: ["#相鉄線", "#引っ越し", "#直通線", "#都心通勤"]
 writerId: "kenta"
 guideType: "realestate"

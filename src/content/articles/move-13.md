@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/living-yokohama-housing.jpg"
 tags: ["#相鉄線", "#引っ越し", "#一戸建て", "#マンション"]
 writerId: "takumi"
 guideType: "realestate"

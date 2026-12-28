@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "大和"
 date: "2026.12.24"
-image: "/images/station-ryokuentoshi.jpg"
+image: "/images/station-yamato.jpg"
 tags: ["#相鉄線", "#引っ越し", "#大和", "#2路線利用"]
 writerId: "kenta"
 guideType: "realestate"

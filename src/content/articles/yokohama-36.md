@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "みなとみらい・パシフィコ"
 date: "2026.12.27"
-image: "/images/spot-pacifico.jpg"
+image: "/images/spot-pacifico-hall.jpg"
 tags: ["#おでかけ", "#横浜", "#パシフィコ横浜", "#イベント", "#雨の日OK"]
 isNew: true
 writerId: "kenta"

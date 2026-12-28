@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "金沢区・野島・長浜"
 date: "2026.12.27"
-image: "/images/spot-uminokoen.jpg"
+image: "/images/spot-nojima-park.jpg"
 tags: ["#おでかけ", "#横浜", "#金沢区", "#BBQ", "#野鳥観察"]
 isNew: true
 writerId: "takumi"

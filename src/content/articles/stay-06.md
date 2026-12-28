@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "みなとみらい・桜木町・羽田"
 date: "2026.12.27"
-image: "/images/station-shinyokohama.jpg"
+image: "/images/stay-minatomirai-hotel.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#みなとみらい", "#横浜夜景"]
 writerId: "miwa"
 guideType: "travel"

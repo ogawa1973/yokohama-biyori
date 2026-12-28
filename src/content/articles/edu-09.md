@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "二俣川・横浜・相鉄線沿線"
 date: "2026.12.27"
-image: "/images/school-boys-gosanke.jpg"
+image: "/images/edu-chugaku-juku.jpg"
 tags: ["#子育て", "#中学受験", "#SAPIX", "#日能研", "#早稲田アカデミー", "#相鉄線"]
 isNew: true
 writerId: "kenta"

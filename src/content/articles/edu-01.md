@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "二俣川・鶴ヶ峰・希望が丘"
 date: "2026.12.27"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/edu-juku-futamatagawa.jpg"
 tags: ["#子育て", "#学習塾", "#二俣川", "#鶴ヶ峰", "#希望が丘"]
 writerId: "kenta"
 guideType: "education"

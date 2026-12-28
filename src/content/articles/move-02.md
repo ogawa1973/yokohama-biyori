@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "鶴ヶ峰"
 date: "2026.12.24"
-image: "/images/asahi-ward-office.jpg"
+image: "/images/station-tsurugamine.jpg"
 tags: ["#相鉄線", "#引っ越し", "#鶴ヶ峰", "#住みやすさ"]
 writerId: "takumi"
 guideType: "realestate"

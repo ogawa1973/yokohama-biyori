@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "みなとみらい"
 date: "2026.12.27"
-image: "/images/hub-minatomirai.jpg"
+image: "/images/spot-mitsubishi-tech.jpg"
 tags: ["#おでかけ", "#横浜", "#みなとみらい", "#科学館", "#雨の日OK"]
 isNew: true
 writerId: "kenta"

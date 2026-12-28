@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "三ツ境"
 date: "2026.12.24"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/station-mitsukyo.jpg"
 tags: ["#相鉄線", "#引っ越し", "#三ツ境", "#住みやすさ"]
 writerId: "sakura"
 guideType: "realestate"

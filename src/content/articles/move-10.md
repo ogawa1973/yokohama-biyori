@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "海老名"
 date: "2026.12.24"
-image: "/images/station-nishiya.jpg"
+image: "/images/station-ebina.jpg"
 tags: ["#相鉄線", "#引っ越し", "#海老名", "#始発駅"]
 writerId: "sakura"
 guideType: "realestate"

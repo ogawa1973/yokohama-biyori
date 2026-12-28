@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "二俣川・鶴ヶ峰・希望が丘"
 date: "2026.12.27"
-image: "/images/hs-kibogaoka.jpg"
+image: "/images/edu-koukou-exam.jpg"
 tags: ["#子育て", "#高校受験", "#神奈川県公立高校入試", "#希望ケ丘高校", "#STEP", "#旭区"]
 isNew: true
 writerId: "kenta"

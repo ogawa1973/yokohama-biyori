@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "赤レンガ倉庫"
 date: "2026.12.27"
-image: "/images/culture-akarenga.jpg"
+image: "/images/event-artrink.jpg"
 tags: ["#おでかけ", "#横浜", "#赤レンガ倉庫", "#イベント", "#デート"]
 isNew: true
 writerId: "miwa"

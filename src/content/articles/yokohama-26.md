@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "西区・平沼橋"
 date: "2026.12.27"
-image: "/images/hub-minatomirai.jpg"
+image: "/images/spot-english-garden.jpg"
 tags: ["#おでかけ", "#横浜", "#平沼橋", "#バラ", "#デート"]
 isNew: true
 writerId: "miwa"

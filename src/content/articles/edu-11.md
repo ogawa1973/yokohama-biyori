@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "二俣川・鶴ヶ峰・旭区全域"
 date: "2026.12.27"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/edu-kids-afterschool.jpg"
 tags: ["#子育て", "#幼児教育", "#学童", "#共働き", "#旭区"]
 writerId: "sakura"
 guideType: "education"

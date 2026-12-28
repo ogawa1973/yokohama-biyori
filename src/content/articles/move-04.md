@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "南万騎が原"
 date: "2026.12.24"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/station-minamimakigahara.jpg"
 tags: ["#相鉄線", "#引っ越し", "#南万騎が原", "#子育て"]
 writerId: "sakura"
 guideType: "realestate"

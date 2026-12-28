@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "海老名・大和・旭区"
 date: "2026.12.27"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/stay-ebina-area.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#海老名", "#大和", "#二俣川"]
 writerId: "takumi"
 guideType: "travel"

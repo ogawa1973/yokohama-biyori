@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "赤レンガ倉庫"
 date: "2026.12.27"
-image: "/images/culture-akarenga.jpg"
+image: "/images/event-akarenga-1.jpg"
 tags: ["#おでかけ", "#横浜", "#赤レンガ倉庫", "#イベント", "#家族・子連れ"]
 isNew: true
 writerId: "sakura"

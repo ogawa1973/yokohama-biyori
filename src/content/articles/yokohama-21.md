@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "みなとみらい"
 date: "2026.12.27"
-image: "/images/hub-minatomirai.jpg"
+image: "/images/spot-landmark-tower.jpg"
 tags: ["#おでかけ", "#横浜", "#みなとみらい", "#ランドマーク", "#デート"]
 isNew: true
 writerId: "kenta"

@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "二俣川・鶴ヶ峰・旭区"
 date: "2026.12.27"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/edu-programming.jpg"
 tags: ["#子育て", "#習い事", "#プログラミング", "#英会話", "#旭区"]
 writerId: "kenta"
 guideType: "education"

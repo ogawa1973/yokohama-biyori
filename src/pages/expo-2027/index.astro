@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import Footer from '../../components/Footer.astro';
+import YokohamaAreaMap, { type MapPin } from '../../components/YokohamaAreaMap.astro';
+import { resolveArticleCoord } from '../../data/articleCoords';
 
 const expoEntries = (await getCollection('articles'))
   .filter((entry) => entry.data.isExpo || entry.data.guideType === 'travel')
@@ -23,6 +25,23 @@ const topicGroups = TOPIC_META.map((meta) => ({
     (entry) => (entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview')) === meta.key
   ),
 })).filter((g) => g.entries.length > 0);
+
+const mapPins: MapPin[] = expoEntries
+  .map((entry) => {
+    const coord = resolveArticleCoord(entry.id, entry.data.area);
+    if (!coord) return null;
+    const topic = entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview');
+    return {
+      id: entry.id,
+      title: entry.data.title,
+      place: coord.place,
+      lat: coord.lat,
+      lng: coord.lng,
+      href: `/articles/${entry.id}`,
+      groups: [topic],
+    };
+  })
+  .filter((p): p is MapPin => Boolean(p));
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const expoJsonLd = [
@@ -82,6 +101,20 @@ const expoJsonLd = [
             <div class="hero-meta-pills">
               <span>📅 2027.3.19〜9.26（192日間）</span>
               <span>📍 旧上瀬谷通信施設（旭区・瀬谷区）</span>
+              {mapPins.length > 0 && (
+                <button
+                  type="button"
+                  class="expo-map-btn"
+                  data-yb-map-toggle
+                  aria-expanded="false"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span data-map-btn-label>マップで確認</span>
+                </button>
+              )}
             </div>
           </div>
           <div class="hero-img">
@@ -93,6 +126,10 @@ const expoJsonLd = [
 
     <section class="section-block">
       <div class="container">
+        {mapPins.length > 0 && (
+          <YokohamaAreaMap title="GREEN×EXPO 2027・会場＆アクセス＆宿泊マップ" pins={mapPins} />
+        )}
+
         <div class="section-header">
           <div class="section-title-wrap">
             <span class="section-eyebrow">ALL {expoEntries.length} ARTICLES</span>
@@ -225,7 +262,30 @@ const expoJsonLd = [
   .hero-meta-pills {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
+  }
+
+  .expo-map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-primary);
+    background-color: #ffffff;
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .expo-map-btn:hover,
+  .expo-map-btn.is-active {
+    background-color: var(--color-primary);
+    color: #ffffff;
   }
 
   .hero-meta-pills span {
@@ -692,6 +752,7 @@ const expoJsonLd = [
         if (match) group.removeAttribute('hidden');
         else group.setAttribute('hidden', '');
       });
+      document.dispatchEvent(new CustomEvent('yb:topic-change', { detail: { topic } }));
     });
   });
 </script>

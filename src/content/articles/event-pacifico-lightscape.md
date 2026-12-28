@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "みなとみらい・パシフィコ"
 date: "2026.12.27"
-image: "/images/culture-harborview.jpg"
+image: "/images/event-pukari-night.jpg"
 tags: ["#おでかけ", "#横浜", "#パシフィコ横浜", "#デート", "#無料スポット"]
 isNew: true
 writerId: "miwa"

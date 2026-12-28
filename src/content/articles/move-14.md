@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "旭区・瀬谷区・沿線"
 date: "2026.12.24"
-image: "/images/station-tsurugamine.jpg"
+image: "/images/train-sotetsu-12000.jpg"
 tags: ["#相鉄線", "#引っ越し", "#KAMISEYAPARK", "#将来性"]
 writerId: "takumi"
 guideType: "realestate"

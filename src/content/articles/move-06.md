@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "瀬谷・上瀬谷周辺"
 date: "2026.12.24"
-image: "/images/station-tsurugamine.jpg"
+image: "/images/station-seya.jpg"
 tags: ["#相鉄線", "#引っ越し", "#瀬谷", "#旧上瀬谷通信施設"]
 writerId: "takumi"
 guideType: "realestate"

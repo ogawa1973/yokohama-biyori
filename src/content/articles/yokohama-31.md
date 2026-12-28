@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "横浜駅西口・鶴屋町"
 date: "2026.12.27"
-image: "/images/spot-bayquarter.jpg"
+image: "/images/spot-yokohama-west.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜駅", "#雨の日OK", "#デート"]
 isNew: true
 writerId: "kenta"

@@ -104,8 +104,18 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   // EXPO 2027
   'expo-1': { lat: 35.4832, lng: 139.4867, place: '旧上瀬谷通信施設（EXPO会場）' },
   'expo-2': { lat: 35.4663, lng: 139.4778, place: '瀬谷駅ほか4駅シャトル拠点' },
+  'expo-3': { lat: 35.4810, lng: 139.4895, place: 'GREEN×EXPO 2027 会場ゲート予定地' },
+  'expo-4': { lat: 35.4647, lng: 139.4998, place: '三ツ境駅（相鉄線シャトル拠点）' },
   'expo-5': { lat: 35.4855, lng: 139.4855, place: 'KAMISEYA PARK予定地' },
   'expo-6': { lat: 35.4960, lng: 139.5270, place: '里山ガーデン＆ズーラシア' },
+  'expo-7': { lat: 35.4838, lng: 139.4820, place: '旧上瀬谷通信施設（テストラン会場）' },
+  'expo-8': { lat: 35.4820, lng: 139.4840, place: '旧上瀬谷通信施設（出展パビリオン）' },
+  'stay-01': { lat: 35.5075, lng: 139.6176, place: '新横浜駅周辺ホテルエリア' },
+  'stay-02': { lat: 35.4658, lng: 139.6223, place: '横浜駅周辺ホテルエリア' },
+  'stay-03': { lat: 35.5422, lng: 139.4468, place: '町田・南町田・十日市場エリア' },
+  'stay-04': { lat: 35.4533, lng: 139.3908, place: '海老名・大和・旭区周辺エリア' },
+  'stay-06': { lat: 35.4510, lng: 139.6315, place: 'みなとみらい・桜木町エリア' },
+  'stay-09': { lat: 35.4638, lng: 139.5324, place: '相鉄沿線・横浜全域宿泊ガイド' },
 
   // ニュース
   'news-latest-1': { lat: 35.4505, lng: 139.6342, place: '横浜市役所（中区本町）' },

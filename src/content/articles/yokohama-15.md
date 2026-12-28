@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "神奈川区・横浜駅西口"
 date: "2026.12.25"
-image: "/images/hub-minatomirai.jpg"
+image: "/images/spot-bousai-center.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜駅", "#防災", "#雨の日OK"]
 isNew: true
 writerId: "kenta"

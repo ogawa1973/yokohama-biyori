@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "EXPO宿泊ガイド"
 area: "横浜全域・相鉄線沿線"
 date: "2026.12.27"
-image: "/images/hub-minatomirai.jpg"
+image: "/images/stay-sakuragicho.jpg"
 tags: ["#GREEN×EXPO2027", "#宿泊予約", "#子連れ", "#節約", "#一人旅"]
 writerId: "sakura"
 guideType: "travel"

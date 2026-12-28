@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "横浜中華街・山下町"
 date: "2026.12.25"
-image: "/images/culture-yamashita.jpg"
+image: "/images/spot-chinatown.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜中華街", "#デート"]
 isNew: true
 writerId: "miwa"

@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "馬車道・日本大通り"
 date: "2026.12.27"
-image: "/images/spot-kaiko-archive.jpg"
+image: "/images/spot-three-towers.jpg"
 tags: ["#おでかけ", "#横浜", "#馬車道", "#日本大通り", "#レトロ建築"]
 isNew: true
 writerId: "miwa"

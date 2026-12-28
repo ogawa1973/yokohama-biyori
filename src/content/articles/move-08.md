@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "いずみ野・弥生台"
 date: "2026.12.24"
-image: "/images/station-kibogaoka.jpg"
+image: "/images/station-yayoidai.jpg"
 tags: ["#相鉄線", "#引っ越し", "#いずみ野", "#弥生台"]
 writerId: "takumi"
 guideType: "realestate"

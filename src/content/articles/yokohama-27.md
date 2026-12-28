@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "新港・ピア赤レンガ"
 date: "2026.12.27"
-image: "/images/spot-osanbashi.jpg"
+image: "/images/spot-marine-rouge.jpg"
 tags: ["#おでかけ", "#横浜", "#クルーズ", "#ディナー", "#記念日デート"]
 isNew: true
 writerId: "kenta"

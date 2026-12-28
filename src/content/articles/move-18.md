@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/station-futamatagawa.jpg"
+image: "/images/living-futamatagawa-town.jpg"
 tags: ["#相鉄線", "#旭区", "#家賃相場", "#マンション", "#一戸建て"]
 isNew: true
 writerId: "kenta"

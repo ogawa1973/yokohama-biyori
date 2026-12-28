@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "上白根・三ツ境・鶴ヶ峰"
 date: "2026.12.24"
-image: "/images/spot-satoyama-real.jpg"
+image: "/images/expo-zoorasia-tour.jpg"
 tags: ["#GREEN×EXPO2027", "#里山ガーデン", "#ズーラシア", "#おでかけ"]
 writerId: "miwa"
 order: 38

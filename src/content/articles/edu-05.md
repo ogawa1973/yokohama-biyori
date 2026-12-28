@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "二俣川・鶴ヶ峰・旭区全域"
 date: "2026.12.27"
-image: "/images/station-tsurugamine.jpg"
+image: "/images/edu-swimming-piano.jpg"
 tags: ["#子育て", "#スイミング", "#ピアノ", "#スポーツ", "#旭区"]
 writerId: "sakura"
 guideType: "education"

@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/station-ryokuentoshi.jpg"
+image: "/images/living-yokohama-mansion.jpg"
 tags: ["#相鉄線", "#引っ越し", "#内見", "#坂道"]
 writerId: "sakura"
 guideType: "realestate"
