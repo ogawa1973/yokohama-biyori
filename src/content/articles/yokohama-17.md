@@ -2,7 +2,7 @@
 title: "【横浜デート】横浜美術館＆MARK IS・グランモール公園｜雨の日直結アート＆カフェ案内"
 excerpt: "みなとみらい駅直結の大型商業施設「MARK IS みなとみらい」と、開放的な「グランモール公園」を挟んで向き合う「横浜美術館」。開館時間・観覧料・休館日と雨の日でも濡れにくい快適デート動線をまとめました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "みなとみらい"
 date: "2026.12.27"
 image: "/images/spot-yma.jpg"

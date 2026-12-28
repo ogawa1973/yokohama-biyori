@@ -2,7 +2,7 @@
 title: "【釣りフェス2027 in Yokohama】1/22〜24 パシフィコ横浜で開催！注目ポイント・チケット・アクセス"
 excerpt: "国内最大級の釣りイベント「釣りフェス2027 in Yokohama」が2027年1月22日(金)〜24日(日)にパシフィコ横浜で開催。新製品展示やステージイベントの見どころ、相鉄線からの最短ルートやランチのコツをまとめました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "イベント"
 area: "みなとみらい・パシフィコ"
 date: "2026.12.27"
 image: "/images/spot-pacifico.jpg"

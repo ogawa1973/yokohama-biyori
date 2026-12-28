@@ -2,7 +2,7 @@
 title: "【横浜・家族】海の公園｜無料潮干狩り・ビーチ・予約制BBQ＆駐車場混雑対策"
 excerpt: "横浜市内で唯一の海水浴場を持ち、春〜初夏は無料の潮干狩りで賑わう金沢区の「海の公園」。駐車場料金や満車対策、予約制バーベキュー場の注意点（冬季休業・トンビ対策）を分かりやすくまとめました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "金沢区・海の公園"
 date: "2026.12.27"
 image: "/images/spot-uminokoen.jpg"

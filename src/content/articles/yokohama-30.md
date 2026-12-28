@@ -2,7 +2,7 @@
 title: "【横浜・家族】横浜・日帰り温泉＆スパ施設3選｜竜泉寺の湯・万葉倶楽部・SPA EAS徹底比較"
 excerpt: "旭区白根の「横濱スパヒルズ 竜泉寺の湯」、みなとみらいの「万葉倶楽部」、横浜駅西口の「SPA EAS（2026年リノベ・16歳以上限定）」の料金・営業時間・子連れ利用の可否を比較しました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "旭区・みなとみらい・横浜駅"
 date: "2026.12.27"
 image: "/images/hub-minatomirai.jpg"

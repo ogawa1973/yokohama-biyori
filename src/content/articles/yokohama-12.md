@@ -2,7 +2,7 @@
 title: "【横浜デート】三溪園｜国指定名勝の日本庭園で楽しむ梅・桜・紅葉と歴史建築さんぽ"
 excerpt: "横浜市中区本牧に広がる広大な日本庭園「三溪園」。入園料（大人900円・市内65歳以上700円）、開園時間、年末休園日、横浜駅・桜木町駅からのバスアクセスをまとめました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "中区・本牧"
 date: "2026.12.25"
 image: "/images/spot-sankeien.jpg"

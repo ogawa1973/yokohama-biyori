@@ -2,7 +2,7 @@
 title: "【横浜・家族】はまぎん こども宇宙科学館｜プラネタリウム・入館料・土曜無料＆雨の日ガイド"
 excerpt: "洋光台駅徒歩3分の体験型科学館「はまぎん こども宇宙科学館」。毎週土曜は小中高生の入館無料！展示室と宇宙劇場（プラネタリウム）の料金、休館日、旭区からのアクセスをまとめました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "磯子区・洋光台"
 date: "2026.12.25"
 image: "/images/spot-space-science.jpg"

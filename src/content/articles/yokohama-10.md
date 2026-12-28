@@ -2,7 +2,7 @@
 title: "【横浜・家族】こどもの国｜牧場・サイクリング・入園料・アクセス完全ガイド"
 excerpt: "約100haの広大な自然の中で牧場やサイクリング、季節のプール・スケートが楽しめる青葉区の「こどもの国」。最新入園料（大人800円・小中300円）、休園日、相鉄線からのアクセスを整理。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "青葉区・奈良町"
 date: "2026.12.25"
 image: "/images/spot-kodomonokuni.jpg"

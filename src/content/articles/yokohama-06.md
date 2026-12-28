@@ -2,7 +2,7 @@
 title: "【横浜デート】横浜中華街の食べ歩き＆歴史スポット散歩｜関帝廟・媽祖廟・山下町公園"
 excerpt: "日本最大級の中華街「横浜中華街」で、グルメだけでなく関帝廟・媽祖廟などの歴史スポットも巡るデートガイド。拝観時間、線香代、相鉄線からのアクセス、歩き方のコツを整理しました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "横浜中華街・山下町"
 date: "2026.12.25"
 image: "/images/culture-chinatown.jpg"

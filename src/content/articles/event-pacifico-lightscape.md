@@ -2,7 +2,7 @@
 title: "【PACIFICO YOKOHAMA LIGHTSCAPE】毎日17時〜無料！パシフィコ横浜の海辺イルミネーション散歩"
 excerpt: "パシフィコ横浜のクイーンモール橋・ぷかりさん橋・国立大ホール横大階段で毎日17:00〜24:00に楽しめる無料イルミネーション「PACIFICO YOKOHAMA LIGHTSCAPE」の見どころと夜散歩コースを紹介。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "イベント"
 area: "みなとみらい・パシフィコ"
 date: "2026.12.27"
 image: "/images/spot-pacifico.jpg"

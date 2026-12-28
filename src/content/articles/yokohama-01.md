@@ -2,7 +2,7 @@
 title: "【横浜デート】みなとみらい王道海辺さんぽ｜赤レンガ倉庫・象の鼻パーク・臨港パーク"
 excerpt: "相鉄線「横浜駅」からみなとみらい線で数分。海風を感じながら歩ける赤レンガ倉庫・象の鼻パーク・臨港パークの営業時間やアクセス、半日〜1日モデルルートを整理しました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "みなとみらい"
 date: "2026.12.25"
 image: "/images/culture-akarenga.jpg"

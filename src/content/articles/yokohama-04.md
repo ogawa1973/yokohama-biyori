@@ -2,7 +2,7 @@
 title: "【横浜・家族】カップヌードルミュージアム 横浜｜料金・事前予約・マイカップヌードル攻略"
 excerpt: "高校生以下は入館無料！世界でひとつだけのオリジナルカップヌードルが作れる屋内人気施設「カップヌードルミュージアム 横浜」の料金・営業時間・予約方法を徹底整理。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "みなとみらい・新港"
 date: "2026.12.25"
 image: "/images/spot-cupnoodles.jpg"

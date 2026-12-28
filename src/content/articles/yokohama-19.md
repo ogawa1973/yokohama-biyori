@@ -2,7 +2,7 @@
 title: "【横浜・家族】日産グローバル本社ギャラリー＆横浜ベイクォーター｜無料体験＆子連れランチ"
 excerpt: "横浜駅東口から徒歩約7分、入館無料で最新EVやスポーツカーに乗車体験できる「日産グローバル本社ギャラリー」と、子連れランチやベビールームが充実した「横浜ベイクォーター」の快適おでかけガイド。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "横浜駅東口"
 date: "2026.12.27"
 image: "/images/spot-bayquarter.jpg"

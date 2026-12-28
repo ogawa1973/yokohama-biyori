@@ -2,7 +2,7 @@
 title: "【横浜デート】横浜ハンマーヘッド＆新港ふ頭「海を見ながらカフェ・テラス」ガイド"
 excerpt: "客船ターミナル・食のテーマパーク・ホテルが一体となった「横浜ハンマーヘッド」。営業時間、赤レンガ倉庫やYOKOHAMA AIR CABINとの組み合わせ方、海辺テラスの魅力を整理しました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "みなとみらい・新港"
 date: "2026.12.25"
 image: "/images/spot-hammerhead.jpg"

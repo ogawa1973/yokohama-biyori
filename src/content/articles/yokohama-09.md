@@ -2,7 +2,7 @@
 title: "【横浜・家族】横浜市立金沢動物園＆金沢自然公園｜コアラ・長いローラー滑り台・料金まとめ"
 excerpt: "豊かな自然林の中でコアラや希少動物に出会える「金沢動物園」と、入園無料の「金沢自然公園」。料金（毎週土曜は小中高生無料）、高速IC直結駐車場やアクセスをまとめました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "おでかけ"
 area: "金沢区・釜利谷"
 date: "2026.12.25"
 image: "/images/spot-kanazawa-zoo.jpg"

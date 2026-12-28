@@ -2,7 +2,7 @@
 title: "【アートリンク in 横浜赤レンガ倉庫】2026〜2027冬スケート開催！期間・料金・休場日まとめ"
 excerpt: "横浜赤レンガ倉庫イベント広場で2027年2月14日まで開催される屋外アイススケート「アートリンク in 横浜赤レンガ倉庫」の開催期間・楽しみ方・防寒＆持ち物・休場日情報をまとめました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "イベント"
 area: "赤レンガ倉庫"
 date: "2026.12.27"
 image: "/images/culture-akarenga.jpg"

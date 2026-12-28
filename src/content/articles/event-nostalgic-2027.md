@@ -2,7 +2,7 @@
 title: "【2/20〜21 パシフィコ横浜】Nostalgic 2days 2027＆名探偵プリキュア！感謝祭 開催ガイド"
 excerpt: "2027年2月20日(土)・21日(日)にパシフィコ横浜で開催される旧車博覧会「Nostalgic 2days 2027」と、国立大ホール「名探偵プリキュア！感謝祭」の見どころ、2会場の回り方やアクセス情報をまとめました。"
 category: "spot"
-categoryLabel: "おでかけ・横浜"
+categoryLabel: "イベント"
 area: "みなとみらい・パシフィコ"
 date: "2026.12.27"
 image: "/images/spot-pacifico.jpg"
