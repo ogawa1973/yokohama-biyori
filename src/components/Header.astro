@@ -38,12 +38,12 @@ import { NAV_ITEMS } from '../data/asahiData';
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="home-loc-btn" id="home-loc-toggle" aria-label="自宅・出発地を設定" aria-expanded="false">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="icon-btn home-loc-icon-btn" id="home-loc-toggle" aria-label="自宅・出発地を設定" title="自宅・出発地を設定" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
-          <span id="home-loc-label">自宅設定</span>
+          <span class="home-loc-dot" id="home-loc-dot" hidden></span>
         </button>
         <button type="button" class="icon-btn wishlist-header-btn" id="wishlist-toggle" aria-label="行きたいリストを開く" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -317,29 +317,24 @@ import { NAV_ITEMS } from '../data/asahiData';
     gap: 8px;
   }
 
-  .home-loc-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    height: 36px;
-    padding: 0 11px;
-    border-radius: var(--radius-pill);
-    border: 1px solid #cfe0d5;
-    background-color: #f4faf6;
-    color: var(--color-primary-dark);
-    font-family: inherit;
-    font-size: 0.74rem;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all var(--transition-base);
+  .home-loc-icon-btn {
+    position: relative;
   }
 
-  .home-loc-btn:hover,
-  .home-loc-btn.is-set {
-    background-color: var(--color-primary);
+  .home-loc-icon-btn.is-set {
+    color: var(--color-primary);
     border-color: var(--color-primary);
-    color: #ffffff;
+  }
+
+  .home-loc-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    border: 1.5px solid #ffffff;
   }
 
   .home-loc-drawer {
