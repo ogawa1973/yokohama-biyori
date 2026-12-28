@@ -70,6 +70,26 @@ const categorySections = [
       .slice(0, 3),
   },
   {
+    key: 'entertainment',
+    eyebrow: 'YOKOHAMA LIVE & THEATER',
+    title: 'エンタメ鑑賞',
+    moreHref: '/entertainment',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => entWatchingIds.has(e.id))
+      .slice(0, 3),
+  },
+  {
+    key: 'sports',
+    eyebrow: 'YOKOHAMA SPORTS WATCHING',
+    title: 'スポーツ観戦',
+    moreHref: '/sports',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.id.startsWith('sports-'))
+      .slice(0, 3),
+  },
+  {
     key: 'living',
     eyebrow: 'YOKOHAMA LIVING',
     title: '暮らし',
@@ -107,26 +127,6 @@ const categorySections = [
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.data.category === 'people' && e.id.startsWith('hist-'))
-      .slice(0, 3),
-  },
-  {
-    key: 'entertainment',
-    eyebrow: 'YOKOHAMA LIVE & THEATER',
-    title: 'エンタメ鑑賞',
-    moreHref: '/entertainment',
-    moreLabel: 'すべて見る →',
-    entries: allEntries
-      .filter((e) => entWatchingIds.has(e.id))
-      .slice(0, 3),
-  },
-  {
-    key: 'sports',
-    eyebrow: 'YOKOHAMA SPORTS WATCHING',
-    title: 'スポーツ観戦',
-    moreHref: '/sports',
-    moreLabel: 'すべて見る →',
-    entries: allEntries
-      .filter((e) => e.id.startsWith('sports-'))
       .slice(0, 3),
   },
 ];
