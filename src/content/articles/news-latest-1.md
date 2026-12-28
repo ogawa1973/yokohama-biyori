@@ -40,6 +40,7 @@ sourceInfo:
 * **閉庁・休業期間**: **2026年12月29日（火）〜 2027年1月3日（日）**（6日間）
 * **年内最終開庁日**: 2026年12月28日（月）8:45〜17:00
 * **年始最初の開庁日**: 2027年1月4日（月）8:45〜17:00
+* **対象区役所（全18区）**: 鶴見区役所・神奈川区役所・西区役所・中区役所・南区役所・港南区役所・保土ケ谷区役所・旭区役所・磯子区役所・金沢区役所・港北区役所・緑区役所・青葉区役所・都筑区役所・戸塚区役所・栄区役所・泉区役所・瀬谷区役所
 
 > **重要：コンビニ交付サービスも年末年始は原則休止**  
 > 12月29日〜1月3日の期間は、マイナンバーカードを使った**コンビニエンスストアでの住民票・印鑑登録証明書等の交付サービスも原則休止**となります。年明けすぐに必要な書類がある方は、**12月28日（月）まで**に取得しておきましょう。
@@ -64,26 +65,26 @@ sourceInfo:
 
 区ごとの消防出初式や休日急患診療所、地域イベント・ごみ収集曜日の詳細は、お住まいの区役所公式ページからすぐ確認できます。
 
-| 区名 | 最寄り駅・アクセス目安 | 公式ホームページ |
+| 区役所名 | 最寄り駅・アクセス目安 | 公式ホームページ |
 | :--- | :--- | :--- |
-| **鶴見区** | JR「鶴見駅」・京急「京急鶴見駅」徒歩約5〜7分 | [鶴見区公式](https://www.city.yokohama.lg.jp/tsurumi/) |
-| **神奈川区** | 東急「反町駅」徒歩約7分／JR「東神奈川駅」徒歩約8分 | [神奈川区公式](https://www.city.yokohama.lg.jp/kanagawa/) |
-| **西区** | 「横浜駅」西口徒歩約10分／相鉄「平沼橋駅」徒歩約8分 | [西区公式](https://www.city.yokohama.lg.jp/nishi/) |
-| **中区** | JR「関内駅」・MM線「日本大通り駅」徒歩約7分 | [中区公式](https://www.city.yokohama.lg.jp/naka/) |
-| **南区** | 市営地下鉄「阪東橋駅」・京急「黄金町駅」徒歩約8〜14分 | [南区公式](https://www.city.yokohama.lg.jp/minami/) |
-| **港南区** | 市営地下鉄「港南中央駅」徒歩約1分 | [港南区公式](https://www.city.yokohama.lg.jp/konan/) |
-| **保土ケ谷区** | 相鉄線「星川駅」徒歩約4分 | [保土ケ谷区公式](https://www.city.yokohama.lg.jp/hodogaya/) |
-| **旭区** | 相鉄線「鶴ヶ峰駅」徒歩約7分 | [旭区公式](https://www.city.yokohama.lg.jp/asahi/) |
-| **磯子区** | JR「磯子駅」徒歩約5分 | [磯子区公式](https://www.city.yokohama.lg.jp/isogo/) |
-| **金沢区** | 京急・シーサイドライン「金沢八景駅」徒歩約12分 | [金沢区公式](https://www.city.yokohama.lg.jp/kanazawa/) |
-| **港北区** | 東急東横線「大倉山駅」徒歩約7分 | [港北区公式](https://www.city.yokohama.lg.jp/kohoku/) |
-| **緑区** | JR・市営地下鉄「中山駅」徒歩約5分 | [緑区公式](https://www.city.yokohama.lg.jp/midori/) |
-| **青葉区** | 東急田園都市線「市が尾駅」徒歩約8分 | [青葉区公式](https://www.city.yokohama.lg.jp/aoba/) |
-| **都筑区** | 市営地下鉄「センター南駅」徒歩約6分 | [都筑区公式](https://www.city.yokohama.lg.jp/tsuzuki/) |
-| **戸塚区** | JR・市営地下鉄「戸塚駅」西口直結 | [戸塚区公式](https://www.city.yokohama.lg.jp/totsuka/) |
-| **栄区** | JR「本郷台駅」徒歩約9分 | [栄区公式](https://www.city.yokohama.lg.jp/sakae/) |
-| **泉区** | 相鉄いずみ野線「いずみ中央駅」徒歩約5分 | [泉区公式](https://www.city.yokohama.lg.jp/izumi/) |
-| **瀬谷区** | 相鉄線「三ツ境駅」徒歩約10分 | [瀬谷区公式](https://www.city.yokohama.lg.jp/seya/) |
+| **鶴見区役所** | JR「鶴見駅」・京急「京急鶴見駅」徒歩約5〜7分 | [鶴見区公式](https://www.city.yokohama.lg.jp/tsurumi/) |
+| **神奈川区役所** | 東急「反町駅」徒歩約7分／JR「東神奈川駅」徒歩約8分 | [神奈川区公式](https://www.city.yokohama.lg.jp/kanagawa/) |
+| **西区役所** | 「横浜駅」西口徒歩約10分／相鉄「平沼橋駅」徒歩約8分 | [西区公式](https://www.city.yokohama.lg.jp/nishi/) |
+| **中区役所** | JR「関内駅」・MM線「日本大通り駅」徒歩約7分 | [中区公式](https://www.city.yokohama.lg.jp/naka/) |
+| **南区役所** | 市営地下鉄「阪東橋駅」・京急「黄金町駅」徒歩約8〜14分 | [南区公式](https://www.city.yokohama.lg.jp/minami/) |
+| **港南区役所** | 市営地下鉄「港南中央駅」徒歩約1分 | [港南区公式](https://www.city.yokohama.lg.jp/konan/) |
+| **保土ケ谷区役所** | 相鉄線「星川駅」徒歩約4分 | [保土ケ谷区公式](https://www.city.yokohama.lg.jp/hodogaya/) |
+| **旭区役所** | 相鉄線「鶴ヶ峰駅」徒歩約7分 | [旭区公式](https://www.city.yokohama.lg.jp/asahi/) |
+| **磯子区役所** | JR「磯子駅」徒歩約5分 | [磯子区公式](https://www.city.yokohama.lg.jp/isogo/) |
+| **金沢区役所** | 京急・シーサイドライン「金沢八景駅」徒歩約12分 | [金沢区公式](https://www.city.yokohama.lg.jp/kanazawa/) |
+| **港北区役所** | 東急東横線「大倉山駅」徒歩約7分 | [港北区公式](https://www.city.yokohama.lg.jp/kohoku/) |
+| **緑区役所** | JR・市営地下鉄「中山駅」徒歩約5分 | [緑区公式](https://www.city.yokohama.lg.jp/midori/) |
+| **青葉区役所** | 東急田園都市線「市が尾駅」徒歩約8分 | [青葉区公式](https://www.city.yokohama.lg.jp/aoba/) |
+| **都筑区役所** | 市営地下鉄「センター南駅」徒歩約6分 | [都筑区公式](https://www.city.yokohama.lg.jp/tsuzuki/) |
+| **戸塚区役所** | JR・市営地下鉄「戸塚駅」西口直結 | [戸塚区公式](https://www.city.yokohama.lg.jp/totsuka/) |
+| **栄区役所** | JR「本郷台駅」徒歩約9分 | [栄区公式](https://www.city.yokohama.lg.jp/sakae/) |
+| **泉区役所** | 相鉄いずみ野線「いずみ中央駅」徒歩約5分 | [泉区公式](https://www.city.yokohama.lg.jp/izumi/) |
+| **瀬谷区役所** | 相鉄線「三ツ境駅」徒歩約10分 | [瀬谷区公式](https://www.city.yokohama.lg.jp/seya/) |
 
 ---
 
