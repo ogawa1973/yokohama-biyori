@@ -72,24 +72,24 @@ const finderItems = candidateEntries.map((e) => {
       </div>
 
       <div class="finder-controls">
-        <div class="finder-group">
+        <label class="finder-group" for="finder-who-select">
           <span class="finder-step-label">1. 誰と行く？</span>
-          <div class="finder-pills" role="group" aria-label="同行者を選ぶ">
-            <button type="button" class="finder-pill is-active" data-who="family">子ども・家族</button>
-            <button type="button" class="finder-pill" data-who="couple">カップル・夫婦</button>
-            <button type="button" class="finder-pill" data-who="solo">ひとり・友人</button>
-          </div>
-        </div>
+          <select id="finder-who-select" class="finder-select" aria-label="同行者を選ぶ">
+            <option value="family" selected>子ども・家族</option>
+            <option value="couple">カップル・夫婦</option>
+            <option value="solo">ひとり・友人</option>
+          </select>
+        </label>
 
-        <div class="finder-group">
+        <label class="finder-group" for="finder-mood-select">
           <span class="finder-step-label">2. 今日の気分は？</span>
-          <div class="finder-pills" role="group" aria-label="気分を選ぶ">
-            <button type="button" class="finder-pill is-active" data-mood="nature">公園・動物・自然</button>
-            <button type="button" class="finder-pill" data-mood="rain">雨の日OK・屋内</button>
-            <button type="button" class="finder-pill" data-mood="gourmet">街歩き・グルメ・夜景</button>
-            <button type="button" class="finder-pill" data-mood="relax">温泉・花・のんびり</button>
-          </div>
-        </div>
+          <select id="finder-mood-select" class="finder-select" aria-label="気分を選ぶ">
+            <option value="nature" selected>公園・動物・自然</option>
+            <option value="rain">雨の日OK・屋内</option>
+            <option value="gourmet">街歩き・グルメ・夜景</option>
+            <option value="relax">温泉・花・のんびり</option>
+          </select>
+        </label>
       </div>
 
       <div class="finder-results-header">
@@ -109,11 +109,11 @@ const finderItems = candidateEntries.map((e) => {
     const grid = document.getElementById('finder-results-grid');
     const summaryEl = document.getElementById('finder-result-summary');
     const shuffleBtn = document.getElementById('finder-shuffle-btn');
-    const whoBtns = finderEl.querySelectorAll('[data-who]');
-    const moodBtns = finderEl.querySelectorAll('[data-mood]');
+    const whoSelect = document.getElementById('finder-who-select') as HTMLSelectElement | null;
+    const moodSelect = document.getElementById('finder-mood-select') as HTMLSelectElement | null;
 
-    let currentWho = 'family';
-    let currentMood = 'nature';
+    let currentWho = whoSelect?.value || 'family';
+    let currentMood = moodSelect?.value || 'nature';
     let offset = 0;
     let userPickedMood = false;
 
@@ -173,9 +173,7 @@ const finderItems = candidateEntries.map((e) => {
 
         if (isRainy && !userPickedMood) {
           currentMood = 'rain';
-          moodBtns.forEach((b) => {
-            b.classList.toggle('is-active', b.getAttribute('data-mood') === 'rain');
-          });
+          if (moodSelect) moodSelect.value = 'rain';
           offset = 0;
           renderFinder();
         }
@@ -199,7 +197,7 @@ const finderItems = candidateEntries.map((e) => {
       }
 
       if (summaryEl) {
-        summaryEl.textContent = `マッチした ${matched.length} 記事から厳選（${picks.length}件表示）`;
+        summaryEl.textContent = `該当 ${matched.length}件（${picks.length}件表示）`;
       }
 
       grid.innerHTML = picks
@@ -207,11 +205,8 @@ const finderItems = candidateEntries.map((e) => {
           (p) => `
           <article class="finder-card">
             <a href="${p.href}" class="finder-card-link">
-              <div class="finder-thumb">
-                <img src="${p.image}" alt="${p.title}" loading="lazy" />
-                <span class="finder-area">${p.area}</span>
-              </div>
               <div class="finder-body">
+                <span class="finder-area-inline">${p.area}</span>
                 <h3 class="finder-card-title">${p.title}</h3>
               </div>
             </a>
@@ -237,25 +232,17 @@ const finderItems = candidateEntries.map((e) => {
       }
     }
 
-    whoBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        whoBtns.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        currentWho = btn.getAttribute('data-who') || 'family';
-        offset = 0;
-        renderFinder();
-      });
+    whoSelect?.addEventListener('change', () => {
+      currentWho = whoSelect.value || 'family';
+      offset = 0;
+      renderFinder();
     });
 
-    moodBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        userPickedMood = true;
-        moodBtns.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        currentMood = btn.getAttribute('data-mood') || 'nature';
-        offset = 0;
-        renderFinder();
-      });
+    moodSelect?.addEventListener('change', () => {
+      userPickedMood = true;
+      currentMood = moodSelect.value || 'nature';
+      offset = 0;
+      renderFinder();
     });
 
     shuffleBtn?.addEventListener('click', () => {
@@ -301,7 +288,9 @@ const finderItems = candidateEntries.map((e) => {
 
   .finder-title {
     margin: 4px 0 0;
-    font-size: 1.24rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    white-space: nowrap;
     color: var(--text-main);
   }
 
@@ -357,35 +346,23 @@ const finderItems = candidateEntries.map((e) => {
     color: var(--color-primary-dark);
   }
 
-  .finder-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .finder-pill {
-    appearance: none;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-pill);
-    padding: 7px 14px;
-    min-height: 38px;
-    font-size: 0.83rem;
+  .finder-select {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid #c8d6ca;
+    border-radius: var(--radius-md);
+    padding: 9px 12px;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--text-main);
+    font-family: inherit;
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: border-color var(--transition-base);
   }
 
-  .finder-pill:hover {
+  .finder-select:focus {
+    outline: none;
     border-color: var(--color-primary);
-    color: var(--color-primary);
-  }
-
-  .finder-pill.is-active {
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-    color: #ffffff;
   }
 
   .finder-results-header {
@@ -407,10 +384,12 @@ const finderItems = candidateEntries.map((e) => {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-pill);
-    padding: 6px 13px;
-    font-size: 0.8rem;
+    padding: 5px 12px;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--color-primary-dark);
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
   }
 
@@ -441,33 +420,19 @@ const finderItems = candidateEntries.map((e) => {
     flex: 1;
   }
 
-  :global(.finder-thumb) {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: var(--bg-warm);
-  }
-
-  :global(.finder-thumb img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  :global(.finder-area) {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    padding: 2px 9px;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.92);
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-main);
-  }
-
   :global(.finder-body) {
-    padding: 12px 14px 8px;
+    padding: 12px 14px 10px;
+  }
+
+  :global(.finder-area-inline) {
+    display: inline-block;
+    margin-bottom: 5px;
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-accent-soft);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
   }
 
   :global(.finder-card-title) {
