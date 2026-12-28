@@ -1,9 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 
-const expoEntries = (await getCollection('articles'))
-  .filter((entry) => entry.data.isExpo)
+const allArticles = await getCollection('articles');
+const expoPageEntries = allArticles
+  .filter((entry) => entry.data.isExpo || entry.data.guideType === 'travel')
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const expoEntries = expoPageEntries.filter((entry) => entry.data.isExpo);
 
 const hist2 = expoEntries.find((e) => e.id === 'hist-2');
 const topThree = expoEntries.filter((e) => e.id !== 'hist-2').slice(0, 3);
@@ -24,7 +26,7 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
             <div class="expo-title-group">
               <div class="expo-eyebrow-row">
                 <span class="expo-eyebrow">SPECIAL CORNER</span>
-                <span class="expo-area-pill">厳選{expoEntries.length}記事特集</span>
+                <span class="expo-area-pill">全{expoPageEntries.length}記事特集</span>
               </div>
 
               <h2 class="expo-title">
@@ -44,12 +46,12 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
           </div>
 
           <p class="expo-lead">
-            旧上瀬谷通信施設（旭区・瀬谷区）で開催される国際園芸博覧会。3月テストラン応募情報や会場の見どころから、4駅シャトルバス・チケット予約、2030年代に向けた跡地利用計画まで厳選7記事で詳しく解説します。
+            旧上瀬谷通信施設（旭区・瀬谷区）で開催される国際園芸博覧会。3月テストラン応募情報や会場の見どころから、4駅シャトルバス・チケット予約、遠征宿泊ガイド、2030年代に向けた跡地利用計画まで全{expoPageEntries.length}記事で詳しく解説します。
           </p>
 
           <div class="expo-actions">
             <a href="/expo-2027" class="expo-btn-primary">
-              特集一覧（全{expoEntries.length}記事）を見る →
+              特集一覧（全{expoPageEntries.length}記事）を見る →
             </a>
             <a
               href="https://expo2027yokohama.or.jp/"
@@ -66,7 +68,7 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
       <div class="expo-picks">
         <div class="picks-header">
           <span class="picks-label">PICK UP TOPICS</span>
-          <a href="/expo-2027" class="picks-more">全6記事へ →</a>
+          <a href="/expo-2027" class="picks-more">全{expoPageEntries.length}記事へ →</a>
         </div>
         <div class="picks-grid">
           {
