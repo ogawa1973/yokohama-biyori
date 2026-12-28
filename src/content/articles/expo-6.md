@@ -2,16 +2,13 @@
 title: "【周辺回遊】博覧会とあわせて行く！旭区「里山ガーデン」「ズーラシア」おでかけプラン"
 excerpt: "シャトルバス発着「三ツ境駅」や隣駅「鶴ヶ峰駅」からアクセスしやすい旭区自慢の二大スポットとの回遊方法をご紹介。1泊2日・日帰りモデルコースとアクセス比較表付き。"
 category: "spot"
-categoryLabel: "周辺連携"
+categoryLabel: "おでかけ・自然"
 area: "上白根・三ツ境・鶴ヶ峰"
 date: "2026.12.24"
 image: "/images/photo-okapi.jpg"
-tags: ["#GREEN×EXPO2027", "#里山ガーデン", "#ズーラシア"]
+tags: ["#GREEN×EXPO2027", "#里山ガーデン", "#ズーラシア", "#おでかけ"]
 writerId: "miwa"
-isExpo: true
-expoTopic: "local"
-expoTopicLabel: "周辺連携"
-order: 6
+order: 38
 ---
 
 こんにちは、希望が丘のライター・美和（みわ）です。2027年春から秋にかけて開かれる **GREEN×EXPO 2027** の会場周辺は、もともと旭区が誇る花と緑のスポットが集まる「横浜の里山エリア」でもあります。

@@ -14,7 +14,6 @@ const TOPIC_META = [
   { key: 'access', label: '交通案内', desc: 'シャトルバス・チケット・アクセス情報' },
   { key: 'stay', label: '宿泊・遠征', desc: '新横浜・横浜・周辺駅のホテルガイド' },
   { key: 'legacy', label: '跡地利用予定', desc: 'KAMISEYA PARK・2030年代以降の将来構想' },
-  { key: 'local', label: '周辺連携', desc: 'ズーラシア・里山ガーデン・旭区周辺連携' },
   { key: 'history', label: '歴史・つながり', desc: '1989年横浜博覧会（YES\'89）など横浜の博覧会史' },
 ] as const;
 
@@ -33,14 +32,14 @@ const expoJsonLd = [
     name: 'GREEN×EXPO 2027（2027年国際園芸博覧会）特集',
     description:
       '2027年国際園芸博覧会（GREEN×EXPO 2027）の見どころ、4駅シャトルバス・チケット予約などの交通案内、遠征宿泊ホテルガイド、旧上瀬谷通信施設の跡地利用予定までまとめて特集。',
-    url: `${siteOrigin}/expo-2027`,
+    url: `${siteOrigin}/expo-2027/`,
   },
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${siteOrigin}/` },
-      { '@type': 'ListItem', position: 2, name: 'GREEN×EXPO 2027 特集', item: `${siteOrigin}/expo-2027` },
+      { '@type': 'ListItem', position: 2, name: 'GREEN×EXPO 2027 特集', item: `${siteOrigin}/expo-2027/` },
     ],
   },
 ];
