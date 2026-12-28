@@ -2,8 +2,8 @@
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
-const juniorExamIds = new Set(['edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09']);
-const cramIds = new Set(['edu-01', 'edu-24']);
+const juniorExamIds = new Set(['edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09', 'edu-25']);
+const cramIds = new Set(['edu-01', 'edu-24', 'edu-26']);
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'education' && (juniorExamIds.has(entry.id) || cramIds.has(entry.id)))
