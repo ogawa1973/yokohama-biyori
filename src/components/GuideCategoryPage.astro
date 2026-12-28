@@ -3,8 +3,10 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import ArticleCard from './ArticleCard.astro';
+import YokohamaAreaMap, { type MapPin } from './YokohamaAreaMap.astro';
 import ShareBar from './ShareBar.astro';
 import Footer from './Footer.astro';
+import { resolveArticleCoord } from '../data/articleCoords';
 
 export interface CategoryGroup {
   key: string;
@@ -38,6 +40,21 @@ const {
 } = Astro.props;
 
 const activeGroups = groups ? groups.filter((g) => g.entries.length > 0) : null;
+
+const mapPins: MapPin[] = entries
+  .map((entry) => {
+    const coord = resolveArticleCoord(entry.id, entry.data.area);
+    if (!coord) return null;
+    return {
+      id: entry.id,
+      title: entry.data.title,
+      place: coord.place,
+      lat: coord.lat,
+      lng: coord.lng,
+      href: `/articles/${entry.id}`,
+    };
+  })
+  .filter((p): p is MapPin => Boolean(p));
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const rawPath = Astro.url.pathname;
@@ -86,6 +103,10 @@ const categoryJsonLd = [
       <div class="container">
         <div class="single-col">
           <div class="category-main-col">
+            {mapPins.length > 0 && (
+              <YokohamaAreaMap title={`${heroTitle}・横浜エリアマップ`} pins={mapPins} />
+            )}
+
             {activeGroups && activeGroups.length > 1 && (
               <>
                 <div class="category-filter-bar" role="tablist" aria-label="サブカテゴリ絞り込み">

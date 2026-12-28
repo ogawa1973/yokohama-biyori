@@ -1,0 +1,138 @@
+export interface PinMeta {
+  lat: number;
+  lng: number;
+  place: string;
+}
+
+/**
+ * 記事IDごとの正確な緯度・経度（横浜市内の主要施設・駅・スタジアム・学校）
+ */
+export const ARTICLE_COORDS: Record<string, PinMeta> = {
+  // スポーツ観戦（8チーム）
+  'sports-baseball-1': { lat: 35.4437, lng: 139.6401, place: '横浜スタジアム（関内）' },
+  'sports-soccer-1': { lat: 35.5100, lng: 139.6064, place: '日産スタジアム（新横浜）' },
+  'sports-soccer-2': { lat: 35.4694, lng: 139.6038, place: 'ニッパツ三ツ沢球技場' },
+  'sports-basketball-1': { lat: 35.4407, lng: 139.6358, place: '横浜BUNTAI（関内）' },
+  'sports-basketball-2': { lat: 35.4413, lng: 139.6347, place: '横浜武道館（関内）' },
+  'sports-rugby-1': { lat: 35.5092, lng: 139.6075, place: '日産スタジアム／三ツ沢' },
+  'sports-icehockey-1': { lat: 35.5094, lng: 139.6203, place: 'KOSÉ新横浜スケートセンター' },
+  'sports-futsal-1': { lat: 35.4418, lng: 139.6341, place: '横浜武道館（関内）' },
+
+  // おでかけ（主要公園・遊園地・水族館・動物園・博物館・映画館・ボウリング等）
+  'art-1': { lat: 35.4972, lng: 139.5276, place: '里山ガーデン（旭区）' },
+  'art-3': { lat: 35.4539, lng: 139.5256, place: 'こども自然公園（大池公園）' },
+  'art-5': { lat: 35.4952, lng: 139.5262, place: 'よこはま動物園ズーラシア' },
+  'yokohama-01': { lat: 35.4526, lng: 139.6428, place: '横浜赤レンガ倉庫・みなとみらい' },
+  'yokohama-02': { lat: 35.4458, lng: 139.6500, place: '山下公園・大さん橋' },
+  'yokohama-03': { lat: 35.3371, lng: 139.6458, place: '横浜・八景島シーパラダイス' },
+  'yokohama-04': { lat: 35.4556, lng: 139.6388, place: 'カップヌードルミュージアム 横浜' },
+  'yokohama-05': { lat: 35.4628, lng: 139.6275, place: '横浜アンパンマンこどもミュージアム' },
+  'yokohama-06': { lat: 35.4426, lng: 139.6458, place: '横浜中華街' },
+  'yokohama-07': { lat: 35.4384, lng: 139.6486, place: '元町・山手西洋館' },
+  'yokohama-08': { lat: 35.4465, lng: 139.6223, place: '野毛山動物園＆野毛山公園' },
+  'yokohama-09': { lat: 35.3490, lng: 139.5997, place: '金沢動物園＆金沢自然公園' },
+  'yokohama-10': { lat: 35.5608, lng: 139.4906, place: 'こどもの国（青葉区）' },
+  'yokohama-11': { lat: 35.4552, lng: 139.6368, place: 'よこはまコスモワールド' },
+  'yokohama-12': { lat: 35.4165, lng: 139.6596, place: '三溪園（中区本牧）' },
+  'yokohama-13': { lat: 35.4559, lng: 139.6430, place: '横浜ハンマーヘッド' },
+  'yokohama-14': { lat: 35.3774, lng: 139.5961, place: 'はまぎん こども宇宙科学館' },
+  'yokohama-15': { lat: 35.4570, lng: 139.6305, place: '横浜美術館（みなとみらい）' },
+  'yokohama-16': { lat: 35.5097, lng: 139.6145, place: '新横浜ラーメン博物館' },
+  'yokohama-17': { lat: 35.4536, lng: 139.6309, place: '三菱みなとみらい技術館' },
+  'yokohama-18': { lat: 35.4442, lng: 139.6509, place: '横浜マリンタワー' },
+  'yokohama-19': { lat: 35.4659, lng: 139.6279, place: '横浜ベイクォーター・日産ギャラリー' },
+  'yokohama-20': { lat: 35.4475, lng: 139.6443, place: '横浜開港資料館' },
+  'yokohama-22': { lat: 35.4892, lng: 139.6271, place: '六角橋商店街（白楽）' },
+  'yokohama-23': { lat: 35.4718, lng: 139.6231, place: '横浜市民防災センター' },
+  'yokohama-24': { lat: 35.5059, lng: 139.5416, place: '神奈川県立四季の森公園' },
+  'yokohama-25': { lat: 35.3401, lng: 139.6327, place: '海の公園（金沢区）' },
+  'yokohama-26': { lat: 35.4258, lng: 139.6358, place: '根岸森林公園' },
+  'yokohama-27': { lat: 35.4519, lng: 139.6477, place: '大さん橋・横浜港クルーズ' },
+  'yokohama-29': { lat: 35.5122, lng: 139.6042, place: '新横浜公園' },
+  'yokohama-30': { lat: 35.4565, lng: 139.6383, place: '横浜みなとみらい万葉倶楽部ほか' },
+  'yokohama-31': { lat: 35.4660, lng: 139.6223, place: '横浜駅西口・鶴屋町' },
+  'yokohama-33': { lat: 35.4568, lng: 139.5855, place: '県立保土ケ谷公園' },
+  'yokohama-34': { lat: 35.4730, lng: 139.5998, place: '三ツ沢公園' },
+  'yokohama-36': { lat: 35.4596, lng: 139.6368, place: 'パシフィコ横浜' },
+  'yokohama-37': { lat: 35.4651, lng: 139.6177, place: 'ハマボール イアス（横浜駅西口）' },
+  'yokohama-38': { lat: 35.5608, lng: 139.5880, place: '横浜国際プールほか' },
+  'yokohama-39': { lat: 35.4557, lng: 139.5861, place: 'サーティーフォー保土ケ谷球場ほか' },
+  'yokohama-40': { lat: 35.4514, lng: 139.6322, place: '横浜ブルク13・T・ジョイ横浜ほか' },
+
+  // グルメ
+  'gourmet-futamatagawa-ginji': { lat: 35.4642, lng: 139.5326, place: '二俣川駅北口' },
+  'gourmet-tsurugamine-kenkenpa': { lat: 35.4754, lng: 139.5522, place: '鶴ヶ峰駅周辺' },
+
+  // 暮らし・人気ハブ駅
+  'move-01': { lat: 35.4638, lng: 139.5324, place: '二俣川駅（旭区）' },
+  'move-02': { lat: 35.4751, lng: 139.5520, place: '鶴ヶ峰駅（旭区）' },
+  'move-03': { lat: 35.4646, lng: 139.5144, place: '希望ヶ丘駅（旭区）' },
+  'move-04': { lat: 35.4515, lng: 139.5284, place: '南万騎が原駅（旭区）' },
+  'move-05': { lat: 35.4647, lng: 139.4998, place: '三ツ境駅（瀬谷区）' },
+  'move-06': { lat: 35.4663, lng: 139.4778, place: '瀬谷駅（瀬谷区）' },
+  'move-19': { lat: 35.4658, lng: 139.6223, place: '横浜駅・みなとみらい' },
+  'move-20': { lat: 35.5774, lng: 139.5582, place: 'たまプラーザ駅（青葉区）' },
+  'move-21': { lat: 35.5531, lng: 139.5790, place: 'センター北・南（都筑区）' },
+  'move-22': { lat: 35.5533, lng: 139.6469, place: '日吉・綱島（港北区）' },
+  'move-23': { lat: 35.4083, lng: 139.5964, place: '上大岡駅（港南区）' },
+  'move-24': { lat: 35.4004, lng: 139.5342, place: '戸塚駅（戸塚区）' },
+
+  // 教育（主要中高一貫校・高校）
+  'edu-16': { lat: 35.4292, lng: 139.6502, place: '聖光学院（中区滝之上）' },
+  'edu-17': { lat: 35.3446, lng: 139.5320, place: '栄光学園（大船）' },
+  'edu-18': { lat: 35.4893, lng: 139.6584, place: '浅野中学校・高校（神奈川区）' },
+  'edu-19': { lat: 35.4357, lng: 139.6497, place: 'フェリス女学院（中区山手）' },
+  'edu-20': { lat: 35.4342, lng: 139.6512, place: '横浜雙葉（中区山手）' },
+  'edu-21': { lat: 35.4370, lng: 139.6458, place: '横浜共立学園（中区山手）' },
+  'edu-27': { lat: 35.4728, lng: 139.6138, place: '横浜翠嵐高校（神奈川区）' },
+  'edu-28': { lat: 35.4673, lng: 139.5240, place: '希望ケ丘高校（旭区）' },
+  'edu-29': { lat: 35.4979, lng: 139.6873, place: '横浜サイエンスフロンティア（鶴見区）' },
+  'edu-30': { lat: 35.3983, lng: 139.5754, place: '横浜市立南高附属中（港南区）' },
+
+  // 歴史・エンタメ
+  'hist-1': { lat: 35.4754, lng: 139.5522, place: '鶴ヶ峰・畠山重忠公史跡' },
+  'hist-2': { lat: 35.4550, lng: 139.6330, place: 'みなとみらい（YES89会場）' },
+  'hist-3': { lat: 35.4475, lng: 139.6443, place: '関内・横浜開港エリア' },
+  'hist-4': { lat: 35.4452, lng: 139.5960, place: '旧東海道（神奈川・保土ケ谷・戸塚宿）' },
+  'hist-5': { lat: 35.3772, lng: 139.5030, place: '横浜ドリームランド跡（戸塚区俣野）' },
+  'hist-6': { lat: 35.5023, lng: 139.6845, place: 'ワイルドブルーヨコハマ跡（鶴見区平安町）' },
+  'ent-1': { lat: 35.4508, lng: 139.6353, place: 'みなとみらい・横浜聖地エリア' },
+
+  // EXPO 2027
+  'expo-1': { lat: 35.4832, lng: 139.4867, place: '旧上瀬谷通信施設（EXPO会場）' },
+  'expo-2': { lat: 35.4663, lng: 139.4778, place: '瀬谷駅ほか4駅シャトル拠点' },
+  'expo-5': { lat: 35.4855, lng: 139.4855, place: 'KAMISEYA PARK予定地' },
+  'expo-6': { lat: 35.4960, lng: 139.5270, place: '里山ガーデン＆ズーラシア' },
+
+  // ニュース
+  'news-latest-1': { lat: 35.4505, lng: 139.6342, place: '横浜市役所（中区本町）' },
+  'local-20261226-1': { lat: 35.4748, lng: 139.5447, place: '旭区役所（鶴ヶ峰）' },
+};
+
+/**
+ * 記事IDに個別座標がない場合、エリア文字列から代表座標を補完
+ */
+export function resolveArticleCoord(id: string, area: string): PinMeta | null {
+  if (ARTICLE_COORDS[id]) return ARTICLE_COORDS[id];
+  const a = area || '';
+  if (a.includes('みなとみらい') || a.includes('パシフィコ')) return { lat: 35.4570, lng: 139.6330, place: area };
+  if (a.includes('関内') || a.includes('中華街') || a.includes('山下')) return { lat: 35.4437, lng: 139.6401, place: area };
+  if (a.includes('横浜駅')) return { lat: 35.4658, lng: 139.6223, place: area };
+  if (a.includes('新横浜')) return { lat: 35.5075, lng: 139.6176, place: area };
+  if (a.includes('二俣川')) return { lat: 35.4638, lng: 139.5324, place: area };
+  if (a.includes('鶴ヶ峰')) return { lat: 35.4751, lng: 139.5520, place: area };
+  if (a.includes('希望が丘') || a.includes('希望ヶ丘')) return { lat: 35.4646, lng: 139.5144, place: area };
+  if (a.includes('南万騎が原')) return { lat: 35.4515, lng: 139.5284, place: area };
+  if (a.includes('上白根') || a.includes('ズーラシア')) return { lat: 35.4952, lng: 139.5262, place: area };
+  if (a.includes('上瀬谷') || a.includes('瀬谷')) return { lat: 35.4832, lng: 139.4867, place: area };
+  if (a.includes('八景') || a.includes('金沢')) return { lat: 35.3371, lng: 139.6458, place: area };
+  if (a.includes('たまプラーザ') || a.includes('青葉')) return { lat: 35.5774, lng: 139.5582, place: area };
+  if (a.includes('センター北') || a.includes('都筑')) return { lat: 35.5531, lng: 139.5790, place: area };
+  if (a.includes('日吉') || a.includes('綱島') || a.includes('港北')) return { lat: 35.5533, lng: 139.6469, place: area };
+  if (a.includes('上大岡') || a.includes('港南')) return { lat: 35.4083, lng: 139.5964, place: area };
+  if (a.includes('戸塚')) return { lat: 35.4004, lng: 139.5342, place: area };
+  if (a.includes('鶴見')) return { lat: 35.5086, lng: 139.6762, place: area };
+  if (a.includes('保土ケ谷')) return { lat: 35.4568, lng: 139.5855, place: area };
+  if (a.includes('旭区')) return { lat: 35.4748, lng: 139.5447, place: area };
+  return null;
+}
