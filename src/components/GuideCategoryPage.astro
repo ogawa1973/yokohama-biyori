@@ -103,11 +103,7 @@ const categoryJsonLd = [
       <div class="container">
         <div class="single-col">
           <div class="category-main-col">
-            {mapPins.length > 0 && (
-              <YokohamaAreaMap title={`${heroTitle}・横浜エリアマップ`} pins={mapPins} />
-            )}
-
-            {activeGroups && activeGroups.length > 1 && (
+            {activeGroups && activeGroups.length > 1 ? (
               <>
                 <div class="category-filter-bar" role="tablist" aria-label="サブカテゴリ絞り込み">
                   <button type="button" class="category-filter-btn is-active" data-topic-filter="all">
@@ -118,6 +114,20 @@ const categoryJsonLd = [
                       {group.label} ({group.entries.length})
                     </button>
                   ))}
+                  {mapPins.length > 0 && (
+                    <button
+                      type="button"
+                      class="category-map-btn"
+                      data-yb-map-toggle
+                      aria-expanded="false"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                      <span data-map-btn-label>マップで確認</span>
+                    </button>
+                  )}
                 </div>
 
                 <div class="category-filter-mobile">
@@ -128,8 +138,43 @@ const categoryJsonLd = [
                       <option value={group.key}>{group.label}（{group.entries.length}記事）</option>
                     ))}
                   </select>
+                  {mapPins.length > 0 && (
+                    <button
+                      type="button"
+                      class="category-map-btn is-compact"
+                      data-yb-map-toggle
+                      aria-expanded="false"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                      <span data-map-btn-label>マップで確認</span>
+                    </button>
+                  )}
                 </div>
               </>
+            ) : (
+              mapPins.length > 0 && (
+                <div class="category-map-only-bar">
+                  <button
+                    type="button"
+                    class="category-map-btn"
+                    data-yb-map-toggle
+                    aria-expanded="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span data-map-btn-label>マップで確認</span>
+                  </button>
+                </div>
+              )
+            )}
+
+            {mapPins.length > 0 && (
+              <YokohamaAreaMap title={`${heroTitle}・横浜エリアマップ`} pins={mapPins} />
             )}
 
             {activeGroups ? (
@@ -423,8 +468,46 @@ const categoryJsonLd = [
   .category-filter-mobile {
     display: none;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .category-map-only-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+  }
+
+  .category-map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-primary);
+    background-color: #f3faf6;
+    color: var(--color-primary-dark);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    margin-left: auto;
+    transition: all 0.16s ease;
+  }
+
+  .category-map-btn:hover,
+  .category-map-btn.is-open {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .category-map-btn.is-compact {
+    margin-left: 0;
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    flex-shrink: 0;
   }
 
   .category-select-label {

@@ -19,20 +19,22 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 {pins.length > 0 && (
-  <details class="area-map-box" open>
-    <summary class="area-map-head">
+  <div class="area-map-drawer" data-yb-map-drawer hidden>
+    <div class="area-map-head">
       <div class="area-map-head-left">
         <span class="area-map-badge">MAP</span>
         <strong class="area-map-title">{title}（{pins.length}スポット）</strong>
-        <span class="area-map-hint">ピンをタップすると記事へ移動できます</span>
+        <span class="area-map-hint">かわいいピンをタップすると記事へ移動できます</span>
       </div>
-      <span class="area-map-toggle-label">開閉</span>
-    </summary>
+      <button type="button" class="area-map-close-btn" data-yb-map-close aria-label="マップを閉じる">
+        閉じる ✕
+      </button>
+    </div>
 
     <div class="area-map-body">
       <div id={mapId} class="area-map-canvas" data-pins={JSON.stringify(pins)}></div>
     </div>
-  </details>
+  </div>
 )}
 
 <link
@@ -43,10 +45,10 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
 />
 
 <style>
-  .area-map-box {
+  .area-map-drawer {
     margin: 0 0 24px;
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid #cfe0d5;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
     overflow: hidden;
@@ -57,15 +59,9 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px 16px;
-    cursor: pointer;
-    list-style: none;
-    background: linear-gradient(135deg, #f4f9f6 0%, #fcfaf5 100%);
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #eef6f1 0%, #fdf9f1 100%);
     border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .area-map-head::-webkit-details-marker {
-    display: none;
   }
 
   .area-map-head-left {
@@ -90,24 +86,31 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
   }
 
   .area-map-title {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--text-main);
   }
 
   .area-map-hint {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
   }
 
-  .area-map-toggle-label {
+  .area-map-close-btn {
+    appearance: none;
+    font-family: inherit;
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-primary-dark);
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: var(--radius-pill);
     border: 1px solid #c9d9ce;
     background-color: #ffffff;
+    cursor: pointer;
     white-space: nowrap;
+  }
+
+  .area-map-close-btn:hover {
+    background-color: #f2f8f4;
   }
 
   .area-map-body {
@@ -116,42 +119,98 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
 
   .area-map-canvas {
     width: 100%;
-    height: 340px;
+    height: 360px;
     z-index: 1;
+    background-color: #f6f3ea;
+  }
+
+  /* デフォルメ・イラスト風の温かみある地図トーン */
+  .area-map-canvas :global(.leaflet-tile-pane) {
+    filter: sepia(18%) saturate(130%) hue-rotate(-8deg) brightness(102%) contrast(97%);
+  }
+
+  /* かわいい丸ピン */
+  :global(.yb-cute-pin) {
+    background: transparent;
+    border: none;
+  }
+
+  :global(.yb-cute-pin-inner) {
+    width: 30px;
+    height: 30px;
+    border-radius: 50% 50% 50% 4px;
+    transform: rotate(-45deg);
+    background: linear-gradient(135deg, #2f7a55 0%, #4ea076 100%);
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(31, 61, 44, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.16s ease;
+  }
+
+  :global(.yb-cute-pin-inner::after) {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #fff6d6;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  }
+
+  :global(.yb-cute-pin:hover .yb-cute-pin-inner) {
+    transform: rotate(-45deg) scale(1.16);
+    background: linear-gradient(135deg, #e06a3b 0%, #f08c5b 100%);
+  }
+
+  :global(.leaflet-popup-content-wrapper) {
+    border-radius: 14px !important;
+    box-shadow: 0 8px 24px rgba(31, 44, 36, 0.16) !important;
   }
 
   :global(.yb-map-popup) {
     font-family: inherit;
-    min-width: 170px;
+    min-width: 180px;
   }
 
   :global(.yb-map-popup-place) {
     display: inline-block;
-    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #eef6f1;
+    font-size: 0.7rem;
     font-weight: 700;
-    color: #2f6f4e;
-    margin-bottom: 3px;
+    color: #266043;
+    margin-bottom: 5px;
   }
 
   :global(.yb-map-popup-title) {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-size: 0.84rem;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.45;
     color: #1f2421;
   }
 
   :global(.yb-map-popup-link) {
-    display: inline-block;
-    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: #2f6f4e;
+    font-size: 0.76rem;
     font-weight: 700;
-    color: #2f6f4e !important;
-    text-decoration: underline;
+    color: #ffffff !important;
+    text-decoration: none;
+  }
+
+  :global(.yb-map-popup-link:hover) {
+    background-color: #23553b;
   }
 
   @media (max-width: 680px) {
     .area-map-canvas {
-      height: 260px;
+      height: 280px;
     }
 
     .area-map-hint {
@@ -181,9 +240,22 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
     });
   }
 
-  async function initAreaMaps() {
-    const canvases = document.querySelectorAll<HTMLElement>('.area-map-canvas[data-pins]');
-    if (!canvases.length) return;
+  const mapInstances = new WeakMap<HTMLElement, { map: any; bounds: [number, number][] }>();
+
+  async function ensureMapInitialized(el: HTMLElement) {
+    const existing = mapInstances.get(el);
+    if (existing) {
+      setTimeout(() => {
+        existing.map.invalidateSize();
+        if (existing.bounds.length === 1) {
+          existing.map.setView(existing.bounds[0], 14);
+        } else if (existing.bounds.length > 1) {
+          existing.map.fitBounds(existing.bounds, { padding: [34, 34], maxZoom: 14 });
+        }
+      }, 60);
+      return;
+    }
+
     let L: any;
     try {
       L = await loadLeaflet();
@@ -191,56 +263,90 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
       return;
     }
 
-    canvases.forEach((el) => {
-      if (el.dataset.mapInit === '1') return;
-      el.dataset.mapInit = '1';
+    const pins = JSON.parse(el.dataset.pins || '[]') as Array<{
+      id: string;
+      title: string;
+      place: string;
+      lat: number;
+      lng: number;
+      href: string;
+    }>;
+    if (!pins.length) return;
 
-      const pins = JSON.parse(el.dataset.pins || '[]') as Array<{
-        id: string;
-        title: string;
-        place: string;
-        lat: number;
-        lng: number;
-        href: string;
-      }>;
-      if (!pins.length) return;
+    const map = L.map(el, { scrollWheelZoom: false }).setView([35.455, 139.59], 11);
 
-      const map = L.map(el, { scrollWheelZoom: false }).setView([35.455, 139.59], 11);
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      attribution:
+        '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（国土地理院）</a>',
+      maxZoom: 18,
+    }).addTo(map);
 
-      L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
-        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（国土地理院）</a>',
-        maxZoom: 18,
-      }).addTo(map);
+    const cuteIcon = L.divIcon({
+      className: 'yb-cute-pin',
+      html: '<div class="yb-cute-pin-inner"></div>',
+      iconSize: [30, 34],
+      iconAnchor: [15, 32],
+      popupAnchor: [0, -30],
+    });
 
-      const bounds: [number, number][] = [];
-      pins.forEach((pin) => {
-        bounds.push([pin.lat, pin.lng]);
-        const marker = L.marker([pin.lat, pin.lng]).addTo(map);
-        const safeTitle = pin.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const safePlace = pin.place.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        marker.bindPopup(
-          `<div class="yb-map-popup">
-            <span class="yb-map-popup-place">${safePlace}</span>
-            <p class="yb-map-popup-title">${safeTitle}</p>
-            <a class="yb-map-popup-link" href="${pin.href}">記事を読む →</a>
-          </div>`
-        );
-      });
+    const bounds: [number, number][] = [];
+    pins.forEach((pin) => {
+      bounds.push([pin.lat, pin.lng]);
+      const marker = L.marker([pin.lat, pin.lng], { icon: cuteIcon }).addTo(map);
+      const safeTitle = pin.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safePlace = pin.place.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      marker.bindPopup(
+        `<div class="yb-map-popup">
+          <span class="yb-map-popup-place">${safePlace}</span>
+          <p class="yb-map-popup-title">${safeTitle}</p>
+          <a class="yb-map-popup-link" href="${pin.href}">記事を読む →</a>
+        </div>`
+      );
+    });
 
+    mapInstances.set(el, { map, bounds });
+
+    setTimeout(() => {
+      map.invalidateSize();
       if (bounds.length === 1) {
         map.setView(bounds[0], 14);
       } else if (bounds.length > 1) {
-        map.fitBounds(bounds, { padding: [32, 32], maxZoom: 14 });
+        map.fitBounds(bounds, { padding: [34, 34], maxZoom: 14 });
       }
-
-      const details = el.closest('details');
-      details?.addEventListener('toggle', () => {
-        if (details.open) {
-          setTimeout(() => map.invalidateSize(), 60);
-        }
-      });
-    });
+    }, 60);
   }
 
-  initAreaMaps();
+  function setupMapToggles() {
+    const drawer = document.querySelector<HTMLElement>('[data-yb-map-drawer]');
+    if (!drawer) return;
+    const canvas = drawer.querySelector<HTMLElement>('.area-map-canvas[data-pins]');
+    const toggles = document.querySelectorAll<HTMLButtonElement>('[data-yb-map-toggle]');
+    const closeBtn = drawer.querySelector<HTMLButtonElement>('[data-yb-map-close]');
+
+    function setOpen(isOpen: boolean) {
+      if (!drawer) return;
+      if (isOpen) {
+        drawer.removeAttribute('hidden');
+        if (canvas) ensureMapInitialized(canvas);
+      } else {
+        drawer.setAttribute('hidden', '');
+      }
+      toggles.forEach((btn) => {
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.classList.toggle('is-open', isOpen);
+        const label = btn.querySelector('[data-map-btn-label]');
+        if (label) label.textContent = isOpen ? 'マップを閉じる' : 'マップで確認';
+      });
+    }
+
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setOpen(drawer.hasAttribute('hidden'));
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => setOpen(false));
+  }
+
+  setupMapToggles();
 </script>
