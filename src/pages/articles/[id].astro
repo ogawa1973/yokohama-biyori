@@ -473,6 +473,15 @@ const quickSpecs = isSpotLike
               {article.sourceInfo?.disclaimer ??
                 '※本記事は最終確認日時点の自治体・事業者公式ページ等の公開情報をもとに整理しています。制度・料金・営業時間・開催日程等は変更される場合があるため、最新情報は必ず自治体・公式サイトへご確認ください。'}
             </p>
+            <div class="reader-tip-row">
+              <span class="reader-tip-text">現地の最新状況・おすすめポイント・変更点などがあれば編集部へお知らせください</span>
+              <a
+                href={`/contact?type=tip&article=${encodeURIComponent(article.title)}`}
+                class="reader-tip-btn"
+              >
+                最新情報・口コミを送る →
+              </a>
+            </div>
           </aside>
 
           {
@@ -1354,6 +1363,42 @@ const quickSpecs = isSpotLike
     font-size: 0.78rem;
     line-height: 1.6;
     color: var(--text-muted);
+  }
+
+  .reader-tip-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #d5e0d8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .reader-tip-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .reader-tip-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid #c5dacd;
+    background-color: #ffffff;
+    color: var(--color-primary-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+
+  .reader-tip-btn:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
   }
 
   .spot-note {

@@ -31,6 +31,7 @@ import Footer from '../../components/Footer.astro';
             <div class="form-group">
               <label for="contact-type">お問い合わせ種別</label>
               <select id="contact-type" name="type" required>
+                <option value="tip">記事への口コミ・最新情報・訂正のご連絡</option>
                 <option value="info">地域の情報提供（イベント・新店など）</option>
                 <option value="correction">記事内容の修正・削除依頼</option>
                 <option value="ad">広告掲載・取材のご相談</option>
@@ -69,7 +70,7 @@ import Footer from '../../components/Footer.astro';
             </div>
             <div>
               <dt>対象エリア</dt>
-              <dd>神奈川県横浜市旭区（二俣川・鶴ヶ峰・希望が丘・南万騎が原・上白根）および相鉄線沿線・横浜周辺</dd>
+              <dd>神奈川県横浜市全域（横浜駅・みなとみらい・関内・新横浜・相鉄線沿線ほか全18区）</dd>
             </div>
             <div>
               <dt>運営体制</dt>
@@ -304,12 +305,19 @@ import Footer from '../../components/Footer.astro';
   const notice = document.getElementById('form-notice');
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
 
-  const presetType = new URLSearchParams(window.location.search).get('type');
+  const params = new URLSearchParams(window.location.search);
+  const presetType = params.get('type');
+  const presetArticle = params.get('article');
+  const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
+
   if (presetType && typeSelect) {
     const hasOption = Array.from(typeSelect.options).some((opt) => opt.value === presetType);
     if (hasOption) {
       typeSelect.value = presetType;
     }
+  }
+  if (presetArticle && messageInput && !messageInput.value.trim()) {
+    messageInput.value = `【対象記事】${presetArticle}\n\n`;
   }
 
   form?.addEventListener('submit', async (e) => {
