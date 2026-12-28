@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "みなとみらい・パシフィコ"
 date: "2026.12.27"
-image: "/images/spot-pacifico.jpg"
+image: "/images/event-pet.jpg"
 tags: ["#おでかけ", "#横浜", "#パシフィコ横浜", "#イベント", "#家族・子連れ"]
 isNew: true
 writerId: "sakura"

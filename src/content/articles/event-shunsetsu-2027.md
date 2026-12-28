@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "横浜中華街・臨海部"
 date: "2026.12.27"
-image: "/images/culture-yamashita.jpg"
+image: "/images/event-shunsetsu.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜中華街", "#イベント", "#無料スポット"]
 isNew: true
 writerId: "sakura"

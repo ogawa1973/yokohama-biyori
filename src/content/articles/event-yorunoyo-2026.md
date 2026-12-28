@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "みなとみらい・臨海部"
 date: "2026.12.27"
-image: "/images/spot-osanbashi.jpg"
+image: "/images/event-yorunoyo.jpg"
 tags: ["#おでかけ", "#横浜", "#イルミネーション", "#デート", "#無料スポット"]
 isNew: true
 writerId: "miwa"
