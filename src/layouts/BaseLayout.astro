@@ -60,11 +60,14 @@ const ogImageUrl = new URL(ogImage, siteOrigin).toString();
     }
     {
       MONETIZE_CONFIG.adsenseClient && (
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${MONETIZE_CONFIG.adsenseClient}`}
-          crossorigin="anonymous"
-        />
+        <>
+          <meta name="google-adsense-account" content={MONETIZE_CONFIG.adsenseClient} />
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${MONETIZE_CONFIG.adsenseClient}`}
+            crossorigin="anonymous"
+          />
+        </>
       )
     }
     {
