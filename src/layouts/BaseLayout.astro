@@ -21,7 +21,9 @@ const {
 } = Astro.props;
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
-const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath.endsWith('/') || /\.[a-z0-9]+$/i.test(rawPath) ? rawPath : `${rawPath}/`;
+const canonicalUrl = new URL(normalizedPath, siteOrigin).toString();
 const ogImageUrl = new URL(ogImage, siteOrigin).toString();
 ---
 

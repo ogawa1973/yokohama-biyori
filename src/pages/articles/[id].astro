@@ -62,7 +62,7 @@ const relatedEntries = allEntries
   .map((x) => x.item);
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
-const articleUrl = new URL(`/articles/${entry.id}`, siteOrigin).toString();
+const articleUrl = new URL(`/articles/${entry.id}/`, siteOrigin).toString();
 const encodedUrl = encodeURIComponent(articleUrl);
 const encodedTitle = encodeURIComponent(`${article.title} | 横浜日和`);
 

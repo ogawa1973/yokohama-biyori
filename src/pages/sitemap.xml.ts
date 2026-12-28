@@ -21,20 +21,20 @@ export const GET: APIRoute = async ({ site }) => {
 
   const staticPaths = [
     '/',
-    '/expo-2027',
-    '/events',
-    '/news',
-    '/moving',
-    '/education',
-    '/spot',
-    '/culture',
-    '/guides',
+    '/expo-2027/',
+    '/events/',
+    '/news/',
+    '/moving/',
+    '/education/',
+    '/spot/',
+    '/culture/',
+    '/guides/',
   ];
 
   const entries = [
     ...staticPaths.map((p) => ({ loc: `${baseUrl}${p}`, lastmod: latestDate })),
     ...articles.map((a) => ({
-      loc: `${baseUrl}/articles/${a.id}`,
+      loc: `${baseUrl}/articles/${a.id}/`,
       lastmod: toIsoDate(a.data.sourceInfo?.lastChecked || a.data.date) || latestDate,
     })),
   ];
