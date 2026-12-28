@@ -140,13 +140,23 @@ const ASAHI_EVENTS = [
     month: '12–1',
     day: '29–3',
     weekday: 'YEAR-END',
-    category: '暮らし・行政',
-    title: '旭区役所窓口休業（12/29〜1/3）・ごみ収集休止',
-    place: '旭区全域',
+    category: '横浜市全域・行政',
+    title: '横浜市全18区役所 閉庁（12/29〜1/3）・ごみ収集休止',
+    place: '横浜市全域（全18区）',
     href: '/articles/news-latest-1',
   },
   {
     id: 'ev-2',
+    month: '1月',
+    day: '10',
+    weekday: 'SUN',
+    category: '横浜・新春行事',
+    title: '横浜消防出初式 2027（一斉放水・車両展示・音楽隊）',
+    place: '横浜赤レンガ倉庫・象の鼻パーク周辺',
+    href: '/articles/news-latest-1',
+  },
+  {
+    id: 'ev-3',
     month: '2027',
     day: '1/15',
     weekday: 'DEADLINE',
@@ -156,44 +166,34 @@ const ASAHI_EVENTS = [
     href: '/articles/expo-7',
   },
   {
-    id: 'ev-3',
+    id: 'ev-4',
     month: '2027',
     day: '1/19',
     weekday: 'NEW RULE',
-    category: '暮らし・行政',
+    category: '横浜市全域・条例',
     title: '横浜市「屋外公共空間の原則禁煙化」条例 施行開始',
     place: '横浜市内全域（駅前・道路等）',
     href: '/articles/news-latest-1',
   },
   {
-    id: 'ev-4',
+    id: 'ev-5',
     month: '2027',
     day: '3/19',
     weekday: 'OPENING',
     category: 'EXPO 2027',
     title: 'GREEN×EXPO 2027（国際園芸博覧会）開幕（〜9/26）',
-    place: '旧上瀬谷通信施設（旭区・瀬谷区）',
+    place: '旧上瀬谷通信施設（横浜・上瀬谷）',
     href: '/articles/expo-1',
   },
   {
-    id: 'ev-5',
-    month: '春',
-    day: '花巡り',
-    weekday: 'GARDEN',
-    category: '旭区・自然',
-    title: '里山ガーデン・四季の森公園 春のおでかけシーズン',
-    place: '上白根町・寺山町（旭区周辺）',
-    href: '/articles/yokohama-04',
-  },
-  {
     id: 'ev-6',
-    month: '通年',
-    day: '週末',
-    weekday: 'FAMILY',
-    category: '旭区・レジャー',
-    title: 'よこはま動物園ズーラシア＆こども自然公園ガイド',
-    place: '上白根町・大池町（旭区）',
-    href: '/articles/yokohama-03',
+    month: '〜1/11',
+    day: '開催中',
+    weekday: 'NEW YEAR',
+    category: '金沢区・八景島',
+    title: '八景島シーパラダイス 年末年始＆深海生物まつり',
+    place: '横浜・八景島シーパラダイス',
+    href: '/articles/event-hakkeijima-newyear-2027',
   },
 ];
 ---
@@ -202,7 +202,7 @@ const ASAHI_EVENTS = [
   <div class="container">
     <div class="section-header">
       <div class="section-title-wrap">
-        <span class="section-eyebrow">YOKOHAMA &amp; ASAHI EVENTS</span>
+        <span class="section-eyebrow">YOKOHAMA EVENTS</span>
         <h2 class="section-title">イベント</h2>
       </div>
       <div class="event-header-actions">
@@ -214,7 +214,7 @@ const ASAHI_EVENTS = [
             赤レンガ・中華街
           </button>
           <button type="button" class="event-tab" role="tab" aria-selected="false" data-event-tab="asahi">
-            旭区ローカル
+            横浜全域・EXPO
           </button>
         </div>
         <a href="/events" class="section-more">すべて見る →</a>

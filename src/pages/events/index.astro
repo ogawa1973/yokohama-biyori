@@ -19,12 +19,22 @@ interface EventEntry {
 const YOKOHAMA_EVENTS: EventEntry[] = [
   {
     areaKey: 'asahi',
-    areaLabel: '旭区・EXPO 2027',
+    areaLabel: '横浜・EXPO 2027',
     period: '〜2027.1.15（締切）',
     title: 'GREEN×EXPO 2027 運営リハーサル（テストラン）参加者募集',
     place: '旧上瀬谷通信施設（実施：2027年3月5日〜7日）',
     summary: '本番前に会場を体験できるテストランの応募受付中。申込方法やアクセス・当日の注意点を整理しています。',
     href: '/articles/expo-7',
+    ctaLabel: '詳細記事を読む →',
+  },
+  {
+    areaKey: 'asahi',
+    areaLabel: '金沢区・八景島',
+    period: '2026.12.26〜2027.1.11',
+    title: '八景島シーパラダイス 年末年始＆深海生物まつり',
+    place: '横浜・八景島シーパラダイス',
+    summary: '干支展示・うみみくじ・深海生物まつり・カウントダウン花火など年末年始限定の海のイベントが満載です。',
+    href: '/articles/event-hakkeijima-newyear-2027',
     ctaLabel: '詳細記事を読む →',
   },
   {
@@ -203,10 +213,10 @@ const eventsJsonLd = [
         </nav>
 
         <div class="hero-box">
-          <span class="hero-eyebrow">YOKOHAMA &amp; ASAHI EVENTS CALENDAR</span>
+          <span class="hero-eyebrow">YOKOHAMA EVENTS CALENDAR</span>
           <h1>イベント</h1>
           <p>
-            パシフィコ横浜の展示会・フェスをはじめ、横浜赤レンガ倉庫、横浜中華街（春節）、みなとみらいのイルミネーション、旭区・GREEN×EXPO 2027 関連の注目スケジュールをエリア別にまとめました。
+            パシフィコ横浜の展示会・フェスをはじめ、横浜赤レンガ倉庫、横浜中華街（春節）、みなとみらいのイルミネーション、八景島・GREEN×EXPO 2027 など横浜全域の注目スケジュールをエリア別にまとめました。
           </p>
         </div>
       </div>
@@ -218,7 +228,7 @@ const eventsJsonLd = [
           <button type="button" class="ev-filter-btn is-active" data-ev-area="all">すべて（{YOKOHAMA_EVENTS.length}）</button>
           <button type="button" class="ev-filter-btn" data-ev-area="pacifico">パシフィコ横浜</button>
           <button type="button" class="ev-filter-btn" data-ev-area="minatomirai">赤レンガ・みなとみらい・中華街</button>
-          <button type="button" class="ev-filter-btn" data-ev-area="asahi">旭区・EXPO 2027</button>
+          <button type="button" class="ev-filter-btn" data-ev-area="asahi">横浜全域・EXPO 2027</button>
         </div>
 
         <div class="events-list-grid" id="events-list-grid">
@@ -237,7 +247,7 @@ const eventsJsonLd = [
         </div>
 
         <div class="asahi-local-box">
-          <h2>旭区内の地域イベント・恒例行事</h2>
+          <h2>横浜・相鉄線沿線の季節イベント・恒例行事</h2>
           <div class="asahi-local-grid">
             {EVENTS.map((ev) => (
               <div class="asahi-ev-item">

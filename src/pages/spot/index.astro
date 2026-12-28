@@ -9,8 +9,8 @@ const entries = (await getCollection('articles'))
 const groups = [
   {
     key: 'asahi-spots',
-    label: '旭区のおでかけスポット',
-    desc: 'ズーラシア・里山ガーデン・こども自然公園など自然スポット',
+    label: '相鉄線沿線・自然公園',
+    desc: 'ズーラシア・里山ガーデン・こども自然公園など緑あふれる自然スポット',
     tone: 'green' as const,
     entries: entries.filter((e) => e.id.startsWith('art-')),
   },
