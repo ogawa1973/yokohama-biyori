@@ -1000,6 +1000,31 @@ const quickSpecs = isSpotLike
     color: var(--text-main);
   }
 
+  .article-markdown :global(img) {
+    display: block;
+    max-width: min(100%, 620px);
+    max-height: 380px;
+    width: auto;
+    height: auto;
+    margin: 18px auto 8px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-warm);
+  }
+
+  .article-markdown :global(p:has(img)) {
+    text-align: center;
+  }
+
+  .article-markdown :global(p:has(img) em) {
+    display: block;
+    font-style: normal;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
   .article-markdown :global(ul),
   .article-markdown :global(ol) {
     margin: 0 0 18px;
