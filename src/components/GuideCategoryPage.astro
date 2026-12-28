@@ -2,8 +2,6 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
-import WeekendOutingFinder from './WeekendOutingFinder.astro';
-import SeasonalCalendar from './SeasonalCalendar.astro';
 import ArticleCard from './ArticleCard.astro';
 import ShareBar from './ShareBar.astro';
 import Footer from './Footer.astro';
@@ -39,7 +37,6 @@ const {
 } = Astro.props;
 
 const activeGroups = groups ? groups.filter((g) => g.entries.length > 0) : null;
-const isSpotPage = breadcrumbLabel === 'おでかけ';
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const rawPath = Astro.url.pathname;
@@ -86,7 +83,7 @@ const categoryJsonLd = [
 
     <section class="section-block" id="category-articles-top">
       <div class="container">
-        <div class={isSpotPage ? 'spot-two-col' : 'single-col'}>
+        <div class="single-col">
           <div class="category-main-col">
             {activeGroups && activeGroups.length > 1 && (
               <div class="category-filter-bar" role="tablist" aria-label="サブカテゴリ絞り込み">
@@ -126,7 +123,7 @@ const categoryJsonLd = [
                       </div>
                     </div>
 
-                    <div class={`category-grid${isSpotPage ? ' is-spot-grid' : ''}`}>
+                    <div class="category-grid">
                       {group.entries.map((entry) => (
                         <div class="category-card-wrap">
                           <ArticleCard entry={entry} />
@@ -149,7 +146,7 @@ const categoryJsonLd = [
                 ))}
               </div>
             ) : (
-              <div class={`category-grid${isSpotPage ? ' is-spot-grid' : ''}`} id="category-article-grid">
+              <div class="category-grid" id="category-article-grid">
                 {entries.map((entry) => (
                   <div class="category-card-wrap">
                     <ArticleCard entry={entry} />
@@ -158,13 +155,6 @@ const categoryJsonLd = [
               </div>
             )}
           </div>
-
-          {isSpotPage && (
-            <aside class="spot-sidebar" aria-label="おでかけ診断と旬カレンダー">
-              <WeekendOutingFinder />
-              <SeasonalCalendar />
-            </aside>
-          )}
         </div>
       </div>
     </section>
@@ -521,12 +511,12 @@ const categoryJsonLd = [
     display: none;
   }
 
-  .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-desktop .topic-more-btn {
+  .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-pc .topic-more-btn {
     display: inline-flex;
     align-items: center;
   }
 
-  .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-desktop .topic-more-footer {
+  .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-pc .topic-more-footer {
     display: block;
   }
 
