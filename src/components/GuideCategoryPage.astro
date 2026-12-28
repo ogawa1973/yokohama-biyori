@@ -39,9 +39,12 @@ const {
 } = Astro.props;
 
 const activeGroups = groups ? groups.filter((g) => g.entries.length > 0) : null;
+const isSpotPage = breadcrumbLabel === 'おでかけ・グルメ';
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
-const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const pageUrl = new URL(normalizedPath, siteOrigin).toString();
 const categoryJsonLd = [
   {
     '@context': 'https://schema.org',
@@ -81,68 +84,88 @@ const categoryJsonLd = [
       </div>
     </section>
 
-    {breadcrumbLabel === 'おでかけ・グルメ' && (
-      <>
-        <WeekendOutingFinder />
-        <SeasonalCalendar />
-      </>
-    )}
-
-    <section class="section-block">
+    <section class="section-block" id="category-articles-top">
       <div class="container">
-        {breadcrumbLabel === 'おでかけ・グルメ' && (
-          <div class="section-header">
-            <div class="section-title-wrap">
-              <span class="section-eyebrow">ARTICLES</span>
-              <h2 class="section-title">記事一覧</h2>
-            </div>
-            <a href="/" class="section-more">トップページへ →</a>
-          </div>
-        )}
+        <div class={isSpotPage ? 'spot-two-col' : 'single-col'}>
+          <div class="category-main-col">
+            {activeGroups && activeGroups.length > 1 && (
+              <div class="category-filter-bar" role="tablist" aria-label="サブカテゴリ絞り込み">
+                <button type="button" class="category-filter-btn is-active" data-topic-filter="all">
+                  すべて ({entries.length})
+                </button>
+                {activeGroups.map((group) => (
+                  <button type="button" class="category-filter-btn" data-topic-filter={group.key}>
+                    {group.label} ({group.entries.length})
+                  </button>
+                ))}
+              </div>
+            )}
 
-        {activeGroups && activeGroups.length > 1 && (
-          <div class="category-filter-bar" role="tablist" aria-label="サブカテゴリ絞り込み">
-            <button type="button" class="category-filter-btn is-active" data-topic-filter="all">
-              すべて ({entries.length})
-            </button>
-            {activeGroups.map((group) => (
-              <button type="button" class="category-filter-btn" data-topic-filter={group.key}>
-                {group.label} ({group.entries.length})
-              </button>
-            ))}
-          </div>
-        )}
-
-        {activeGroups ? (
-          <div class="cat-topic-groups" id="category-article-grid">
-            {activeGroups.map((group) => (
-              <div class="cat-topic-group" data-topic-group={group.key}>
-                <div class="topic-group-head">
-                  <span class="topic-pill" data-tone={group.tone ?? 'green'}>{group.label}</span>
-                  <h2 class="topic-group-title">{group.label}</h2>
-                  {group.desc && <span class="topic-group-desc">{group.desc}</span>}
-                  <span class="topic-group-count">{group.entries.length}記事</span>
-                </div>
-
-                <div class="category-grid">
-                  {group.entries.map((entry) => (
-                    <div class="category-card-wrap">
-                      <ArticleCard entry={entry} />
+            {activeGroups ? (
+              <div class="cat-topic-groups is-summary-mode" id="category-article-grid">
+                {activeGroups.map((group) => (
+                  <div
+                    class={`cat-topic-group${group.entries.length > 6 ? ' has-more-pc' : ''}${group.entries.length > 4 ? ' has-more-tablet' : ''}${group.entries.length > 2 ? ' has-more-mobile' : ''}`}
+                    data-topic-group={group.key}
+                  >
+                    <div class="topic-group-head">
+                      <span class="topic-pill" data-tone={group.tone ?? 'green'}>{group.label}</span>
+                      <h2 class="topic-group-title">{group.label}</h2>
+                      {group.desc && <span class="topic-group-desc">{group.desc}</span>}
+                      <div class="topic-head-right">
+                        <span class="topic-group-count">全{group.entries.length}記事</span>
+                        {group.entries.length > 2 && (
+                          <button
+                            type="button"
+                            class="topic-more-btn"
+                            data-open-topic={group.key}
+                          >
+                            すべて見る →
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  ))}
-                </div>
+
+                    <div class={`category-grid${isSpotPage ? ' is-spot-grid' : ''}`}>
+                      {group.entries.map((entry) => (
+                        <div class="category-card-wrap">
+                          <ArticleCard entry={entry} />
+                        </div>
+                      ))}
+                    </div>
+
+                    {group.entries.length > 2 && (
+                      <div class="topic-more-footer">
+                        <button
+                          type="button"
+                          class="topic-more-footer-btn"
+                          data-open-topic={group.key}
+                        >
+                          「{group.label}」をすべて見る（全{group.entries.length}記事） →
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        ) : (
-          <div class="category-grid" id="category-article-grid">
-            {entries.map((entry) => (
-              <div class="category-card-wrap">
-                <ArticleCard entry={entry} />
+            ) : (
+              <div class={`category-grid${isSpotPage ? ' is-spot-grid' : ''}`} id="category-article-grid">
+                {entries.map((entry) => (
+                  <div class="category-card-wrap">
+                    <ArticleCard entry={entry} />
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
-        )}
+
+          {isSpotPage && (
+            <aside class="spot-sidebar" aria-label="おでかけ診断と旬カレンダー">
+              <WeekendOutingFinder />
+              <SeasonalCalendar />
+            </aside>
+          )}
+        </div>
       </div>
     </section>
 
@@ -153,24 +176,56 @@ const categoryJsonLd = [
 </BaseLayout>
 
 <script>
-  const filterBtns = document.querySelectorAll('.category-filter-btn');
-  const topicGroups = document.querySelectorAll('#category-article-grid .cat-topic-group');
+  const gridContainer = document.getElementById('category-article-grid');
+  const filterBtns = Array.from(document.querySelectorAll('.category-filter-btn'));
+  const topicGroups = Array.from(document.querySelectorAll('#category-article-grid .cat-topic-group'));
+  const openTopicBtns = Array.from(document.querySelectorAll('[data-open-topic]'));
+
+  function selectTopic(target: string, shouldScroll = false) {
+    filterBtns.forEach((b) => {
+      b.classList.toggle('is-active', (b.getAttribute('data-topic-filter') || 'all') === target);
+    });
+
+    if (gridContainer) {
+      gridContainer.classList.toggle('is-summary-mode', target === 'all');
+    }
+
+    topicGroups.forEach((grp) => {
+      const el = grp as HTMLElement;
+      const isMatch = target === 'all' || el.getAttribute('data-topic-group') === target;
+      el.style.display = isMatch ? '' : 'none';
+    });
+
+    if (shouldScroll) {
+      document.getElementById('category-articles-top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   if (filterBtns.length && topicGroups.length) {
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
         const target = btn.getAttribute('data-topic-filter') || 'all';
-        topicGroups.forEach((grp) => {
-          const el = grp as HTMLElement;
-          if (target === 'all' || el.getAttribute('data-topic-group') === target) {
-            el.style.display = '';
-          } else {
-            el.style.display = 'none';
-          }
-        });
+        selectTopic(target, false);
+        if (target === 'all') {
+          history.replaceState(null, '', window.location.pathname);
+        } else {
+          history.replaceState(null, '', `#${target}`);
+        }
       });
     });
+
+    openTopicBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-open-topic') || 'all';
+        selectTopic(target, true);
+        history.replaceState(null, '', `#${target}`);
+      });
+    });
+
+    const initialHash = window.location.hash.replace(/^#/, '');
+    if (initialHash && topicGroups.some((g) => g.getAttribute('data-topic-group') === initialHash)) {
+      selectTopic(initialHash, false);
+    }
   }
 </script>
 
@@ -225,113 +280,100 @@ const categoryJsonLd = [
     line-height: 1.75;
   }
 
-  .cat-topic-groups {
+  /* 2カラムレイアウト（おでかけ・グルメ：左＝記事一覧、右＝診断＆旬カレンダー） */
+  .spot-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .spot-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 34px;
+    gap: 20px;
+    min-width: 0;
   }
 
-  .topic-group-head {
-    display: flex;
-    align-items: center;
+  /* サイドバー内に収めるためのコンパクト調整 */
+  .spot-sidebar :global(.finder-section),
+  .spot-sidebar :global(.cal-section) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .spot-sidebar :global(.container) {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .spot-sidebar :global(.finder-box),
+  .spot-sidebar :global(.cal-box) {
+    padding: 18px 16px !important;
+  }
+
+  .spot-sidebar :global(.finder-head),
+  .spot-sidebar :global(.cal-head) {
+    flex-direction: column;
+    align-items: flex-start !important;
     gap: 10px;
-    flex-wrap: wrap;
-    padding-bottom: 10px;
-    margin-bottom: 18px;
-    border-bottom: 2px solid var(--border-subtle);
   }
 
-  .topic-pill {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: var(--radius-pill);
-    font-size: 0.72rem;
-    font-weight: 700;
-    background-color: var(--bg-accent-soft);
-    color: var(--color-primary-dark);
+  .spot-sidebar :global(.finder-title),
+  .spot-sidebar :global(.cal-title) {
+    font-size: 1.05rem !important;
   }
 
-  .topic-pill[data-tone='blue'] {
-    background-color: #eef4fa;
-    color: #2f5580;
+  .spot-sidebar :global(.finder-controls) {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
   }
 
-  .topic-pill[data-tone='amber'] {
-    background-color: #fdf0e6;
-    color: #a8561e;
+  .spot-sidebar :global(.finder-grid),
+  .spot-sidebar :global(.cal-grid) {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
   }
 
-  .topic-pill[data-tone='rose'] {
-    background-color: #f9eef4;
-    color: #8f355d;
-  }
-
-  .topic-pill[data-tone='indigo'] {
-    background-color: #efeef8;
-    color: #493f82;
-  }
-
-  .topic-group-title {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-  }
-
-  .topic-group-desc {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .topic-group-count {
-    margin-left: auto;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--color-primary-dark);
-  }
-
-  .category-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+  .spot-sidebar :global(.cal-banner-visual) {
+    display: none !important;
   }
 
   .category-filter-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
 
   .category-filter-btn {
-    appearance: none;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 999px;
-    padding: 8px 16px;
-    min-height: 40px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    border: 1px solid #d5ddd6;
+    background: #ffffff;
     color: var(--text-main);
+    border-radius: var(--radius-pill);
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.16s ease;
+    font-family: inherit;
+    transition: all 0.18s ease;
   }
 
   .category-filter-btn:hover {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-primary-dark);
   }
 
   .category-filter-btn.is-active {
-    background-color: var(--color-primary);
+    background: var(--color-primary);
     border-color: var(--color-primary);
     color: #ffffff;
   }
 
-  @media (max-width: 1024px) {
-    .cat-topic-groups {
+  .cat-topic-groups {
     display: flex;
     flex-direction: column;
-    gap: 34px;
+    gap: 36px;
   }
 
   .topic-group-head {
@@ -385,85 +427,132 @@ const categoryJsonLd = [
     color: var(--text-muted);
   }
 
-  .topic-group-count {
+  .topic-head-right {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .topic-group-count {
     font-size: 0.78rem;
     font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .topic-more-btn,
+  .topic-more-footer-btn {
+    border: 1px solid #c9d9ce;
+    background: #f4faf6;
     color: var(--color-primary-dark);
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .topic-more-btn {
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    display: none;
+  }
+
+  .topic-more-footer {
+    margin-top: 16px;
+    text-align: center;
+    display: none;
+  }
+
+  .topic-more-footer-btn {
+    padding: 10px 22px;
+    font-size: 0.86rem;
+  }
+
+  .topic-more-btn:hover,
+  .topic-more-footer-btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
   }
 
   .category-grid {
-      grid-template-columns: repeat(2, 1fr);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* サマリーモード（すべて表示）：PC3列時は2行＝6記事を上限 */
+  .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 7) {
+    display: none;
+  }
+
+  .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-pc .topic-more-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-pc .topic-more-footer {
+    display: block;
+  }
+
+  /* 1120px以下：2カラムを解除して1カラム（記事一覧が上、診断・カレンダーは下） */
+  @media (max-width: 1120px) {
+    .spot-two-col {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .spot-sidebar :global(.finder-grid),
+    .spot-sidebar :global(.cal-grid) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
   }
 
+  /* タブレット2列時：2行＝4記事を上限 */
+  @media (max-width: 960px) {
+    .category-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 5) {
+      display: none;
+    }
+
+    .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-footer {
+      display: block;
+    }
+  }
+
+  /* スマホ1列時：2行＝2記事を上限 */
   @media (max-width: 680px) {
-    .cat-topic-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 34px;
-  }
-
-  .topic-group-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    padding-bottom: 10px;
-    margin-bottom: 18px;
-    border-bottom: 2px solid var(--border-subtle);
-  }
-
-  .topic-pill {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: var(--radius-pill);
-    font-size: 0.72rem;
-    font-weight: 700;
-    background-color: var(--bg-accent-soft);
-    color: var(--color-primary-dark);
-  }
-
-  .topic-pill[data-tone='blue'] {
-    background-color: #eef4fa;
-    color: #2f5580;
-  }
-
-  .topic-pill[data-tone='amber'] {
-    background-color: #fdf0e6;
-    color: #a8561e;
-  }
-
-  .topic-pill[data-tone='rose'] {
-    background-color: #f9eef4;
-    color: #8f355d;
-  }
-
-  .topic-pill[data-tone='indigo'] {
-    background-color: #efeef8;
-    color: #493f82;
-  }
-
-  .topic-group-title {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-  }
-
-  .topic-group-desc {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .topic-group-count {
-    margin-left: auto;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--color-primary-dark);
-  }
-
-  .category-grid {
+    .category-grid {
       grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 3) {
+      display: none;
+    }
+
+    .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-mobile .topic-more-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-mobile .topic-more-footer {
+      display: block;
+    }
+
+    .spot-sidebar :global(.finder-grid),
+    .spot-sidebar :global(.cal-grid) {
+      grid-template-columns: 1fr !important;
     }
 
     .hero-box {
@@ -472,6 +561,10 @@ const categoryJsonLd = [
 
     .hero-box h1 {
       font-size: 1.35rem;
+    }
+
+    .topic-group-desc {
+      display: none;
     }
   }
 </style>
