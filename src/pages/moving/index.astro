@@ -8,37 +8,30 @@ const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'realestate' || cultureLivingIds.has(entry.id))
   .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id));
 
-const hubIds = new Set(['move-19', 'move-20', 'move-21', 'move-22', 'move-23', 'move-24']);
-const stationIds = new Set([
+const areaGuideIds = new Set([
+  'move-19', 'move-20', 'move-21', 'move-22', 'move-23', 'move-24',
   'move-01', 'move-02', 'move-03', 'move-04', 'move-05',
   'move-06', 'move-07', 'move-08', 'move-09', 'move-10', 'move-11',
 ]);
 
 const groups = [
   {
-    key: 'yokohama-hubs',
-    label: '横浜の人気エリア・主要ハブ駅',
-    desc: '横浜駅・みなとみらい・たまプラーザ・センター北/南・日吉/綱島・上大岡・戸塚',
-    tone: 'rose' as const,
-    entries: entries.filter((e) => hubIds.has(e.id)),
-  },
-  {
-    key: 'stations',
-    label: '相鉄線・旭区エリア別の住みやすさ',
-    desc: '二俣川・鶴ヶ峰・希望が丘・南万騎が原・いずみ野線など地元密着ガイド',
+    key: 'areas',
+    label: '住みやすさ',
+    desc: '横浜駅・みなとみらい・たまプラーザ・センター北/南・日吉・上大岡・戸塚・相鉄線沿線',
     tone: 'blue' as const,
-    entries: entries.filter((e) => stationIds.has(e.id)),
+    entries: entries.filter((e) => areaGuideIds.has(e.id)),
   },
   {
     key: 'tips',
-    label: '通勤・住み替え・価格相場',
+    label: '住み替え',
     desc: '直通線通勤・物件比較・内見チェック・引っ越し費用のコツ',
     tone: 'green' as const,
-    entries: entries.filter((e) => !hubIds.has(e.id) && !stationIds.has(e.id) && !cultureLivingIds.has(e.id)),
+    entries: entries.filter((e) => !areaGuideIds.has(e.id) && !cultureLivingIds.has(e.id)),
   },
   {
     key: 'yokohama-culture',
-    label: '横浜の街・カルチャー',
+    label: 'カルチャー',
     desc: '横浜が舞台の聖地巡礼・横浜出身ゆかりの有名人まとめ',
     tone: 'amber' as const,
     entries: entries.filter((e) => cultureLivingIds.has(e.id)),
@@ -48,11 +41,11 @@ const groups = [
 
 <GuideCategoryPage
   pageTitle="暮らし | 横浜日和"
-  pageDescription="横浜駅・みなとみらい・たまプラーザ・センター北/南・日吉/綱島・上大岡・戸塚など横浜の人気ハブ駅から、相鉄線沿線・旭区の住みやすさや横浜カルチャーまでまとめた暮らしガイド。"
+  pageDescription="横浜駅・みなとみらい・たまプラーザ・センター北/南・日吉/綱島・上大岡・戸塚・相鉄線沿線の住みやすさから、住み替え・引っ越し準備、横浜カルチャーまでまとめた暮らしガイド。"
   breadcrumbLabel="暮らし"
   eyebrow="YOKOHAMA LIVING"
   heroTitle="暮らし"
-  heroDescription="横浜の人気ハブ駅や相鉄線沿線の住みやすさ・引っ越し準備から、横浜の街カルチャーまでまとめています。"
+  heroDescription="横浜の主要ハブ駅や沿線別の住みやすさ・引っ越し準備から、横浜の街カルチャーまでまとめています。"
   entries={entries}
   groups={groups}
 />
