@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "横浜・鎌倉（神奈川御三家6校）"
 date: "2026.12.28"
-image: "/images/school-boys-gosanke.jpg"
+image: "/images/school-gosanke-6-collage.jpg"
 tags: ["#中学受験", "#神奈川御三家", "#文化祭", "#聖光学院", "#栄光学園", "#浅野", "#フェリス女学院", "#横浜共立学園", "#横浜雙葉"]
 isNew: true
 writerId: "miwa"

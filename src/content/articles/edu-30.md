@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "横浜全域（港南区・鶴見区）"
 date: "2026.12.28"
-image: "/images/hs-ysfh.jpg"
+image: "/images/school-public-chuukou-collage.jpg"
 tags: ["#中学受験", "#公立中高一貫校", "#横浜市立南高附属中", "#横浜サイエンスフロンティア附属中", "#適性検査", "#大学合格実績"]
 isNew: true
 writerId: "kenta"
@@ -51,6 +51,9 @@ sourceInfo:
 ---
 
 ## 2. 横浜市立南高等学校附属中学校の特徴と魅力
+
+![横浜市立南高等学校・附属中学校の名物「フーコーの振り子」](/images/school-minami.jpg)
+*横浜市立南高等学校・附属中学校 校内のフーコーの振り子（出典：Wikimedia Commons / Decogenasim / CC BY 4.0）*
 
 港南区の高台に位置する**南附中**は、2012年開校以来、横浜で常にトップクラスの人気を誇る公立中高一貫校です。
 

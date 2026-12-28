@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "教育"
 area: "横浜全域（主要公立・私立高校）"
 date: "2026.12.28"
-image: "/images/hs-suiran.jpg"
+image: "/images/hs-yokohama-collage.jpg"
 tags: ["#高校受験", "#横浜翠嵐", "#柏陽", "#川和", "#横浜緑ケ丘", "#希望ケ丘", "#慶應義塾高校", "#偏差値", "#大学合格実績"]
 isNew: true
 writerId: "kenta"
