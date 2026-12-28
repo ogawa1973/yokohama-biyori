@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "元町・山手"
 date: "2026.12.25"
-image: "/images/photo-flower-walk.jpg"
+image: "/images/spot-motomachi.jpg"
 tags: ["#おでかけ", "#横浜", "#元町", "#山手西洋館", "#デート"]
 isNew: true
 writerId: "miwa"
@@ -27,6 +27,10 @@ sourceInfo:
       url: "https://www.city.yokohama.lg.jp/"
 ---
 こんにちは、フリーランスライターの美和です。横浜らしい異国情緒と落ち着いた大人の雰囲気を味わいたい日におすすめしたいのが、**「元町ショッピングストリート」**と高台に点在する**「山手西洋館」**の組み合わせです。実は山手西洋館の多くは**入館無料**で見学でき、四季の花や歴史的建築の美しさを気軽に楽しめます。休館日や坂道を避けるルートを分かりやすくまとめました。
+
+
+![横浜元町ショッピングストリートのフェニックスアーチ](/images/spot-motomachi.jpg)
+*横浜元町ショッピングストリート（出典：Wikimedia Commons / 意味無し / CC BY-SA 3.0）*
 
 ## 1. 山手西洋館＆元町エリアの基本情報
 

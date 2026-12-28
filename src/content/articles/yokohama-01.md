@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "みなとみらい"
 date: "2026.12.25"
-image: "/images/photo-stroll.jpg"
+image: "/images/culture-akarenga.jpg"
 tags: ["#おでかけ", "#横浜", "#みなとみらい", "#デート"]
 isNew: true
 writerId: "miwa"
@@ -26,6 +26,10 @@ sourceInfo:
       url: "https://www.city.yokohama.lg.jp/"
 ---
 こんにちは、フリーランスライターの美和です。旭区から相鉄線で横浜駅へ出て、みなとみらい線に乗り換えると、わずか数分で潮の香りと開放的な空が広がる海辺エリアに到着します。今回は、初めての横浜デートでも歩きやすく満足度が高い**「臨港パーク → 横浜赤レンガ倉庫 → 象の鼻パーク」**の王道コースを、営業時間やアクセスとともに分かりやすくまとめました。
+
+
+![横浜赤レンガ倉庫の外観](/images/culture-akarenga.jpg)
+*横浜赤レンガ倉庫（出典：Wikimedia Commons / CC BY-SA）*
 
 ## 1. みなとみらい海辺デート 3大スポット比較
 

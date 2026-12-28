@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "南万騎が原"
 date: "2026.12.24"
-image: "/images/photo-move-04.jpg"
+image: "/images/station-futamatagawa.jpg"
 tags: ["#相鉄線", "#引っ越し", "#南万騎が原", "#子育て"]
 writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、二俣川在住の主婦ライター・咲良（さくら）です。「小さな子どもをのびのび育てられる環境へ引っ越したいけれど、通勤の便も捨てがたい…」というご家庭にぜひ候補に入れてほしいのが、相鉄いずみ野線の **「南万騎が原（みなみまきがはら）駅」** です。
 
 二俣川駅からわずか1駅（約2分）という近さでありながら、駅を出るとすぐに広い歩道と緑豊かな公園が迎えてくれる、子育てファミリーにとって理想的なバランスを備えた街です。
+
+
+![相鉄線二俣川駅とジョイナステラス二俣川](/images/station-futamatagawa.jpg)
+*二俣川駅・ジョイナステラス二俣川（出典：Wikimedia Commons / Thirteen-fri / CC BY-SA 4.0）*
 
 ## 1. 南万騎が原駅が子育て世帯に選ばれる4つの理由
 

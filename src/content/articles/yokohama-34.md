@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "金沢区・野島・長浜"
 date: "2026.12.27"
-image: "/images/photo-park.jpg"
+image: "/images/spot-uminokoen.jpg"
 tags: ["#おでかけ", "#横浜", "#金沢区", "#BBQ", "#野鳥観察"]
 isNew: true
 writerId: "takumi"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "野島公園バーベキュー場 公式予約ページ"
       url: "https://yokohamagrill.com/nozima/"
 ---
-
 こんにちは、地元歴35年のベテランライター・拓海です。同じ横浜市金沢区の海沿いエリアにありながら、それぞれまったく異なる魅力を持っているのが**「野島公園」**と**「長浜公園」**です。島まるごと自然公園になっていて**360度展望台や予約制バーベキュー**を楽しめるのが「野島公園」、一方、汽水池に集まる野鳥を観察できる**「野鳥観察園」やスポーツ・遊具広場**でのんびり過ごせるのが「長浜公園」です。間違えやすいバーベキューの有無や駐車場料金ルールを含めて比較しました。
+
+
+![海の公園の砂浜と海辺の風景](/images/spot-uminokoen.jpg)
+*海の公園（出典：Wikimedia Commons / Quercus acuta / CC0）*
 
 ## 1. 野島公園 vs 長浜公園 施設・BBQ・駐車場比較
 

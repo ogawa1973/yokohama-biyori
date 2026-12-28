@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "磯子区・洋光台"
 date: "2026.12.25"
-image: "/images/photo-study-desk.jpg"
+image: "/images/spot-space-science.jpg"
 tags: ["#おでかけ", "#横浜", "#洋光台", "#プラネタリウム", "#雨の日OK"]
 isNew: true
 writerId: "sakura"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ（横浜こども科学館）"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、主婦ライターの咲良です。「雨の日でも思い切り遊べて、しかも子どもの知的好奇心が育つ場所に行きたい！」というときにぜひ候補に入れてほしいのが、JR根岸線・洋光台駅すぐそばにある**「はまぎん こども宇宙科学館」**です。館全体が巨大な宇宙船をイメージした造りになっており、体験型の展示室と本格的なプラネタリウム（宇宙劇場）で1日中楽しく過ごせます。料金や土曜日の無料特典をまとめました。
+
+
+![はまぎん こども宇宙科学館の外観](/images/spot-space-science.jpg)
+*はまぎん こども宇宙科学館（出典：Wikimedia Commons / 妖精書士 / CC BY-SA 3.0）*
 
 ## 1. 入館料・プラネタリウム料金・開館情報
 

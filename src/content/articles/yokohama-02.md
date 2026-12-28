@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "山下公園・元町・山手"
 date: "2026.12.25"
-image: "/images/photo-flower-walk.jpg"
+image: "/images/spot-yamashita.jpg"
 tags: ["#おでかけ", "#横浜", "#山下公園", "#夜景"]
 isNew: true
 writerId: "miwa"
@@ -26,6 +26,10 @@ sourceInfo:
       url: "https://www.city.yokohama.lg.jp/"
 ---
 こんにちは、フリーランスライターの美和です。横浜らしい港の風情と季節の花々、そして息をのむような夜景を一度に楽しみたいなら、**「大さん橋 → 山下公園 → 港の見える丘公園」**をつなぐ海〜丘のルートがぴったりです。平日の仕事帰りや休日の午後から夜にかけても歩きやすいこのコースの最新基本情報をまとめました。
+
+
+![山下公園の海沿いプロムナード](/images/spot-yamashita.jpg)
+*山下公園（出典：Wikimedia Commons / CC BY-SA 3.0）*
 
 ## 1. 山下・大さん橋・港の見える丘エリアの基本データ比較
 

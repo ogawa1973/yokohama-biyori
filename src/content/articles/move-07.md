@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "緑園都市（いずみ野線）"
 date: "2026.12.24"
-image: "/images/photo-move-07.jpg"
+image: "/images/station-ryokuentoshi.jpg"
 tags: ["#相鉄線", "#引っ越し", "#緑園都市", "#住みやすさ"]
 writerId: "miwa"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、希望が丘のライター・美和（みわ）です。旭区周辺で「美しい街並みや歩道のゆとり、落ち着いた文教の雰囲気を大切にしたい」という方にぜひ足を延ばして見てほしいのが、南万騎が原駅のすぐ隣、相鉄いずみ野線の **「緑園都市（りょくえんとし）駅」** です。
 
 所在地は横浜市泉区になりますが、二俣川駅まで約5分、南万騎が原駅（こども自然公園）まで1駅約2分と、旭区と生活圏がぴったり重なる人気エリアです。
+
+
+![相鉄いずみ野線緑園都市駅の駅舎外観](/images/station-ryokuentoshi.jpg)
+*相鉄いずみ野線 緑園都市駅（出典：Wikimedia Commons / にゆうていNiyute / CC BY 2.1 jp）*
 
 ## 1. 緑園都市駅が選ばれる4つの理由
 

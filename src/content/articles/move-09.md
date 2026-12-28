@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "大和"
 date: "2026.12.24"
-image: "/images/photo-move-09.jpg"
+image: "/images/station-ryokuentoshi.jpg"
 tags: ["#相鉄線", "#引っ越し", "#大和", "#2路線利用"]
 writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、会社員ライターの健太（けんた）です。相鉄線沿線で住み替え先を探すとき、「横浜方面だけでなく、町田・新宿・湘南方面へも動きやすい街がいい」という方に強い支持を得ているのが、神奈川県大和市の中心駅 **「大和（やまと）駅」** です。
 
 相鉄本線と小田急江ノ島線が交差するターミナルであり、横浜市旭区（二俣川・三ツ境）からも電車で数分という近さにあるため、旭区周辺と比較検討されることが非常に多い街です。
+
+
+![相鉄いずみ野線緑園都市駅の駅舎外観](/images/station-ryokuentoshi.jpg)
+*相鉄いずみ野線 緑園都市駅（出典：Wikimedia Commons / にゆうていNiyute / CC BY 2.1 jp）*
 
 ## 1. 大和駅が選ばれる4つの理由
 

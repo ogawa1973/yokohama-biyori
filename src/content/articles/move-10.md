@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "海老名"
 date: "2026.12.24"
-image: "/images/photo-move-10.jpg"
+image: "/images/station-nishiya.jpg"
 tags: ["#相鉄線", "#引っ越し", "#海老名", "#始発駅"]
 writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、主婦ライターの咲良（さくら）です。相鉄本線の終点であり始発駅でもある **「海老名（えびな）駅」** は、近年「ららぽーと海老名」や「ViNA GARDENS」などの大型開発によって、神奈川県央エリアでもトップクラスの人気を誇る街へと成長しました。
 
 「朝は必ず座って通勤したい」「駅前に大型ショッピングモールも映画館も全部そろっていてほしい」というご家族向けに、海老名駅の暮らしやすさと旭区周辺との違いを分かりやすくまとめました。
+
+
+![相鉄線西谷駅の駅舎外観](/images/station-nishiya.jpg)
+*相鉄線 西谷駅（出典：Wikimedia Commons / メタボ / CC BY-SA 4.0）*
 
 ## 1. 海老名駅が選ばれる4つの理由
 

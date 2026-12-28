@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区・瀬谷区・沿線"
 date: "2026.12.24"
-image: "/images/photo-move-14.jpg"
+image: "/images/station-tsurugamine.jpg"
 tags: ["#相鉄線", "#引っ越し", "#KAMISEYAPARK", "#将来性"]
 writerId: "takumi"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 地域ウォッチャーの拓海（たくみ）です。長年横浜西部を見てきた立場から、「旧上瀬谷通信施設跡地の開発計画が、相鉄線沿線・旭区周辺の暮らしと将来性に与える長期的なインパクト」をお伝えします。
 
 マイホーム購入や長期の住み替えを考えるとき、「今の住みやすさ」だけでなく **「5年後・10年後にこの街はどう進化しているか」** はとても大切な視点ですよね。
+
+
+![相鉄線鶴ヶ峰駅周辺の外観](/images/station-tsurugamine.jpg)
+*相鉄線 鶴ヶ峰駅（出典：Wikimedia Commons / にゆうていNiyute / CC BY 2.1 jp）*
 
 ## 1. 返還から2027年、そして2030年代へ続く長期ロードマップ
 

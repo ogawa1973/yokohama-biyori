@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "神奈川区・白楽"
 date: "2026.12.27"
-image: "/images/photo-stroll.jpg"
+image: "/images/spot-rokkakubashi.jpg"
 tags: ["#おでかけ", "#横浜", "#白楽", "#六角橋商店街", "#レトロ散歩"]
 isNew: true
 writerId: "miwa"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、フリーランスライターの美和です。おしゃれで洗練されたみなとみらいデートも素敵ですが、「たまには昭和レトロな商店街を歩いて、美味しい珈琲や街グルメを開拓したい！」という気分のときにおすすめなのが、東急東横線「白楽（はくらく）駅」周辺の**「六角橋商店街」**と**「東横フラワー緑道」**です。横浜駅から各駅停車でわずか3駅という近さにありながら、ここには戦後の活気と学生街ならではの温かさが息づく個性的なお店が並んでいます。お散歩の楽しみ方と名物イベント情報をまとめました。
+
+
+![白楽・六角橋商店街の街並み](/images/spot-rokkakubashi.jpg)
+*六角橋商店街（出典：Wikimedia Commons / Kounosu / CC BY-SA 3.0）*
 
 ## 1. 白楽・六角橋商店街＆東横フラワー緑道 基本データ
 

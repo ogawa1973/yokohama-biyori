@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "新横浜"
 date: "2026.12.27"
-image: "/images/photo-hotel-shinyokohama.jpg"
+image: "/images/spot-raumen.jpg"
 tags: ["#おでかけ", "#横浜", "#新横浜", "#ラーメン", "#雨の日OK"]
 isNew: true
 writerId: "sakura"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、二俣川で子育て中の主婦ライター・咲良です。相鉄新横浜線の開通によって、旭区（二俣川・鶴ヶ峰・西谷方面）から乗り換えなしでスッと行けるようになった新横浜エリア。そのなかでも天気に関係なく大人も子どもも楽しめる定番スポットが**「新横浜ラーメン博物館（通称：ラー博）」**です。1958年（昭和33年）のノスタルジックな下町の夕暮れを館内に再現した空間は歩くだけでも楽しく、日本各地の名店の味を食べ比べできるグルメデートや週末の家族ごはんにぴったりです。
+
+
+![新横浜ラーメン博物館の外観](/images/spot-raumen.jpg)
+*新横浜ラーメン博物館（出典：Wikimedia Commons / Douglas P Perkins / CC BY 3.0）*
 
 ## 1. 新横浜ラーメン博物館の入場料・営業時間・基本データ
 

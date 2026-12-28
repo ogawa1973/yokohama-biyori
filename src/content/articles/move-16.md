@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-move-16.jpg"
+image: "/images/station-ryokuentoshi.jpg"
 tags: ["#相鉄線", "#引っ越し", "#内見", "#坂道"]
 writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、主婦ライターの咲良（さくら）です。「間取りも家賃も理想通りだったのに、住んでみたら毎日の坂道が想像以上に大変だった…」というのは、実は横浜市旭区の引っ越しで一番多い後悔ポイントです。
 
 横浜市内でも緑豊かな丘陵地が多い旭区だからこそ、ネットの図面や「徒歩〇分」という数字だけでは分からない現地チェックが欠かせません。契約前に必ず確かめたい **5つの内見ポイント** をまとめました。
+
+
+![相鉄いずみ野線緑園都市駅の駅舎外観](/images/station-ryokuentoshi.jpg)
+*相鉄いずみ野線 緑園都市駅（出典：Wikimedia Commons / にゆうていNiyute / CC BY 2.1 jp）*
 
 ## 1. 契約前に必ず確かめたい「5つの内見チェックポイント」
 

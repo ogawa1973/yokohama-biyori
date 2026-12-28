@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "みなとみらい"
 date: "2026.12.27"
-image: "/images/photo-yokohama-17.jpg"
+image: "/images/spot-yma.jpg"
 tags: ["#おでかけ", "#横浜", "#みなとみらい", "#美術館", "#雨の日OK"]
 isNew: true
 writerId: "kenta"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、会社員ライターの健太です。「天気を気にせず、知的で落ち着いた横浜デートを楽しみたい」というときにおすすめなのが、**「横浜美術館」**と隣接する**「MARK IS（マークイズ）みなとみらい」**、そしてその間に広がる**「グランモール公園」**を組み合わせたプランです。みなとみらい駅からのアクセスが非常に良く、ランチ・アート鑑賞・カフェ休憩まで1つのエリアでスマートに完結します。最新の利用案内と動線のポイントをまとめました。
+
+
+![横浜美術館の外観](/images/spot-yma.jpg)
+*横浜美術館（出典：Wikimedia Commons / Wiiii / CC BY-SA 3.0）*
 
 ## 1. 横浜美術館＆MARK IS みなとみらい 基本情報・料金
 

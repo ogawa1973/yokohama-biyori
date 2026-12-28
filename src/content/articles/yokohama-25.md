@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "根岸・山手"
 date: "2026.12.27"
-image: "/images/photo-savanna.jpg"
+image: "/images/spot-negishi-forest.jpg"
 tags: ["#おでかけ", "#横浜", "#根岸", "#公園", "#ピクニック"]
 isNew: true
 writerId: "takumi"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、地元歴35年のベテランライター・拓海です。日本で最初の本格的な洋式競馬場「根岸競馬場」の跡地に造られた**「根岸森林公園」**は、緩やかな起伏のある広大な芝生広場と、春の桜・梅林、秋の紅葉が美しい横浜屈指の公園です。なお、昔から公園とセットで親しまれてきた隣接の**「馬の博物館」「ポニーセンター」は現在、大規模リニューアル工事のため長期休館・休苑中**となっています。現地へ行ってから困らないよう、最新の開園状況と今の楽しみ方を整理しました。
+
+
+![根岸森林公園の芝生広場](/images/spot-negishi-forest.jpg)
+*根岸森林公園（出典：Wikimedia Commons / Yamaguchi Yoshiaki / CC BY-SA 2.0）*
 
 ## 1. 根岸森林公園と馬の博物館・ポニーセンターの最新状況
 

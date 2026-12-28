@@ -5,15 +5,18 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "瀬谷・上瀬谷周辺"
 date: "2026.12.24"
-image: "/images/photo-move-06.jpg"
+image: "/images/station-tsurugamine.jpg"
 tags: ["#相鉄線", "#引っ越し", "#瀬谷", "#旧上瀬谷通信施設"]
 writerId: "takumi"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 地域ウォッチャーの拓海（たくみ）です。長年横浜西部を見つめてきた立場から、今もっとも「将来性」という点で注目度が高まっている相鉄本線 **「瀬谷（せや）駅」** の暮らしやすさと、旧上瀬谷通信施設跡地開発に伴う街の変化をお伝えします。
+
+
+![相鉄線鶴ヶ峰駅周辺の外観](/images/station-tsurugamine.jpg)
+*相鉄線 鶴ヶ峰駅（出典：Wikimedia Commons / にゆうていNiyute / CC BY 2.1 jp）*
 
 ## 1. 瀬谷駅が選ばれる4つの理由
 

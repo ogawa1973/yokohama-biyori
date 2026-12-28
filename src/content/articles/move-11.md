@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "西谷・星川・天王町"
 date: "2026.12.24"
-image: "/images/photo-move-11.jpg"
+image: "/images/station-nishiya.jpg"
 tags: ["#相鉄線", "#引っ越し", "#西谷", "#星川", "#天王町"]
 writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、会社員ライターの健太（けんた）です。相鉄線沿線の中で「旭区（二俣川・鶴ヶ峰）よりもさらに横浜駅・都心に近いエリアに住みたい」という共働き世帯や単身・DINKs から注目されているのが、横浜市保土ケ谷区の **「西谷（にしや）・星川（ほしかわ）・天王町（てんのうちょう）」** エリアです。
 
 特に相鉄線の高架化と直通線の開通によって、ここ数年で街の表情が大きく洗練された注目区間です。
+
+
+![相鉄線西谷駅の駅舎外観](/images/station-nishiya.jpg)
+*相鉄線 西谷駅（出典：Wikimedia Commons / メタボ / CC BY-SA 4.0）*
 
 ## 1. 西谷・星川・天王町エリアが選ばれる4つの理由
 

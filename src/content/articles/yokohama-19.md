@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "横浜駅東口"
 date: "2026.12.27"
-image: "/images/photo-yokohama-19.jpg"
+image: "/images/spot-bayquarter.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜駅", "#無料スポット", "#子連れ"]
 isNew: true
 writerId: "sakura"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、二俣川で子育て中の主婦ライター・咲良です。「子どもが車や乗り物に夢中だけれど、お金をかけずに雨の日でも楽しく過ごせる場所はないかな？」というファミリーに自信を持っておすすめしたいのが、横浜駅東口の**「日産グローバル本社ギャラリー」**と**「横浜ベイクォーター」**のコンビです。なんといっても日産ギャラリーは**入館無料**で最新車から歴代の名車まで間近に見られ、ベイクォーターはおむつ替えや子連れランチにとても優しい造りになっています。
+
+
+![横浜ベイクォーターの外観](/images/spot-bayquarter.jpg)
+*横浜ベイクォーター（出典：Wikimedia Commons / Thirteen-fri / CC BY-SA 3.0）*
 
 ## 1. 日産グローバル本社ギャラリー＆横浜ベイクォーター 基本情報
 

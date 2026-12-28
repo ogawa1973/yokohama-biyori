@@ -5,15 +5,18 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "相鉄線沿線全域"
 date: "2026.12.24"
-image: "/images/photo-move-12.jpg"
+image: "/images/station-futamatagawa.jpg"
 tags: ["#相鉄線", "#引っ越し", "#直通線", "#都心通勤"]
 writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、会社員ライターの健太（けんた）です。かつて相鉄線沿線といえば「横浜駅へ出るためのローカル路線」という印象を持たれがちでした。しかし、**相鉄・JR直通線**と**相鉄・東急直通線（相鉄新横浜線・東急新横浜線）**の開業により、相鉄線沿線の交通地図は劇的に変わりました。「都心へ通勤しながら、横浜・旭区の緑豊かな街に住む」という選択肢のリアルを整理します。
+
+
+![相鉄線二俣川駅とジョイナステラス二俣川](/images/station-futamatagawa.jpg)
+*二俣川駅・ジョイナステラス二俣川（出典：Wikimedia Commons / Thirteen-fri / CC BY-SA 4.0）*
 
 ## 1. 都心・主要ターミナルへのアクセス変化
 

@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "みなとみらい・新港"
 date: "2026.12.25"
-image: "/images/photo-hotel-yokohama.jpg"
+image: "/images/spot-hammerhead.jpg"
 tags: ["#おでかけ", "#横浜", "#ハンマーヘッド", "#みなとみらい", "#デート"]
 isNew: true
 writerId: "kenta"
@@ -25,8 +25,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ（新港ふ頭周辺案内）"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、会社員ライターの健太です。みなとみらい・新港ふ頭の海に突き出したロケーションにあり、客船ターミナル・商業施設・「食」の体験ショップ・ホテルが一体となった人気スポットが**「横浜ハンマーヘッド」**です。目の前に広がる横浜港と大型クレーン（ハンマーヘッドクレーン）を眺めながら食事やスイーツを楽しめるため、週末デートや少しおしゃれなランチに最適です。
+
+
+![横浜ハンマーヘッドの外観](/images/spot-hammerhead.jpg)
+*横浜ハンマーヘッド（出典：Wikimedia Commons / NEO-NEED / CC BY-SA 4.0）*
 
 ## 1. 横浜ハンマーヘッドの基本情報・エリア特徴
 

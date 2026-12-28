@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "旭区・みなとみらい・横浜駅"
 date: "2026.12.27"
-image: "/images/photo-hotel-yokohama.jpg"
+image: "/images/hub-minatomirai.jpg"
 tags: ["#おでかけ", "#横浜", "#旭区", "#温泉", "#スパ"]
 isNew: true
 writerId: "kenta"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "横浜天然温泉 SPA EAS 公式サイト"
       url: "https://spa-eas.com/"
 ---
-
 こんにちは、会社員ライターの健太です。たくさん歩いたおでかけの帰りや、「週末は近場で温泉に入ってリフレッシュしたい」というときに頼りになるのが横浜市内の大型温浴・スパ施設です。今回は旭区民おなじみの**「横濱スパヒルズ 竜泉寺の湯」**、観光や宿泊代わりにも人気の**「横浜みなとみらい万葉倶楽部」**、そして2026年にリノベーションされた横浜駅西口の**「横浜天然温泉 SPA EAS（スパ イアス）」**の3施設について、料金・営業時間・**年齢制限（子連れ利用の可否）**を比較しました。
+
+
+![横浜みなとみらいの海辺と高層ビル群](/images/hub-minatomirai.jpg)
+*横浜みなとみらい（出典：Wikimedia Commons / CC BY-SA）*
 
 ## 1. 横浜・主要日帰り温泉＆スパ3選 比較表
 

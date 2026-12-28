@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "西区・平沼橋"
 date: "2026.12.27"
-image: "/images/photo-flower-walk.jpg"
+image: "/images/hub-minatomirai.jpg"
 tags: ["#おでかけ", "#横浜", "#平沼橋", "#バラ", "#デート"]
 isNew: true
 writerId: "miwa"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、フリーランスライターの美和です。旭区にお住まいの方や相鉄線沿線の方にとって、実は驚くほどアクセスが良い癒やしの花園が**「横浜イングリッシュガーデン」**です。横浜駅から相鉄線でわずか1駅の**「平沼橋駅」から徒歩約10分**という好立地にありながら、一歩園内へ入ると約2,200品種以上ともいわれるバラや四季折々の草花が広がり、まるで英国の庭園に迷い込んだような気分になれます。季節別の営業時間・料金と、心地よいデート散歩のコツをまとめました。
+
+
+![横浜みなとみらいの海辺と高層ビル群](/images/hub-minatomirai.jpg)
+*横浜みなとみらい（出典：Wikimedia Commons / CC BY-SA）*
 
 ## 1. 横浜イングリッシュガーデンの営業時間・入園料・アクセス
 

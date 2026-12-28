@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "横浜全域"
 date: "2026.12.27"
-image: "/images/photo-hotel-minatomirai.jpg"
+image: "/images/spot-yma.jpg"
 tags: ["#おでかけ", "#横浜", "#雨の日OK", "#まとめ", "#子連れ"]
 isNew: true
 writerId: "sakura"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、二俣川で子育て中の主婦ライター・咲良です。「せっかくの休みなのに朝から雨…！」「夏は暑すぎて外遊びがつらいし、冬は寒くて公園に行きにくい」という日に困らないよう、これまで当メディアでご紹介してきた横浜の屋内おでかけスポットを**「子連れ・無料〜お得」「子連れ・テーマパーク＆体験」「大人デート・駅直結」「温泉・リラックス」**の4ジャンルに整理しました。相鉄線（旭区方面）からの行きやすさや**休館日の注意点**も一目で分かります。
+
+
+![横浜美術館の外観](/images/spot-yma.jpg)
+*横浜美術館（出典：Wikimedia Commons / Wiiii / CC BY-SA 3.0）*
 
 ## 1. 目的別・横浜の「雨の日おでかけ」屋内施設早見表
 

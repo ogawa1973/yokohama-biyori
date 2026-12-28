@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "みなとみらい・パシフィコ"
 date: "2026.12.27"
-image: "/images/photo-hotel-minatomirai.jpg"
+image: "/images/spot-pacifico.jpg"
 tags: ["#おでかけ", "#横浜", "#パシフィコ横浜", "#イベント", "#雨の日OK"]
 isNew: true
 writerId: "kenta"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、会社員ライターの健太です。みなとみらいの海沿いに広がる**「パシフィコ横浜」**では、週末ごとにペット・釣り・クラシックカー・カメラ・コンサートなど多彩な大型イベントが開催されています。せっかく横浜へお出かけするなら、「今週末パシフィコ横浜で何がやっているか」を押さえておくと、思いがけない楽しいイベントに出会えますよ。2027年1月〜2月の主な注目スケジュールと、相鉄線（旭区方面）からのアクセス・周辺スポットを整理しました。
+
+
+![パシフィコ横浜の建物外観](/images/spot-pacifico.jpg)
+*パシフィコ横浜（出典：Wikimedia Commons / Kakidai / CC BY-SA 4.0）*
 
 ## 1. 2027年1月〜2月 パシフィコ横浜の主な注目イベント一覧
 

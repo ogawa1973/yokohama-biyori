@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "みなとみらい・新港"
 date: "2026.12.25"
-image: "/images/photo-hotel-minatomirai.jpg"
+image: "/images/spot-cupnoodles.jpg"
 tags: ["#おでかけ", "#横浜", "#みなとみらい", "#雨の日OK"]
 isNew: true
 writerId: "sakura"
@@ -24,8 +24,11 @@ sourceInfo:
     - label: "カップヌードルミュージアム 横浜 公式サイト"
       url: "https://www.cupnoodles-museum.jp/ja/yokohama/"
 ---
-
 こんにちは、二俣川で子育て中の主婦ライター・咲良です。雨の日の週末や夏休み・冬休みに「子どもが夢中になれて、お財布にも優しいお出かけ先」を探しているなら、みなとみらいの**「カップヌードルミュージアム 横浜」**が頼りになります！**高校生以下は入館料無料**という嬉しい料金設定に加え、完全屋内型なので天候を気にせず予定を組めるのが魅力です。予約方法や体験料金をまとめました。
+
+
+![カップヌードルミュージアム 横浜の外観](/images/spot-cupnoodles.jpg)
+*カップヌードルミュージアム 横浜（出典：Wikimedia Commons / Rs1421 / CC BY-SA 3.0）*
 
 ## 1. 入館料・体験料・営業時間まとめ
 

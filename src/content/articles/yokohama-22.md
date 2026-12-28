@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "馬車道・日本大通り"
 date: "2026.12.27"
-image: "/images/photo-stay-13.jpg"
+image: "/images/spot-kaiko-archive.jpg"
 tags: ["#おでかけ", "#横浜", "#馬車道", "#日本大通り", "#レトロ建築"]
 isNew: true
 writerId: "miwa"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "横浜観光情報（横浜市観光協会）"
       url: "https://www.welcome.city.yokohama.jp/"
 ---
-
 こんにちは、フリーランスライターの美和です。横浜の街を歩くとき、少しだけ時間を忘れてカメラ片手に散策したくなるのが**「馬車道〜日本大通り」**エリアです。みなとみらいの近代的な高層ビル群からわずか一駅隣でありながら、明治・大正時代に建てられた重厚な石造りや赤煉瓦の洋館、ガス灯の灯る街並みが今も大切に受け継がれています。「横浜三塔」を巡りながら、落ち着いたカフェでひと息つく大人デートのポイントをまとめました。
+
+
+![横浜開港資料館の外観](/images/spot-kaiko-archive.jpg)
+*横浜開港資料館（出典：Wikimedia Commons / Mutimaro / CC BY-SA 3.0）*
 
 ## 1. 馬車道・日本大通りの主な歴史建築・施設データ
 

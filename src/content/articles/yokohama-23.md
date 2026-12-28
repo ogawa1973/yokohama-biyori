@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "日本大通り・大さん橋入口"
 date: "2026.12.27"
-image: "/images/photo-hall.jpg"
+image: "/images/spot-kaiko-archive.jpg"
 tags: ["#おでかけ", "#横浜", "#日本大通り", "#社会科見学", "#雨の日OK"]
 isNew: true
 writerId: "sakura"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、二俣川で子育て中の主婦ライター・咲良です。「小学校の社会科や歴史の予習復習、夏休みの自由研究にぴったりの場所はないかな？」と探している保護者の方におすすめしたいのが、日本大通り駅から歩いてすぐの**「横浜開港資料館」**と**「シルク博物館」**です。2つの施設は徒歩約2分ほどのすぐ近くに並んでいるため、半日で「横浜がどうやって大きな港町になったのか」を親子で楽しく学べます。お財布に優しい料金や土曜日の特典もまとめました。
+
+
+![横浜開港資料館の外観](/images/spot-kaiko-archive.jpg)
+*横浜開港資料館（出典：Wikimedia Commons / Mutimaro / CC BY-SA 3.0）*
 
 ## 1. 横浜開港資料館＆シルク博物館 基本情報・入館料比較
 

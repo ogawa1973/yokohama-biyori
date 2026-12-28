@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "いずみ野・弥生台"
 date: "2026.12.24"
-image: "/images/photo-move-08.jpg"
+image: "/images/station-kibogaoka.jpg"
 tags: ["#相鉄線", "#引っ越し", "#いずみ野", "#弥生台"]
 writerId: "takumi"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 地域ウォッチャーの拓海（たくみ）です。二俣川から相鉄いずみ野線に乗り、緑園都市を過ぎてさらに進むと現れるのが **「弥生台（やよいだい）駅」** と **「いずみ野（いずみの）駅」** です。
 
 「テレワーク中心だから、駅近の狭さよりも“家の広さと自然のゆとり”を優先したい」「朝は座って通勤したい」というご家庭から根強い人気を集めるこのエリアの魅力と、住み替え前に確認しておきたいリアルなポイントをまとめました。
+
+
+![相鉄線希望ヶ丘駅の駅舎外観](/images/station-kibogaoka.jpg)
+*相鉄線 希望ヶ丘駅（出典：Wikimedia Commons / ソースは私 / CC BY-SA 4.0）*
 
 ## 1. いずみ野・弥生台エリアが選ばれる4つの理由
 

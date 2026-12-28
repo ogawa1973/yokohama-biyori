@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "中区・本牧"
 date: "2026.12.25"
-image: "/images/photo-flower-walk.jpg"
+image: "/images/spot-sankeien.jpg"
 tags: ["#おでかけ", "#横浜", "#三溪園", "#日本庭園", "#デート"]
 isNew: true
 writerId: "miwa"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ（三溪園案内）"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、フリーランスライターの美和です。横浜といえば港や高層ビルのイメージが強いかもしれませんが、中区本牧には京都や鎌倉などから移築された歴史的建造物と四季折々の自然が調和する、国指定名勝の日本庭園**「三溪園（さんけいえん）」**があります。都会の喧騒を離れて静かに語り合いたい大人のデートや、ご両親との三世代のお出かけにもぴったりの名園です。基本情報と見どころを整理しました。
+
+
+![三溪園の池と三重塔の風景](/images/spot-sankeien.jpg)
+*三溪園（出典：Wikimedia Commons / Arisdp / CC BY-SA 3.0）*
 
 ## 1. 三溪園の入園料・開園時間・休園日（公式情報）
 

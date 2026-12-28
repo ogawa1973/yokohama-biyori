@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "希望が丘"
 date: "2026.12.24"
-image: "/images/photo-move-03.jpg"
+image: "/images/station-kibogaoka.jpg"
 tags: ["#相鉄線", "#引っ越し", "#希望が丘", "#住みやすさ"]
 writerId: "miwa"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、希望が丘で暮らしているフリーランスライターの美和（みわ）です。相鉄本線で二俣川駅のすぐ隣に位置する **「希望が丘（きぼうがおか）駅」** は、その明るく前向きな駅名だけでなく、昭和の面影を残す温かい商店街と、穏やかな住宅街が調和した街として長く愛されています。
 
 1983年の名作ドラマ『早春スケッチブック』の舞台・聖地として全国から訪れるファンがいるほど、歩くだけでほっとする空気感が残っているのがこの街の大きな魅力です。
+
+
+![相鉄線希望ヶ丘駅の駅舎外観](/images/station-kibogaoka.jpg)
+*相鉄線 希望ヶ丘駅（出典：Wikimedia Commons / ソースは私 / CC BY-SA 4.0）*
 
 ## 1. 希望が丘駅周辺が選ばれる4つの理由
 

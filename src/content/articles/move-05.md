@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "三ツ境"
 date: "2026.12.24"
-image: "/images/photo-move-05.jpg"
+image: "/images/station-futamatagawa.jpg"
 tags: ["#相鉄線", "#引っ越し", "#三ツ境", "#住みやすさ"]
 writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、主婦ライターの咲良（さくら）です。旭区と瀬谷区のちょうど境目に位置する相鉄本線 **「三ツ境（みつきょう）駅」** は、駅直結の商業施設があって雨の日でも買い物がしやすく、さらに **ズーラシア・里山ガーデン・GREEN×EXPO 2027 へのバス玄関口** としても知られる便利な街です。
 
 「二俣川ほど都会すぎず、でも駅直結で買い物できる便利さは欲しい」という方にぴったりの住みやすさをご紹介します。
+
+
+![相鉄線二俣川駅とジョイナステラス二俣川](/images/station-futamatagawa.jpg)
+*二俣川駅・ジョイナステラス二俣川（出典：Wikimedia Commons / Thirteen-fri / CC BY-SA 4.0）*
 
 ## 1. 三ツ境駅が選ばれる4つの理由
 

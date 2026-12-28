@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "横浜市・相鉄線沿線"
 date: "2026.12.24"
-image: "/images/photo-move-15.jpg"
+image: "/images/station-kibogaoka.jpg"
 tags: ["#相鉄線", "#引っ越し", "#費用節約", "#見積もり"]
 writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、主婦ライターの咲良（さくら）です。新居が決まってワクワクする一方で、意外と大きな出費になるのが **「引っ越し代」** ですよね。とくに家族での引っ越しや繁忙期（3〜4月）は、業者や日程の選び方だけで **数万円〜10万円以上の差** がつくことも珍しくありません。
 
 旭区・相鉄線沿線への住み替えで損をしないための「現実的な節約手順」をまとめました。
+
+
+![相鉄線希望ヶ丘駅の駅舎外観](/images/station-kibogaoka.jpg)
+*相鉄線 希望ヶ丘駅（出典：Wikimedia Commons / ソースは私 / CC BY-SA 4.0）*
 
 ## 1. 引っ越し費用を抑える「4つの節約手順」
 

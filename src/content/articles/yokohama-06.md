@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "横浜中華街・山下町"
 date: "2026.12.25"
-image: "/images/photo-stroll.jpg"
+image: "/images/culture-chinatown.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜中華街", "#デート"]
 isNew: true
 writerId: "miwa"
@@ -28,6 +28,10 @@ sourceInfo:
       url: "https://www.yokohama-masobyo.jp/"
 ---
 こんにちは、フリーランスライターの美和です。横浜でお腹も心も満たされるお出かけといえば、やはり「横浜中華街」。美味しい点心や中華スイーツの食べ歩きが目当ての方も多いですが、実は街の中に点在する華やかな牌楼（門）や**横浜関帝廟・横濱媽祖廟**などの歴史スポットを巡ると、異国情緒あふれる街の奥深さをより一層味わえます。今回はデートや休日散歩に役立つ公式情報をまとめました。
+
+
+![横浜中華街の牌楼と街並み](/images/culture-chinatown.jpg)
+*横浜中華街（出典：Wikimedia Commons / CC BY-SA）*
 
 ## 1. 中華街の主要歴史スポット・拝観情報まとめ
 

@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "横浜駅西口・鶴屋町"
 date: "2026.12.27"
-image: "/images/photo-hotel-yokohama.jpg"
+image: "/images/spot-bayquarter.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜駅", "#雨の日OK", "#デート"]
 isNew: true
 writerId: "kenta"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、会社員ライターの健太です。「今日は雨が降っているから、駅から遠くへ歩かずにスマートにデートしたい」という日に最も頼りになるのが、相鉄線横浜駅からそのままアクセスできる**「横浜駅西口〜鶴屋町エリア」**です。JR横浜タワー内の**「ニュウマン横浜」**や映画館「T・ジョイ横浜」、線路沿いの連絡デッキ**「はまレールウォーク」**、そして**「横浜モアーズ」**を組み合わせれば、傘をほとんど差さずにショッピング・映画・落ち着いたディナーまで完結できます。営業時間と移動のコツをまとめました。
+
+
+![横浜ベイクォーターの外観](/images/spot-bayquarter.jpg)
+*横浜ベイクォーター（出典：Wikimedia Commons / Thirteen-fri / CC BY-SA 3.0）*
 
 ## 1. 横浜駅西口・鶴屋町 主要スポット営業時間＆特徴
 

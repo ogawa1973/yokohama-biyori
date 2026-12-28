@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "金沢区・釜利谷"
 date: "2026.12.25"
-image: "/images/photo-park.jpg"
+image: "/images/spot-kanazawa-zoo.jpg"
 tags: ["#おでかけ", "#横浜", "#金沢動物園", "#ファミリー"]
 isNew: true
 writerId: "kenta"
@@ -27,6 +27,10 @@ sourceInfo:
       url: "https://www.city.yokohama.lg.jp/"
 ---
 こんにちは、会社員ライターの健太です。旭区のズーラシアとはまた違った魅力を持つのが、金沢区の緑豊かな丘陵地に広がる**「横浜市立金沢動物園」**と**「金沢自然公園」**です。世界の希少な草食動物や**コアラ**を観察できる動物園と、長いローラー滑り台がある無料アスレチックエリア（自然公園）が一体化しており、車・バスどちらでもアクセスしやすいファミリー向けスポットです。
+
+
+![横浜市立金沢動物園の外観](/images/spot-kanazawa-zoo.jpg)
+*横浜市立金沢動物園（出典：Wikimedia Commons / Ｋａｔｕｕｙａ / CC BY-SA 3.0）*
 
 ## 1. 金沢動物園の料金・開園時間・休園日
 

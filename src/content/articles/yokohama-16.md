@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "山下公園・元町"
 date: "2026.12.27"
-image: "/images/photo-yokohama-16.jpg"
+image: "/images/spot-marinetower.jpg"
 tags: ["#おでかけ", "#横浜", "#山下公園", "#夜景", "#デート"]
 isNew: true
 writerId: "miwa"
@@ -28,8 +28,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、フリーランスライターの美和です。横浜の海辺を歩くデートといえばみなとみらい地区も素敵ですが、少し落ち着いた港町の空気を味わいたい日には**山下公園エリア**がぴったりです。なかでも、世界的にも珍しい人形の専門博物館**「横浜人形の家」**でノスタルジックな展示を楽しみ、夕方から**「横浜マリンタワー」**の展望フロアへ昇って360度の横浜夜景を眺めるコースは、大人カップルにぜひおすすめしたい定番ルート。最新の営業時間や料金・お得に楽しむコツを整理しました。
+
+
+![横浜マリンタワーの外観](/images/spot-marinetower.jpg)
+*横浜マリンタワー（出典：Wikimedia Commons / Kakidai / CC BY-SA 3.0）*
 
 ## 1. 横浜マリンタワー＆横浜人形の家 基本データ・料金比較
 

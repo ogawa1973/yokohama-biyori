@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "横浜駅・みなとみらい・山下"
 date: "2026.12.27"
-image: "/images/photo-yokohama-18.jpg"
+image: "/images/spot-osanbashi.jpg"
 tags: ["#おでかけ", "#横浜", "#シーバス", "#クルーズ", "#デート"]
 isNew: true
 writerId: "miwa"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜観光情報（横浜市観光協会）"
       url: "https://www.welcome.city.yokohama.jp/"
 ---
-
 こんにちは、フリーランスライターの美和です。横浜の街歩きデートをより特別なものにしてくれるのが、海の上の交通機関**「シーバス（SEA BASS）」**です。横浜駅東口（横浜ベイクォーター）から「ハンマーヘッド」「ピア赤レンガ」「山下公園」までを爽やかな海風とともに約10〜20分ほどでつなぐ水上バスは、電車や徒歩の代わりに使うだけで移動そのものがミニクルーズに変わります。乗り場・運賃・予約のルールを整理しました。
+
+
+![横浜港大さん橋国際客船ターミナルとみなとみらいの景色](/images/spot-osanbashi.jpg)
+*横浜港大さん橋（出典：Wikimedia Commons / Akonnchiroll / CC BY-SA 4.0）*
 
 ## 1. シーバス 4つの乗り場と主な運賃・利用ルール
 

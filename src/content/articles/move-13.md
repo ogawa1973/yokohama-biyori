@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "旭区全域"
 date: "2026.12.24"
-image: "/images/photo-move-13.jpg"
+image: "/images/station-futamatagawa.jpg"
 tags: ["#相鉄線", "#引っ越し", "#一戸建て", "#マンション"]
 writerId: "takumi"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 地域ウォッチャーの拓海（たくみ）です。長年このエリアを見てきた立場から、「横浜市旭区の地形と街並みに合わせた一戸建て・マンション選びの判断基準」を詳しくお伝えします。
 
 都心部と違って、旭区では **「中古マンション（坪単価 約94万円前後）」** も **「新築一戸建て（4,000万〜6,000万円台）」** も両方とも現実的な予算で検討できるため、「そもそも戸建てとマンションのどちらが良いのか？」と迷うご家庭がとても多いのが特徴です。
+
+
+![相鉄線二俣川駅とジョイナステラス二俣川](/images/station-futamatagawa.jpg)
+*二俣川駅・ジョイナステラス二俣川（出典：Wikimedia Commons / Thirteen-fri / CC BY-SA 4.0）*
 
 ## 1. ひと目で分かる！旭区の「一戸建て vs マンション」比較図解
 

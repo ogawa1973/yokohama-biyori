@@ -5,17 +5,20 @@ category: "living"
 categoryLabel: "住まい・引っ越し"
 area: "二俣川・鶴ヶ峰・西谷"
 date: "2026.12.24"
-image: "/images/photo-move-17.jpg"
+image: "/images/station-nishiya.jpg"
 tags: ["#相鉄線", "#引っ越し", "#共働き", "#DINKs"]
 writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
 ---
-
 こんにちは、会社員ライターの健太（けんた）です。夫婦ともにフルタイムで働く共働き世帯や DINKs（共働きで子どもを持たない世帯）が住まいを選ぶとき、最優先になるのは **「平日の通勤・家事のタイムパフォーマンス（時短）」** と **「週末のリフレッシュや将来の資産・貯蓄バランス」** です。
 
 近年、そうした共働き世帯から「実はかなり合理的」と選ばれているのが、相鉄線の **二俣川・鶴ヶ峰・西谷** エリアです。
+
+
+![相鉄線西谷駅の駅舎外観](/images/station-nishiya.jpg)
+*相鉄線 西谷駅（出典：Wikimedia Commons / メタボ / CC BY-SA 4.0）*
 
 ## 1. 共働き・DINKs に「相鉄線」がハマる4つの理由
 

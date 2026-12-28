@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "桜木町・みなとみらい"
 date: "2026.12.25"
-image: "/images/photo-hotel-minatomirai.jpg"
+image: "/images/spot-cosmoworld.jpg"
 tags: ["#おでかけ", "#横浜", "#みなとみらい", "#夜景", "#デート"]
 isNew: true
 writerId: "miwa"
@@ -27,8 +27,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ（YOKOHAMA AIR CABIN案内）"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、フリーランスライターの美和です。桜木町駅に降り立った瞬間からワクワクする横浜みなとみらいの夜景デート。駅前から海上の遊歩道の上をすべるように進む**「YOKOHAMA AIR CABIN（ヨコハマ エア キャビン）」**と、カラフルな大観覧車「コスモクロック21」がシンボルとなっている**「よこはまコスモワールド」**を組み合わせれば、歩く距離を抑えながらロマンチックな夜を過ごせます。料金やセット券・営業時間などの最新情報を整理しました。
+
+
+![よこはまコスモワールドと大観覧車](/images/spot-cosmoworld.jpg)
+*よこはまコスモワールド（出典：Wikimedia Commons / Akonnchiroll / CC BY-SA 4.0）*
 
 ## 1. YOKOHAMA AIR CABIN＆大観覧車の料金・営業時間まとめ
 

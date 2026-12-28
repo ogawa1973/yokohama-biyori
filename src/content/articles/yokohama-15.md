@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "神奈川区・横浜駅西口"
 date: "2026.12.25"
-image: "/images/photo-hotel-shinyokohama.jpg"
+image: "/images/hub-minatomirai.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜駅", "#防災", "#雨の日OK"]
 isNew: true
 writerId: "kenta"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜市 公式ホームページ（防災案内）"
       url: "https://www.city.yokohama.lg.jp/"
 ---
-
 こんにちは、会社員ライターの健太です。旭区から相鉄線で一本、「横浜駅」西口から徒歩約10分の場所にある**「横浜市民防災センター」**をご存じでしょうか？ ここは**入館も体験もすべて無料**で、地震・火災・風水害への備えをリアルなシミュレーターで学べる横浜市の防災体験施設です。家族の防災意識を高めるきっかけや、夏休み・春休みの自由研究にも非常に実用的なスポットです。
+
+
+![横浜みなとみらいの海辺と高層ビル群](/images/hub-minatomirai.jpg)
+*横浜みなとみらい（出典：Wikimedia Commons / CC BY-SA）*
 
 ## 1. 基本情報・開館時間・休館日（公式案内）
 

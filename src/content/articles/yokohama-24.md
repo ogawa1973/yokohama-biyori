@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "緑区（旭区隣接）"
 date: "2026.12.27"
-image: "/images/photo-park.jpg"
+image: "/images/spot-shikinomori.jpg"
 tags: ["#おでかけ", "#横浜", "#旭区周辺", "#公園", "#無料スポット"]
 isNew: true
 writerId: "sakura"
@@ -26,8 +26,11 @@ sourceInfo:
     - label: "横浜観光情報（神奈川県立四季の森公園）"
       url: "https://www.welcome.city.yokohama.jp/"
 ---
-
 こんにちは、二俣川で子育て中の主婦ライター・咲良です。旭区の上白根エリアや[よこはま動物園ズーラシア](/articles/art-5)のすぐお隣（横浜市緑区）にある**「神奈川県立四季の森公園」**は、里山の自然がそのまま残る広大な県立公園です。入園料も遊具も無料で、名物の**「54mジャンボすべり台」**や春〜夏の**「じゃぶじゃぶ池」**、春の桜・初夏のホタル・秋の紅葉まで一年中たっぷり遊べます。初めて行くときに迷いやすい**駐車場の入口（南口側）**や水遊びの注意点などを整理しました。
+
+
+![神奈川県立四季の森公園の北口風景](/images/spot-shikinomori.jpg)
+*神奈川県立四季の森公園（出典：Wikimedia Commons / 明生 / Public domain）*
 
 ## 1. 四季の森公園の主要施設・利用時間・駐車場データ
 

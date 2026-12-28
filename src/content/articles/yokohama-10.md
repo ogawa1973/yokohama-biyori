@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ・横浜"
 area: "青葉区・奈良町"
 date: "2026.12.25"
-image: "/images/photo-flower-walk.jpg"
+image: "/images/spot-kodomonokuni.jpg"
 tags: ["#おでかけ", "#横浜", "#こどもの国", "#ファミリー"]
 isNew: true
 writerId: "sakura"
@@ -27,6 +27,10 @@ sourceInfo:
       url: "https://www.city.yokohama.lg.jp/"
 ---
 こんにちは、主婦ライターの咲良です。横浜市青葉区と東京都町田市の境に位置し、約100ha（東京ドーム約21個分！）という圧巻の広さを誇るのが**「こどもの国」**です。牧場での動物ふれあいや名物のソフトクリーム、サイクリング、大型遊具、夏はプール・冬はスケートまで、季節ごとに違った楽しみ方ができるため、旭区からもわざわざ足を運ぶ価値のあるファミリーの聖地です。
+
+
+![こどもの国（横浜市青葉区）の園内風景](/images/spot-kodomonokuni.jpg)
+*こどもの国（出典：Wikimedia Commons / SANDO / CC BY-SA 3.0）*
 
 ## 1. 入園料・開園時間・休園日（最新公式情報）
 
