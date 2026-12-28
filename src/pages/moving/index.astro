@@ -2,8 +2,10 @@
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
+const cultureLivingIds = new Set(['ent-1', 'ppl-4']);
+
 const entries = (await getCollection('articles'))
-  .filter((entry) => entry.data.guideType === 'realestate')
+  .filter((entry) => entry.data.guideType === 'realestate' || cultureLivingIds.has(entry.id))
   .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id));
 
 const hubIds = new Set(['move-19', 'move-20', 'move-21', 'move-22', 'move-23', 'move-24']);
@@ -32,18 +34,25 @@ const groups = [
     label: '通勤・住み替え・価格相場',
     desc: '直通線通勤・物件比較・内見チェック・引っ越し費用のコツ',
     tone: 'green' as const,
-    entries: entries.filter((e) => !hubIds.has(e.id) && !stationIds.has(e.id)),
+    entries: entries.filter((e) => !hubIds.has(e.id) && !stationIds.has(e.id) && !cultureLivingIds.has(e.id)),
+  },
+  {
+    key: 'yokohama-culture',
+    label: '横浜の街・カルチャー',
+    desc: '横浜が舞台の聖地巡礼・横浜出身ゆかりの有名人まとめ',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => cultureLivingIds.has(e.id)),
   },
 ];
 ---
 
 <GuideCategoryPage
   pageTitle="暮らし | 横浜日和"
-  pageDescription="横浜駅・みなとみらい・たまプラーザ・センター北/南・日吉/綱島・上大岡・戸塚など横浜の人気ハブ駅から、相鉄線沿線・旭区の住みやすさや都心アクセス、住まい選びのポイントまでまとめた暮らしガイド。"
+  pageDescription="横浜駅・みなとみらい・たまプラーザ・センター北/南・日吉/綱島・上大岡・戸塚など横浜の人気ハブ駅から、相鉄線沿線・旭区の住みやすさや横浜カルチャーまでまとめた暮らしガイド。"
   breadcrumbLabel="暮らし"
   eyebrow="YOKOHAMA LIVING"
   heroTitle="暮らし"
-  heroDescription="横浜の人気ハブ駅（みなとみらい・たまプラーザ・港北ニュータウン・日吉・上大岡・戸塚）から、相鉄線沿線・旭区のリアルな住みやすさや通勤・引っ越し準備のコツまでまとめています。"
+  heroDescription="横浜の人気ハブ駅や相鉄線沿線の住みやすさ・引っ越し準備から、横浜の街カルチャーまでまとめています。"
   entries={entries}
   groups={groups}
 />

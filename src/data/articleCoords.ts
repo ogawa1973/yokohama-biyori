@@ -89,7 +89,10 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'edu-29': { lat: 35.4979, lng: 139.6873, place: '横浜サイエンスフロンティア（鶴見区）' },
   'edu-30': { lat: 35.3983, lng: 139.5754, place: '横浜市立南高附属中（港南区）' },
 
-  // 歴史・エンタメ
+  // 歴史・エンタメ鑑賞
+  'ent-live-1': { lat: 35.4646, lng: 139.6305, place: 'Kアリーナ横浜（みなとみらい）' },
+  'ent-theater-1': { lat: 35.4488, lng: 139.6285, place: '横浜にぎわい座・KAAT神奈川芸術劇場' },
+  'ent-classic-1': { lat: 35.4564, lng: 139.6341, place: '横浜みなとみらいホール・KT Zepp' },
   'hist-1': { lat: 35.4754, lng: 139.5522, place: '鶴ヶ峰・畠山重忠公史跡' },
   'hist-2': { lat: 35.4550, lng: 139.6330, place: 'みなとみらい（YES89会場）' },
   'hist-3': { lat: 35.4475, lng: 139.6443, place: '関内・横浜開港エリア' },

@@ -119,20 +119,18 @@ const guideBack = article.guideType === 'travel'
         : { href: '/kids/', label: '子育て' }
       : null;
 
-const categoryHref = entry.id.startsWith('gourmet-') || article.category === 'gourmet'
-  ? '/gourmet/'
-  : entry.id.startsWith('sports-')
-    ? '/sports/'
+const categoryHref = entry.id.startsWith('sports-')
+  ? '/sports/'
+  : entry.id.startsWith('ent-live-') || entry.id.startsWith('ent-theater-') || entry.id.startsWith('ent-classic-')
+    ? '/entertainment/'
     : entry.id.startsWith('hist-')
-    ? '/history/'
-    : entry.id.startsWith('ent-') || entry.id.startsWith('ppl-')
-      ? '/entertainment/'
-      : article.category === 'spot'
-        ? '/spot/'
-        : article.category === 'news'
-          ? '/news/'
-          : article.category === 'living'
-            ? '/moving/'
+      ? '/history/'
+      : entry.id === 'ent-1' || entry.id === 'ppl-4' || article.category === 'living'
+        ? '/moving/'
+        : article.category === 'spot' || entry.id.startsWith('gourmet-') || article.category === 'gourmet'
+          ? '/spot/'
+          : article.category === 'news'
+            ? '/news/'
             : article.category === 'people'
               ? '/history/'
               : '/';

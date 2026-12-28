@@ -2,39 +2,51 @@
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
+const entIds = new Set(['ent-live-1', 'ent-theater-1', 'ent-classic-1', 'yokohama-40']);
+
 const entries = (await getCollection('articles'))
-  .filter(
-    (entry) =>
-      entry.data.category === 'people' &&
-      (entry.id.startsWith('ent-') || entry.id.startsWith('ppl-'))
-  )
+  .filter((entry) => entIds.has(entry.id))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
 const groups = [
   {
-    key: 'ent-pilgrimage',
-    label: 'ドラマ・映画・アニメ聖地巡礼',
-    desc: '横浜が舞台の名作ドラマ・映画・アニメ（逃げ恥・あぶデカ・コクリコ坂・文スト等）ロケ地めぐり',
+    key: 'live',
+    label: 'ライブ',
+    desc: 'Kアリーナ横浜・ぴあアリーナMM・横浜アリーナ',
     tone: 'rose' as const,
-    entries: entries.filter((e) => e.id.startsWith('ent-')),
+    entries: entries.filter((e) => e.id.startsWith('ent-live-')),
   },
   {
-    key: 'yokohama-people',
-    label: '横浜出身・ゆかりの有名人',
-    desc: '俳優・アーティスト・アスリートなど横浜ゆかりの著名人まとめ',
+    key: 'theater',
+    label: '演劇',
+    desc: 'KAAT神奈川芸術劇場・横浜にぎわい座（演劇・ミュージカル・落語）',
     tone: 'amber' as const,
-    entries: entries.filter((e) => e.id.startsWith('ppl-')),
+    entries: entries.filter((e) => e.id.startsWith('ent-theater-')),
+  },
+  {
+    key: 'classic',
+    label: 'クラシック',
+    desc: '横浜みなとみらいホール・KT Zepp Yokohama',
+    tone: 'blue' as const,
+    entries: entries.filter((e) => e.id.startsWith('ent-classic-')),
+  },
+  {
+    key: 'cinema',
+    label: '映画館',
+    desc: 'T・ジョイ横浜・横浜ブルク13・109シネマズゆめが丘ほか',
+    tone: 'indigo' as const,
+    entries: entries.filter((e) => e.id === 'yokohama-40'),
   },
 ];
 ---
 
 <GuideCategoryPage
-  pageTitle="エンタメ | 横浜日和"
-  pageDescription="横浜が舞台の名作ドラマ・映画・アニメの聖地巡礼ガイドや、横浜出身・ゆかりの有名人まとめなど、昼休みや週末に楽しめるエンタメ特集一覧。"
-  breadcrumbLabel="エンタメ"
-  eyebrow="ENTERTAINMENT & PEOPLE"
-  heroTitle="エンタメ"
-  heroDescription="横浜を舞台にした名作ドラマ・映画・アニメのロケ地めぐりや、横浜出身・ゆかりの俳優・アーティスト・アスリート特集をまとめています。"
+  pageTitle="エンタメ鑑賞 | 横浜日和"
+  pageDescription="Kアリーナ横浜・ぴあアリーナMM・横浜アリーナのライブ、KAAT神奈川芸術劇場・横浜にぎわい座の観劇、みなとみらいホール、映画館など横浜のエンタメ鑑賞ガイド。"
+  breadcrumbLabel="エンタメ鑑賞"
+  eyebrow="YOKOHAMA LIVE & THEATER"
+  heroTitle="エンタメ鑑賞"
+  heroDescription="Kアリーナ・横浜アリーナのライブから、演劇・落語・クラシック・映画館まで横浜の鑑賞スポットまとめ。"
   entries={entries}
   groups={groups}
 />
