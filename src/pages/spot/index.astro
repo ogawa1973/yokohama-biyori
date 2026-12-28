@@ -3,16 +3,16 @@ import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
 const entries = (await getCollection('articles'))
-  .filter((entry) => entry.data.category === 'spot')
+  .filter((entry) => entry.data.category === 'spot' && !entry.id.startsWith('gourmet-'))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
 const groups = [
   {
     key: 'asahi-spots',
-    label: '旭区のおでかけ・グルメ',
-    desc: 'ズーラシア・里山ガーデン・こども自然公園・二俣川ランチ等',
+    label: '旭区のおでかけスポット',
+    desc: 'ズーラシア・里山ガーデン・こども自然公園など自然スポット',
     tone: 'green' as const,
-    entries: entries.filter((e) => e.id.startsWith('art-') || e.id.startsWith('gourmet-')),
+    entries: entries.filter((e) => e.id.startsWith('art-')),
   },
   {
     key: 'yokohama-events',
@@ -50,11 +50,11 @@ const groups = [
 ---
 
 <GuideCategoryPage
-  pageTitle="おでかけ・グルメ | 横浜日和"
+  pageTitle="おでかけ | 横浜日和"
   pageDescription="旭区（ズーラシア・里山ガーデン・こども自然公園）から横浜駅・みなとみらい・元町中華街・横浜市内全域の季節のおでかけスポットまで幅広くまとめました。"
-  breadcrumbLabel="おでかけ・グルメ"
+  breadcrumbLabel="おでかけ"
   eyebrow="YOKOHAMA OUTING & SPOTS"
-  heroTitle="おでかけ・グルメ"
+  heroTitle="おでかけ"
   heroDescription="ズーラシアや里山ガーデン、こども自然公園など旭区の自然スポットから、横浜駅・みなとみらい・ベイエリアを含む横浜全体のおでかけ情報をまとめています。"
   entries={entries}
   groups={groups}

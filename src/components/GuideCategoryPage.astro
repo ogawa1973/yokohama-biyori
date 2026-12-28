@@ -39,7 +39,7 @@ const {
 } = Astro.props;
 
 const activeGroups = groups ? groups.filter((g) => g.entries.length > 0) : null;
-const isSpotPage = breadcrumbLabel === 'おでかけ・グルメ';
+const isSpotPage = breadcrumbLabel === 'おでかけ';
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const rawPath = Astro.url.pathname;

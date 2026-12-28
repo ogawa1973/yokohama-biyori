@@ -26,6 +26,13 @@ const searchableArticles = allEntries.map((entry) => ({
   search: `${entry.data.title} ${entry.data.excerpt} ${entry.data.area} ${(entry.data.tags || []).join(' ')}`.toLowerCase(),
 }));
 
+const educationExamIds = new Set([
+  'edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09', 'edu-01', 'edu-24',
+]);
+const gourmetFeaturedIds = new Set([
+  'yokohama-06', 'yokohama-28', 'yokohama-19', 'yokohama-13', 'yokohama-22', 'event-strawberry-2027',
+]);
+
 const categorySections = [
   {
     key: 'news',
@@ -36,9 +43,29 @@ const categorySections = [
     entries: allEntries.filter((e) => e.data.category === 'news').slice(0, 3),
   },
   {
+    key: 'spot',
+    eyebrow: 'YOKOHAMA SPOTS',
+    title: 'おでかけ',
+    moreHref: '/spot',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.data.category === 'spot' && !e.id.startsWith('gourmet-') && !e.data.isExpo && !e.data.guideType)
+      .slice(0, 3),
+  },
+  {
+    key: 'gourmet',
+    eyebrow: 'YOKOHAMA GOURMET',
+    title: 'グルメ',
+    moreHref: '/gourmet',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.id.startsWith('gourmet-') || e.data.category === 'gourmet' || gourmetFeaturedIds.has(e.id))
+      .slice(0, 3),
+  },
+  {
     key: 'living',
-    eyebrow: 'MOVING & LIVING',
-    title: '暮らし・住まい',
+    eyebrow: 'YOKOHAMA LIVING',
+    title: '暮らし',
     moreHref: '/moving',
     moreLabel: 'すべて見る →',
     entries: allEntries
@@ -46,29 +73,43 @@ const categorySections = [
       .slice(0, 3),
   },
   {
-    key: 'education',
-    eyebrow: 'KIDS & EDUCATION',
-    title: '子育て・習い事',
-    moreHref: '/education',
-    moreLabel: 'すべて見る →',
-    entries: allEntries.filter((e) => e.data.guideType === 'education').slice(0, 3),
-  },
-  {
-    key: 'people',
-    eyebrow: 'CULTURE & PEOPLE',
-    title: '文化・エンタメ',
-    moreHref: '/culture',
-    moreLabel: 'すべて見る →',
-    entries: allEntries.filter((e) => e.data.category === 'people').slice(0, 3),
-  },
-  {
-    key: 'spot',
-    eyebrow: 'YOKOHAMA SPOTS',
-    title: 'おでかけ・グルメ',
-    moreHref: '/spot',
+    key: 'kids',
+    eyebrow: 'KIDS & PARENTING',
+    title: '子育て',
+    moreHref: '/kids',
     moreLabel: 'すべて見る →',
     entries: allEntries
-      .filter((e) => e.data.category === 'spot' && !e.data.isExpo && !e.data.guideType)
+      .filter((e) => e.data.guideType === 'education' && !educationExamIds.has(e.id))
+      .slice(0, 3),
+  },
+  {
+    key: 'education',
+    eyebrow: 'EDUCATION & EXAMS',
+    title: '教育',
+    moreHref: '/education',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.data.guideType === 'education' && educationExamIds.has(e.id))
+      .slice(0, 3),
+  },
+  {
+    key: 'history',
+    eyebrow: 'YOKOHAMA HISTORY',
+    title: '歴史',
+    moreHref: '/history',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.data.category === 'people' && e.id.startsWith('hist-'))
+      .slice(0, 3),
+  },
+  {
+    key: 'entertainment',
+    eyebrow: 'ENTERTAINMENT & PEOPLE',
+    title: 'エンタメ',
+    moreHref: '/entertainment',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.data.category === 'people' && (e.id.startsWith('ent-') || e.id.startsWith('ppl-')))
       .slice(0, 3),
   },
 ];

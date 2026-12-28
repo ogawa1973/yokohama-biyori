@@ -104,22 +104,35 @@ const CTA_MAP = {
 
 const ctaInfo = article.ctaType ? CTA_MAP[article.ctaType] : null;
 
-const GUIDE_BACK_MAP = {
-  travel: { href: '/expo-2027', label: 'GREEN×EXPO 2027 特集' },
-  realestate: { href: '/moving', label: '引っ越し・不動産ガイド' },
-  education: { href: '/education', label: '子育て・習い事ガイド' },
-} as const;
+const EDUCATION_EXAM_IDS = new Set([
+  'edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09', 'edu-01', 'edu-24',
+]);
 
-const guideBack = article.guideType ? GUIDE_BACK_MAP[article.guideType] : null;
+const guideBack = article.guideType === 'travel'
+  ? { href: '/expo-2027/', label: 'GREEN×EXPO 2027 特集' }
+  : article.guideType === 'realestate'
+    ? { href: '/moving/', label: '暮らし' }
+    : article.guideType === 'education'
+      ? EDUCATION_EXAM_IDS.has(entry.id)
+        ? { href: '/education/', label: '教育' }
+        : { href: '/kids/', label: '子育て' }
+      : null;
 
-const CATEGORY_HREF_MAP: Record<string, string> = {
-  spot: '/spot',
-  news: '/news',
-  living: '/moving',
-  people: '/culture',
-  gourmet: '/spot',
-};
-const categoryHref = CATEGORY_HREF_MAP[article.category] || '/';
+const categoryHref = entry.id.startsWith('gourmet-') || article.category === 'gourmet'
+  ? '/gourmet/'
+  : entry.id.startsWith('hist-')
+    ? '/history/'
+    : entry.id.startsWith('ent-') || entry.id.startsWith('ppl-')
+      ? '/entertainment/'
+      : article.category === 'spot'
+        ? '/spot/'
+        : article.category === 'news'
+          ? '/news/'
+          : article.category === 'living'
+            ? '/moving/'
+            : article.category === 'people'
+              ? '/history/'
+              : '/';
 
 const isEventPage = entry.id.startsWith('event-');
 const xSearchQuery = (titleKicker || article.title).replace(/【.*?】/g, '').trim();

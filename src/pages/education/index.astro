@@ -2,13 +2,12 @@
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
-const entries = (await getCollection('articles'))
-  .filter((entry) => entry.data.guideType === 'education')
-  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id));
-
 const juniorExamIds = new Set(['edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09']);
 const cramIds = new Set(['edu-01', 'edu-24']);
-const lessonIds = new Set(['edu-03', 'edu-05']);
+
+const entries = (await getCollection('articles'))
+  .filter((entry) => entry.data.guideType === 'education' && (juniorExamIds.has(entry.id) || cramIds.has(entry.id)))
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id));
 
 const groups = [
   {
@@ -25,30 +24,16 @@ const groups = [
     tone: 'indigo' as const,
     entries: entries.filter((e) => cramIds.has(e.id)),
   },
-  {
-    key: 'lesson',
-    label: '習い事・スキル',
-    desc: 'プログラミング・英会話・スイミング・ピアノ・スポーツ比較',
-    tone: 'green' as const,
-    entries: entries.filter((e) => lessonIds.has(e.id)),
-  },
-  {
-    key: 'support',
-    label: '幼児・放課後・地域支援',
-    desc: '幼児スタート・学童・ひなたぼっこ・旭図書館・公園活用',
-    tone: 'amber' as const,
-    entries: entries.filter((e) => !juniorExamIds.has(e.id) && !cramIds.has(e.id) && !lessonIds.has(e.id)),
-  },
 ];
 ---
 
 <GuideCategoryPage
-  pageTitle="子育て・教育ガイド | 横浜日和"
-  pageDescription="横浜・神奈川御三家の中学受験から、相鉄線沿線・旭区での学習塾・プログラミング・英語・水泳・ピアノ・学童選びまでまとめた教育ガイド一覧。"
-  breadcrumbLabel="子育て・習い事"
-  eyebrow="KIDS & EDUCATION"
-  heroTitle="子育て・教育ガイド"
-  heroDescription="神奈川男子・女子御三家の中学受験比較やSAPIX・日能研などの塾選びから、高校受験・習い事・学童まで年齢・目的別に整理しています。"
+  pageTitle="教育 | 横浜日和"
+  pageDescription="神奈川男子・女子御三家の中学受験比較や偏差値・進学実績から、相鉄線沿線・横浜のSAPIX・日能研・高校受験塾選びまでまとめた教育ガイド。"
+  breadcrumbLabel="教育"
+  eyebrow="EDUCATION & EXAMS"
+  heroTitle="教育"
+  heroDescription="神奈川男子・女子御三家（聖光・栄光・浅野・フェリス・横浜共立・横浜雙葉）の徹底比較やSAPIX・日能研など中学受験の塾戦略、高校受験対策までまとめています。"
   entries={entries}
   groups={groups}
 />

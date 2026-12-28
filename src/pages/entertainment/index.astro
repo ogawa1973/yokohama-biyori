@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+
+const entries = (await getCollection('articles'))
+  .filter(
+    (entry) =>
+      entry.data.category === 'people' &&
+      (entry.id.startsWith('ent-') || entry.id.startsWith('ppl-'))
+  )
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const groups = [
+  {
+    key: 'ent-pilgrimage',
+    label: 'ドラマ・映画・アニメ聖地巡礼',
+    desc: '横浜が舞台の名作ドラマ・映画・アニメ（逃げ恥・あぶデカ・コクリコ坂・文スト等）ロケ地めぐり',
+    tone: 'rose' as const,
+    entries: entries.filter((e) => e.id.startsWith('ent-')),
+  },
+  {
+    key: 'yokohama-people',
+    label: '横浜出身・ゆかりの有名人',
+    desc: '俳優・アーティスト・アスリートなど横浜ゆかりの著名人まとめ',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => e.id.startsWith('ppl-')),
+  },
+];
+---
+
+<GuideCategoryPage
+  pageTitle="エンタメ | 横浜日和"
+  pageDescription="横浜が舞台の名作ドラマ・映画・アニメの聖地巡礼ガイドや、横浜出身・ゆかりの有名人まとめなど、昼休みや週末に楽しめるエンタメ特集一覧。"
+  breadcrumbLabel="エンタメ"
+  eyebrow="ENTERTAINMENT & PEOPLE"
+  heroTitle="エンタメ"
+  heroDescription="横浜を舞台にした名作ドラマ・映画・アニメのロケ地めぐりや、横浜出身・ゆかりの俳優・アーティスト・アスリート特集をまとめています。"
+  entries={entries}
+  groups={groups}
+/>

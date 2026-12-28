@@ -24,10 +24,13 @@ export const GET: APIRoute = async ({ site }) => {
     '/expo-2027/',
     '/events/',
     '/news/',
-    '/moving/',
-    '/education/',
     '/spot/',
-    '/culture/',
+    '/gourmet/',
+    '/moving/',
+    '/kids/',
+    '/education/',
+    '/history/',
+    '/entertainment/',
     '/guides/',
   ];
 

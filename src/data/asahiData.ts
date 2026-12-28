@@ -76,10 +76,13 @@ export const NAV_ITEMS = [
   { label: 'EXPO 2027', href: '/expo-2027', filter: 'all' },
   { label: 'イベント', href: '/events', filter: 'all' },
   { label: 'ニュース', href: '/news', filter: 'all' },
-  { label: '暮らし・住まい', href: '/moving', filter: 'all' },
-  { label: '子育て・習い事', href: '/education', filter: 'all' },
-  { label: '文化・エンタメ', href: '/culture', filter: 'all' },
-  { label: 'おでかけ・グルメ', href: '/spot', filter: 'all' },
+  { label: 'おでかけ', href: '/spot', filter: 'all' },
+  { label: 'グルメ', href: '/gourmet', filter: 'all' },
+  { label: '暮らし', href: '/moving', filter: 'all' },
+  { label: '子育て', href: '/kids', filter: 'all' },
+  { label: '教育', href: '/education', filter: 'all' },
+  { label: '歴史', href: '/history', filter: 'all' },
+  { label: 'エンタメ', href: '/entertainment', filter: 'all' },
 ] as const;
 
 export const LOCAL_TAGS = [
