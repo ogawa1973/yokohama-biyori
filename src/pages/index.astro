@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
-import EventSection from '../components/EventSection.astro';
 import ShareBar from '../components/ShareBar.astro';
 import Footer from '../components/Footer.astro';
 import { LOCAL_TAGS } from '../data/asahiData';
@@ -67,6 +66,16 @@ const categorySections = [
           !e.data.isExpo &&
           !e.data.guideType
       )
+      .slice(0, 3),
+  },
+  {
+    key: 'events',
+    eyebrow: 'YOKOHAMA EVENTS',
+    title: 'イベント',
+    moreHref: '/events',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.id.startsWith('event-') || e.id === 'yokohama-36')
       .slice(0, 3),
   },
   {
@@ -167,10 +176,7 @@ const homeJsonLd = [
       </div>
     </section>
 
-    <!-- 2.5 横浜・旭区の注目イベント -->
-    <EventSection />
-
-    <!-- 3. カテゴリ別記事一覧（上から下に各カテゴリ5記事を行表示） -->
+    <!-- 3. カテゴリ別記事一覧 -->
     <section class="section-block" id="articles">
       <div class="container two-col-layout">
         <div class="main-col">

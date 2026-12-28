@@ -117,8 +117,10 @@ const guideBack = article.guideType === 'travel'
       ? { href: '/education/', label: '教育' }
       : null;
 
-const categoryHref = entry.id.startsWith('sports-')
-  ? '/sports/'
+const categoryHref = entry.id.startsWith('event-') || entry.id === 'yokohama-36'
+  ? '/events/'
+  : entry.id.startsWith('sports-')
+    ? '/sports/'
   : entry.id.startsWith('ent-live-') || entry.id.startsWith('ent-theater-') || entry.id.startsWith('ent-classic-') || entry.id === 'yokohama-40'
     ? '/entertainment/'
     : entry.id.startsWith('hist-')

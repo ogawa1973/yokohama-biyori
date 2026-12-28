@@ -118,6 +118,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
 export function resolveArticleCoord(id: string, area: string): PinMeta | null {
   if (ARTICLE_COORDS[id]) return ARTICLE_COORDS[id];
   const a = area || '';
+  if (a.includes('赤レンガ')) return { lat: 35.4526, lng: 139.6428, place: area };
   if (a.includes('みなとみらい') || a.includes('パシフィコ')) return { lat: 35.4570, lng: 139.6330, place: area };
   if (a.includes('関内') || a.includes('中華街') || a.includes('山下')) return { lat: 35.4437, lng: 139.6401, place: area };
   if (a.includes('横浜駅')) return { lat: 35.4658, lng: 139.6223, place: area };
