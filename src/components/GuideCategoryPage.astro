@@ -9,6 +9,7 @@ import Footer from './Footer.astro';
 export interface CategoryGroup {
   key: string;
   label: string;
+  period?: string;
   desc?: string;
   tone?: 'green' | 'blue' | 'amber' | 'rose' | 'indigo';
   entries: CollectionEntry<'articles'>[];
@@ -120,6 +121,7 @@ const categoryJsonLd = [
                     <div class="topic-group-head">
                       <span class="topic-pill" data-tone={group.tone ?? 'green'}>{group.label}</span>
                       <h2 class="topic-group-title">{group.label}</h2>
+                      {group.period && <span class="topic-period-badge">{group.period}</span>}
                       {group.desc && <span class="topic-group-desc">{group.desc}</span>}
                       <div class="topic-head-right">
                         <span class="topic-group-count">全{group.entries.length}記事</span>
@@ -512,6 +514,19 @@ const categoryJsonLd = [
     margin: 0;
     font-size: 1.15rem;
     font-weight: 700;
+  }
+
+  .topic-period-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
   }
 
   .topic-group-desc {
