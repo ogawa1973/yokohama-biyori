@@ -6,24 +6,54 @@ const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.category === 'people' && entry.id.startsWith('hist-'))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
+const heiseiIds = new Set(['hist-2', 'hist-6']);
+const showaIds = new Set(['hist-5', 'hist-1']);
+const modernIds = new Set(['hist-3']);
+const edoKamakuraIds = new Set(['hist-4', 'hist-1']);
+
 const groups = [
   {
-    key: 'yokohama-history',
-    label: '横浜の歴史・街道・博覧会',
-    desc: '横浜開港1859〜みなとみらい誕生・旧東海道3大宿場町・横浜博覧会1989・地域の史跡',
-    tone: 'indigo' as const,
-    entries,
+    key: 'heisei',
+    label: '平成',
+    period: '1989〜2019年',
+    desc: '横浜博覧会1989（YES\'89）・ワイルドブルーヨコハマなど平成レトロ特集',
+    tone: 'rose' as const,
+    entries: entries.filter((e) => heiseiIds.has(e.id)),
+  },
+  {
+    key: 'showa',
+    label: '昭和',
+    period: '1926〜1989年',
+    desc: '横浜ドリームランド（1964年開園）・1969年の分区誕生など昭和の記憶',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => showaIds.has(e.id)),
+  },
+  {
+    key: 'modern',
+    label: '開港・近代',
+    period: '1859年〜',
+    desc: '横浜開港（1859年）から関東大震災復興・みなとみらい誕生までの歩み',
+    tone: 'blue' as const,
+    entries: entries.filter((e) => modernIds.has(e.id)),
+  },
+  {
+    key: 'edo-kamakura',
+    label: '鎌倉・江戸',
+    period: '中世〜近世',
+    desc: '旧東海道3大宿場町（神奈川・保土ケ谷・戸塚宿）と畠山重忠公の古戦場',
+    tone: 'green' as const,
+    entries: entries.filter((e) => edoKamakuraIds.has(e.id)),
   },
 ];
 ---
 
 <GuideCategoryPage
   pageTitle="歴史 | 横浜日和"
-  pageDescription="1859年の横浜開港からみなとみらい誕生、旧東海道3大宿場町、横浜博覧会1989（YES'89）、地域の史跡まで横浜の歴史をじっくり読める特集一覧。"
+  pageDescription="平成の横浜博覧会YES'89・ワイルドブルーヨコハマ、昭和の横浜ドリームランド、1859年の横浜開港、旧東海道3大宿場町まで時代別にたどる横浜の歴史特集。"
   breadcrumbLabel="歴史"
   eyebrow="YOKOHAMA HISTORY"
   heroTitle="歴史"
-  heroDescription="1859年の横浜開港からみなとみらい誕生までの歩み、旧東海道3大宿場町の歴史さんぽ、横浜博覧会1989（YES'89）の記録まで、読み応えある歴史特集をまとめています。"
+  heroDescription="平成・昭和の懐かしい名所から、1859年の横浜開港、旧東海道の宿場町まで横浜の歩みを時代別に紹介。"
   entries={entries}
   groups={groups}
 />
