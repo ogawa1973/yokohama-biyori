@@ -1,5 +1,5 @@
 ---
-import { NAV_ITEMS, AREA_LIST } from '../data/asahiData';
+import { NAV_ITEMS } from '../data/asahiData';
 ---
 
 <footer class="site-footer" id="about">
@@ -19,21 +19,10 @@ import { NAV_ITEMS, AREA_LIST } from '../data/asahiData';
 
     <div class="footer-col">
       <h4 class="footer-heading">カテゴリ</h4>
-      <ul class="footer-links">
+      <ul class="footer-links footer-links-two-col">
         {
           NAV_ITEMS.map((item) => (
             <li><a href={item.href}>{item.label}</a></li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4 class="footer-heading">エリア</h4>
-      <ul class="footer-links">
-        {
-          AREA_LIST.map((area) => (
-            <li><a href="#articles">{area.name}</a></li>
           ))
         }
       </ul>
@@ -69,9 +58,15 @@ import { NAV_ITEMS, AREA_LIST } from '../data/asahiData';
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    grid-template-columns: 1.6fr 1.1fr 1fr;
     gap: 40px;
     padding-bottom: 48px;
+  }
+
+  .footer-links-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 18px;
   }
 
   .footer-logo {
