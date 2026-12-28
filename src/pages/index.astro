@@ -726,15 +726,23 @@ const homeJsonLd = [
     color: var(--text-muted);
     font-size: 0.72rem;
     font-weight: 500;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .cat-item-title {
     margin: 0;
-    font-size: 0.94rem;
+    font-size: 0.9rem;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.48;
     color: var(--text-main);
     transition: color var(--transition-base);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .cat-arrow {
