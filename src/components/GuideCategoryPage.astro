@@ -156,7 +156,7 @@ const categoryJsonLd = [
               <div class="cat-topic-groups is-summary-mode" id="category-article-grid">
                 {activeGroups.map((group) => (
                   <div
-                    class={`cat-topic-group${group.entries.length > 6 ? ' has-more-pc' : ''}${group.entries.length > 4 ? ' has-more-tablet' : ''}${group.entries.length > 2 ? ' has-more-mobile' : ''}`}
+                    class={`cat-topic-group${group.entries.length > 3 ? ' has-more-pc' : ''}${group.entries.length > 2 ? ' has-more-tablet' : ''}${group.entries.length > 1 ? ' has-more-mobile' : ''}`}
                     data-topic-group={group.key}
                   >
                     <div class="topic-group-head">
@@ -166,7 +166,7 @@ const categoryJsonLd = [
                       {group.desc && <span class="topic-group-desc">{group.desc}</span>}
                       <div class="topic-head-right">
                         <span class="topic-group-count">全{group.entries.length}記事</span>
-                        {group.entries.length > 2 && (
+                        {group.entries.length > 1 && (
                           <button
                             type="button"
                             class="topic-more-btn"
@@ -186,7 +186,7 @@ const categoryJsonLd = [
                       ))}
                     </div>
 
-                    {group.entries.length > 2 && (
+                    {group.entries.length > 1 && (
                       <div class="topic-more-footer">
                         <button
                           type="button"
@@ -677,14 +677,14 @@ const categoryJsonLd = [
     color: #ffffff;
   }
 
-  /* 右サイドバーなしの一覧ページ：PCは3列（2行＝6記事上限） */
+  /* 右サイドバーなしの一覧ページ：PCは3列（1行＝3記事上限） */
   .single-col .category-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
   }
 
-  .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 7) {
+  .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 4) {
     display: none;
   }
 
@@ -730,14 +730,14 @@ const categoryJsonLd = [
     }
   }
 
-  /* タブレット（1024px以下）：右サイドバーなしページも2列（2行＝4記事上限） */
+  /* タブレット（1024px以下）：右サイドバーなしページも2列（1行＝2記事上限） */
   @media (max-width: 1024px) {
     .single-col .category-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
-    .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 5) {
+    .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 3) {
       display: none;
     }
 
@@ -794,8 +794,8 @@ const categoryJsonLd = [
       gap: 14px;
     }
 
-    .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 3),
-    .spot-two-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 3) {
+    .single-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 2),
+    .spot-two-col .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 2) {
       display: none;
     }
 
