@@ -86,16 +86,28 @@ const categoryJsonLd = [
         <div class="single-col">
           <div class="category-main-col">
             {activeGroups && activeGroups.length > 1 && (
-              <div class="category-filter-bar" role="tablist" aria-label="サブカテゴリ絞り込み">
-                <button type="button" class="category-filter-btn is-active" data-topic-filter="all">
-                  すべて ({entries.length})
-                </button>
-                {activeGroups.map((group) => (
-                  <button type="button" class="category-filter-btn" data-topic-filter={group.key}>
-                    {group.label} ({group.entries.length})
+              <>
+                <div class="category-filter-bar" role="tablist" aria-label="サブカテゴリ絞り込み">
+                  <button type="button" class="category-filter-btn is-active" data-topic-filter="all">
+                    すべて ({entries.length})
                   </button>
-                ))}
-              </div>
+                  {activeGroups.map((group) => (
+                    <button type="button" class="category-filter-btn" data-topic-filter={group.key}>
+                      {group.label} ({group.entries.length})
+                    </button>
+                  ))}
+                </div>
+
+                <div class="category-filter-mobile">
+                  <label for="category-topic-select" class="category-select-label">絞り込み</label>
+                  <select id="category-topic-select" class="category-topic-select" aria-label="サブカテゴリ絞り込み">
+                    <option value="all">すべて（{entries.length}記事）</option>
+                    {activeGroups.map((group) => (
+                      <option value={group.key}>{group.label}（{group.entries.length}記事）</option>
+                    ))}
+                  </select>
+                </div>
+              </>
             )}
 
             {activeGroups ? (
@@ -168,6 +180,7 @@ const categoryJsonLd = [
 <script>
   const gridContainer = document.getElementById('category-article-grid');
   const filterBtns = Array.from(document.querySelectorAll('.category-filter-btn'));
+  const topicSelect = document.getElementById('category-topic-select') as HTMLSelectElement | null;
   const topicGroups = Array.from(document.querySelectorAll('#category-article-grid .cat-topic-group'));
   const openTopicBtns = Array.from(document.querySelectorAll('[data-open-topic]'));
 
@@ -175,6 +188,10 @@ const categoryJsonLd = [
     filterBtns.forEach((b) => {
       b.classList.toggle('is-active', (b.getAttribute('data-topic-filter') || 'all') === target);
     });
+
+    if (topicSelect && topicSelect.value !== target) {
+      topicSelect.value = target;
+    }
 
     if (gridContainer) {
       gridContainer.classList.toggle('is-summary-mode', target === 'all');
@@ -202,6 +219,16 @@ const categoryJsonLd = [
           history.replaceState(null, '', `#${target}`);
         }
       });
+    });
+
+    topicSelect?.addEventListener('change', () => {
+      const target = topicSelect.value || 'all';
+      selectTopic(target, false);
+      if (target === 'all') {
+        history.replaceState(null, '', window.location.pathname);
+      } else {
+        history.replaceState(null, '', `#${target}`);
+      }
     });
 
     openTopicBtns.forEach((btn) => {
@@ -368,6 +395,47 @@ const categoryJsonLd = [
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 24px;
+  }
+
+  .category-filter-mobile {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .category-select-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
+  }
+
+  .category-topic-select {
+    flex: 1;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 36px 8px 14px;
+    border: 1px solid #c9d9ce;
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232e6343' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .category-topic-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 122, 87, 0.14);
   }
 
   .category-filter-btn {
@@ -574,8 +642,16 @@ const categoryJsonLd = [
     }
   }
 
-  /* スマホ1列時：2行＝2記事を上限 */
+  /* スマホ1列時：2行＝2記事を上限＆絞り込みをコンボボックス化 */
   @media (max-width: 680px) {
+    .category-filter-bar {
+      display: none;
+    }
+
+    .category-filter-mobile {
+      display: flex;
+    }
+
     .single-col .category-grid,
     .spot-two-col .category-grid {
       grid-template-columns: 1fr;
