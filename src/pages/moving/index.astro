@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
-const cultureLivingIds = new Set(['ent-1', 'ppl-4']);
+const cultureLivingIds = new Set(['ent-2', 'ent-1', 'ppl-4']);
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'realestate' || cultureLivingIds.has(entry.id))
