@@ -12,38 +12,60 @@ const entries = (await getCollection('articles'))
   )
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
+const parkIds = new Set([
+  'art-1', 'art-3', 'yokohama-02', 'yokohama-10', 'yokohama-12',
+  'yokohama-24', 'yokohama-25', 'yokohama-26', 'yokohama-29', 'yokohama-33', 'yokohama-34',
+]);
+const themeParkZooAquariumIds = new Set([
+  'yokohama-03', 'yokohama-11', 'art-5', 'yokohama-08', 'yokohama-09', 'yokohama-05',
+]);
+const experienceSportsIds = new Set([
+  'yokohama-04', 'yokohama-14', 'yokohama-15', 'yokohama-19', 'yokohama-20',
+  'yokohama-23', 'yokohama-30', 'yokohama-35', 'yokohama-37', 'yokohama-38', 'yokohama-39',
+]);
+
 const groups = [
   {
-    key: 'asahi-spots',
-    label: '相鉄線沿線・自然公園',
-    desc: 'ズーラシア・里山ガーデン・こども自然公園など緑あふれる自然スポット',
+    key: 'parks',
+    label: '公園',
+    desc: 'こども自然公園・里山ガーデン・こどもの国・三溪園・四季の森・海の公園ほか',
     tone: 'green' as const,
-    entries: entries.filter((e) => e.id.startsWith('art-')),
+    entries: entries.filter((e) => parkIds.has(e.id)),
   },
   {
-    key: 'yokohama-events',
-    label: 'イベント・展示',
-    desc: 'パシフィコ横浜・赤レンガ倉庫・中華街の注目イベント',
-    tone: 'amber' as const,
-    entries: entries.filter((e) => e.id.startsWith('event-') || e.id === 'yokohama-36'),
-  },
-  {
-    key: 'yokohama-family',
-    label: '家族・公園・体験',
-    desc: '動物園・公園・科学館・温泉などファミリーで楽しめるスポット',
+    key: 'amusement-aquarium',
+    label: '遊園地・水族館・動物園',
+    desc: '八景島シーパラダイス・コスモワールド・ズーラシア・野毛山・金沢動物園・アンパンマン',
     tone: 'blue' as const,
-    entries: entries.filter(
-      (e) => e.id.startsWith('yokohama-') && e.id !== 'yokohama-36' && (e.data.title.includes('家族') || e.data.title.includes('雨の日'))
-    ),
+    entries: entries.filter((e) => themeParkZooAquariumIds.has(e.id)),
+  },
+  {
+    key: 'experience-sports',
+    label: '体験・博物館・スポーツ',
+    desc: 'カップヌードル・科学館・温泉・雨の日屋内施設・ボウリング・プール・野球場',
+    tone: 'indigo' as const,
+    entries: entries.filter((e) => experienceSportsIds.has(e.id)),
   },
   {
     key: 'yokohama-date',
     label: 'デート・街歩き',
-    desc: 'みなとみらい・三溪園・クルーズ・夜景・レトロ街歩き',
+    desc: 'みなとみらい・中華街・元町山手・ハンマーヘッド・マリンタワー・クルーズ夜景',
     tone: 'rose' as const,
     entries: entries.filter(
-      (e) => e.id.startsWith('yokohama-') && e.id !== 'yokohama-36' && !e.data.title.includes('家族') && !e.data.title.includes('雨の日')
+      (e) =>
+        !parkIds.has(e.id) &&
+        !themeParkZooAquariumIds.has(e.id) &&
+        !experienceSportsIds.has(e.id) &&
+        !e.id.startsWith('event-') &&
+        e.id !== 'yokohama-36'
     ),
+  },
+  {
+    key: 'yokohama-events',
+    label: 'イベント・展示',
+    desc: 'パシフィコ横浜・赤レンガ倉庫・中華街・八景島の注目イベント',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => e.id.startsWith('event-') || e.id === 'yokohama-36'),
   },
 ];
 ---
