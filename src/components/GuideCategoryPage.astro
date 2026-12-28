@@ -297,7 +297,7 @@ const categoryJsonLd = [
 
   /* サイドバー内に収めるためのコンパクト調整 */
   .spot-sidebar :global(.finder-section),
-  .spot-sidebar :global(.cal-section) {
+  .spot-sidebar :global(.seasonal-section) {
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -308,35 +308,65 @@ const categoryJsonLd = [
   }
 
   .spot-sidebar :global(.finder-box),
-  .spot-sidebar :global(.cal-box) {
+  .spot-sidebar :global(.seasonal-panel) {
     padding: 18px 16px !important;
   }
 
   .spot-sidebar :global(.finder-head),
-  .spot-sidebar :global(.cal-head) {
-    flex-direction: column;
+  .spot-sidebar :global(.seasonal-head) {
+    flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 10px;
+    gap: 10px !important;
   }
 
   .spot-sidebar :global(.finder-title),
-  .spot-sidebar :global(.cal-title) {
-    font-size: 1.05rem !important;
+  .spot-sidebar :global(.seasonal-title) {
+    font-size: 1.02rem !important;
   }
 
   .spot-sidebar :global(.finder-controls) {
     grid-template-columns: 1fr !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
 
   .spot-sidebar :global(.finder-grid),
-  .spot-sidebar :global(.cal-grid) {
+  .spot-sidebar :global(.season-picks) {
     grid-template-columns: 1fr !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
 
-  .spot-sidebar :global(.cal-banner-visual) {
+  .spot-sidebar :global(.finder-card-img-wrap) {
+    height: 120px !important;
+    aspect-ratio: auto !important;
+  }
+
+  .spot-sidebar :global(.season-lead) {
+    grid-template-columns: 1fr !important;
+    padding: 14px !important;
+    gap: 8px !important;
+  }
+
+  .spot-sidebar :global(.season-lead h3) {
+    font-size: 0.96rem !important;
+  }
+
+  .spot-sidebar :global(.season-lead p) {
+    font-size: 0.82rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .spot-sidebar :global(.season-illust) {
     display: none !important;
+  }
+
+  .spot-sidebar :global(.season-pick-card) {
+    padding: 12px 14px !important;
+    gap: 4px !important;
+  }
+
+  .spot-sidebar :global(.pick-title) {
+    font-size: 0.88rem !important;
+    line-height: 1.45 !important;
   }
 
   .category-filter-bar {
@@ -478,21 +508,21 @@ const categoryJsonLd = [
 
   .category-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
-  /* サマリーモード（すべて表示）：PC3列時は2行＝6記事を上限 */
-  .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 7) {
+  /* サマリーモード（すべて表示）：PC・タブレット2列時は2行＝4記事を上限 */
+  .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 5) {
     display: none;
   }
 
-  .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-pc .topic-more-btn {
+  .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-btn {
     display: inline-flex;
     align-items: center;
   }
 
-  .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-pc .topic-more-footer {
+  .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-footer {
     display: block;
   }
 
@@ -504,29 +534,8 @@ const categoryJsonLd = [
     }
 
     .spot-sidebar :global(.finder-grid),
-    .spot-sidebar :global(.cal-grid) {
+    .spot-sidebar :global(.season-picks) {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-  }
-
-  /* タブレット2列時：2行＝4記事を上限 */
-  @media (max-width: 960px) {
-    .category-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .cat-topic-groups.is-summary-mode .category-card-wrap:nth-child(n + 5) {
-      display: none;
-    }
-
-    .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-btn {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-tablet .topic-more-footer {
-      display: block;
     }
   }
 
@@ -551,7 +560,7 @@ const categoryJsonLd = [
     }
 
     .spot-sidebar :global(.finder-grid),
-    .spot-sidebar :global(.cal-grid) {
+    .spot-sidebar :global(.season-picks) {
       grid-template-columns: 1fr !important;
     }
 
