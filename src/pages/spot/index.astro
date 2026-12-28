@@ -18,12 +18,18 @@ const parkIds = new Set([
   'art-1', 'art-3', 'yokohama-02', 'yokohama-10', 'yokohama-12',
   'yokohama-24', 'yokohama-25', 'yokohama-26', 'yokohama-29', 'yokohama-33', 'yokohama-34',
 ]);
-const themeParkZooAquariumIds = new Set([
-  'yokohama-03', 'yokohama-11', 'art-5', 'yokohama-08', 'yokohama-09', 'yokohama-05',
+const amusementIds = new Set(['yokohama-11', 'yokohama-05']);
+const aquariumIds = new Set(['yokohama-03']);
+const zooIds = new Set(['art-5', 'yokohama-08', 'yokohama-09']);
+const museumIds = new Set([
+  'yokohama-04', 'yokohama-14', 'yokohama-15', 'yokohama-17',
+  'yokohama-19', 'yokohama-20', 'yokohama-23',
 ]);
-const experienceSportsIds = new Set([
-  'yokohama-04', 'yokohama-14', 'yokohama-15', 'yokohama-19', 'yokohama-20',
-  'yokohama-23', 'yokohama-30', 'yokohama-35', 'yokohama-37', 'yokohama-38', 'yokohama-39',
+const sportsIds = new Set(['yokohama-37', 'yokohama-38', 'yokohama-39']);
+const onsenIds = new Set(['yokohama-30']);
+
+const classifiedIds = new Set([
+  ...parkIds, ...amusementIds, ...aquariumIds, ...zooIds, ...museumIds, ...sportsIds, ...onsenIds,
 ]);
 
 const groups = [
@@ -35,30 +41,53 @@ const groups = [
     entries: entries.filter((e) => parkIds.has(e.id)),
   },
   {
-    key: 'amusement-aquarium',
-    label: '遊園地・水族館・動物園',
-    desc: '八景島シーパラダイス・コスモワールド・ズーラシア・野毛山・金沢動物園・アンパンマン',
-    tone: 'blue' as const,
-    entries: entries.filter((e) => themeParkZooAquariumIds.has(e.id)),
-  },
-  {
-    key: 'experience-sports',
-    label: '体験・博物館・スポーツ',
-    desc: 'カップヌードル・科学館・温泉・雨の日屋内施設・ボウリング・プール・野球場',
-    tone: 'indigo' as const,
-    entries: entries.filter((e) => experienceSportsIds.has(e.id)),
-  },
-  {
-    key: 'yokohama-date',
-    label: 'デート・街歩き',
-    desc: 'みなとみらい・中華街・元町山手・ハンマーヘッド・マリンタワー・クルーズ夜景',
+    key: 'amusement',
+    label: '遊園地',
+    desc: 'よこはまコスモワールド・YOKOHAMA AIR CABIN・アンパンマンこどもミュージアム',
     tone: 'rose' as const,
-    entries: entries.filter(
-      (e) =>
-        !parkIds.has(e.id) &&
-        !themeParkZooAquariumIds.has(e.id) &&
-        !experienceSportsIds.has(e.id)
-    ),
+    entries: entries.filter((e) => amusementIds.has(e.id)),
+  },
+  {
+    key: 'aquarium',
+    label: '水族館',
+    desc: '横浜・八景島シーパラダイス（4つの水族館＆アトラクション）',
+    tone: 'blue' as const,
+    entries: entries.filter((e) => aquariumIds.has(e.id)),
+  },
+  {
+    key: 'zoo',
+    label: '動物園',
+    desc: 'よこはま動物園ズーラシア・野毛山動物園・金沢動物園',
+    tone: 'green' as const,
+    entries: entries.filter((e) => zooIds.has(e.id)),
+  },
+  {
+    key: 'museum',
+    label: '博物館',
+    desc: 'カップヌードルミュージアム・宇宙科学館・横浜美術館・三菱技術館・開港資料館ほか',
+    tone: 'indigo' as const,
+    entries: entries.filter((e) => museumIds.has(e.id)),
+  },
+  {
+    key: 'sports',
+    label: 'スポーツ',
+    desc: '横浜のボウリング場・プール・野球場一覧ガイド',
+    tone: 'blue' as const,
+    entries: entries.filter((e) => sportsIds.has(e.id)),
+  },
+  {
+    key: 'onsen',
+    label: '温泉',
+    desc: '竜泉寺の湯・万葉倶楽部・SPA EASなど横浜の日帰り温泉＆スパ',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => onsenIds.has(e.id)),
+  },
+  {
+    key: 'stroll',
+    label: '街歩き',
+    desc: 'みなとみらい・中華街・元町山手・ハンマーヘッド・マリンタワー・クルーズ夜景ほか',
+    tone: 'rose' as const,
+    entries: entries.filter((e) => !classifiedIds.has(e.id)),
   },
 ];
 ---
