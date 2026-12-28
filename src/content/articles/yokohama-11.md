@@ -1,5 +1,5 @@
 ---
-title: "【横浜デート】YOKOHAMA AIR CABIN＆よこはまコスモワールド夜景デート｜料金・セット券・営業時間"
+title: "【よこはまコスモワールド＆YOKOHAMA AIR CABIN】夜景デート・料金・セット券・営業時間"
 excerpt: "桜木町駅前と新港地区を結ぶ都市型ロープウェイ「YOKOHAMA AIR CABIN」と、入園無料の大観覧車スポット「よこはまコスモワールド」。片道・往復料金、セット券、夕方〜夜の楽しみ方をまとめました。"
 category: "spot"
 categoryLabel: "おでかけ"

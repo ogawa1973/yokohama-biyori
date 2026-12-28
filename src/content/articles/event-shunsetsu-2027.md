@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "横浜中華街・臨海部"
 date: "2026.12.27"
-image: "/images/culture-chinatown.jpg"
+image: "/images/culture-yamashita.jpg"
 tags: ["#おでかけ", "#横浜", "#横浜中華街", "#イベント", "#無料スポット"]
 isNew: true
 writerId: "sakura"
@@ -32,7 +32,7 @@ sourceInfo:
 こんにちは、二俣川在住の主婦ライター・咲良（さくら）です。1月下旬から2月にかけて、横浜の街が一気に華やかな赤と金の光に包まれるのが**「横浜春節祭 2027」**です。横浜中華街だけでなく、横浜駅・みなとみらい・関内・元町など約65ものスポットが連動するので、普段のお買い物や週末の散歩ついでも楽しめますよ。家族連れにも人気の無料スタンプラリーや見どころをまとめました。
 
 
-![横浜中華街の牌楼と街並み](/images/culture-chinatown.jpg)
+![横浜中華街の牌楼と街並み](/images/culture-yamashita.jpg)
 *横浜中華街（出典：Wikimedia Commons / CC BY-SA）*
 
 ## 1. 開催概要
