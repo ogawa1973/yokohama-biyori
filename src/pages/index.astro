@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Expo2027Section from '../components/Expo2027Section.astro';
 import EventSection from '../components/EventSection.astro';
-import SidebarRanking from '../components/SidebarRanking.astro';
 import ShareBar from '../components/ShareBar.astro';
 import Footer from '../components/Footer.astro';
 import { LOCAL_TAGS } from '../data/asahiData';
@@ -233,8 +232,6 @@ const homeJsonLd = [
             }
           </div>
         </div>
-
-        <SidebarRanking />
       </div>
     </section>
 
@@ -521,10 +518,7 @@ const homeJsonLd = [
   }
 
   .two-col-layout {
-    display: grid;
-    grid-template-columns: 1fr 330px;
-    gap: 36px;
-    align-items: start;
+    display: block;
   }
 
   .people-grid {
@@ -610,9 +604,16 @@ const homeJsonLd = [
     }
   }
   .cat-stacks {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .cat-stacks {
+      grid-template-columns: 1fr;
+    }
   }
 
   .cat-panel {

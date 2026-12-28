@@ -2,7 +2,6 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
-import SidebarRanking from '../../components/SidebarRanking.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Footer from '../../components/Footer.astro';
 import { WRITERS } from '../../data/writers';
@@ -515,8 +514,6 @@ const quickSpecs = isSpotLike
             </div>
           </section>
         </article>
-
-        <SidebarRanking />
       </div>
     </div>
   </main>
@@ -626,10 +623,9 @@ const quickSpecs = isSpotLike
   }
 
   .article-layout {
-    display: grid;
-    grid-template-columns: 1fr 330px;
-    gap: 40px;
-    align-items: start;
+    display: block;
+    max-width: 840px;
+    margin-inline: auto;
   }
 
   .article-main {
