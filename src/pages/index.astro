@@ -58,7 +58,15 @@ const categorySections = [
     moreHref: '/spot',
     moreLabel: 'すべて見る →',
     entries: allEntries
-      .filter((e) => e.data.category === 'spot' && !e.id.startsWith('gourmet-') && !e.data.isExpo && !e.data.guideType)
+      .filter(
+        (e) =>
+          e.data.category === 'spot' &&
+          !e.id.startsWith('gourmet-') &&
+          !e.id.startsWith('event-') &&
+          e.id !== 'yokohama-36' &&
+          !e.data.isExpo &&
+          !e.data.guideType
+      )
       .slice(0, 3),
   },
   {

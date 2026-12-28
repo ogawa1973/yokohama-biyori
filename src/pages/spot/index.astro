@@ -8,7 +8,9 @@ const entries = (await getCollection('articles'))
       entry.data.category === 'spot' &&
       !entry.id.startsWith('gourmet-') &&
       !entry.id.startsWith('expo-') &&
-      !entry.id.startsWith('stay-')
+      !entry.id.startsWith('stay-') &&
+      !entry.id.startsWith('event-') &&
+      entry.id !== 'yokohama-36'
   )
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
@@ -55,17 +57,8 @@ const groups = [
       (e) =>
         !parkIds.has(e.id) &&
         !themeParkZooAquariumIds.has(e.id) &&
-        !experienceSportsIds.has(e.id) &&
-        !e.id.startsWith('event-') &&
-        e.id !== 'yokohama-36'
+        !experienceSportsIds.has(e.id)
     ),
-  },
-  {
-    key: 'yokohama-events',
-    label: 'イベント・展示',
-    desc: 'パシフィコ横浜・赤レンガ倉庫・中華街・八景島の注目イベント',
-    tone: 'amber' as const,
-    entries: entries.filter((e) => e.id.startsWith('event-') || e.id === 'yokohama-36'),
   },
 ];
 ---
