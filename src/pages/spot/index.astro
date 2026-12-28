@@ -10,6 +10,7 @@ const entries = (await getCollection('articles'))
       !entry.id.startsWith('expo-') &&
       !entry.id.startsWith('stay-') &&
       !entry.id.startsWith('event-') &&
+      !entry.id.startsWith('sports-') &&
       entry.id !== 'yokohama-36'
   )
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));

@@ -63,6 +63,7 @@ const categorySections = [
           e.data.category === 'spot' &&
           !e.id.startsWith('gourmet-') &&
           !e.id.startsWith('event-') &&
+          !e.id.startsWith('sports-') &&
           e.id !== 'yokohama-36' &&
           !e.data.isExpo &&
           !e.data.guideType
@@ -127,6 +128,16 @@ const categorySections = [
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.data.category === 'people' && (e.id.startsWith('ent-') || e.id.startsWith('ppl-')))
+      .slice(0, 3),
+  },
+  {
+    key: 'sports',
+    eyebrow: 'YOKOHAMA PRO SPORTS',
+    title: 'プロスポーツ',
+    moreHref: '/sports',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.id.startsWith('sports-'))
       .slice(0, 3),
   },
 ];

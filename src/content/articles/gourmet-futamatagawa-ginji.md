@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "グルメ"
 area: "二俣川"
 date: "2026.12.27"
-image: "/images/photo-living.jpg"
+image: "/images/station-futamatagawa.jpg"
 tags: ["#二俣川", "#ランチ", "#二俣川グルメ", "#旭区", "#駅近"]
 isNew: true
 writerId: "kenta"
@@ -32,6 +32,9 @@ sourceInfo:
 ---
 
 ## 1. 目利きの銀次 二俣川北口駅前店の基本情報・アクセス
+
+![相鉄線・二俣川駅の外観](/images/station-futamatagawa.jpg)
+*目利きの銀次がある二俣川駅北口エリアの玄関口・二俣川駅（出典：Wikimedia Commons / CC BY-SA）*
 
 二俣川駅北口を出てすぐの「二俣川第1ビル」3階に位置しており、駅からのアクセスが非常に良いのが大きな特長です。
 

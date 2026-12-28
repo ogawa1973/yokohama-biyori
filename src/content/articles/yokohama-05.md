@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "みなとみらい・新高島"
 date: "2026.12.25"
-image: "/images/photo-zoo.jpg"
+image: "/images/spot-anpanman.jpg"
 tags: ["#おでかけ", "#横浜", "#みなとみらい", "#子連れ"]
 isNew: true
 writerId: "sakura"
@@ -30,6 +30,9 @@ sourceInfo:
 *横浜みなとみらい（出典：Wikimedia Commons / CC BY-SA）*
 
 ## 1. 営業時間・料金・予約スケジュールまとめ
+
+![横浜アンパンマンこどもミュージアムの外観](/images/spot-anpanman.jpg)
+*みなとみらいエリアにある横浜アンパンマンこどもミュージアム（出典：Wikimedia Commons / Thirteen-fri / CC BY-SA 4.0）*
 
 横浜アンパンマンこどもミュージアムは、**「1階（ショップ＆フード・レストラン：入場無料）」** と **「2・3階（ミュージアム：有料・日時指定制）」** の2つのゾーンに分かれています。
 

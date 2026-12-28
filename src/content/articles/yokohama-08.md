@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "西区・桜木町・野毛"
 date: "2026.12.25"
-image: "/images/photo-zoo.jpg"
+image: "/images/spot-nogeyama.jpg"
 tags: ["#おでかけ", "#横浜", "#野毛山動物園", "#子連れ"]
 isNew: true
 writerId: "sakura"

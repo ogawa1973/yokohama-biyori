@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "二俣川"
 date: "2026.12.24"
-image: "/images/photo-living.jpg"
+image: "/images/station-futamatagawa.jpg"
 tags: ["#相鉄線", "#引っ越し", "#二俣川", "#住みやすさ"]
 writerId: "kenta"
 guideType: "realestate"

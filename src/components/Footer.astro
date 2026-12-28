@@ -19,7 +19,7 @@ import { NAV_ITEMS } from '../data/asahiData';
 
     <div class="footer-col">
       <h4 class="footer-heading">カテゴリ</h4>
-      <ul class="footer-links footer-links-two-col">
+      <ul class="footer-links footer-links-cat">
         {
           NAV_ITEMS.map((item) => (
             <li><a href={item.href}>{item.label}</a></li>
@@ -30,7 +30,7 @@ import { NAV_ITEMS } from '../data/asahiData';
 
     <div class="footer-col">
       <h4 class="footer-heading">サイトについて</h4>
-      <ul class="footer-links">
+      <ul class="footer-links footer-links-site">
         <li><a href="/mylist">お気に入り記事マイリスト</a></li>
         <li><a href="/contact">運営者情報・お問い合わせ</a></li>
         <li><a href="/contact">情報提供・取材依頼</a></li>
@@ -52,21 +52,15 @@ import { NAV_ITEMS } from '../data/asahiData';
   .site-footer {
     background-color: #262927;
     color: #e6e3dd;
-    padding-top: 56px;
-    margin-top: 40px;
+    padding-top: 34px;
+    margin-top: 32px;
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.6fr 1.1fr 1fr;
-    gap: 40px;
-    padding-bottom: 48px;
-  }
-
-  .footer-links-two-col {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 18px;
+    grid-template-columns: 1.4fr 1.2fr 1.1fr;
+    gap: 28px;
+    padding-bottom: 28px;
   }
 
   .footer-logo {
@@ -173,11 +167,23 @@ import { NAV_ITEMS } from '../data/asahiData';
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .footer-links.footer-links-cat {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 14px;
+  }
+
+  .footer-links.footer-links-site {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
   }
 
   .footer-links a {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     color: #b7b3ab;
     transition: color var(--transition-base);
   }
@@ -188,7 +194,7 @@ import { NAV_ITEMS } from '../data/asahiData';
 
   .footer-bottom {
     border-top: 1px solid #383c39;
-    padding-block: 18px;
+    padding-block: 14px;
     font-size: 0.78rem;
     color: #928e86;
   }

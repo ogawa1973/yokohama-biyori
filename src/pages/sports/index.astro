@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+
+const entries = (await getCollection('articles'))
+  .filter((entry) => entry.id.startsWith('sports-'))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const groups = [
+  {
+    key: 'baseball',
+    label: '野球',
+    desc: '横浜DeNAベイスターズ（横浜スタジアム・ハマスタ観戦ガイド）',
+    tone: 'blue' as const,
+    entries: entries.filter((e) => e.id.startsWith('sports-baseball-')),
+  },
+  {
+    key: 'soccer',
+    label: 'サッカー',
+    desc: '横浜F・マリノス（日産スタジアム）・横浜FC＆Y.S.C.C.横浜（ニッパツ三ツ沢球技場）',
+    tone: 'green' as const,
+    entries: entries.filter((e) => e.id.startsWith('sports-soccer-')),
+  },
+  {
+    key: 'basketball',
+    label: 'バスケットボール',
+    desc: '横浜ビー・コルセアーズ（Bプレミア・横浜BUNTAI）・横浜エクセレンス（横浜武道館）',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => e.id.startsWith('sports-basketball-')),
+  },
+];
+---
+
+<GuideCategoryPage
+  pageTitle="プロスポーツ | 横浜日和"
+  pageDescription="横浜DeNAベイスターズ（野球）・横浜F・マリノス＆横浜FC（サッカー）・横浜ビー・コルセアーズ＆横浜エクセレンス（バスケットボール）など横浜のプロスポーツ観戦完全ガイド一覧。"
+  breadcrumbLabel="プロスポーツ"
+  eyebrow="YOKOHAMA PRO SPORTS"
+  heroTitle="プロスポーツ"
+  heroDescription="横浜を本拠地とするプロ野球・Jリーグ・Bリーグ各チームのスタジアム＆アリーナ観戦ガイド（チケット・座席選び・アクセス・球場グルメ）を競技別にまとめています。"
+  entries={entries}
+  groups={groups}
+/>

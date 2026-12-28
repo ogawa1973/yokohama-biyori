@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "上白根"
 date: "2026.12.24"
-image: "/images/photo-satoyama.jpg"
+image: "/images/spot-satoyama-real.jpg"
 tags: ["#里山ガーデン", "#ズーラシア", "#上白根"]
 writerId: "miwa"
 order: 3
@@ -22,6 +22,9 @@ spotInfo:
 こんにちは、希望が丘で暮らしながら街歩きを楽しんでいるライターの美和（みわ）です。旭区の北西部に位置する上白根エリアには、季節の移ろいを全身で感じられる **「里山ガーデン」** があります。
 
 ## 1. 市民の手で守られる「横浜最大級・約10,000㎡の大花壇」
+
+![里山ガーデンの色鮮やかな大花壇](/images/spot-satoyama-real.jpg)
+*春・秋の公開期間中に楽しめる里山ガーデンの大花壇（出典：Wikimedia Commons / Thirteen-fri / CC BY-SA 4.0）*
 
 よこはま動物園ズーラシアのすぐ隣に広がる「里山ガーデン」は、もともと2017年の「全国都市緑化よこはまフェア」をきっかけに整備された、横浜の里山風景を活かした自然豊かなエリアです。
 

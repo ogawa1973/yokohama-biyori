@@ -83,6 +83,7 @@ export const NAV_ITEMS = [
   { label: '教育', href: '/education', filter: 'all' },
   { label: '歴史', href: '/history', filter: 'all' },
   { label: 'エンタメ', href: '/entertainment', filter: 'all' },
+  { label: 'プロスポーツ', href: '/sports', filter: 'all' },
 ] as const;
 
 export const LOCAL_TAGS = [

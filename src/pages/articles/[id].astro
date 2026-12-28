@@ -119,7 +119,9 @@ const guideBack = article.guideType === 'travel'
 
 const categoryHref = entry.id.startsWith('gourmet-') || article.category === 'gourmet'
   ? '/gourmet/'
-  : entry.id.startsWith('hist-')
+  : entry.id.startsWith('sports-')
+    ? '/sports/'
+    : entry.id.startsWith('hist-')
     ? '/history/'
     : entry.id.startsWith('ent-') || entry.id.startsWith('ppl-')
       ? '/entertainment/'

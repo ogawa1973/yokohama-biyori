@@ -5,7 +5,7 @@ category: "news"
 categoryLabel: "ニュース"
 area: "横浜市全域（全18区）"
 date: "2026.12.28"
-image: "/images/hub-minatomirai.jpg"
+image: "/images/yokohama-city-hall.jpg"
 tags: ["#横浜", "#横浜市", "#年末年始", "#GREEN×EXPO2027", "#二俣川", "#鶴ヶ峰"]
 isNew: true
 writerId: "sakura"
@@ -34,6 +34,9 @@ sourceInfo:
 ---
 
 ## 1. 横浜市役所・全18区役所の年末年始スケジュール
+
+![馬車道駅直結の横浜市役所新市庁舎](/images/yokohama-city-hall.jpg)
+*横浜市全18区の行政拠点となる横浜市役所庁舎（出典：Wikimedia Commons / Mont Blank rich / CC0）*
 
 横浜市役所および全18区役所の窓口、行政サービスコーナー、マイナンバーカード特設センターは、以下の期間がお休みになります。
 
