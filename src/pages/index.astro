@@ -100,23 +100,13 @@ const categorySections = [
       .slice(0, 3),
   },
   {
-    key: 'kids',
-    eyebrow: 'KIDS & PARENTING',
-    title: '子育て',
-    moreHref: '/kids',
-    moreLabel: 'すべて見る →',
-    entries: allEntries
-      .filter((e) => e.data.guideType === 'education' && !educationExamIds.has(e.id))
-      .slice(0, 3),
-  },
-  {
     key: 'education',
-    eyebrow: 'EDUCATION & EXAMS',
+    eyebrow: 'EDUCATION & KIDS',
     title: '教育',
     moreHref: '/education',
     moreLabel: 'すべて見る →',
     entries: allEntries
-      .filter((e) => e.data.guideType === 'education' && educationExamIds.has(e.id))
+      .filter((e) => e.data.guideType === 'education')
       .slice(0, 3),
   },
   {

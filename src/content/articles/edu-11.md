@@ -2,7 +2,7 @@
 title: "【旭区・幼児＆学童】幼児の習い事スタート＆共働き家庭の放課後・学童・駅近活用完全ガイド"
 excerpt: "年少〜年長の習い事の始め方から、共働き家庭の「小1の壁」を乗り切る横浜市放課後キッズクラブ・民間学童の選び方、習い事の掛け持ち上限や雨の日でもラクな相鉄線駅近活用術まで1本にまとめました。"
 category: "living"
-categoryLabel: "子育て"
+categoryLabel: "教育"
 area: "二俣川・鶴ヶ峰・旭区全域"
 date: "2026.12.27"
 image: "/images/station-futamatagawa.jpg"

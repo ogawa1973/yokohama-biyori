@@ -80,7 +80,6 @@ export const NAV_ITEMS = [
   { label: 'エンタメ鑑賞', href: '/entertainment', filter: 'all' },
   { label: 'スポーツ観戦', href: '/sports', filter: 'all' },
   { label: '暮らし', href: '/moving', filter: 'all' },
-  { label: '子育て', href: '/kids', filter: 'all' },
   { label: '教育', href: '/education', filter: 'all' },
   { label: '歴史', href: '/history', filter: 'all' },
 ] as const;

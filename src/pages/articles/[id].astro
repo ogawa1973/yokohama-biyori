@@ -114,9 +114,7 @@ const guideBack = article.guideType === 'travel'
   : article.guideType === 'realestate'
     ? { href: '/moving/', label: '暮らし' }
     : article.guideType === 'education'
-      ? EDUCATION_EXAM_IDS.has(entry.id)
-        ? { href: '/education/', label: '教育' }
-        : { href: '/kids/', label: '子育て' }
+      ? { href: '/education/', label: '教育' }
       : null;
 
 const categoryHref = entry.id.startsWith('sports-')
