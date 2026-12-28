@@ -281,21 +281,16 @@ const ogImageUrl = new URL(ogImage, siteOrigin).toString();
 
           // 1. ヘッダーアイコン表示
           const headerBtn = document.getElementById('home-loc-toggle');
-          const headerDot = document.getElementById('home-loc-dot');
           const statusEl = document.getElementById('home-loc-current');
           const clearBtn = document.getElementById('home-loc-clear');
 
           if (headerBtn) {
             if (home) {
-              headerBtn.classList.add('is-set');
               headerBtn.setAttribute('title', `出発地：${dispLabel}`);
               headerBtn.setAttribute('aria-label', `出発地を変更（現在：${dispLabel}）`);
-              headerDot?.removeAttribute('hidden');
             } else {
-              headerBtn.classList.remove('is-set');
               headerBtn.setAttribute('title', '自宅・出発地を設定');
               headerBtn.setAttribute('aria-label', '自宅・出発地を設定');
-              headerDot?.setAttribute('hidden', '');
             }
           }
           if (statusEl) {
