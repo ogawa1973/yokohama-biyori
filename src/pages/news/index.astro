@@ -2,20 +2,35 @@
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
-// ニュースはカテゴリ横断の最新記事フィードとして位置づける（全カテゴリを日付順に表示）
-const entries = (await getCollection('articles')).sort((a, b) => {
-  const dateDiff = (b.data.date || '').localeCompare(a.data.date || '');
-  if (dateDiff !== 0) return dateDiff;
-  return (a.data.order ?? 999) - (b.data.order ?? 999);
-});
+const entries = (await getCollection('articles'))
+  .filter((entry) => entry.data.category === 'news')
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const groups = [
+  {
+    key: 'asahi-news',
+    label: '暮らし・交通・医療',
+    desc: '区役所・ごみ収集・救急医療・交通・商業施設の最新トピック',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => !e.data.isExpo && e.data.expoTopic !== 'legacy'),
+  },
+  {
+    key: 'expo-news',
+    label: 'GREEN×EXPO 2027・開発',
+    desc: '国際園芸博覧会・テストラン・上瀬谷跡地利用の注目ニュース',
+    tone: 'green' as const,
+    entries: entries.filter((e) => e.data.isExpo || e.data.expoTopic === 'legacy'),
+  },
+];
 ---
 
 <GuideCategoryPage
-  pageTitle="ニュース｜横浜日和"
-  pageDescription="横浜日和の全カテゴリ（おでかけ・イベント・暮らし・教育・歴史など）から最新記事を日付順にまとめたニュースフィードです。"
+  pageTitle="ニュース | 横浜日和"
+  pageDescription="横浜市旭区・GREEN×EXPO 2027・市内の暮らし・行政・交通に関する最新ニュースと注目トピックをまとめました。"
   breadcrumbLabel="ニュース"
-  eyebrow="LATEST ARTICLES"
+  eyebrow="NEWS & TOPICS"
   heroTitle="ニュース"
-  heroDescription="おでかけ・イベント・暮らし・教育・歴史など全カテゴリの最新記事を、日付順にまとめています。新しい順に並ぶので、見逃した横浜の話題をまとめてチェックできます。"
+  heroDescription="横浜エリアの街の動きや行政・暮らしの案内から、GREEN×EXPO 2027・交通情報まで最新トピックを日付順にまとめています。"
   entries={entries}
+  groups={groups}
 />
