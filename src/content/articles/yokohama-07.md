@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "元町・山手"
 date: "2026.12.25"
-image: "/images/spot-motomachi.jpg"
+image: "/images/yokohama-07-yamate.jpg"
 tags: ["#おでかけ", "#横浜", "#元町", "#山手西洋館", "#デート"]
 isNew: true
 writerId: "miwa"

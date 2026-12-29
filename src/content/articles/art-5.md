@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "上白根"
 date: "2026.12.22"
-image: "/images/spot-zoorasia-1.jpg"
+image: "/images/art-5-zoorasia.jpg"
 tags: ["#ズーラシア", "#里山ガーデン", "#鶴ヶ峰"]
 isNew: true
 writerId: "kenta"

@@ -5,7 +5,7 @@ category: "people"
 categoryLabel: "歴史"
 area: "神奈川区・保土ケ谷区・戸塚区"
 date: "2026.12.28"
-image: "/images/culture-tokaido-kanagawa.jpg"
+image: "/images/hist-4-hodogaya.jpg"
 tags: ["#横浜", "#横浜の歴史", "#旧東海道", "#おでかけ", "#戸塚", "#歴史さんぽ"]
 isNew: true
 writerId: "takumi"

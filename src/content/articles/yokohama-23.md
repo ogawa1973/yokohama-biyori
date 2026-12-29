@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "日本大通り・大さん橋入口"
 date: "2026.12.27"
-image: "/images/spot-kaiko-archive.jpg"
+image: "/images/yokohama-23-kaiko.jpg"
 tags: ["#おでかけ", "#横浜", "#日本大通り", "#社会科見学", "#雨の日OK"]
 isNew: true
 writerId: "sakura"

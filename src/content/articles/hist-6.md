@@ -5,7 +5,7 @@ category: "people"
 categoryLabel: "歴史"
 area: "鶴見区（平安町・旧ワイルドブルーヨコハマ跡地）"
 date: "2026.12.28"
-image: "/images/hist-wildblue-dome.svg"
+image: "/images/hist-6-tsurumi.jpg"
 tags: ["#ワイルドブルーヨコハマ", "#横浜の歴史", "#鶴見区", "#ヨコハマアイランドガーデン", "#平成レトロ", "#横浜ドリームランド"]
 isNew: true
 writerId: "takumi"

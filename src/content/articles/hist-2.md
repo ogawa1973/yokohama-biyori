@@ -5,7 +5,7 @@ category: "people"
 categoryLabel: "歴史"
 area: "みなとみらい・旭区・上瀬谷"
 date: "2026.12.27"
-image: "/images/yes89-hsst.jpg"
+image: "/images/hist-2-museum.jpg"
 tags: ["#横浜の歴史", "#みなとみらい", "#GREEN×EXPO2027", "#横浜", "#おでかけ"]
 isNew: true
 isExpo: true

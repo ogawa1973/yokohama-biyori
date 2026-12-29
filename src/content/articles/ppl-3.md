@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "横浜全域（18区・主要校）"
 date: "2026.12.29"
-image: "/images/ppl-yokohama-schools.jpg"
+image: "/images/ppl-3-keio.jpg"
 tags: ["#横浜", "#有名人", "#出身校", "#横浜高校", "#カルチャー", "#暮らし"]
 isNew: true
 writerId: "miwa"
