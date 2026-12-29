@@ -81,6 +81,27 @@ const expoJsonLd = [
         </nav>
 
         <div class="expo-hero-box">
+          <div class="hero-media">
+            <div class="hero-img">
+              <img src="/images/photo-expo2027.jpg" alt="GREEN×EXPO 2027 イメージ" />
+            </div>
+            {mapPins.length > 0 && (
+              <div class="hero-map-action">
+                <button
+                  type="button"
+                  class="expo-map-btn"
+                  data-yb-map-toggle
+                  aria-expanded="false"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span data-map-btn-label>マップで確認</span>
+                </button>
+              </div>
+            )}
+          </div>
           <div class="hero-text">
             <span class="hero-eyebrow">SPECIAL FEATURE SERIES（全{expoEntries.length}記事）</span>
             <h1>2027年国際園芸博覧会<br />GREEN×EXPO 2027 特集</h1>
@@ -101,24 +122,7 @@ const expoJsonLd = [
             <div class="hero-meta-pills">
               <span>📅 2027.3.19〜9.26（192日間）</span>
               <span>📍 旧上瀬谷通信施設（旭区・瀬谷区）</span>
-              {mapPins.length > 0 && (
-                <button
-                  type="button"
-                  class="expo-map-btn"
-                  data-yb-map-toggle
-                  aria-expanded="false"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  <span data-map-btn-label>マップで確認</span>
-                </button>
-              )}
             </div>
-          </div>
-          <div class="hero-img">
-            <img src="/images/photo-expo2027.jpg" alt="GREEN×EXPO 2027 イメージ" />
           </div>
         </div>
       </div>
@@ -319,13 +323,24 @@ const expoJsonLd = [
 
   .expo-hero-box {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1fr 1.15fr;
     gap: 28px;
     background: linear-gradient(135deg, #eef5f0 0%, #faf8f2 100%);
     border: 1px solid #d7e5dc;
     border-radius: var(--radius-lg);
     padding: 36px;
     align-items: center;
+  }
+
+  .hero-media {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-map-action {
+    display: flex;
+    justify-content: flex-start;
   }
 
   .hero-eyebrow {
