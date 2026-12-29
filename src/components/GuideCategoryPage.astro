@@ -15,6 +15,13 @@ export interface CategoryGroup {
   period?: string;
   desc?: string;
   tone?: 'green' | 'blue' | 'amber' | 'rose' | 'indigo';
+  callout?: {
+    href: string;
+    badge: string;
+    title: string;
+    desc: string;
+    cta?: string;
+  };
   entries: CollectionEntry<'articles'>[];
 }
 
@@ -206,6 +213,19 @@ const categoryJsonLd = [
                         )}
                       </div>
                     </div>
+
+                    {group.callout && (
+                      <a href={group.callout.href} class="topic-callout-card">
+                        <div class="tcc-left">
+                          <span class="tcc-badge">{group.callout.badge}</span>
+                          <div class="tcc-text">
+                            <strong>{group.callout.title}</strong>
+                            <span>{group.callout.desc}</span>
+                          </div>
+                        </div>
+                        <span class="tcc-cta">{group.callout.cta ?? '開く →'}</span>
+                      </a>
+                    )}
 
                     <div class="category-grid">
                       {group.entries.map((entry) => (
@@ -729,6 +749,92 @@ const categoryJsonLd = [
 
   .single-col .cat-topic-groups.is-summary-mode .cat-topic-group.has-more-pc .topic-more-footer {
     display: block;
+  }
+
+  .topic-callout-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff5f5 0%, #fef9f2 100%);
+    border: 1.5px solid #f0c9c9;
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .topic-callout-card:hover {
+    transform: translateY(-1px);
+    border-color: #d98282;
+    box-shadow: 0 6px 18px rgba(153, 27, 27, 0.08);
+  }
+
+  .tcc-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .tcc-badge {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .tcc-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .tcc-text strong {
+    font-size: 0.94rem;
+    color: #1f2937;
+    line-height: 1.3;
+  }
+
+  .tcc-text span {
+    font-size: 0.76rem;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tcc-cta {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #991b1b;
+    background: #ffffff;
+    border: 1px solid #f0c9c9;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  @media (max-width: 680px) {
+    .topic-callout-card {
+      padding: 10px 12px;
+    }
+
+    .tcc-left {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .tcc-text span {
+      white-space: normal;
+      font-size: 0.74rem;
+    }
   }
 
   /* 右サイドバーあり（おでかけ）：PC・タブレットは2列（2行＝4記事上限） */
