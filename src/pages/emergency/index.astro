@@ -1,0 +1,627 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: '横浜 救急・子育てクイックカード | 横浜日和',
+  description: '#7119・#8000・119番へのワンタップ発信、横浜市の夜間急病センター・休日急患診療所、受診持ち物チェック、避難場所確認を1画面にまとめた実用カード。',
+  url: `${siteOrigin}/emergency/`,
+};
+---
+
+<BaseLayout
+  title="横浜 救急・子育てクイックカード（#7119・#8000・休日急患・防災） | 横浜日和"
+  description="いざという時に1画面で使える横浜市の救急・子育て・防災クイックカード。#7119・#8000・夜間急病センター（桜木町・北部・南西部）のワンタップ発信や避難場所確認をまとめました。"
+  jsonLd={pageJsonLd}
+>
+  <Header />
+
+  <main class="emergency-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">横浜 救急・子育てクイックカード</span>
+      </nav>
+
+      <header class="em-hero">
+        <div class="em-hero-top">
+          <span class="em-badge">EMERGENCY &amp; KIDS QUICK CARD</span>
+          <span class="em-sub-badge">📱 ホーム画面に追加推奨</span>
+        </div>
+        <h1>横浜 救急・子育てクイックカード</h1>
+        <p>
+          急な発熱・けが・災害時に迷わず使えるよう、横浜市の電話相談・夜間急病・避難確認を1画面にまとめました。
+        </p>
+      </header>
+
+      <!-- 1. ワンタップ相談・通報ダイヤル -->
+      <section class="em-section" aria-label="救急相談・緊急通報ダイヤル">
+        <h2 class="em-heading">1. まず電話で相談・緊急通報</h2>
+        <div class="dial-grid">
+          <a href="tel:#7119" class="dial-card is-primary">
+            <div class="dial-top">
+              <span class="dial-tag">24時間365日</span>
+              <strong class="dial-num">#7119</strong>
+            </div>
+            <div class="dial-name">かながわ救急相談センター</div>
+            <p class="dial-desc">救急車を呼ぶべきか迷ったとき／今開いている病院を知りたいとき</p>
+            <span class="dial-cta">📞 タップして発信（#7119）</span>
+          </a>
+
+          <a href="tel:#8000" class="dial-card is-kids">
+            <div class="dial-top">
+              <span class="dial-tag">夜間（18時〜翌8時目安）</span>
+              <strong class="dial-num">#8000</strong>
+            </div>
+            <div class="dial-name">かながわ小児救急ダイヤル</div>
+            <p class="dial-desc">お子さまの急な発熱・嘔吐・けがなどを小児科医・看護師に相談</p>
+            <span class="dial-cta">👶 タップして発信（#8000）</span>
+          </a>
+
+          <a href="tel:119" class="dial-card is-urgent">
+            <div class="dial-top">
+              <span class="dial-tag">緊急・救急車・火災</span>
+              <strong class="dial-num">119</strong>
+            </div>
+            <div class="dial-name">緊急通報（消防・救急）</div>
+            <p class="dial-desc">意識がない・呼吸が苦しい・激しい胸痛・大量出血など緊急時</p>
+            <span class="dial-cta">🚨 タップして119番発信</span>
+          </a>
+        </div>
+        <p class="dial-alt-note">
+          ※ダイヤル回線・IP電話等で短縮番号がつながらない場合：#7119 → <a href="tel:0452327119">045-232-7119</a> ／ #8000 → <a href="tel:05034903742">050-3490-3742</a>
+        </p>
+      </section>
+
+      <!-- 2. 夜間・休日急患センター & 3. 持ち物・防災 -->
+      <div class="em-two-col">
+        <section class="em-card" aria-label="横浜市の夜間・休日急患窓口">
+          <h2 class="em-heading">2. 夜間・休日の急患診療</h2>
+          <p class="em-card-note">夜間急病センターは<strong>年中無休（20:00〜24:00）</strong>。受診前に電話確認が安心です。</p>
+
+          <ul class="clinic-list">
+            <li>
+              <div class="clinic-info">
+                <strong>横浜市夜間急病センター（桜木町）</strong>
+                <span>内科・小児科・眼科・耳鼻咽喉科／中区桜木町1-1</span>
+              </div>
+              <a href="tel:0452123535" class="clinic-tel">045-212-3535</a>
+            </li>
+            <li>
+              <div class="clinic-info">
+                <strong>北部夜間急病センター（都筑区）</strong>
+                <span>内科・小児科／都筑区牛久保西1-23-4</span>
+              </div>
+              <a href="tel:0459110088" class="clinic-tel">045-911-0088</a>
+            </li>
+            <li>
+              <div class="clinic-info">
+                <strong>南西部夜間急病センター（泉区）</strong>
+                <span>内科・小児科／泉区和泉中央北5-1-5</span>
+              </div>
+              <a href="tel:0458060921" class="clinic-tel">045-806-0921</a>
+            </li>
+            <li>
+              <div class="clinic-info">
+                <strong>横浜市歯科保健医療センター（関内）</strong>
+                <span>休日・夜間の急な歯痛／中区相生町6-107</span>
+              </div>
+              <a href="tel:0452017737" class="clinic-tel">045-201-7737</a>
+            </li>
+          </ul>
+
+          <div class="em-ext-links">
+            <a href="https://www.city.yokohama.lg.jp/kurashi/kenko-iryo/iryo/kyukyu/" target="_blank" rel="noopener noreferrer" class="em-ext-btn">
+              横浜市 休日・夜間急患診療案内 ↗
+            </a>
+            <a href="https://www.yokohama.kanagawa.med.or.jp/" target="_blank" rel="noopener noreferrer" class="em-ext-btn">
+              横浜市医師会（当番医確認） ↗
+            </a>
+          </div>
+        </section>
+
+        <div class="em-right-stack">
+          <section class="em-card" aria-label="受診前の持ち物チェックリスト">
+            <div class="em-head-row">
+              <h2 class="em-heading">3. 受診時の持ち物チェック</h2>
+              <span class="em-progress" id="em-progress">0 / 5</span>
+            </div>
+            <ul class="em-checklist" id="em-checklist">
+              <li>
+                <label>
+                  <input type="checkbox" data-em-check="card" />
+                  <span>マイナンバーカード（または健康保険証）</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" data-em-check="kids-card" />
+                  <span>小児医療証・母子健康手帳（子どもの受診時）</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" data-em-check="meds" />
+                  <span>お薬手帳（常用薬・アレルギー確認用）</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" data-em-check="cash" />
+                  <span>現金（急患診療所は現金のみの場合あり）</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" data-em-check="memo" />
+                  <span>体温の推移メモ・マスク・スマホ充電器</span>
+                </label>
+              </li>
+            </ul>
+          </section>
+
+          <section class="em-card" aria-label="防災・避難場所確認とガイド">
+            <h2 class="em-heading">4. 防災・避難場所・関連ガイド</h2>
+            <div class="em-ext-links">
+              <a href="https://www.city.yokohama.lg.jp/kurashi/bousai-kyukyu-bohan/bousai-saigai/" target="_blank" rel="noopener noreferrer" class="em-ext-btn">
+                横浜市 防災・避難場所情報 ↗
+              </a>
+              <a href="/articles/news-20261229-medical/" class="em-ext-btn is-local">
+                休日急患診療所・#7119詳細記事 →
+              </a>
+              <a href="/articles/yokohama-15/" class="em-ext-btn is-local">
+                横浜市民防災センター（体験案内） →
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4. ホーム画面に追加する方法 -->
+      <section class="em-homescreen-box" aria-label="スマホのホーム画面に追加する方法">
+        <strong>📱 スマホの「ホーム画面」に追加してすぐ開けるようにする</strong>
+        <div class="hs-steps">
+          <span><strong>iPhone（Safari）：</strong>画面下の共有アイコン［↑］→「ホーム画面に追加」</span>
+          <span><strong>Android（Chrome）：</strong>右上のメニュー［⋮］→「ホーム画面に追加」</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const EM_KEY = 'yb_emergency_checks_v1';
+  const root = document.getElementById('em-checklist');
+  const prog = document.getElementById('em-progress');
+
+  function loadEm(): Record<string, boolean> {
+    try {
+      const raw = localStorage.getItem(EM_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveEm(data: Record<string, boolean>) {
+    try {
+      localStorage.setItem(EM_KEY, JSON.stringify(data));
+    } catch {
+      // ignore
+    }
+  }
+
+  function updateEmProgress() {
+    if (!root || !prog) return;
+    const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+    const done = boxes.filter((b) => b.checked).length;
+    prog.textContent = `${done} / ${boxes.length}`;
+  }
+
+  if (root) {
+    const state = loadEm();
+    root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((box) => {
+      const id = box.dataset.emCheck || '';
+      if (id && state[id]) box.checked = true;
+      box.addEventListener('change', () => {
+        const next = loadEm();
+        if (id) next[id] = box.checked;
+        saveEm(next);
+        updateEmProgress();
+      });
+    });
+    updateEmProgress();
+  }
+</script>
+
+<style>
+  .emergency-page {
+    padding: 20px 0 40px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .breadcrumb .current {
+    color: var(--text-main);
+    font-weight: 500;
+  }
+
+  .em-hero {
+    padding: 20px 24px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #fdf4f2 0%, #faf8f2 100%);
+    border: 1px solid #eed6d0;
+    margin-bottom: 22px;
+  }
+
+  .em-hero-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .em-badge {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #b43c2a;
+  }
+
+  .em-sub-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    border: 1px solid #e6c6be;
+    color: #8f3021;
+  }
+
+  .em-hero h1 {
+    margin: 0 0 6px;
+    font-size: 1.55rem;
+    line-height: 1.35;
+  }
+
+  .em-hero p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .em-section {
+    margin-bottom: 24px;
+  }
+
+  .em-heading {
+    margin: 0 0 12px;
+    font-size: 1.08rem;
+    color: var(--text-main);
+  }
+
+  .dial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dial-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .dial-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .dial-card.is-primary {
+    border-color: #9ec8ae;
+    background-color: #f4faf6;
+  }
+
+  .dial-card.is-kids {
+    border-color: #e7c58a;
+    background-color: #fdf9f0;
+  }
+
+  .dial-card.is-urgent {
+    border-color: #e2a298;
+    background-color: #fdf3f1;
+  }
+
+  .dial-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dial-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .dial-num {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .dial-card.is-primary .dial-num {
+    color: #246342;
+  }
+
+  .dial-card.is-kids .dial-num {
+    color: #9a5b0c;
+  }
+
+  .dial-card.is-urgent .dial-num {
+    color: #b43c2a;
+  }
+
+  .dial-name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .dial-desc {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .dial-cta {
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    border: 1px solid var(--border-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .dial-alt-note {
+    margin: 8px 0 0;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .dial-alt-note a {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .em-two-col {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+    align-items: start;
+    margin-bottom: 20px;
+  }
+
+  .em-right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .em-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .em-card-note {
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .clinic-list {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .clinic-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .clinic-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .clinic-info strong {
+    font-size: 0.86rem;
+    color: var(--text-main);
+  }
+
+  .clinic-info span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .clinic-tel {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary-dark);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .em-ext-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .em-ext-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 13px;
+    border-radius: var(--radius-pill);
+    background-color: #f4f9f5;
+    border: 1px solid #cce0d2;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .em-ext-btn.is-local {
+    background-color: var(--bg-warm);
+    border-color: var(--border-subtle);
+    color: var(--text-main);
+  }
+
+  .em-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .em-head-row .em-heading {
+    margin: 0;
+  }
+
+  .em-progress {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+  }
+
+  .em-checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .em-checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .em-checklist input:checked + span {
+    text-decoration: line-through;
+    color: var(--text-light);
+  }
+
+  .em-homescreen-box {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-warm);
+    border: 1px dashed var(--border-strong);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .em-homescreen-box strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-main);
+  }
+
+  .hs-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  .hs-steps strong {
+    display: inline;
+    margin: 0;
+    color: var(--text-main);
+  }
+
+  @media (max-width: 900px) {
+    .dial-grid,
+    .em-two-col {
+      grid-template-columns: 1fr;
+    }
+
+    .em-hero {
+      padding: 16px;
+    }
+
+    .em-hero h1 {
+      font-size: 1.32rem;
+    }
+
+    .clinic-list li {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
