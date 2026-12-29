@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import ArticleVoteBar from '../../components/ArticleVoteBar.astro';
 import Footer from '../../components/Footer.astro';
 import { WRITERS } from '../../data/writers';
 import { MONETIZE_CONFIG } from '../../data/monetizeConfig';
@@ -468,6 +469,8 @@ const quickSpecs = isSpotLike
               </button>
             </div>
           </div>
+
+          <ArticleVoteBar articleId={entry.id} articleTitle={article.title} />
 
           <aside class="source-trust-box" aria-label="参照元と情報の正確性について">
             <div class="source-trust-head">

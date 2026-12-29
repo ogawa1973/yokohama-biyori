@@ -1,0 +1,273 @@
+---
+interface Props {
+  articleId: string;
+  articleTitle: string;
+}
+
+const { articleId, articleTitle } = Astro.props;
+---
+
+<aside class="yb-vote-box" data-yb-vote-root data-article-id={articleId} data-article-title={articleTitle}>
+  <div class="yb-vote-head">
+    <span class="yb-vote-eyebrow">READER REACTION</span>
+    <p class="yb-vote-question">この記事は役に立ちましたか？</p>
+  </div>
+
+  <div class="yb-vote-actions">
+    <button type="button" class="yb-vote-btn" data-reaction="helpful" aria-pressed="false">
+      <span class="yb-vote-emoji" aria-hidden="true">👍</span>
+      <span class="yb-vote-label">役に立った</span>
+      <span class="yb-vote-count" data-count-for="helpful">0</span>
+    </button>
+
+    <button type="button" class="yb-vote-btn is-want" data-reaction="want" aria-pressed="false">
+      <span class="yb-vote-emoji" aria-hidden="true">✨</span>
+      <span class="yb-vote-label">行ってみたい・気になる</span>
+      <span class="yb-vote-count" data-count-for="want">0</span>
+    </button>
+  </div>
+
+  <p class="yb-vote-thanks" data-vote-thanks hidden></p>
+</aside>
+
+<script>
+  (() => {
+    const root = document.querySelector<HTMLElement>('[data-yb-vote-root]');
+    if (!root) return;
+
+    const articleId = root.dataset.articleId || '';
+    const articleTitle = root.dataset.articleTitle || '';
+    if (!articleId) return;
+
+    const STORAGE_KEY = 'yb_votes_v1';
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-reaction]'));
+    const thanksEl = root.querySelector<HTMLElement>('[data-vote-thanks]');
+
+    function loadMyVotes(): Record<string, string[]> {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveMyVotes(map: Record<string, string[]>) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch {
+        // ignore quota errors
+      }
+    }
+
+    function syncButtonStates() {
+      const my = loadMyVotes()[articleId] || [];
+      buttons.forEach((btn) => {
+        const reaction = btn.dataset.reaction || '';
+        const active = my.includes(reaction);
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function setCounts(counts: { helpful?: number; want?: number }) {
+      const hEl = root.querySelector<HTMLElement>('[data-count-for="helpful"]');
+      const wEl = root.querySelector<HTMLElement>('[data-count-for="want"]');
+      if (hEl && typeof counts.helpful === 'number') hEl.textContent = String(counts.helpful);
+      if (wEl && typeof counts.want === 'number') wEl.textContent = String(counts.want);
+    }
+
+    async function fetchInitial() {
+      syncButtonStates();
+      try {
+        const res = await fetch(`/api/votes?id=${encodeURIComponent(articleId)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.helpful === 'number') {
+          setCounts(data);
+        }
+      } catch {
+        // offline or static preview fallback
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const reaction = btn.dataset.reaction || '';
+        if (!reaction) return;
+
+        const allVotes = loadMyVotes();
+        const currentList = allVotes[articleId] || [];
+        const already = currentList.includes(reaction);
+        const action = already ? 'remove' : 'add';
+
+        // Optimistic UI update
+        const nextList = already
+          ? currentList.filter((r) => r !== reaction)
+          : [...currentList, reaction];
+        allVotes[articleId] = nextList;
+        saveMyVotes(allVotes);
+        syncButtonStates();
+
+        const countEl = btn.querySelector<HTMLElement>('.yb-vote-count');
+        const prevVal = parseInt(countEl?.textContent || '0', 10) || 0;
+        if (countEl) {
+          countEl.textContent = String(Math.max(0, prevVal + (action === 'add' ? 1 : -1)));
+        }
+
+        if (thanksEl) {
+          if (action === 'add') {
+            thanksEl.textContent = 'ご投票ありがとうございます！今後の記事づくりの参考にさせていただきます。';
+            thanksEl.removeAttribute('hidden');
+          } else if (nextList.length === 0) {
+            thanksEl.setAttribute('hidden', '');
+          }
+        }
+
+        if (typeof (window as any).gtag === 'function') {
+          (window as any).gtag('event', 'article_vote', {
+            article_id: articleId,
+            article_title: articleTitle,
+            reaction,
+            action,
+          });
+        }
+
+        try {
+          const res = await fetch('/api/votes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: articleId, reaction, action }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.configured) {
+              setCounts(data);
+            }
+          }
+        } catch {
+          // keep optimistic local state
+        }
+      });
+    });
+
+    fetchInitial();
+  })();
+</script>
+
+<style>
+  .yb-vote-box {
+    margin: 28px 0 24px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #f8fbf9 0%, #f3f7f4 100%);
+    border: 1px solid #d7e5db;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .yb-vote-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .yb-vote-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-dark);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: #e4f1e8;
+  }
+
+  .yb-vote-question {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .yb-vote-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .yb-vote-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid #c9d9ce;
+    background-color: #ffffff;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .yb-vote-btn:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .yb-vote-btn.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .yb-vote-btn.is-want.is-active {
+    background-color: #b86e14;
+    border-color: #b86e14;
+    color: #ffffff;
+  }
+
+  .yb-vote-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    background-color: #eef4ef;
+    color: var(--color-primary-dark);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .yb-vote-btn.is-active .yb-vote-count {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .yb-vote-thanks {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  @media (max-width: 680px) {
+    .yb-vote-box {
+      padding: 15px 14px;
+    }
+
+    .yb-vote-btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+  }
+</style>
