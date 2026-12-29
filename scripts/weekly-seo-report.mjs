@@ -220,7 +220,8 @@ async function main() {
       .map((s) => `- ${s.file}: ${s.chars}字 | source=${s.hasSource} | svg=${s.svgCount} | ${s.title}`)
       .join('\n');
     const shareText = shareCandidates.map((s) => `- ${s.file} (${s.url}): ${s.title}`).join('\n');
-    aiAdvice = await callGemini(
+    try {
+      aiAdvice = await callGemini(
       `あなたは地域メディア「横浜日和・旭便り」のSEO・SNS運用アナリストです。
 本日（${todayJst()}）時点で、以下の全${stats.length}記事のステータス・Search Console データ・タイムリー記事候補をもとに、以下の3セクションをMarkdown形式で簡潔かつ実践的に提案してください。
 
@@ -242,7 +243,12 @@ ${shareText}
 
 【全記事一覧】
 ${summaryText}`
-    );
+      );
+    } catch (err) {
+      // Gemini障害（503等）でレポート全体を落とさない。GSCデータのみで発行し、次回実行でAI提案を再取得する。
+      aiAdvice = `（Gemini API エラーのためAI提案は次回に持ち越し：${err.message}）`;
+      console.error('Gemini call failed, publishing report without AI advice:', err.message);
+    }
   }
 
   const report = `# 週次SEO分析＆SNS運用レポート（${todayJst()}）
