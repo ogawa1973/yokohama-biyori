@@ -74,9 +74,9 @@ sourceInfo:
 
 ## あわせて読みたい関連ガイド
 
-* [【ライブ・音楽】Kアリーナ横浜・ぴあアリーナMM・横浜アリーナ完全ガイド](/articles/ent-live-1)
-* [【演劇・落語】KAAT神奈川芸術劇場＆横浜にぎわい座 観劇ガイド](/articles/ent-theater-1)
-* [【横浜の映画館一覧】営業中シネコン＆ミニシアター完全ガイド](/articles/yokohama-40)
+* [【ライブ・音楽】Kアリーナ横浜・ぴあアリーナMM・横浜アリーナ完全ガイド](/articles/ent-live-1/)
+* [【演劇・落語】KAAT神奈川芸術劇場＆横浜にぎわい座 観劇ガイド](/articles/ent-theater-1/)
+* [【横浜の映画館一覧】営業中シネコン＆ミニシアター完全ガイド](/articles/yokohama-40/)
 
 ## まとめ
 

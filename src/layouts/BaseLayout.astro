@@ -181,7 +181,7 @@ const ogImageUrl = new URL(ogImage, siteOrigin).toString();
                     title: saveBtn.getAttribute('data-wishlist-title') || '',
                     area: saveBtn.getAttribute('data-wishlist-area') || '',
                     image: saveBtn.getAttribute('data-wishlist-image') || '',
-                    href: saveBtn.getAttribute('data-wishlist-href') || `/articles/${id}`,
+                    href: saveBtn.getAttribute('data-wishlist-href') || `/articles/${id}/`,
                   },
                   ...list,
                 ];

@@ -7,8 +7,8 @@ import { NAV_ITEMS } from '../data/asahiData';
     <div class="container topbar-inner">
       <p class="topbar-copy">横浜日和｜横浜の暮らし・おでかけ・イベントWEBマガジン</p>
       <div class="topbar-links">
-        <a href="/contact">運営者情報・お問い合わせ</a>
-        <a href="/privacy">プライバシーポリシー</a>
+        <a href="/contact/">運営者情報・お問い合わせ</a>
+        <a href="/privacy/">プライバシーポリシー</a>
       </div>
     </div>
   </div>
@@ -26,7 +26,7 @@ import { NAV_ITEMS } from '../data/asahiData';
               <li>
                 <a
                   href={item.href}
-                  class={`nav-link${item.href === '/expo-2027' ? ' is-expo' : ''}`}
+                  class={`nav-link${item.href === '/expo-2027/' ? ' is-expo' : ''}`}
                   data-nav-filter={item.filter}
                 >
                   {item.label}
@@ -138,7 +138,7 @@ import { NAV_ITEMS } from '../data/asahiData';
       <div class="wishlist-drawer-head">
         <strong>♥ マイリスト（端末内に保存）</strong>
         <div class="wishlist-drawer-actions">
-          <a href="/mylist" class="wishlist-page-link">専用ページで開く・共有 →</a>
+          <a href="/mylist/" class="wishlist-page-link">専用ページで開く・共有 →</a>
           <button type="button" id="wishlist-clear-all" class="wishlist-clear-btn" hidden>すべてクリア</button>
           <button type="button" id="wishlist-close" class="wishlist-close-btn">閉じる</button>
         </div>
@@ -155,7 +155,7 @@ import { NAV_ITEMS } from '../data/asahiData';
           <li>
             <a
               href={item.href}
-              class={`mobile-nav-link${item.href === '/expo-2027' ? ' is-expo' : ''}`}
+              class={`mobile-nav-link${item.href === '/expo-2027/' ? ' is-expo' : ''}`}
               data-nav-filter={item.filter}
             >
               {item.label}

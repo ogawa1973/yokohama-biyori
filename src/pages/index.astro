@@ -44,7 +44,7 @@ const categorySections = [
     key: 'news',
     eyebrow: 'NEWS',
     title: 'ニュース',
-    moreHref: '/news',
+    moreHref: '/news/',
     moreLabel: 'すべて見る →',
     entries: allEntries.filter((e) => e.data.category === 'news').slice(0, 3),
   },
@@ -52,7 +52,7 @@ const categorySections = [
     key: 'spot',
     eyebrow: 'YOKOHAMA SPOTS',
     title: 'おでかけ',
-    moreHref: '/spot',
+    moreHref: '/spot/',
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter(
@@ -72,7 +72,7 @@ const categorySections = [
     key: 'events',
     eyebrow: 'YOKOHAMA EVENTS',
     title: 'イベント',
-    moreHref: '/events',
+    moreHref: '/events/',
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.id.startsWith('event-') || e.id === 'yokohama-36')
@@ -82,7 +82,7 @@ const categorySections = [
     key: 'entertainment',
     eyebrow: 'YOKOHAMA LIVE & THEATER',
     title: 'エンタメ鑑賞',
-    moreHref: '/entertainment',
+    moreHref: '/entertainment/',
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => entWatchingIds.has(e.id))
@@ -92,7 +92,7 @@ const categorySections = [
     key: 'sports',
     eyebrow: 'YOKOHAMA SPORTS WATCHING',
     title: 'スポーツ観戦',
-    moreHref: '/sports',
+    moreHref: '/sports/',
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.id.startsWith('sports-'))
@@ -102,7 +102,7 @@ const categorySections = [
     key: 'living',
     eyebrow: 'YOKOHAMA LIVING',
     title: '暮らし',
-    moreHref: '/moving',
+    moreHref: '/moving/',
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.data.guideType === 'realestate' || e.id === 'ent-2' || e.id === 'ent-1' || e.id === 'ppl-4')
@@ -112,7 +112,7 @@ const categorySections = [
     key: 'education',
     eyebrow: 'EDUCATION & KIDS',
     title: '教育',
-    moreHref: '/education',
+    moreHref: '/education/',
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.data.guideType === 'education')
@@ -122,7 +122,7 @@ const categorySections = [
     key: 'history',
     eyebrow: 'YOKOHAMA HISTORY',
     title: '歴史',
-    moreHref: '/history',
+    moreHref: '/history/',
     moreLabel: 'すべて見る →',
     entries: allEntries
       .filter((e) => e.data.category === 'people' && e.id.startsWith('hist-'))
@@ -280,7 +280,7 @@ const homeJsonLd = [
                         data-tags={entry.data.tags.join(',')}
                         data-search={`${entry.data.title} ${entry.data.excerpt} ${entry.data.area} ${entry.data.tags.join(' ')}`.toLowerCase()}
                       >
-                        <a href={`/articles/${entry.id}`} class="cat-link">
+                        <a href={`/articles/${entry.id}/`} class="cat-link">
                           <time class="cat-date">{entry.data.date}</time>
                           <div class="cat-main">
                             <div class="cat-badges">
@@ -1023,7 +1023,7 @@ const homeJsonLd = [
           .map(
             (a) => `
           <li class="cat-row">
-            <a href="/articles/${encodeURIComponent(a.id)}" class="cat-link">
+            <a href="/articles/${encodeURIComponent(a.id)}/" class="cat-link">
               <time class="cat-date">${escapeHtml(a.date)}</time>
               <div class="cat-main">
                 <div class="cat-badges">

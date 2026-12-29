@@ -78,9 +78,9 @@ sourceInfo:
 
 ## あわせて読みたい関連ガイド
 
-* [【サッカー】横浜F・マリノス＆横浜FC観戦完全ガイド](/articles/sports-soccer-1)
-* [【野球】横浜DeNAベイスターズ・横浜スタジアム観戦完全ガイド](/articles/sports-baseball-1)
-* [【アイスホッケー】横浜GRITS（グリッツ）観戦完全ガイド](/articles/sports-icehockey-1)
+* [【サッカー】横浜F・マリノス＆横浜FC観戦完全ガイド](/articles/sports-soccer-1/)
+* [【野球】横浜DeNAベイスターズ・横浜スタジアム観戦完全ガイド](/articles/sports-baseball-1/)
+* [【アイスホッケー】横浜GRITS（グリッツ）観戦完全ガイド](/articles/sports-icehockey-1/)
 
 ## まとめ
 

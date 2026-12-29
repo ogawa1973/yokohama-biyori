@@ -75,7 +75,7 @@ const CTA_MAP = {
     btnText: MONETIZE_CONFIG.ctaLinks.hotel.url
       ? MONETIZE_CONFIG.ctaLinks.hotel.label
       : `${MONETIZE_CONFIG.ctaLinks.hotel.label}（準備中）`,
-    href: MONETIZE_CONFIG.ctaLinks.hotel.url || '/contact',
+    href: MONETIZE_CONFIG.ctaLinks.hotel.url || '/contact/',
     isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.hotel.url),
     isPr: Boolean(MONETIZE_CONFIG.ctaLinks.hotel.url && MONETIZE_CONFIG.ctaLinks.hotel.isPr),
   },
@@ -86,7 +86,7 @@ const CTA_MAP = {
     btnText: MONETIZE_CONFIG.ctaLinks.moving.url
       ? MONETIZE_CONFIG.ctaLinks.moving.label
       : `${MONETIZE_CONFIG.ctaLinks.moving.label}（準備中）`,
-    href: MONETIZE_CONFIG.ctaLinks.moving.url || '/contact',
+    href: MONETIZE_CONFIG.ctaLinks.moving.url || '/contact/',
     isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.moving.url),
     isPr: Boolean(MONETIZE_CONFIG.ctaLinks.moving.url && MONETIZE_CONFIG.ctaLinks.moving.isPr),
   },
@@ -97,7 +97,7 @@ const CTA_MAP = {
     btnText: MONETIZE_CONFIG.ctaLinks.education.url
       ? MONETIZE_CONFIG.ctaLinks.education.label
       : `${MONETIZE_CONFIG.ctaLinks.education.label}（準備中）`,
-    href: MONETIZE_CONFIG.ctaLinks.education.url || '/contact',
+    href: MONETIZE_CONFIG.ctaLinks.education.url || '/contact/',
     isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.education.url),
     isPr: Boolean(MONETIZE_CONFIG.ctaLinks.education.url && MONETIZE_CONFIG.ctaLinks.education.isPr),
   },
@@ -245,7 +245,7 @@ const quickSpecs = isSpotLike
         {
           article.isExpo ? (
             <>
-              <a href="/expo-2027">GREEN×EXPO 2027 特集</a>
+              <a href="/expo-2027/">GREEN×EXPO 2027 特集</a>
               <span aria-hidden="true">/</span>
             </>
           ) : guideBack ? (
@@ -294,7 +294,7 @@ const quickSpecs = isSpotLike
                 data-wishlist-title={article.title}
                 data-wishlist-area={article.area}
                 data-wishlist-image={article.image}
-                data-wishlist-href={`/articles/${entry.id}`}
+                data-wishlist-href={`/articles/${entry.id}/`}
               >♡ 行きたいリストに保存</button>
             </div>
 
@@ -346,7 +346,7 @@ const quickSpecs = isSpotLike
             <img id="seasonal-context-img" src="" alt="" />
             <figcaption class="seasonal-context-caption">
               <span id="seasonal-context-text"></span>
-              <a href="/spot#seasonal-calendar" class="seasonal-back-link">季節カレンダーへ →</a>
+              <a href="/spot/#seasonal-calendar" class="seasonal-back-link">季節カレンダーへ →</a>
             </figcaption>
           </figure>
 
@@ -474,7 +474,7 @@ const quickSpecs = isSpotLike
             <div class="reader-tip-row">
               <span class="reader-tip-text">現地の最新状況・おすすめポイント・変更点などがあれば編集部へお知らせください</span>
               <a
-                href={`/contact?type=tip&article=${encodeURIComponent(article.title)}`}
+                href={`/contact/?type=tip&article=${encodeURIComponent(article.title)}`}
                 class="reader-tip-btn"
               >
                 最新情報・口コミを送る →
@@ -552,7 +552,7 @@ const quickSpecs = isSpotLike
           <div class="article-back">
             {
               article.isExpo ? (
-                <a href="/expo-2027" class="back-btn">← GREEN×EXPO 2027 特集一覧へ戻る</a>
+                <a href="/expo-2027/" class="back-btn">← GREEN×EXPO 2027 特集一覧へ戻る</a>
               ) : guideBack ? (
                 <a href={guideBack.href} class="back-btn">← {guideBack.label}一覧へ戻る</a>
               ) : (

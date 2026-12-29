@@ -13,7 +13,7 @@ const catalog = allArticles.map((e) => ({
   category: e.data.category,
   categoryLabel: e.data.categoryLabel,
   image: e.data.image,
-  href: `/articles/${e.id}`,
+  href: `/articles/${e.id}/`,
 }));
 ---
 
@@ -52,7 +52,7 @@ const catalog = allArticles.map((e) => ({
           </div>
           <div class="shared-actions">
             <button type="button" id="import-shared-btn" class="btn-primary-pill">自分のマイリストに取り込む</button>
-            <a href="/mylist" class="btn-outline-pill">自分のリストに戻る</a>
+            <a href="/mylist/" class="btn-outline-pill">自分のリストに戻る</a>
           </div>
         </div>
 
@@ -144,9 +144,9 @@ const catalog = allArticles.map((e) => ({
             <p class="empty-lead">まだマイリストに記事が保存されていません。</p>
             <p class="empty-sub">気になるおでかけ先や住まいガイドの「♡」ボタンを押すと、ここに自分だけのリストが作れます。</p>
             <div class="empty-links">
-              <a href="/spot" class="btn-primary-pill">おでかけ・横浜ガイドを見る →</a>
-              <a href="/expo-2027" class="btn-outline-pill">EXPO 2027特集を見る</a>
-              <a href="/moving" class="btn-outline-pill">引っ越し・不動産ガイドを見る</a>
+              <a href="/spot/" class="btn-primary-pill">おでかけ・横浜ガイドを見る →</a>
+              <a href="/expo-2027/" class="btn-outline-pill">EXPO 2027特集を見る</a>
+              <a href="/moving/" class="btn-outline-pill">引っ越し・不動産ガイドを見る</a>
             </div>
           </div>
         `;
@@ -227,7 +227,7 @@ const catalog = allArticles.map((e) => ({
         });
       saveLocal([...toAdd, ...current]);
       if ((window as any).__ybSyncWishlistButtons) (window as any).__ybSyncWishlistButtons();
-      window.location.href = '/mylist';
+      window.location.href = '/mylist/';
     });
 
     renderMyList();

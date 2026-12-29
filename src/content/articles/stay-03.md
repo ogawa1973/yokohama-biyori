@@ -73,9 +73,9 @@ sourceInfo:
 
 ## あわせて読みたい関連ガイド
 
-* [【EXPO宿泊】新横浜駅周辺のおすすめホテル徹底比較](/articles/stay-01)
-* [【EXPO宿泊】海老名・大和・旭区周辺のホテル比較](/articles/stay-04)
-* [【EXPO宿泊】目的別（子連れ・シニア・一人旅・節約）完全ガイド](/articles/stay-09)
+* [【EXPO宿泊】新横浜駅周辺のおすすめホテル徹底比較](/articles/stay-01/)
+* [【EXPO宿泊】海老名・大和・旭区周辺のホテル比較](/articles/stay-04/)
+* [【EXPO宿泊】目的別（子連れ・シニア・一人旅・節約）完全ガイド](/articles/stay-09/)
 
 ## まとめ
 

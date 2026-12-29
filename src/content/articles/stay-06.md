@@ -73,9 +73,9 @@ sourceInfo:
 
 ## あわせて読みたい関連ガイド
 
-* [【EXPO宿泊】横浜駅周辺のおすすめホテル徹底比較](/articles/stay-02)
-* [【EXPO宿泊】目的別（子連れ・シニア・一人旅・節約）完全ガイド](/articles/stay-09)
-* [【横浜デート】YOKOHAMA AIR CABIN＆よこはまコスモワールド完全ガイド](/articles/yokohama-11)
+* [【EXPO宿泊】横浜駅周辺のおすすめホテル徹底比較](/articles/stay-02/)
+* [【EXPO宿泊】目的別（子連れ・シニア・一人旅・節約）完全ガイド](/articles/stay-09/)
+* [【横浜デート】YOKOHAMA AIR CABIN＆よこはまコスモワールド完全ガイド](/articles/yokohama-11/)
 
 ## まとめ
 

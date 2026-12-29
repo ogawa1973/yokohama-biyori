@@ -73,15 +73,15 @@ export interface NewsItem {
 }
 
 export const NAV_ITEMS = [
-  { label: 'EXPO 2027', href: '/expo-2027', filter: 'all' },
-  { label: 'ニュース', href: '/news', filter: 'all' },
-  { label: 'おでかけ', href: '/spot', filter: 'all' },
-  { label: 'イベント', href: '/events', filter: 'all' },
-  { label: 'エンタメ鑑賞', href: '/entertainment', filter: 'all' },
-  { label: 'スポーツ観戦', href: '/sports', filter: 'all' },
-  { label: '暮らし', href: '/moving', filter: 'all' },
-  { label: '教育', href: '/education', filter: 'all' },
-  { label: '歴史', href: '/history', filter: 'all' },
+  { label: 'EXPO 2027', href: '/expo-2027/', filter: 'all' },
+  { label: 'ニュース', href: '/news/', filter: 'all' },
+  { label: 'おでかけ', href: '/spot/', filter: 'all' },
+  { label: 'イベント', href: '/events/', filter: 'all' },
+  { label: 'エンタメ鑑賞', href: '/entertainment/', filter: 'all' },
+  { label: 'スポーツ観戦', href: '/sports/', filter: 'all' },
+  { label: '暮らし', href: '/moving/', filter: 'all' },
+  { label: '教育', href: '/education/', filter: 'all' },
+  { label: '歴史', href: '/history/', filter: 'all' },
 ] as const;
 
 export const LOCAL_TAGS = [
@@ -469,7 +469,7 @@ export const LATEST_NEWS: NewsItem[] = [
     tag: 'EXPO 2027',
     area: '旭区・瀬谷区',
     title: '【1/15締切】3/5〜7運営リハーサル（テストラン）参加者募集中！旭区・瀬谷区徒歩枠1.2万人も',
-    href: '/articles/expo-7',
+    href: '/articles/expo-7/',
     isNew: true,
   },
   {
@@ -478,7 +478,7 @@ export const LATEST_NEWS: NewsItem[] = [
     tag: '暮らし・行政',
     area: '旭区全域',
     title: '【年末年始】旭区役所（12/29〜1/3休）＆ごみ収集（12/31〜1/3休）と1月19日施行の条例案内',
-    href: '/articles/news-latest-1',
+    href: '/articles/news-latest-1/',
     isNew: true,
   },
   {
@@ -487,7 +487,7 @@ export const LATEST_NEWS: NewsItem[] = [
     tag: 'EXPO 2027',
     area: '旭区・瀬谷区',
     title: '「横浜10大ニュース」1位にGREEN×EXPO 2027！3月運営リハーサル参加者募集中（1/15〆切）',
-    href: '/articles/expo-1',
+    href: '/articles/expo-1/',
     isNew: true,
   },
   {
@@ -496,7 +496,7 @@ export const LATEST_NEWS: NewsItem[] = [
     tag: 'EXPO交通',
     area: '瀬谷・三ツ境',
     title: 'GREEN×EXPO 2027「4駅シャトルバス」運行概要（全便予約制・片道200円）',
-    href: '/articles/expo-2',
+    href: '/articles/expo-2/',
     isNew: true,
   },
   {
@@ -505,6 +505,6 @@ export const LATEST_NEWS: NewsItem[] = [
     tag: '歴史・人物',
     area: '旭区全域',
     title: '横浜市旭区出身・ゆかりの有名人まとめ＆旭区の歴史（1969年分区〜現在）を公開',
-    href: '/articles/ppl-3',
+    href: '/articles/ppl-3/',
   },
 ];

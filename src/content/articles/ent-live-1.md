@@ -84,9 +84,9 @@ Kアリーナ横浜は音響の素晴らしさで絶賛される一方、終演�
 
 ## あわせて読みたい関連ガイド
 
-* [【クラシック・ライブハウス】横浜みなとみらいホール＆KT Zepp Yokohama 鑑賞ガイド](/articles/ent-classic-1)
-* [【演劇・落語】KAAT神奈川芸術劇場＆横浜にぎわい座 観劇ガイド](/articles/ent-theater-1)
-* [【横浜の映画館一覧】営業中シネコン＆ミニシアター完全ガイド](/articles/yokohama-40)
+* [【クラシック・ライブハウス】横浜みなとみらいホール＆KT Zepp Yokohama 鑑賞ガイド](/articles/ent-classic-1/)
+* [【演劇・落語】KAAT神奈川芸術劇場＆横浜にぎわい座 観劇ガイド](/articles/ent-theater-1/)
+* [【横浜の映画館一覧】営業中シネコン＆ミニシアター完全ガイド](/articles/yokohama-40/)
 
 ## まとめ
 

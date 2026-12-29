@@ -50,7 +50,7 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
           </p>
 
           <div class="expo-actions">
-            <a href="/expo-2027" class="expo-btn-primary">
+            <a href="/expo-2027/" class="expo-btn-primary">
               特集一覧（全{expoPageEntries.length}記事）を見る →
             </a>
             <a
@@ -68,12 +68,12 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
       <div class="expo-picks">
         <div class="picks-header">
           <span class="picks-label">PICK UP TOPICS</span>
-          <a href="/expo-2027" class="picks-more">全{expoPageEntries.length}記事へ →</a>
+          <a href="/expo-2027/" class="picks-more">全{expoPageEntries.length}記事へ →</a>
         </div>
         <div class="picks-grid">
           {
             featuredPicks.map((item) => (
-              <a href={`/articles/${item.id}`} class="pick-item">
+              <a href={`/articles/${item.id}/`} class="pick-item">
                 <span class="pick-topic">{item.data.expoTopicLabel}</span>
                 <p class="pick-title">{item.data.title}</p>
               </a>

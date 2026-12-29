@@ -21,7 +21,7 @@ const coord = resolveArticleCoord(entry.id, article.area);
   data-spot-lat={coord ? coord.lat : undefined}
   data-spot-lng={coord ? coord.lng : undefined}
 >
-  <a href={`/articles/${entry.id}`} class="card-link">
+  <a href={`/articles/${entry.id}/`} class="card-link">
     <div class="card-thumb">
       <img src={article.image} alt={article.title} width="640" height="400" loading="lazy" decoding="async" />
       {article.isNew && <span class="new-badge">NEW</span>}
@@ -33,7 +33,7 @@ const coord = resolveArticleCoord(entry.id, article.area);
         data-wishlist-title={article.title}
         data-wishlist-area={article.area}
         data-wishlist-image={article.image}
-        data-wishlist-href={`/articles/${entry.id}`}
+        data-wishlist-href={`/articles/${entry.id}/`}
       >♡</button>
       <span class="area-chip">{article.area}</span>
     </div>

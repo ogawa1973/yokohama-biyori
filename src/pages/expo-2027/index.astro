@@ -37,7 +37,7 @@ const mapPins: MapPin[] = expoEntries
       place: coord.place,
       lat: coord.lat,
       lng: coord.lng,
-      href: `/articles/${entry.id}`,
+      href: `/articles/${entry.id}/`,
       groups: [topic],
     };
   })
@@ -164,7 +164,7 @@ const expoJsonLd = [
                       const topicLabel = entry.data.expoTopicLabel ?? (entry.data.guideType === 'travel' ? '宿泊・遠征' : '基本・見どころ');
                       return (
                         <article class="expo-article-card" data-topic={topic}>
-                          <a href={`/articles/${entry.id}`} class="card-link">
+                          <a href={`/articles/${entry.id}/`} class="card-link">
                             <div class="card-thumb">
                               <img src={entry.data.image} alt={entry.data.title} loading="lazy" />
                               <span class="num-badge">#{String(index + 1).padStart(2, '0')}</span>

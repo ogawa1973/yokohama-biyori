@@ -80,11 +80,11 @@ sourceInfo:
 
 ## エリア別の実在ホテル比較ガイド
 
-* [【EXPO宿泊】新横浜駅周辺のおすすめホテル徹底比較](/articles/stay-01)
-* [【EXPO宿泊】横浜駅周辺のおすすめホテル徹底比較](/articles/stay-02)
-* [【EXPO宿泊】町田・南町田・十日市場エリアのホテル比較](/articles/stay-03)
-* [【EXPO宿泊】海老名・大和・旭区周辺のホテル比較](/articles/stay-04)
-* [【EXPO宿泊】みなとみらい・桜木町＆羽田空港遠征ホテル比較](/articles/stay-06)
+* [【EXPO宿泊】新横浜駅周辺のおすすめホテル徹底比較](/articles/stay-01/)
+* [【EXPO宿泊】横浜駅周辺のおすすめホテル徹底比較](/articles/stay-02/)
+* [【EXPO宿泊】町田・南町田・十日市場エリアのホテル比較](/articles/stay-03/)
+* [【EXPO宿泊】海老名・大和・旭区周辺のホテル比較](/articles/stay-04/)
+* [【EXPO宿泊】みなとみらい・桜木町＆羽田空港遠征ホテル比較](/articles/stay-06/)
 
 ## まとめ
 

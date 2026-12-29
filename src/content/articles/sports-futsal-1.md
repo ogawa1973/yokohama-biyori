@@ -74,9 +74,9 @@ sourceInfo:
 
 ## あわせて読みたい関連ガイド
 
-* [【サッカー】横浜F・マリノス＆横浜FC観戦完全ガイド](/articles/sports-soccer-1)
-* [【バスケットボール】横浜ビー・コルセアーズ＆横浜エクセレンス観戦完全ガイド](/articles/sports-basketball-1)
-* [【横浜中華街】食べ歩き＆ランチ・ディナー完全ガイド](/articles/yokohama-06)
+* [【サッカー】横浜F・マリノス＆横浜FC観戦完全ガイド](/articles/sports-soccer-1/)
+* [【バスケットボール】横浜ビー・コルセアーズ＆横浜エクセレンス観戦完全ガイド](/articles/sports-basketball-1/)
+* [【横浜中華街】食べ歩き＆ランチ・ディナー完全ガイド](/articles/yokohama-06/)
 
 ## まとめ
 

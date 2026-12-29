@@ -79,9 +79,9 @@ sourceInfo:
 
 ## あわせて読みたい関連ガイド
 
-* [【バスケ・横浜ビー・コルセアーズ】横浜BUNTAI観戦ガイド｜Bプレミア本拠地・座席・アクセス](/articles/sports-basketball-1)
-* [【フットサル・Y.S.C.C.横浜】横浜武道館の観戦ガイド｜アクセス・座席・見どころ](/articles/sports-futsal-1)
-* [【横浜中華街】食べ歩き＆ランチ・ディナー完全ガイド](/articles/yokohama-06)
+* [【バスケ・横浜ビー・コルセアーズ】横浜BUNTAI観戦ガイド｜Bプレミア本拠地・座席・アクセス](/articles/sports-basketball-1/)
+* [【フットサル・Y.S.C.C.横浜】横浜武道館の観戦ガイド｜アクセス・座席・見どころ](/articles/sports-futsal-1/)
+* [【横浜中華街】食べ歩き＆ランチ・ディナー完全ガイド](/articles/yokohama-06/)
 
 ## まとめ
 

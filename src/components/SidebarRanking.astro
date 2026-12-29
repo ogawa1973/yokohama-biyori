@@ -13,7 +13,7 @@ import { RANKING, AREA_LIST } from '../data/asahiData';
       {
         RANKING.map((item) => (
           <li class="ranking-item">
-            <a href={`/articles/${item.articleId}`} class="ranking-link">
+            <a href={`/articles/${item.articleId}/`} class="ranking-link">
               <span class="rank-num" data-rank={item.rank}>{item.rank}</span>
               <img src={item.image} alt={item.title} class="rank-thumb" loading="lazy" />
               <div class="rank-meta">
@@ -53,7 +53,7 @@ import { RANKING, AREA_LIST } from '../data/asahiData';
     <p class="banner-text">
       新しくオープンしたお店、街のイベント、おすすめのお散歩コースなど、地元ならではの情報をお待ちしています。
     </p>
-    <a href="/contact" class="banner-btn">情報を送る →</a>
+    <a href="/contact/" class="banner-btn">情報を送る →</a>
   </div>
 </aside>
 
