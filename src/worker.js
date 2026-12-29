@@ -16,6 +16,9 @@ function jsonResponse(data, status = 200) {
   });
 }
 
+const SUMMARY_CACHE_KEY = 'cache:votes_summary_v1';
+const SUMMARY_TTL_SECONDS = 300;
+
 async function readCounts(kv, id) {
   if (!kv) return { helpful: 0, want: 0, configured: false };
   try {
@@ -28,6 +31,54 @@ async function readCounts(kv, id) {
   } catch {
     return { helpful: 0, want: 0, configured: true };
   }
+}
+
+async function handleVotesSummary(env) {
+  const kv = env?.VOTES_KV || env?.KV;
+  if (!kv) {
+    return jsonResponse({ counts: {}, configured: false });
+  }
+
+  try {
+    const cached = await kv.get(SUMMARY_CACHE_KEY, 'json');
+    if (cached && typeof cached === 'object') {
+      return jsonResponse({ counts: cached, configured: true, cached: true });
+    }
+  } catch {
+    // ignore cache read error
+  }
+
+  const counts = {};
+  try {
+    let cursor;
+    do {
+      const listRes = await kv.list({ prefix: 'votes:', cursor });
+      const items = await Promise.all(
+        listRes.keys.map(async (k) => {
+          const val = await kv.get(k.name, 'json');
+          return { key: k.name, val };
+        })
+      );
+      for (const { key, val } of items) {
+        const id = key.slice('votes:'.length);
+        const helpful = Math.max(0, Number(val?.helpful || 0));
+        const want = Math.max(0, Number(val?.want || 0));
+        const total = helpful + want;
+        if (total > 0) {
+          counts[id] = { helpful, want, total };
+        }
+      }
+      cursor = listRes.list_complete ? undefined : listRes.cursor;
+    } while (cursor);
+
+    await kv.put(SUMMARY_CACHE_KEY, JSON.stringify(counts), {
+      expirationTtl: SUMMARY_TTL_SECONDS,
+    });
+  } catch {
+    // return partial or empty counts on KV error
+  }
+
+  return jsonResponse({ counts, configured: true, cached: false });
 }
 
 async function handleVotes(request, env) {
@@ -70,6 +121,7 @@ async function handleVotes(request, env) {
     };
 
     await kv.put(`votes:${id}`, JSON.stringify(next));
+    await kv.delete(SUMMARY_CACHE_KEY).catch(() => {});
     return jsonResponse({ ...next, configured: true });
   }
 
@@ -79,6 +131,9 @@ async function handleVotes(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/votes/summary' && request.method === 'GET') {
+      return handleVotesSummary(env);
+    }
     if (url.pathname === '/api/votes') {
       return handleVotes(request, env);
     }

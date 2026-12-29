@@ -992,11 +992,18 @@ const homeJsonLd = [
   const resultsTitle = document.getElementById('search-results-title');
   const resultsList = document.getElementById('search-results-list');
   const clearFilterBtn = document.getElementById('clear-filter-btn');
-  const tagPills = Array.from(document.querySelectorAll('.tag-pill'));
+  const tagFilterList = document.getElementById('tag-filter-list');
   const areaCards = Array.from(document.querySelectorAll('.area-card'));
   const searchInput = document.getElementById('site-search-input') as HTMLInputElement | null;
   const filterStatus = document.getElementById('filter-status');
 
+  interface VoteSummaryItem {
+    helpful: number;
+    want: number;
+    total: number;
+  }
+
+  let voteSummaryMap: Record<string, VoteSummaryItem> = {};
   let activeTag = '';
   let activeAreaId = '';
   let activeAreaName = '';
@@ -1042,8 +1049,13 @@ const homeJsonLd = [
           '<li class="cat-row" style="padding:20px 0;color:#6c6c6c;">該当する記事が見つかりませんでした。別のキーワードやタグをお試しください。</li>';
       } else {
         resultsList.innerHTML = matched
-          .map(
-            (a) => `
+          .map((a) => {
+            const vc = voteSummaryMap[a.id];
+            const voteBadge =
+              vc && vc.total > 0
+                ? `<span class="cat-area">👍 ${vc.helpful} ✨ ${vc.want}</span>`
+                : '';
+            return `
           <li class="cat-row">
             <a href="/articles/${encodeURIComponent(a.id)}/" class="cat-link">
               <time class="cat-date">${escapeHtml(a.date)}</time>
@@ -1051,13 +1063,14 @@ const homeJsonLd = [
                 <div class="cat-badges">
                   ${a.isNew ? '<span class="cat-new">NEW</span>' : ''}
                   <span class="cat-area">${escapeHtml(a.categoryLabel)}・${escapeHtml(a.area)}</span>
+                  ${voteBadge}
                 </div>
                 <p class="cat-item-title">${escapeHtml(a.title)}</p>
               </div>
               <span class="cat-arrow" aria-hidden="true">→</span>
             </a>
-          </li>`
-          )
+          </li>`;
+          })
           .join('');
       }
     }
@@ -1069,7 +1082,7 @@ const homeJsonLd = [
     activeAreaName = '';
     searchQuery = '';
     if (searchInput) searchInput.value = '';
-    tagPills.forEach((p) => p.classList.remove('is-active'));
+    tagFilterList?.querySelectorAll('.tag-pill').forEach((p) => p.classList.remove('is-active'));
     areaCards.forEach((c) => c.classList.remove('is-active'));
     applyFilters();
   }
@@ -1092,20 +1105,89 @@ const homeJsonLd = [
     });
   });
 
-  tagPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const clickedTag = (pill as HTMLElement).dataset.tag || '';
-      if (activeTag === clickedTag) {
-        activeTag = '';
-        pill.classList.remove('is-active');
-      } else {
-        activeTag = clickedTag;
-        tagPills.forEach((p) => p.classList.toggle('is-active', p === pill));
-      }
-      applyFilters();
-      document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
-    });
+  tagFilterList?.addEventListener('click', (e) => {
+    const pill = (e.target as HTMLElement)?.closest('.tag-pill') as HTMLElement | null;
+    if (!pill) return;
+    const clickedTag = pill.dataset.tag || '';
+    if (!clickedTag) return;
+    if (activeTag === clickedTag) {
+      activeTag = '';
+      pill.classList.remove('is-active');
+    } else {
+      activeTag = clickedTag;
+      tagFilterList.querySelectorAll('.tag-pill').forEach((p) => p.classList.toggle('is-active', p === pill));
+    }
+    applyFilters();
+    document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
   });
+
+  const EXCLUDED_TREND_TAGS = new Set([
+    '#横浜',
+    '#おでかけ',
+    '#ニュース',
+    '#イベント',
+    '#暮らし',
+    '#教育',
+    '#歴史',
+    '#エンタメ',
+    '#スポーツ',
+    '#グルメ',
+    '#2026年',
+    '#2027年',
+    '#ファミリー',
+  ]);
+
+  async function syncTrendingTagsWithVotes() {
+    if (!tagFilterList) return;
+    try {
+      const res = await fetch('/api/votes/summary');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data?.configured || !data?.counts) return;
+
+      voteSummaryMap = data.counts;
+      const tagScores = new Map<string, number>();
+
+      for (const a of allArticles) {
+        const vc = voteSummaryMap[a.id];
+        if (!vc || vc.total <= 0) continue;
+        for (const tag of a.tags) {
+          if (EXCLUDED_TREND_TAGS.has(tag)) continue;
+          tagScores.set(tag, (tagScores.get(tag) || 0) + vc.total);
+        }
+      }
+
+      if (tagScores.size === 0) return;
+
+      const defaultTags = Array.from(tagFilterList.querySelectorAll<HTMLElement>('.tag-pill'))
+        .map((el) => el.dataset.tag || '')
+        .filter(Boolean);
+
+      const hotTags = Array.from(tagScores.entries())
+        .sort((a, b) => b[1] - a[1])
+        .map(([tag]) => tag)
+        .slice(0, 6);
+
+      const merged: string[] = [];
+      for (const t of [...hotTags, ...defaultTags]) {
+        if (!merged.includes(t)) merged.push(t);
+        if (merged.length >= 8) break;
+      }
+
+      tagFilterList.innerHTML = merged
+        .map((t) => {
+          const isActive = activeTag === t ? ' is-active' : '';
+          const isHot = hotTags.includes(t);
+          const titleAttr = isHot ? ' title="読者のリアクションが多い注目タグ"' : '';
+          return `<button type="button" class="tag-pill${isActive}" data-tag="${escapeHtml(t)}"${titleAttr}>${escapeHtml(t)}</button>`;
+        })
+        .join('');
+    } catch {
+      // keep default static tags on offline/local dev
+    }
+  }
+
+  syncTrendingTagsWithVotes();
 
   clearFilterBtn?.addEventListener('click', resetAllFilters);
 
