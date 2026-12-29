@@ -13,6 +13,8 @@ const allEntries = (await getCollection('articles')).sort((a, b) => {
   return (a.data.order ?? 999) - (b.data.order ?? 999);
 });
 
+const latestEntries = allEntries.slice(0, 6);
+
 const searchableArticles = allEntries.map((entry) => {
   const bodyKeywords = [
     ...Array.from((entry.body || '').matchAll(/^#{2,3}\s+(.+)$/gm), (m) => m[1]),
@@ -40,14 +42,6 @@ const educationExamIds = new Set([
 const entWatchingIds = new Set(['ent-live-1', 'ent-theater-1', 'ent-classic-1', 'yokohama-40']);
 
 const categorySections = [
-  {
-    key: 'news',
-    eyebrow: 'NEWS',
-    title: 'ニュース',
-    moreHref: '/news/',
-    moreLabel: 'すべて見る →',
-    entries: allEntries.filter((e) => e.data.category === 'news').slice(0, 3),
-  },
   {
     key: 'spot',
     eyebrow: 'YOKOHAMA SPOTS',
@@ -128,6 +122,16 @@ const categorySections = [
       .filter((e) => e.data.category === 'people' && e.id.startsWith('hist-'))
       .slice(0, 3),
   },
+  {
+    key: 'stay',
+    eyebrow: 'YOKOHAMA STAY & HOTEL',
+    title: '宿泊',
+    moreHref: '/stay/',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => e.id.startsWith('stay-'))
+      .slice(0, 3),
+  },
 ];
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const homeJsonLd = [
@@ -180,6 +184,38 @@ const homeJsonLd = [
     <section class="section-block" id="articles">
       <div class="container two-col-layout">
         <div class="main-col">
+          <section class="cat-panel latest-news-panel" data-section-category="news" aria-label="ニュース（全カテゴリの最新記事）">
+            <div class="cat-panel-head">
+              <div class="section-title-wrap">
+                <span class="section-eyebrow">LATEST ARTICLES</span>
+                <h2 class="cat-panel-title">ニュース</h2>
+              </div>
+              <a href="/news/" class="section-more">すべて見る →</a>
+            </div>
+            <ul class="thumb-news-list">
+              {
+                latestEntries.map((entry) => (
+                  <li class="thumb-news-row">
+                    <a class="thumb-news-link" href={`/articles/${entry.id}/`}>
+                      <span class="thumb-news-thumb">
+                        <img src={entry.data.image} alt={entry.data.title} width="800" height="600" loading="lazy" decoding="async" />
+                        {entry.data.isNew && <span class="thumb-news-new">NEW</span>}
+                      </span>
+                      <span class="thumb-news-main">
+                        <span class="cat-badges">
+                          <span class="thumb-news-cat">{entry.data.categoryLabel}</span>
+                          <span class="cat-area">{entry.data.area}</span>
+                        </span>
+                        <span class="thumb-news-title">{entry.data.title}</span>
+                        <time class="thumb-news-date" datetime={entry.data.date.replaceAll('.', '-')}>{entry.data.date}</time>
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
           <section class="cat-panel" id="search-results-panel" hidden>
             <div class="cat-panel-head">
               <div class="section-title-wrap">
@@ -251,6 +287,14 @@ const homeJsonLd = [
                           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M22 10v6M2 10l10-5 10 5-10 5z" fill="currentColor" fill-opacity="0.15" />
                             <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                          </svg>
+                        )}
+                        {sec.key === 'stay' && (
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <circle cx="8" cy="10.5" r="2" />
+                            <path d="M6 15.5h4" />
+                            <path d="M15 9h4M15 12.5h4" />
                           </svg>
                         )}
                         {sec.key === 'history' && (
@@ -700,6 +744,7 @@ const homeJsonLd = [
   .cat-panel[data-section-category='living'] { --cat-accent: #2a736e; --cat-soft: #ecf6f5; }
   .cat-panel[data-section-category='education'] { --cat-accent: #3d5580; --cat-soft: #eef2f9; }
   .cat-panel[data-section-category='history'] { --cat-accent: #825a32; --cat-soft: #f7f1ea; }
+  .cat-panel[data-section-category='stay'] { --cat-accent: #96505a; --cat-soft: #f9efef; }
 
   .cat-panel-head {
     display: flex;
@@ -834,9 +879,123 @@ const homeJsonLd = [
     transition: transform var(--transition-base), color var(--transition-base);
   }
 
+  .latest-news-panel {
+    margin-bottom: 24px;
+  }
+
+  .thumb-news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .thumb-news-row {
+    border-top: 1px dashed var(--border-subtle);
+  }
+
+  .thumb-news-row:nth-child(-n + 2) {
+    border-top: none;
+  }
+
+  .thumb-news-link {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding-block: 12px;
+  }
+
+  .thumb-news-thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--bg-warm);
+  }
+
+  .thumb-news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .thumb-news-new {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .thumb-news-main {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .thumb-news-cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--cat-accent, var(--color-primary));
+  }
+
+  .thumb-news-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.48;
+    color: var(--text-main);
+    transition: color var(--transition-base);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .thumb-news-link:hover .thumb-news-title {
+    color: var(--color-primary);
+  }
+
+  .thumb-news-date {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
   @media (max-width: 900px) {
     .cat-panel {
       padding: 18px 16px;
+    }
+
+    .latest-news-panel {
+      margin-bottom: 18px;
+    }
+
+    .thumb-news-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .thumb-news-row:nth-child(2) {
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .thumb-news-link {
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+    }
+
+    .thumb-news-title {
+      font-size: 0.88rem;
     }
 
     .cat-link {
