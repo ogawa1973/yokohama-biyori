@@ -1,0 +1,458 @@
+---
+export interface DropdownOption {
+  value: string;
+  label: string;
+  count?: number;
+  desc?: string;
+  tone?: string;
+}
+
+interface Props {
+  id: string;
+  label?: string;
+  options: DropdownOption[];
+  selectedValue?: string;
+}
+
+const { id, label = 'テーマで絞り込み', options, selectedValue = options[0]?.value ?? 'all' } = Astro.props;
+const current = options.find((o) => o.value === selectedValue) ?? options[0];
+---
+
+<div class="yb-dropdown" id={id} data-yb-dropdown data-value={current?.value ?? 'all'}>
+  <button
+    type="button"
+    class="yb-dd-trigger"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-label={label}
+  >
+    <span class="yb-dd-left">
+      <span class="yb-dd-dot" data-tone={current?.tone ?? 'green'} aria-hidden="true"></span>
+      <span class="yb-dd-text-group">
+        <span class="yb-dd-eyebrow">{label}</span>
+        <span class="yb-dd-current">{current?.label ?? ''}</span>
+      </span>
+    </span>
+    <span class="yb-dd-right">
+      {current?.count !== undefined && (
+        <span class="yb-dd-count">{current.count}件</span>
+      )}
+      <span class="yb-dd-chevron" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </span>
+    </span>
+  </button>
+
+  <div class="yb-dd-menu" role="listbox" aria-label={label} hidden>
+    <div class="yb-dd-menu-inner">
+      {options.map((opt) => {
+        const isSelected = opt.value === current?.value;
+        return (
+          <button
+            type="button"
+            class={`yb-dd-option${isSelected ? ' is-selected' : ''}`}
+            role="option"
+            data-value={opt.value}
+            data-label={opt.label}
+            data-count={opt.count !== undefined ? String(opt.count) : ''}
+            data-tone={opt.tone ?? 'green'}
+            aria-selected={isSelected ? 'true' : 'false'}
+          >
+            <span class="yb-dd-opt-left">
+              <span class="yb-dd-opt-dot" data-tone={opt.tone ?? 'green'} aria-hidden="true"></span>
+              <span class="yb-dd-opt-text">
+                <span class="yb-dd-opt-label">{opt.label}</span>
+                {opt.desc && <span class="yb-dd-opt-desc">{opt.desc}</span>}
+              </span>
+            </span>
+            <span class="yb-dd-opt-right">
+              {opt.count !== undefined && (
+                <span class="yb-dd-opt-count">{opt.count}件</span>
+              )}
+              <span class="yb-dd-check" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+<script>
+  function initDropdowns() {
+    const dropdowns = Array.from(document.querySelectorAll('[data-yb-dropdown]')) as HTMLElement[];
+
+    function closeAll(except?: HTMLElement) {
+      dropdowns.forEach((dd) => {
+        if (dd === except) return;
+        dd.classList.remove('is-open');
+        const btn = dd.querySelector('.yb-dd-trigger');
+        const menu = dd.querySelector('.yb-dd-menu') as HTMLElement | null;
+        btn?.setAttribute('aria-expanded', 'false');
+        if (menu) menu.hidden = true;
+      });
+    }
+
+    function applySelection(dd: HTMLElement, value: string) {
+      const options = Array.from(dd.querySelectorAll('.yb-dd-option')) as HTMLElement[];
+      const target = options.find((o) => o.dataset.value === value) ?? options[0];
+      if (!target) return;
+
+      dd.dataset.value = target.dataset.value || 'all';
+      const labelEl = dd.querySelector('.yb-dd-current');
+      const countEl = dd.querySelector('.yb-dd-count') as HTMLElement | null;
+      const dotEl = dd.querySelector('.yb-dd-dot') as HTMLElement | null;
+
+      if (labelEl) labelEl.textContent = target.dataset.label || '';
+      if (countEl) {
+        const c = target.dataset.count;
+        if (c) {
+          countEl.textContent = `${c}件`;
+          countEl.style.display = '';
+        } else {
+          countEl.style.display = 'none';
+        }
+      }
+      if (dotEl && target.dataset.tone) {
+        dotEl.dataset.tone = target.dataset.tone;
+      }
+
+      options.forEach((opt) => {
+        const active = opt === target;
+        opt.classList.toggle('is-selected', active);
+        opt.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    dropdowns.forEach((dd) => {
+      if (dd.dataset.ddInit === '1') return;
+      dd.dataset.ddInit = '1';
+
+      const trigger = dd.querySelector('.yb-dd-trigger') as HTMLButtonElement | null;
+      const menu = dd.querySelector('.yb-dd-menu') as HTMLElement | null;
+      const options = Array.from(dd.querySelectorAll('.yb-dd-option')) as HTMLElement[];
+
+      trigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains('is-open');
+        closeAll(willOpen ? dd : undefined);
+        dd.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (menu) menu.hidden = !willOpen;
+      });
+
+      options.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const val = opt.dataset.value || 'all';
+          applySelection(dd, val);
+          closeAll();
+          dd.dispatchEvent(new CustomEvent('yb:dropdown-change', { bubbles: true, detail: { value: val } }));
+        });
+      });
+
+      dd.addEventListener('yb:dropdown-sync', (e: Event) => {
+        const val = (e as CustomEvent).detail?.value;
+        if (typeof val === 'string') applySelection(dd, val);
+      });
+    });
+
+    if (!(window as any).__ybDropdownGlobalInit) {
+      (window as any).__ybDropdownGlobalInit = true;
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (!target?.closest('[data-yb-dropdown]')) {
+          closeAll();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll();
+      });
+    }
+  }
+
+  initDropdowns();
+</script>
+
+<style>
+  .yb-dropdown {
+    position: relative;
+    width: 100%;
+    z-index: 30;
+  }
+
+  .yb-dd-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1.5px solid #d5e2d9;
+    background: linear-gradient(180deg, #ffffff 0%, #fafcf9 100%);
+    box-shadow: 0 2px 8px rgba(24, 48, 34, 0.05);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .yb-dd-trigger:hover {
+    border-color: #9ec0aa;
+    box-shadow: 0 4px 14px rgba(24, 48, 34, 0.08);
+  }
+
+  .yb-dropdown.is-open .yb-dd-trigger {
+    border-color: var(--color-primary, #2e5c44);
+    box-shadow: 0 0 0 3px rgba(46, 92, 68, 0.12), 0 6px 18px rgba(24, 48, 34, 0.1);
+  }
+
+  .yb-dd-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .yb-dd-dot,
+  .yb-dd-opt-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    background: #2e5c44;
+    box-shadow: 0 0 0 3px rgba(46, 92, 68, 0.14);
+  }
+
+  .yb-dd-dot[data-tone='blue'],
+  .yb-dd-opt-dot[data-tone='blue'] {
+    background: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+
+  .yb-dd-dot[data-tone='gold'],
+  .yb-dd-opt-dot[data-tone='gold'],
+  .yb-dd-dot[data-tone='amber'],
+  .yb-dd-opt-dot[data-tone='amber'] {
+    background: #d97706;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+  }
+
+  .yb-dd-dot[data-tone='teal'],
+  .yb-dd-opt-dot[data-tone='teal'] {
+    background: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+  }
+
+  .yb-dd-dot[data-tone='slate'],
+  .yb-dd-opt-dot[data-tone='slate'] {
+    background: #475569;
+    box-shadow: 0 0 0 3px rgba(71, 85, 105, 0.14);
+  }
+
+  .yb-dd-text-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 1px;
+  }
+
+  .yb-dd-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted, #64748b);
+    line-height: 1.2;
+  }
+
+  .yb-dd-current {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-main, #1f2937);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+  }
+
+  .yb-dd-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .yb-dd-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-primary, #2e5c44);
+    background: #eaf4ee;
+    padding: 3px 9px;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+
+  .yb-dd-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #f2f6f3;
+    color: var(--color-primary, #2e5c44);
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+  }
+
+  .yb-dropdown.is-open .yb-dd-chevron {
+    transform: rotate(180deg);
+    background: var(--color-primary, #2e5c44);
+    color: #fff;
+  }
+
+  .yb-dd-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    border: 1px solid #d5e2d9;
+    border-radius: 16px;
+    box-shadow: 0 16px 38px rgba(20, 42, 30, 0.14), 0 2px 8px rgba(20, 42, 30, 0.06);
+    padding: 6px;
+    z-index: 40;
+    animation: ybDdSlide 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .yb-dd-menu[hidden] {
+    display: none;
+  }
+
+  @keyframes ybDdSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .yb-dd-menu-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  .yb-dd-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: background-color 0.15s ease;
+  }
+
+  .yb-dd-option:hover {
+    background: #f4f8f5;
+  }
+
+  .yb-dd-option.is-selected {
+    background: #eaf4ee;
+  }
+
+  .yb-dd-opt-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .yb-dd-opt-dot {
+    width: 8px;
+    height: 8px;
+    box-shadow: none;
+  }
+
+  .yb-dd-opt-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 1px;
+  }
+
+  .yb-dd-opt-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main, #1f2937);
+    line-height: 1.3;
+  }
+
+  .yb-dd-option.is-selected .yb-dd-opt-label {
+    font-weight: 700;
+    color: #1e4b34;
+  }
+
+  .yb-dd-opt-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted, #64748b);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .yb-dd-opt-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .yb-dd-opt-count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted, #64748b);
+    background: #f1f5f2;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .yb-dd-option.is-selected .yb-dd-opt-count {
+    background: #ffffff;
+    color: var(--color-primary, #2e5c44);
+  }
+
+  .yb-dd-check {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary, #2e5c44);
+    opacity: 0;
+    transform: scale(0.75);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .yb-dd-option.is-selected .yb-dd-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+</style>

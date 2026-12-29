@@ -6,6 +6,7 @@ import ShareBar from '../../components/ShareBar.astro';
 import Footer from '../../components/Footer.astro';
 import YokohamaAreaMap, { type MapPin } from '../../components/YokohamaAreaMap.astro';
 import ExpoTools from '../../components/ExpoTools.astro';
+import TopicDropdown, { type DropdownOption } from '../../components/TopicDropdown.astro';
 import { resolveArticleCoord } from '../../data/articleCoords';
 
 const expoEntries = (await getCollection('articles'))
@@ -26,6 +27,25 @@ const topicGroups = TOPIC_META.map((meta) => ({
     (entry) => (entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview')) === meta.key
   ),
 })).filter((g) => g.entries.length > 0);
+
+const TOPIC_TONE: Record<string, string> = {
+  overview: 'green',
+  access: 'blue',
+  stay: 'amber',
+  legacy: 'teal',
+  history: 'slate',
+};
+
+const expoDropdownOptions: DropdownOption[] = [
+  { value: 'all', label: 'すべて表示', count: expoEntries.length, desc: '全テーマの記事をまとめて表示', tone: 'green' },
+  ...topicGroups.map((g) => ({
+    value: g.key,
+    label: g.label,
+    count: g.entries.length,
+    desc: g.desc,
+    tone: TOPIC_TONE[g.key] ?? 'green',
+  })),
+];
 
 const mapPins: MapPin[] = expoEntries
   .map((entry) => {
@@ -242,6 +262,15 @@ const expoJsonLd = [
             <button type="button" class="expo-tab" data-topic="legacy">跡地利用予定</button>
             <button type="button" class="expo-tab" data-topic="history">歴史・つながり</button>
           </div>
+
+          <div class="expo-filter-mobile">
+            <TopicDropdown
+              id="expo-topic-dropdown"
+              label="テーマで絞り込み"
+              options={expoDropdownOptions}
+              selectedValue="all"
+            />
+          </div>
         </div>
 
         <div class="expo-topic-groups" id="expo-articles-grid" data-active-topic="all">
@@ -428,6 +457,10 @@ const expoJsonLd = [
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+  }
+
+  .expo-filter-mobile {
+    display: none;
   }
 
   .expo-tab {
@@ -1251,18 +1284,12 @@ const expoJsonLd = [
     }
 
     .expo-tabs {
-      width: 100%;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .expo-tabs::-webkit-scrollbar {
       display: none;
     }
 
-    .expo-tab {
-      white-space: nowrap;
+    .expo-filter-mobile {
+      display: block;
+      width: 100%;
     }
 
     .expo-topic-groups[data-active-topic='all'] .expo-article-card:nth-child(n + 2) {
@@ -1314,10 +1341,12 @@ const expoJsonLd = [
   const tabs = Array.from(document.querySelectorAll('.expo-tab'));
   const groups = Array.from(document.querySelectorAll('.expo-topic-group')) as HTMLElement[];
   const articlesGrid = document.getElementById('expo-articles-grid');
+  const expoDropdown = document.getElementById('expo-topic-dropdown');
 
   function activateTopic(topic: string) {
     articlesGrid?.setAttribute('data-active-topic', topic);
     tabs.forEach((t) => t.classList.toggle('is-active', (t as HTMLElement).dataset.topic === topic));
+    expoDropdown?.dispatchEvent(new CustomEvent('yb:dropdown-sync', { detail: { value: topic } }));
     groups.forEach((group) => {
       const match = topic === 'all' || group.dataset.topicGroup === topic;
       if (match) group.removeAttribute('hidden');
@@ -1330,6 +1359,11 @@ const expoJsonLd = [
     tab.addEventListener('click', () => {
       activateTopic((tab as HTMLElement).dataset.topic || 'all');
     });
+  });
+
+  expoDropdown?.addEventListener('yb:dropdown-change', (e: Event) => {
+    const topic = (e as CustomEvent).detail?.value || 'all';
+    activateTopic(topic);
   });
 
   document.querySelectorAll('.topic-expand-btn').forEach((btn) => {

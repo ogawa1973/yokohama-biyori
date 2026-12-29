@@ -6,6 +6,7 @@ import ArticleCard from './ArticleCard.astro';
 import YokohamaAreaMap, { type MapPin } from './YokohamaAreaMap.astro';
 import ShareBar from './ShareBar.astro';
 import Footer from './Footer.astro';
+import TopicDropdown, { type DropdownOption } from './TopicDropdown.astro';
 import { resolveArticleCoord } from '../data/articleCoords';
 
 export interface CategoryGroup {
@@ -161,13 +162,21 @@ const categoryJsonLd = [
                 </div>
 
                 <div class="category-filter-mobile">
-                  <label for="category-topic-select" class="category-select-label">絞り込み</label>
-                  <select id="category-topic-select" class="category-topic-select" aria-label="サブカテゴリ絞り込み">
-                    <option value="all">すべて（{entries.length}記事）</option>
-                    {activeGroups.map((group) => (
-                      <option value={group.key}>{group.label}（{group.entries.length}記事）</option>
-                    ))}
-                  </select>
+                  <TopicDropdown
+                    id="category-topic-dropdown"
+                    label="テーマで絞り込み"
+                    options={[
+                      { value: 'all', label: 'すべて表示', count: entries.length, desc: '全カテゴリの記事を表示', tone: 'green' },
+                      ...activeGroups.map((group) => ({
+                        value: group.key,
+                        label: group.label,
+                        count: group.entries.length,
+                        desc: group.desc,
+                        tone: group.tone ?? 'green',
+                      })),
+                    ]}
+                    selectedValue="all"
+                  />
                 </div>
               </>
             )}
@@ -243,7 +252,7 @@ const categoryJsonLd = [
 <script>
   const gridContainer = document.getElementById('category-article-grid');
   const filterBtns = Array.from(document.querySelectorAll('.category-filter-btn'));
-  const topicSelect = document.getElementById('category-topic-select') as HTMLSelectElement | null;
+  const topicDropdown = document.getElementById('category-topic-dropdown');
   const topicGroups = Array.from(document.querySelectorAll('#category-article-grid .cat-topic-group'));
   const openTopicBtns = Array.from(document.querySelectorAll('[data-open-topic]'));
 
@@ -252,9 +261,7 @@ const categoryJsonLd = [
       b.classList.toggle('is-active', (b.getAttribute('data-topic-filter') || 'all') === target);
     });
 
-    if (topicSelect && topicSelect.value !== target) {
-      topicSelect.value = target;
-    }
+    topicDropdown?.dispatchEvent(new CustomEvent('yb:dropdown-sync', { detail: { value: target } }));
 
     if (gridContainer) {
       gridContainer.classList.toggle('is-summary-mode', target === 'all');
@@ -287,8 +294,8 @@ const categoryJsonLd = [
       });
     });
 
-    topicSelect?.addEventListener('change', () => {
-      const target = topicSelect.value || 'all';
+    topicDropdown?.addEventListener('yb:dropdown-change', (e: Event) => {
+      const target = (e as CustomEvent).detail?.value || 'all';
       selectTopic(target, false);
       if (target === 'all') {
         history.replaceState(null, '', window.location.pathname);
@@ -485,8 +492,7 @@ const categoryJsonLd = [
 
   .category-filter-mobile {
     display: none;
-    align-items: center;
-    gap: 8px;
+    width: 100%;
     margin-bottom: 18px;
   }
 
@@ -813,7 +819,7 @@ const categoryJsonLd = [
     }
 
     .category-filter-mobile {
-      display: flex;
+      display: block;
     }
 
     .single-col .category-grid,
