@@ -163,6 +163,9 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'news-20261229-hatsumode': { lat: 35.4519, lng: 139.6267, place: '伊勢山皇大神宮（横浜総鎮守・桜木町）' },
   'news-20261229-medical': { lat: 35.4514, lng: 139.6295, place: '横浜市夜間急病センター（桜木町）' },
   'news-20261229-transit': { lat: 35.4658, lng: 139.6223, place: '横浜駅（相鉄線・市営地下鉄）' },
+  'move-life-1': { lat: 35.4514, lng: 139.6295, place: '横浜市健康福祉総合センター（夜間急病センター）' },
+  'move-life-2': { lat: 35.4701, lng: 139.6188, place: '横浜市民防災センター（神奈川区沢渡）' },
+  'move-life-3': { lat: 35.4754, lng: 139.5446, place: '横浜市旭区総合庁舎（区役所）' },
   'news-20261229-hatsuuri': { lat: 35.4654, lng: 139.6251, place: '横浜駅東口・西口商業施設エリア' },
   'local-20261226-1': { lat: 35.4748, lng: 139.5447, place: '旭区役所（鶴ヶ峰）' },
 };
