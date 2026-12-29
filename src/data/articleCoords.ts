@@ -69,6 +69,8 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'yokohama-38': { lat: 35.5608, lng: 139.5880, place: '横浜国際プールほか' },
   'yokohama-39': { lat: 35.4557, lng: 139.5861, place: 'サーティーフォー保土ケ谷球場ほか' },
   'yokohama-40': { lat: 35.4514, lng: 139.6322, place: '横浜ブルク13・T・ジョイ横浜ほか' },
+  'yokohama-41': { lat: 35.4508, lng: 139.6366, place: '横浜・みなとみらい夜景エリア' },
+  'yokohama-42': { lat: 35.4658, lng: 139.6223, place: '横浜駅（横浜高島屋・そごう横浜ほか）' },
 
   // グルメ
   'gourmet-futamatagawa-ginji': { lat: 35.4642, lng: 139.5326, place: '二俣川駅北口' },
