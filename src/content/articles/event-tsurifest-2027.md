@@ -17,6 +17,8 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "開催日により異なる（公式サイト要確認）"
   closed: "会期：2027年1月22日(金)〜1月24日(日)"
+  startDate: "2027-01-22"
+  endDate: "2027-01-24"
   officialUrl: "https://www.tsurifest.com/"
   officialLabel: "釣りフェス 公式サイト"
 sourceInfo:

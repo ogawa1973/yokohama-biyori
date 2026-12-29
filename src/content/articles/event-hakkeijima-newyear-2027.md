@@ -15,6 +15,8 @@ spotInfo:
   address: "神奈川県横浜市金沢区八景島"
   access: "シーサイドライン「八景島駅」から徒歩約9分"
   hours: "2026年12月26日（土）〜2027年1月11日（月・祝）※営業時間は日により変動"
+  startDate: "2026-12-26"
+  endDate: "2027-01-11"
   officialUrl: "https://www.seaparadise.co.jp/"
   officialLabel: "横浜・八景島シーパラダイス 公式サイト"
 sourceInfo:

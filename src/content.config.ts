@@ -27,6 +27,8 @@ const articles = defineCollection({
         access: z.string(),
         hours: z.string().optional(),
         closed: z.string().optional(),
+        startDate: z.string().optional(),
+        endDate: z.string().optional(),
         officialUrl: z.string().optional(),
         officialLabel: z.string().optional(),
       })

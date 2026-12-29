@@ -17,6 +17,8 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "開催日・プログラムにより異なる（公式サイト要確認）"
   closed: "会期：2027年1月16日(土)〜1月17日(日)"
+  startDate: "2027-01-16"
+  endDate: "2027-01-17"
   officialUrl: "https://www.gundam-gcg.com/jp/"
   officialLabel: "GUNDAM CARD GAME 公式サイト"
 sourceInfo:

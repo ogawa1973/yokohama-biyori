@@ -17,6 +17,8 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "10:00〜17:00（予定・最新時間は公式サイト要確認）"
   closed: "会期：2027年1月9日(土)〜1月11日(月・祝)"
+  startDate: "2027-01-09"
+  endDate: "2027-01-11"
   officialUrl: "http://www.pethaku.com/"
   officialLabel: "Pet博 公式サイト"
 sourceInfo:

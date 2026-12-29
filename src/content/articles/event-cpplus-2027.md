@@ -17,6 +17,8 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "会期日程により異なる（公式サイト要確認）"
   closed: "会期：2027年2月25日(木)〜2月28日(日)"
+  startDate: "2027-02-25"
+  endDate: "2027-02-28"
   officialUrl: "https://www.cpplus.jp/"
   officialLabel: "CP+2027 公式サイト"
 sourceInfo:

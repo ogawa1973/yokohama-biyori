@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "グルメ"
 area: "鶴ヶ峰"
 date: "2026.12.27"
-image: "/images/station-tsurugamine.jpg"
+image: "/images/gourmet-kenkenpa-okonomiyaki.jpg"
 tags: ["#鶴ヶ峰", "#ランチ", "#お好み焼き", "#旭区", "#家族"]
 isNew: true
 writerId: "sakura"
@@ -33,8 +33,8 @@ sourceInfo:
 
 ## 1. 鉄板焼お好み焼けんけんぱ 鶴ヶ峰店の基本情報・アクセス
 
-![相鉄本線・鶴ヶ峰駅周辺](/images/station-tsurugamine.jpg)
-*けんけんぱ鶴ヶ峰店の最寄り駅・相鉄本線 鶴ヶ峰駅（出典：Wikimedia Commons / CC BY-SA）*
+![鉄板で焼くお好み焼き](/images/gourmet-kenkenpa-okonomiyaki.jpg)
+*鉄板焼お好み焼きのイメージ（出典：Wikimedia Commons / Grueslayer / CC BY-SA 4.0）*
 
 鶴ヶ峰駅北口から徒歩圏内という駅近立地に加え、保土ヶ谷バイパス「本村IC」からもアクセスしやすい場所にあります。
 

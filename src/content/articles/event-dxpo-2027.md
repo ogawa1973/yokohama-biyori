@@ -17,6 +17,8 @@ spotInfo:
   access: "みなとみらい線「みなとみらい駅」徒歩約5分（クイーンズスクエア連絡）／JR・市営地下鉄「桜木町駅」徒歩約12分"
   hours: "展示会ごとに異なる（9:30〜17:00等・公式サイト要確認）"
   closed: "会期：2027年1月26日(火)〜1月29日(金)"
+  startDate: "2027-01-26"
+  endDate: "2027-01-29"
   officialUrl: "https://dxpo.jp/"
   officialLabel: "DXPO 公式サイト"
 sourceInfo:

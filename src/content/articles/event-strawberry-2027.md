@@ -17,6 +17,8 @@ spotInfo:
   access: "みなとみらい線「馬車道駅」「日本大通り駅」徒歩約6分／JR「桜木町駅」徒歩約15分"
   hours: "10:00〜18:00予定（最新時間は公式サイト要確認）"
   closed: "会期：2027年2月4日(木)〜2月28日(日)（※休業日設定がある場合は公式案内要確認）"
+  startDate: "2027-02-04"
+  endDate: "2027-02-28"
   officialUrl: "https://www.yokohama-akarenga.jp/strawberryfes/"
   officialLabel: "Yokohama Strawberry Festival 公式サイト"
 sourceInfo:

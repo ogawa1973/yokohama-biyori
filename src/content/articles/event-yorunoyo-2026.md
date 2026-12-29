@@ -17,6 +17,8 @@ spotInfo:
   access: "みなとみらい線「日本大通り駅」徒歩約7分／「元町・中華街駅」徒歩約5分"
   hours: "17:00〜21:05"
   closed: "会期：2026年12月4日(金)〜12月30日(水)"
+  startDate: "2026-12-04"
+  endDate: "2026-12-30"
   officialUrl: "https://yorunoyo.yokohama/"
   officialLabel: "ヨルノヨ 公式ウェブサイト"
 sourceInfo:

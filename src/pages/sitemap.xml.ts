@@ -30,6 +30,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/history/',
     '/entertainment/',
     '/sports/',
+    '/culture/',
     '/guides/',
   ];
 
