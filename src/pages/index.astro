@@ -122,16 +122,6 @@ const categorySections = [
       .filter((e) => e.data.category === 'people' && e.id.startsWith('hist-'))
       .slice(0, 3),
   },
-  {
-    key: 'stay',
-    eyebrow: 'YOKOHAMA STAY & HOTEL',
-    title: '宿泊',
-    moreHref: '/stay/',
-    moreLabel: 'すべて見る →',
-    entries: allEntries
-      .filter((e) => e.id.startsWith('stay-'))
-      .slice(0, 3),
-  },
 ];
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const homeJsonLd = [
@@ -287,14 +277,6 @@ const homeJsonLd = [
                           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M22 10v6M2 10l10-5 10 5-10 5z" fill="currentColor" fill-opacity="0.15" />
                             <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                          </svg>
-                        )}
-                        {sec.key === 'stay' && (
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2" y="5" width="20" height="14" rx="2" />
-                            <circle cx="8" cy="10.5" r="2" />
-                            <path d="M6 15.5h4" />
-                            <path d="M15 9h4M15 12.5h4" />
                           </svg>
                         )}
                         {sec.key === 'history' && (
@@ -744,7 +726,6 @@ const homeJsonLd = [
   .cat-panel[data-section-category='living'] { --cat-accent: #2a736e; --cat-soft: #ecf6f5; }
   .cat-panel[data-section-category='education'] { --cat-accent: #3d5580; --cat-soft: #eef2f9; }
   .cat-panel[data-section-category='history'] { --cat-accent: #825a32; --cat-soft: #f7f1ea; }
-  .cat-panel[data-section-category='stay'] { --cat-accent: #96505a; --cat-soft: #f9efef; }
 
   .cat-panel-head {
     display: flex;
