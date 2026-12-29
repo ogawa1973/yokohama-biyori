@@ -47,6 +47,10 @@
    - 旧 URL がある場合は `public/_redirects` に 301 リダイレクトを追記して 404 を防ぐ。
 4. **カテゴリ一覧**:
    - 各カテゴリページは `src/components/GuideCategoryPage.astro` を使用し、サマリー表示時は **1行上限（PC 3列・タブレット 2列・スマホ 1列）** を維持する。
+5. **Google Discover 対応（必須）**:
+   - 公開ページは `src/layouts/BaseLayout.astro` にて `<meta name="robots" content="index, follow, max-image-preview:large" />` を出力すること（削除・上書き禁止）。
+   - `src/pages/rss.xml.ts` で全記事の RSS 2.0 フィード（`/rss.xml`）を配信し、`BaseLayout.astro` から `<link rel="alternate" type="application/rss+xml" ...>` で参照すること。
+   - 新規・更新記事のアイキャッチ画像（`image`）は原則 **横幅 1200px 以上の高解像度 JPEG/PNG/WebP（文字入れ過多・SVGサムネイルを避ける）** を使用すること。
 
 ---
 

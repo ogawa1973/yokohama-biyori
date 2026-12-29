@@ -30,3 +30,10 @@
 ### 5. 過度なSEO施策・UX低下
 * **リスク**: タイトルや見出しへの不自然なキーワード詰め込み、ファーストビューを覆う過剰な広告・アフィリエイトバナーの乱立、ページ表示速度の極端な低下。
 * **対策**: 読者の読みやすさ（**PC・タブレット・スマホの全デバイスでの表示崩れ・横はみ出し・文字サイズ・テーブルの横スクロール・タップしやすさの確認**、適切な見出し階層、明確な結論）を最優先すること。
+
+### 6. Google Discover 対応の欠落・画像解像度不足
+* **リスク**: `max-image-preview:large` の欠落、RSSフィード未配信、または横幅 1200px 未満の小さい画像・SVGサムネイルにより、Google Discover の大きなカード枠に選ばれなくなること。
+* **対策**:
+  1. 公開ページは `src/layouts/BaseLayout.astro` で `<meta name="robots" content="index, follow, max-image-preview:large" />` を出力すること（`noindex` ページを除く）。
+  2. 全記事を配信する `/rss.xml`（`src/pages/rss.xml.ts`）を維持し、`BaseLayout.astro` の `<link rel="alternate" type="application/rss+xml" ...>` を削除しないこと。
+  3. 記事のアイキャッチ画像（`image`）は原則 **横幅 1200px 以上の高解像度 JPEG/PNG/WebP（文字入れ過多・SVGサムネイルを避ける）** を設定すること。
