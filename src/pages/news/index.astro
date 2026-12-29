@@ -9,8 +9,8 @@ const entries = (await getCollection('articles'))
 const groups = [
   {
     key: 'asahi-news',
-    label: '旭区・暮らしのお知らせ',
-    desc: '区役所・ごみ収集・地域の最新トピック',
+    label: '暮らし・交通・医療',
+    desc: '区役所・ごみ収集・救急医療・交通・商業施設の最新トピック',
     tone: 'amber' as const,
     entries: entries.filter((e) => !e.data.isExpo && e.data.expoTopic !== 'legacy'),
   },
