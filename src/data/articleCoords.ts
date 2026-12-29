@@ -109,6 +109,9 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
 
   // 歴史・エンタメ鑑賞
   'ent-live-1': { lat: 35.4646, lng: 139.6305, place: 'Kアリーナ横浜（みなとみらい）' },
+  'ent-live-2': { lat: 35.4646, lng: 139.6305, place: 'Kアリーナ横浜（西区みなとみらい）' },
+  'ent-live-3': { lat: 35.4536, lng: 139.6300, place: 'ぴあアリーナMM（西区みなとみらい）' },
+  'ent-live-4': { lat: 35.5122, lng: 139.6203, place: '横浜アリーナ（港北区新横浜）' },
   'ent-theater-1': { lat: 35.4488, lng: 139.6285, place: '横浜にぎわい座・KAAT神奈川芸術劇場' },
   'ent-classic-1': { lat: 35.4564, lng: 139.6341, place: '横浜みなとみらいホール・KT Zepp' },
   'hist-1': { lat: 35.4754, lng: 139.5522, place: '鶴ヶ峰・畠山重忠公史跡' },
