@@ -582,20 +582,7 @@ const quickSpecs = isSpotLike
                       <dd>{article.spotInfo.closed}</dd>
                     </div>
                   )}
-                  {article.spotInfo.officialUrl && (
-                    <div>
-                      <dt>公式情報</dt>
-                      <dd>
-                        <a href={article.spotInfo.officialUrl} target="_blank" rel="noopener noreferrer">
-                          {article.spotInfo.officialLabel || article.spotInfo.officialUrl} ↗
-                        </a>
-                      </dd>
-                    </div>
-                  )}
                 </dl>
-                <p class="spot-note">
-                  ※最新の営業状況・イベント開催情報・料金などは、お出かけ前に公式サイト等でご確認ください。
-                </p>
               </aside>
             )
           }
@@ -1339,8 +1326,8 @@ const quickSpecs = isSpotLike
   }
 
   .spot-info-box {
-    margin-top: 32px;
-    padding: 24px;
+    margin-top: 20px;
+    padding: 16px 20px;
     border-radius: var(--radius-md);
     background-color: var(--bg-warm);
     border: 1px solid var(--border-subtle);
@@ -1348,21 +1335,21 @@ const quickSpecs = isSpotLike
 
   .spot-eyebrow {
     font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     color: var(--color-primary);
   }
 
   .spot-info-head h3 {
-    margin: 4px 0 16px;
-    font-size: 1.15rem;
+    margin: 2px 0 12px;
+    font-size: 1.02rem;
   }
 
   .spot-dl {
     margin: 0;
     display: grid;
-    gap: 10px;
+    gap: 6px;
   }
 
   .spot-dl > div {
