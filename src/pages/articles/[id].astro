@@ -618,6 +618,20 @@ const quickSpecs = isSpotLike
 </BaseLayout>
 
 <script>
+  document.querySelectorAll('.article-markdown table').forEach((table) => {
+    const headers = Array.from(table.querySelectorAll('thead th')).map((th) =>
+      (th.textContent || '').trim()
+    );
+    if (!headers.length) return;
+    table.querySelectorAll('tbody tr').forEach((tr) => {
+      Array.from(tr.children).forEach((cell, idx) => {
+        if (cell instanceof HTMLElement && headers[idx]) {
+          cell.setAttribute('data-label', headers[idx]);
+        }
+      });
+    });
+  });
+
   const seasonParam = new URLSearchParams(window.location.search).get('season');
   const SEASON_VISUALS: Record<string, { img: string; alt: string; text: string }> = {
     winter: {
@@ -1200,8 +1214,6 @@ const quickSpecs = isSpotLike
     border-collapse: collapse;
     margin: 22px 0;
     font-size: 0.88rem;
-    display: block;
-    overflow-x: auto;
   }
 
   .article-markdown :global(th),
@@ -1209,7 +1221,7 @@ const quickSpecs = isSpotLike
     padding: 10px 14px;
     border: 1px solid var(--border-subtle);
     text-align: left;
-    min-width: 110px;
+    word-break: break-word;
   }
 
   .article-markdown :global(th) {
@@ -1579,11 +1591,62 @@ const quickSpecs = isSpotLike
       font-size: 1.12rem;
     }
 
-    .article-markdown :global(table) {
+    .article-markdown :global(table),
+    .article-markdown :global(tbody),
+    .article-markdown :global(tr),
+    .article-markdown :global(td) {
       display: block;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      white-space: nowrap;
+      width: 100%;
+      white-space: normal;
+      overflow-x: visible;
+    }
+
+    .article-markdown :global(table) {
+      border: none;
+      margin: 18px 0;
+    }
+
+    .article-markdown :global(thead) {
+      display: none;
+    }
+
+    .article-markdown :global(tbody tr) {
+      margin-bottom: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .article-markdown :global(tbody td) {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 8px;
+      padding: 9px 12px;
+      border: none;
+      border-bottom: 1px dashed var(--border-subtle);
+      min-width: 0;
+      word-break: break-word;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      background-color: transparent !important;
+    }
+
+    .article-markdown :global(tbody td:last-child) {
+      border-bottom: none;
+    }
+
+    .article-markdown :global(tbody td::before) {
+      content: attr(data-label);
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: var(--color-primary-dark);
+    }
+
+    .article-markdown :global(tbody td:first-child) {
+      background-color: var(--bg-accent-soft) !important;
+      color: var(--color-primary-dark);
+      font-weight: 700;
     }
 
     .spot-info-box {
