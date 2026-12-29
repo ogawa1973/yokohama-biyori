@@ -40,6 +40,9 @@ const educationExamIds = new Set([
   'edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09', 'edu-01', 'edu-24', 'edu-25', 'edu-26', 'edu-27', 'edu-28', 'edu-29', 'edu-30',
 ]);
 const entWatchingIds = new Set(['ent-live-1', 'ent-theater-1', 'ent-classic-1', 'yokohama-40']);
+const gourmetIds = new Set([
+  'yokohama-43', 'gourmet-futamatagawa-ginji', 'gourmet-tsurugamine-kenkenpa', 'yokohama-28', 'yokohama-42',
+]);
 
 const categorySections = [
   {
@@ -60,6 +63,16 @@ const categorySections = [
           !e.data.isExpo &&
           !e.data.guideType
       )
+      .slice(0, 3),
+  },
+  {
+    key: 'gourmet',
+    eyebrow: 'YOKOHAMA GOURMET',
+    title: 'グルメ',
+    moreHref: '/spot/',
+    moreLabel: 'すべて見る →',
+    entries: allEntries
+      .filter((e) => gourmetIds.has(e.id))
       .slice(0, 3),
   },
   {
@@ -240,6 +253,13 @@ const homeJsonLd = [
                             <circle cx="12" cy="11" r="2.2" />
                             <path d="M12 4v14" /><path d="M5 11h14" />
                             <path d="M7.5 17.5 5 21h14l-2.5-3.5" />
+                          </svg>
+                        )}
+                        {sec.key === 'gourmet' && (
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                            <path d="M7 2v20" />
+                            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" fill="currentColor" fill-opacity="0.14" />
                           </svg>
                         )}
                         {sec.key === 'events' && (
@@ -720,6 +740,7 @@ const homeJsonLd = [
 
   .cat-panel[data-section-category='news'] { --cat-accent: #c85a32; --cat-soft: #fdf1ec; }
   .cat-panel[data-section-category='spot'] { --cat-accent: #2f6f4e; --cat-soft: #edf6f0; }
+  .cat-panel[data-section-category='gourmet'] { --cat-accent: #c2553a; --cat-soft: #fdf0ec; }
   .cat-panel[data-section-category='events'] { --cat-accent: #b86e14; --cat-soft: #fdf5e8; }
   .cat-panel[data-section-category='entertainment'] { --cat-accent: #64459c; --cat-soft: #f3effb; }
   .cat-panel[data-section-category='sports'] { --cat-accent: #235b96; --cat-soft: #ecf3fb; }
