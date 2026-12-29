@@ -84,7 +84,7 @@ button {
 }
 
 .section-block {
-  padding-block: 56px;
+  padding-block: 42px;
 }
 
 .section-header {
@@ -92,9 +92,9 @@ button {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 14px;
+  padding-bottom: 10px;
 }
 
 .section-title-wrap {
@@ -178,12 +178,12 @@ button {
   }
 
   .section-block {
-    padding-block: 34px;
+    padding-block: 22px;
   }
 
   .section-header {
-    margin-bottom: 20px;
-    padding-bottom: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
   }
 
   .section-title {
