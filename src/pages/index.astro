@@ -6,6 +6,8 @@ import Expo2027Section from '../components/Expo2027Section.astro';
 import ShareBar from '../components/ShareBar.astro';
 import Footer from '../components/Footer.astro';
 import { LOCAL_TAGS } from '../data/asahiData';
+import AreaExplorer from '../components/AreaExplorer.astro';
+import { YOKOHAMA_AREAS, matchArticleAreaIds } from '../data/yokohamaAreas';
 
 const allEntries = (await getCollection('articles')).sort((a, b) => {
   const dateDiff = (b.data.date || '').localeCompare(a.data.date || '');
@@ -27,12 +29,24 @@ const searchableArticles = allEntries.map((entry) => {
     title: entry.data.title,
     date: entry.data.date,
     area: entry.data.area,
+    areaIds: matchArticleAreaIds({
+      area: entry.data.area,
+      title: entry.data.title,
+      tags: entry.data.tags,
+    }),
     categoryLabel: entry.data.categoryLabel,
     isNew: Boolean(entry.data.isNew),
     tags: entry.data.tags || [],
     search: `${entry.data.title} ${entry.data.excerpt} ${entry.data.area} ${(entry.data.tags || []).join(' ')} ${bodyKeywords}`.toLowerCase(),
   };
 });
+
+const areaExplorerItems = YOKOHAMA_AREAS.map((area) => ({
+  id: area.id,
+  name: area.name,
+  subAreas: area.subAreas,
+  count: searchableArticles.filter((a) => a.areaIds.includes(area.id)).length,
+}));
 
 const educationExamIds = new Set([
   'edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09', 'edu-01', 'edu-24', 'edu-25', 'edu-26', 'edu-27', 'edu-28', 'edu-29', 'edu-30',
@@ -175,6 +189,9 @@ const homeJsonLd = [
         </div>
       </div>
     </section>
+
+    <!-- 2.5 横浜エリアから探す -->
+    <AreaExplorer areas={areaExplorerItems} />
 
     <!-- 3. カテゴリ別記事一覧 -->
     <section class="section-block" id="articles">
@@ -960,6 +977,7 @@ const homeJsonLd = [
     title: string;
     date: string;
     area: string;
+    areaIds: string[];
     categoryLabel: string;
     isNew: boolean;
     tags: string[];
@@ -975,10 +993,13 @@ const homeJsonLd = [
   const resultsList = document.getElementById('search-results-list');
   const clearFilterBtn = document.getElementById('clear-filter-btn');
   const tagPills = Array.from(document.querySelectorAll('.tag-pill'));
+  const areaCards = Array.from(document.querySelectorAll('.area-card'));
   const searchInput = document.getElementById('site-search-input') as HTMLInputElement | null;
   const filterStatus = document.getElementById('filter-status');
 
   let activeTag = '';
+  let activeAreaId = '';
+  let activeAreaName = '';
   let searchQuery = '';
 
   function escapeHtml(str: string) {
@@ -990,7 +1011,7 @@ const homeJsonLd = [
   }
 
   function applyFilters() {
-    const isFiltering = Boolean(activeTag || searchQuery);
+    const isFiltering = Boolean(activeTag || activeAreaId || searchQuery);
 
     if (!isFiltering) {
       if (articlesGrid) articlesGrid.removeAttribute('hidden');
@@ -1001,8 +1022,9 @@ const homeJsonLd = [
 
     const matched = allArticles.filter((a) => {
       const matchTag = !activeTag || a.tags.includes(activeTag);
+      const matchArea = !activeAreaId || (a.areaIds && a.areaIds.includes(activeAreaId));
       const matchSearch = !searchQuery || a.search.includes(searchQuery);
-      return matchTag && matchSearch;
+      return matchTag && matchArea && matchSearch;
     });
 
     if (articlesGrid) articlesGrid.setAttribute('hidden', '');
@@ -1010,7 +1032,7 @@ const homeJsonLd = [
     if (filterStatus) filterStatus.setAttribute('hidden', '');
 
     if (resultsTitle) {
-      const label = [activeTag, searchQuery ? `「${searchQuery}」` : ''].filter(Boolean).join(' × ');
+      const label = [activeAreaName, activeTag, searchQuery ? `「${searchQuery}」` : ''].filter(Boolean).join(' × ');
       resultsTitle.textContent = `${label} の記事（全${matched.length}件）`;
     }
 
@@ -1043,11 +1065,32 @@ const homeJsonLd = [
 
   function resetAllFilters() {
     activeTag = '';
+    activeAreaId = '';
+    activeAreaName = '';
     searchQuery = '';
     if (searchInput) searchInput.value = '';
     tagPills.forEach((p) => p.classList.remove('is-active'));
+    areaCards.forEach((c) => c.classList.remove('is-active'));
     applyFilters();
   }
+
+  areaCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const clickedId = (card as HTMLElement).dataset.areaId || '';
+      const clickedName = (card as HTMLElement).dataset.areaName || '';
+      if (activeAreaId === clickedId) {
+        activeAreaId = '';
+        activeAreaName = '';
+        card.classList.remove('is-active');
+      } else {
+        activeAreaId = clickedId;
+        activeAreaName = clickedName;
+        areaCards.forEach((c) => c.classList.toggle('is-active', c === card));
+      }
+      applyFilters();
+      document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
 
   tagPills.forEach((pill) => {
     pill.addEventListener('click', () => {

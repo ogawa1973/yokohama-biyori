@@ -92,7 +92,7 @@ import { NAV_ITEMS } from '../data/asahiData';
           type="text"
           id="home-loc-input"
           class="search-input"
-          placeholder="住所や最寄り駅を入力（例：横浜市旭区二俣川、みなとみらい駅）"
+          placeholder="住所や最寄り駅を入力（例：横浜駅、みなとみらい、二俣川）"
           aria-label="自宅の住所または最寄り駅"
         />
         <button type="button" id="home-loc-search-btn" class="search-submit-btn">検索して登録</button>
@@ -124,7 +124,7 @@ import { NAV_ITEMS } from '../data/asahiData';
         type="search"
         id="site-search-input"
         class="search-input"
-        placeholder="キーワードで記事をさがす（例：二俣川、テストラン、ズーラシア）"
+        placeholder="キーワードで記事をさがす（例：みなとみらい、横浜駅、テストラン）"
         aria-label="キーワード検索"
       />
       <button type="button" id="search-submit" class="search-submit-btn">検索</button>
@@ -262,17 +262,27 @@ import { NAV_ITEMS } from '../data/asahiData';
     list-style: none;
     margin: 0;
     padding: 0;
-    gap: 9px;
+    gap: 15px;
   }
 
   .nav-link {
-    font-size: 0.77rem;
-    font-weight: 500;
+    font-size: 0.9rem;
+    font-weight: 600;
     white-space: nowrap;
     color: var(--text-main);
     position: relative;
     padding-block: 4px;
     transition: color var(--transition-base);
+  }
+
+  @media (max-width: 1140px) {
+    .nav-list {
+      gap: 11px;
+    }
+
+    .nav-link {
+      font-size: 0.84rem;
+    }
   }
 
   .nav-link::after {
