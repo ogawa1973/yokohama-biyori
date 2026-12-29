@@ -138,6 +138,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
 
   // ニュース
   'news-latest-1': { lat: 35.4505, lng: 139.6342, place: '横浜市役所（中区本町）' },
+  'news-20261229-hatsumode': { lat: 35.4519, lng: 139.6267, place: '伊勢山皇大神宮（横浜総鎮守・桜木町）' },
   'news-20261229-medical': { lat: 35.4514, lng: 139.6295, place: '横浜市夜間急病センター（桜木町）' },
   'news-20261229-transit': { lat: 35.4658, lng: 139.6223, place: '横浜駅（相鉄線・市営地下鉄）' },
   'news-20261229-hatsuuri': { lat: 35.4654, lng: 139.6251, place: '横浜駅東口・西口商業施設エリア' },
