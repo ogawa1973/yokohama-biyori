@@ -1619,16 +1619,14 @@ const quickSpecs = isSpotLike
     }
 
     .article-markdown :global(tbody td) {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      display: block;
       padding: 9px 12px;
       border: none;
       border-bottom: 1px dashed var(--border-subtle);
       min-width: 0;
       word-break: break-word;
       font-size: 0.85rem;
-      line-height: 1.6;
+      line-height: 1.65;
       background-color: transparent !important;
     }
 
@@ -1638,6 +1636,8 @@ const quickSpecs = isSpotLike
 
     .article-markdown :global(tbody td::before) {
       content: attr(data-label);
+      display: block;
+      margin-bottom: 3px;
       font-weight: 700;
       font-size: 0.72rem;
       color: var(--color-primary);
