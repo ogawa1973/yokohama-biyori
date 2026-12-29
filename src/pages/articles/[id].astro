@@ -1666,6 +1666,10 @@ const quickSpecs = isSpotLike
     .related-grid {
       grid-template-columns: 1fr;
     }
+
+    .related-grid > :global(*:nth-child(n + 3)) {
+      display: none;
+    }
   }
   .seasonal-context-visual {
     margin: 0 0 18px;
