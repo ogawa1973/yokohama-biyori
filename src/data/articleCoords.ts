@@ -106,6 +106,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'univ-5': { lat: 35.4322, lng: 139.5240, place: 'フェリス女学院大学（緑園キャンパス）' },
   'univ-6': { lat: 35.4426, lng: 139.6371, place: '関東学院大学 横浜・関内キャンパス' },
   'univ-7': { lat: 35.3892, lng: 139.5522, place: '明治学院大学 横浜キャンパス（戸塚区）' },
+  'edu-vocational-1': { lat: 35.4660, lng: 139.6227, place: '横浜駅周辺（専門学校集積エリア）' },
 
   // 歴史・エンタメ鑑賞
   'ent-live-1': { lat: 35.4646, lng: 139.6305, place: 'Kアリーナ横浜（みなとみらい）' },
