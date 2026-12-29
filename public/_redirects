@@ -1,8 +1,6 @@
 # 削除・統合済みページの301リダイレクト（Cloudflare Pages）
 /kids /education/ 301
 /kids/ /education/ 301
-/gourmet /spot/ 301
-/gourmet/ /spot/ 301
 /articles/edu-02 /education/ 301
 /articles/edu-02/ /education/ 301
 /articles/edu-04 /education/ 301
