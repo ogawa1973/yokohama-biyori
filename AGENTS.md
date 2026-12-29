@@ -1,0 +1,61 @@
+# AGENTS.md — 横浜日和（yokohama-biyori）共通開発・執筆ルール
+
+このファイルは **Muse Code** / **Antigravity** など、本リポジトリで作業するすべての AI コーディングエージェントが共通で守るプロジェクト規約です。詳細は [SEO_GUIDELINES.md](./SEO_GUIDELINES.md) および [SAFE_AI_PIPELINE.md](./SAFE_AI_PIPELINE.md) も参照してください。
+
+---
+
+## 1. サイト構成・技術スタック
+- **フレームワーク**: Astro（静的サイト生成 / `output: "static"`, `trailingSlash: "always"`）
+- **デプロイ先**: Cloudflare Pages（`https://yokohama-biyori.com/`）
+- **トップレベル9カテゴリ**:
+  1. `EXPO 2027`（`/expo-2027/`）
+  2. `ニュース`（`/news/`）
+  3. `おでかけ`（`/spot/`）
+  4. `イベント`（`/events/`）
+  5. `エンタメ鑑賞`（`/entertainment/`）
+  6. `スポーツ観戦`（`/sports/`）
+  7. `暮らし`（`/moving/`）
+  8. `教育`（`/education/`）
+  9. `歴史`（`/history/`）
+
+---
+
+## 2. 記事作成・編集の必須ルール
+1. **文字数（5分以上基準）**: 本文のプレーンテキストは必ず **2,001文字以上** にし、作成・編集後に検証コマンドで `PASS` を確認すること。
+2. **タイトル**: 丸数字（①②…）を使わず、**32〜42文字前後**に収め、検索される重要語・施設名・駅名を前半に配置すること。
+3. **サムネイル重複禁止**: `src/content/articles/*.md` のアクティブ記事全体で `image` パスが他記事と重複しないようにすること（1記事＝1固有写真）。
+4. **実物写真と権利表記**:
+   - Wikimedia Commons / 日本語 Wikipedia 等の **CC0 / Public domain / CC BY / CC BY-SA** のみ使用し、`Copyrighted free use` や `NC` / `ND` は除外する。
+   - 必ず画像を目視確認し、記事の主題（施設・駅・エリア）と一致しない場合はイメージ注記または別写真へ差し替える。
+   - キャプションに出典・著者（またはライセンス）を明記する。
+5. **一次情報（`sourceInfo` / `spotInfo`）**: 公式サイト URL と最終確認日（`lastChecked`）をフロントマターに記載する。推測で店舗・価格・営業時間を作らない。
+
+---
+
+## 3. URL・マップ・UI の技術規約
+1. **末尾スラッシュ統一（必須）**:
+   - `astro.config.mjs` が `trailingSlash: 'always'` のため、サイト内の内部リンクは必ず末尾 `/` 付きで記述する（例：`/articles/univ-1/`、`/education/`、`/spot/`）。
+2. **マップ座標登録**:
+   - 新規スポット・施設・学校・イベント・駅記事を追加したら、`src/data/articleCoords.ts` の `ARTICLE_COORDS` に正確な緯度・経度と場所ラベルを登録する。
+3. **記事の削除・統合時**:
+   - 旧 URL がある場合は `public/_redirects` に 301 リダイレクトを追記して 404 を防ぐ。
+4. **カテゴリ一覧**:
+   - 各カテゴリページは `src/components/GuideCategoryPage.astro` を使用し、サマリー表示時は **1行上限（PC 3列・タブレット 2列・スマホ 1列）** を維持する。
+
+---
+
+## 4. ビルド・検証コマンド（作業完了前に必ず実行）
+PowerShell の場合：
+```powershell
+node scripts/safe-ai-pipeline.mjs check-article <slug> src/content/articles/<slug>.md
+$env:ASTRO_TELEMETRY_DISABLED="1"; npm run build
+node scripts/update-local-docs.mjs
+```
+
+---
+
+## 5. Antigravity × Muse Code 併用時の運用ルール
+- 作業開始前に必ず `git pull --rebase` で最新状態を取り込むこと。
+- `src/data/articleCoords.ts` や `src/pages/*/index.astro` などの共通ファイルはコンフリクトしやすいため、両エージェントで同時に同一ファイルを編集しない。
+- 作業単位ごとに必ずビルド成功を確認してからコミット・プッシュすること。
+- 機密情報・APIキー・個人用認証情報をリポジトリ内に保存しないこと。
