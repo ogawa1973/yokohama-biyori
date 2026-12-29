@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "横浜全域（18区）"
 date: "2026.12.28"
-image: "/images/culture-yokohama-port.jpg"
+image: "/images/ppl-4-minatomirai.jpg"
 tags: ["#横浜", "#有名人", "#カルチャー", "#横浜スタジアム", "#山下公園", "#音楽"]
 isNew: true
 writerId: "kenta"

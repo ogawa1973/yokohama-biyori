@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "青葉区・奈良町"
 date: "2026.12.25"
-image: "/images/spot-kodomonokuni.jpg"
+image: "/images/yokohama-10-kodomonokuni.jpg"
 tags: ["#おでかけ", "#横浜", "#こどもの国", "#ファミリー"]
 isNew: true
 writerId: "sakura"

@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "イベント"
 area: "赤レンガ倉庫"
 date: "2026.12.27"
-image: "/images/event-nabe.jpg"
+image: "/images/event-nabegoya-akarenga.jpg"
 tags: ["#おでかけ", "#横浜", "#赤レンガ倉庫", "#イベント", "#グルメ"]
 isNew: true
 writerId: "kenta"

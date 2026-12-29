@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "磯子区・洋光台"
 date: "2026.12.25"
-image: "/images/spot-space-science.jpg"
+image: "/images/yokohama-14-space.jpg"
 tags: ["#おでかけ", "#横浜", "#洋光台", "#プラネタリウム", "#雨の日OK"]
 isNew: true
 writerId: "sakura"

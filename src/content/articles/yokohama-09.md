@@ -5,7 +5,7 @@ category: "spot"
 categoryLabel: "おでかけ"
 area: "金沢区・釜利谷"
 date: "2026.12.25"
-image: "/images/spot-kanazawa-zoo.jpg"
+image: "/images/yokohama-09-kanazawa.jpg"
 tags: ["#おでかけ", "#横浜", "#金沢動物園", "#ファミリー"]
 isNew: true
 writerId: "kenta"

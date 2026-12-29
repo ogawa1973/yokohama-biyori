@@ -5,7 +5,7 @@ category: "people"
 categoryLabel: "歴史"
 area: "横浜全域（関内・山手・みなとみらい）"
 date: "2026.12.28"
-image: "/images/culture-kaiko.jpg"
+image: "/images/hist-3-towers.jpg"
 tags: ["#横浜", "#横浜の歴史", "#みなとみらい", "#関内", "#山手", "#GREEN×EXPO2027"]
 isNew: true
 writerId: "miwa"
