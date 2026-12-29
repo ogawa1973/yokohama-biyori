@@ -244,7 +244,7 @@ const expoJsonLd = [
           </div>
         </div>
 
-        <div class="expo-topic-groups" id="expo-articles-grid">
+        <div class="expo-topic-groups" id="expo-articles-grid" data-active-topic="all">
           {
             topicGroups.map((group) => (
               <div class="expo-topic-group" data-topic-group={group.key}>
@@ -253,6 +253,11 @@ const expoJsonLd = [
                   <h2 class="topic-group-title">{group.label}</h2>
                   <span class="topic-group-desc">{group.desc}</span>
                   <span class="topic-group-count">{group.entries.length}記事</span>
+                  {group.entries.length > 1 && (
+                    <button type="button" class="topic-expand-btn" data-jump-topic={group.key}>
+                      全{group.entries.length}件 →
+                    </button>
+                  )}
                 </div>
 
                 <div class="expo-articles-grid">
@@ -478,6 +483,21 @@ const expoJsonLd = [
     font-size: 0.78rem;
     font-weight: 700;
     color: var(--color-primary-dark);
+  }
+
+  .topic-expand-btn {
+    display: none;
+    margin-left: auto;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-primary);
+    background-color: #ffffff;
+    color: var(--color-primary-dark);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
   }
 
   .expo-intro-panel {
@@ -929,6 +949,21 @@ const expoJsonLd = [
     color: var(--color-primary-dark);
   }
 
+  .topic-expand-btn {
+    display: none;
+    margin-left: auto;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-primary);
+    background-color: #ffffff;
+    color: var(--color-primary-dark);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
   .expo-intro-panel {
     margin: 8px 0 36px;
     padding: 28px;
@@ -1229,6 +1264,19 @@ const expoJsonLd = [
     .expo-tab {
       white-space: nowrap;
     }
+
+    .expo-topic-groups[data-active-topic='all'] .expo-article-card:nth-child(n + 2) {
+      display: none;
+    }
+
+    .expo-topic-groups[data-active-topic='all'] .topic-group-count {
+      display: none;
+    }
+
+    .expo-topic-groups[data-active-topic='all'] .topic-expand-btn {
+      display: inline-flex;
+      align-items: center;
+    }
   }
 </style>
 
@@ -1265,17 +1313,30 @@ const expoJsonLd = [
 
   const tabs = Array.from(document.querySelectorAll('.expo-tab'));
   const groups = Array.from(document.querySelectorAll('.expo-topic-group')) as HTMLElement[];
+  const articlesGrid = document.getElementById('expo-articles-grid');
+
+  function activateTopic(topic: string) {
+    articlesGrid?.setAttribute('data-active-topic', topic);
+    tabs.forEach((t) => t.classList.toggle('is-active', (t as HTMLElement).dataset.topic === topic));
+    groups.forEach((group) => {
+      const match = topic === 'all' || group.dataset.topicGroup === topic;
+      if (match) group.removeAttribute('hidden');
+      else group.setAttribute('hidden', '');
+    });
+    document.dispatchEvent(new CustomEvent('yb:topic-change', { detail: { topic } }));
+  }
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const topic = (tab as HTMLElement).dataset.topic || 'all';
-      tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
-      groups.forEach((group) => {
-        const match = topic === 'all' || group.dataset.topicGroup === topic;
-        if (match) group.removeAttribute('hidden');
-        else group.setAttribute('hidden', '');
-      });
-      document.dispatchEvent(new CustomEvent('yb:topic-change', { detail: { topic } }));
+      activateTopic((tab as HTMLElement).dataset.topic || 'all');
+    });
+  });
+
+  document.querySelectorAll('.topic-expand-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const topic = (btn as HTMLElement).dataset.jumpTopic || 'all';
+      activateTopic(topic);
+      articlesGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 </script>

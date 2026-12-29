@@ -3,21 +3,27 @@
 
 <section class="expo-tools-section" id="expo-tools" aria-label="GREEN×EXPO 2027 実用ツール">
   <div class="tools-head">
-    <div>
-      <span class="section-eyebrow">PRACTICAL TOOLS</span>
-      <h2 class="tools-title">行く前に使える！準備＆アクセス実用ツール</h2>
-    </div>
+    <span class="section-eyebrow">PRACTICAL TOOLS</span>
+    <h2 class="tools-title">来場前に使えるお役立ちツール</h2>
   </div>
 
   <div class="tools-grid">
     <!-- 1. チケット最安診断 & 来場準備チェックリスト -->
-    <div class="tool-card">
-      <div class="tool-card-head">
-        <span class="tool-badge">TOOL 01</span>
-        <h3>チケット最安診断＆準備チェック</h3>
-      </div>
+    <details class="tool-card">
+      <summary class="tool-summary">
+        <div class="summary-main">
+          <div class="summary-top">
+            <span class="tool-badge">最安診断</span>
+            <span class="summary-meta" id="summary-checklist-badge">準備 0/6</span>
+          </div>
+          <h3 class="summary-title">いくらお得？ チケット最安診断＆準備チェック</h3>
+          <p class="summary-desc">人数と回数を入れるだけで、早割・通期・夏パスの最安を10秒で比較</p>
+        </div>
+        <span class="summary-toggle" aria-hidden="true">開く ▾</span>
+      </summary>
 
-      <div class="calc-box">
+      <div class="tool-body">
+        <div class="calc-box">
         <div class="calc-row">
           <div class="calc-field">
             <label for="calc-adult">大人（18歳〜）</label>
@@ -136,18 +142,27 @@
           </li>
         </ul>
       </div>
-    </div>
+      </div>
+    </details>
 
     <!-- 2. 出発地別 シャトルバス・最適ルートナビ -->
-    <div class="tool-card">
-      <div class="tool-card-head">
-        <span class="tool-badge">TOOL 02</span>
-        <h3>出発地別 シャトルバス最適ルートナビ</h3>
-      </div>
+    <details class="tool-card">
+      <summary class="tool-summary">
+        <div class="summary-main">
+          <div class="summary-top">
+            <span class="tool-badge is-blue">ルート検索</span>
+            <span class="summary-meta">直結4駅対応</span>
+          </div>
+          <h3 class="summary-title">どこから乗る？ 出発地別シャトルバス案内</h3>
+          <p class="summary-desc">横浜・二俣川・新横浜・渋谷など出発駅を選ぶだけで最短ルートを表示</p>
+        </div>
+        <span class="summary-toggle" aria-hidden="true">開く ▾</span>
+      </summary>
 
-      <p class="route-intro">
-        出発エリアを選ぶと、4駅シャトルバス（瀬谷・三ツ境・南町田GP・十日市場）のうち最もスムーズな乗り換えルートを表示します。
-      </p>
+      <div class="tool-body">
+        <p class="route-intro">
+          出発エリアを選ぶと、4駅シャトルバス（瀬谷・三ツ境・南町田GP・十日市場）のうち最もスムーズな乗り換えルートを表示します。
+        </p>
 
       <div class="route-origin-grid" id="route-origin-grid" role="tablist" aria-label="出発地を選択">
         <button type="button" class="origin-btn is-active" data-origin="yokohama">横浜駅</button>
@@ -185,7 +200,8 @@
           <a href="/articles/expo-2/" class="route-detail-link">4駅シャトルバス完全ガイドを見る →</a>
         </div>
       </div>
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -264,6 +280,7 @@
   const CHECKLIST_KEY = 'yb_expo_checklist_v1';
   const checklistRoot = document.getElementById('expo-checklist');
   const progressEl = document.getElementById('checklist-progress');
+  const summaryBadgeEl = document.getElementById('summary-checklist-badge');
 
   function loadChecks(): Record<string, boolean> {
     try {
@@ -288,6 +305,9 @@
     const done = boxes.filter((b) => b.checked).length;
     progressEl.textContent = `${done} / ${boxes.length} 完了`;
     progressEl.classList.toggle('is-complete', done === boxes.length && boxes.length > 0);
+    if (summaryBadgeEl) {
+      summaryBadgeEl.textContent = `準備 ${done}/${boxes.length}`;
+    }
   }
 
   if (checklistRoot) {
@@ -384,36 +404,109 @@
   }
 
   .tools-head {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .tools-title {
-    margin: 4px 0 0;
-    font-size: 1.3rem;
+    margin: 2px 0 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
   }
 
   .tools-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 16px;
     align-items: start;
   }
 
   .tool-card {
     background-color: var(--bg-surface);
-    border: 1px solid #d7e5dc;
+    border: 1.5px solid #cfe2d5;
     border-radius: var(--radius-lg);
-    padding: 22px;
     box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
   }
 
-  .tool-card-head {
+  .tool-card:hover {
+    border-color: var(--color-primary);
+  }
+
+  .tool-summary {
+    list-style: none;
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #f7fbf8 0%, #ffffff 100%);
+    user-select: none;
+  }
+
+  .tool-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary-main {
+    min-width: 0;
+  }
+
+  .summary-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .summary-meta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background-color: #ebf5ee;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .summary-title {
+    margin: 0 0 3px;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: var(--text-main);
+  }
+
+  .summary-desc {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .summary-toggle {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    border: 1px solid #c5dacd;
+    color: var(--color-primary-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tool-card[open] .summary-toggle {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .tool-card[open] .tool-summary {
     border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tool-body {
+    padding: 18px;
   }
 
   .tool-badge {
@@ -424,13 +517,12 @@
     font-family: var(--font-display);
     font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     flex-shrink: 0;
   }
 
-  .tool-card-head h3 {
-    margin: 0;
-    font-size: 1.05rem;
+  .tool-badge.is-blue {
+    background-color: #235b96;
   }
 
   .calc-box {
