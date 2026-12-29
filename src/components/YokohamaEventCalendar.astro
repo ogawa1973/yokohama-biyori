@@ -1,0 +1,610 @@
+---
+export interface CalendarEventItem {
+  id: string;
+  title: string;
+  venue: string;
+  periodLabel: string;
+  startDate: string; // YYYY-MM-DD
+  endDate: string;   // YYYY-MM-DD
+  href: string;
+  group: 'pacifico' | 'akarenga' | 'bayarea';
+  groupLabel: string;
+}
+
+interface Props {
+  events: CalendarEventItem[];
+}
+
+const { events } = Astro.props;
+---
+
+<section class="yb-cal-drawer" id="yb-cal-drawer" aria-label="横浜イベントカレンダー" hidden>
+  <div class="yb-cal-head">
+    <div class="yb-cal-head-left">
+      <span class="yb-cal-badge">CALENDAR</span>
+      <h2 class="yb-cal-title">イベント開催カレンダー</h2>
+      <span class="yb-cal-sub">日付をタップすると、その日に開催中のイベント記事が表示されます</span>
+    </div>
+    <button type="button" class="yb-cal-close" data-yb-cal-close aria-label="カレンダーを閉じる">閉じる ✕</button>
+  </div>
+
+  <div class="yb-cal-months" role="tablist" aria-label="表示月の切り替え">
+    <button type="button" class="yb-cal-month-btn is-active" data-cal-month="2026-12">2026年12月</button>
+    <button type="button" class="yb-cal-month-btn" data-cal-month="2027-01">2027年1月</button>
+    <button type="button" class="yb-cal-month-btn" data-cal-month="2027-02">2027年2月</button>
+    <button type="button" class="yb-cal-month-btn" data-cal-month="2027-03">2027年3月</button>
+  </div>
+
+  <div class="yb-cal-body">
+    <div class="yb-cal-grid-wrap">
+      <div class="yb-cal-weekdays" aria-hidden="true">
+        <span class="is-sun">日</span>
+        <span>月</span>
+        <span>火</span>
+        <span>水</span>
+        <span>木</span>
+        <span>金</span>
+        <span class="is-sat">土</span>
+      </div>
+      <div class="yb-cal-grid" id="yb-cal-grid"></div>
+    </div>
+
+    <aside class="yb-cal-panel" aria-live="polite">
+      <div class="yb-cal-panel-head">
+        <h3 class="yb-cal-panel-title" id="yb-cal-panel-title">日付を選択してください</h3>
+        <span class="yb-cal-panel-count" id="yb-cal-panel-count"></span>
+      </div>
+      <ul class="yb-cal-list" id="yb-cal-list"></ul>
+    </aside>
+  </div>
+</section>
+
+<script id="yb-cal-events-json" type="application/json" set:html={JSON.stringify(events)}></script>
+
+<script>
+  (() => {
+    const drawer = document.getElementById('yb-cal-drawer');
+    const dataEl = document.getElementById('yb-cal-events-json');
+    const gridEl = document.getElementById('yb-cal-grid');
+    const titleEl = document.getElementById('yb-cal-panel-title');
+    const countEl = document.getElementById('yb-cal-panel-count');
+    const listEl = document.getElementById('yb-cal-list');
+    if (!drawer || !dataEl || !gridEl || !titleEl || !countEl || !listEl) return;
+
+    interface CalEv {
+      id: string;
+      title: string;
+      venue: string;
+      periodLabel: string;
+      startDate: string;
+      endDate: string;
+      href: string;
+      group: string;
+      groupLabel: string;
+    }
+
+    const allEvents: CalEv[] = JSON.parse(dataEl.textContent || '[]');
+    const toggleBtns = Array.from(document.querySelectorAll('[data-yb-cal-toggle]'));
+    const closeBtn = drawer.querySelector('[data-yb-cal-close]');
+    const monthBtns = Array.from(drawer.querySelectorAll('[data-cal-month]')) as HTMLElement[];
+
+    // Default to current month if in supported range, else 2026-12
+    const now = new Date();
+    const ymNow = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const supported = ['2026-12', '2027-01', '2027-02', '2027-03'];
+    let currentMonth = supported.includes(ymNow) ? ymNow : '2026-12';
+    let selectedDate = supported.includes(ymNow)
+      ? `${ymNow}-${String(now.getDate()).padStart(2, '0')}`
+      : '2026-12-29';
+    let currentTopic = 'all';
+
+    function setOpen(open: boolean) {
+      if (open) {
+        // Close map drawer if open so UI stays compact
+        const mapDrawer = document.querySelector('[data-yb-map-drawer]');
+        const mapToggle = document.querySelector('[data-yb-map-toggle]');
+        if (mapDrawer && !mapDrawer.hasAttribute('hidden')) {
+          mapDrawer.setAttribute('hidden', '');
+          if (mapToggle) {
+            mapToggle.setAttribute('aria-expanded', 'false');
+            mapToggle.classList.remove('is-open');
+            const lbl = mapToggle.querySelector('[data-map-btn-label]');
+            if (lbl) lbl.textContent = 'マップで確認';
+          }
+        }
+        drawer.removeAttribute('hidden');
+        renderCalendar();
+      } else {
+        drawer.setAttribute('hidden', '');
+      }
+      toggleBtns.forEach((b) => {
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        b.classList.toggle('is-active', open);
+      });
+    }
+
+    toggleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setOpen(drawer.hasAttribute('hidden'));
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => setOpen(false));
+
+    function getFilteredEvents() {
+      return currentTopic === 'all'
+        ? allEvents
+        : allEvents.filter((e) => e.group === currentTopic);
+    }
+
+    function eventsOnDate(dateStr: string) {
+      return getFilteredEvents().filter((e) => e.startDate <= dateStr && dateStr <= e.endDate);
+    }
+
+    function renderDayList(dateStr: string) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const wdays = ['日', '月', '火', '水', '木', '金', '土'];
+      const matches = eventsOnDate(dateStr);
+
+      titleEl.textContent = `${m}月${d}日（${wdays[dt.getDay()]}）の開催イベント`;
+      countEl.textContent = `${matches.length}件`;
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `<li class="yb-cal-empty">この日に該当するイベントはありません。別の日付や月をお試しください。</li>`;
+        return;
+      }
+
+      listEl.innerHTML = matches
+        .map(
+          (ev) => `
+          <li class="yb-cal-item">
+            <a href="${ev.href}" class="yb-cal-item-link">
+              <div class="yb-cal-item-meta">
+                <span class="yb-cal-item-group" data-group="${ev.group}">${ev.groupLabel}</span>
+                <span class="yb-cal-item-period">${ev.periodLabel}</span>
+              </div>
+              <p class="yb-cal-item-title">${ev.title}</p>
+              <div class="yb-cal-item-foot">
+                <span class="yb-cal-item-venue">📍 ${ev.venue}</span>
+                <span class="yb-cal-item-arrow">記事へ →</span>
+              </div>
+            </a>
+          </li>`
+        )
+        .join('');
+    }
+
+    function renderCalendar() {
+      monthBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.calMonth === currentMonth));
+
+      const [year, month] = currentMonth.split('-').map(Number);
+      const firstDow = new Date(year, month - 1, 1).getDay();
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      // Ensure selectedDate belongs to currentMonth
+      if (!selectedDate.startsWith(currentMonth)) {
+        // Pick first day in month that has events, or 01
+        let fallback = `${currentMonth}-01`;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const ds = `${currentMonth}-${String(day).padStart(2, '0')}`;
+          if (eventsOnDate(ds).length > 0) {
+            fallback = ds;
+            break;
+          }
+        }
+        selectedDate = fallback;
+      }
+
+      const cells: string[] = [];
+      for (let i = 0; i < firstDow; i++) {
+        cells.push('<div class="yb-cal-cell is-pad" aria-hidden="true"></div>');
+      }
+
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const ds = `${currentMonth}-${String(day).padStart(2, '0')}`;
+        const dow = (firstDow + day - 1) % 7;
+        const count = eventsOnDate(ds).length;
+        const isSelected = ds === selectedDate;
+        const isToday = ds === todayStr;
+
+        const cls = [
+          'yb-cal-cell',
+          dow === 0 ? 'is-sun' : dow === 6 ? 'is-sat' : '',
+          count > 0 ? 'has-events' : '',
+          isSelected ? 'is-selected' : '',
+          isToday ? 'is-today' : '',
+        ]
+          .filter(Boolean)
+          .join(' ');
+
+        cells.push(`
+          <button type="button" class="${cls}" data-cal-date="${ds}" aria-pressed="${isSelected ? 'true' : 'false'}">
+            <span class="yb-cal-day-num">${day}</span>
+            ${count > 0 ? `<span class="yb-cal-day-count">${count}件</span>` : '<span class="yb-cal-day-empty">·</span>'}
+          </button>
+        `);
+      }
+
+      gridEl.innerHTML = cells.join('');
+
+      gridEl.querySelectorAll('[data-cal-date]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedDate = (btn as HTMLElement).dataset.calDate || selectedDate;
+          renderCalendar();
+        });
+      });
+
+      renderDayList(selectedDate);
+    }
+
+    monthBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentMonth = btn.dataset.calMonth || currentMonth;
+        renderCalendar();
+      });
+    });
+
+    window.addEventListener('yb:topic-change', ((e: CustomEvent<{ topic: string }>) => {
+      currentTopic = e.detail?.topic || 'all';
+      if (!drawer.hasAttribute('hidden')) renderCalendar();
+    }) as EventListener);
+  })();
+</script>
+
+<style>
+  .yb-cal-drawer {
+    margin-bottom: 24px;
+    background-color: #ffffff;
+    border: 1px solid #d5e2d8;
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .yb-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .yb-cal-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .yb-cal-badge {
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background-color: #b86e14;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .yb-cal-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+
+  .yb-cal-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .yb-cal-close {
+    border: 1px solid #d5ddd6;
+    background: #ffffff;
+    color: var(--text-muted);
+    border-radius: var(--radius-pill);
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .yb-cal-close:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+  }
+
+  .yb-cal-months {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .yb-cal-month-btn {
+    border: 1px solid #d5ddd6;
+    background: #f9fbf9;
+    color: var(--text-main);
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+
+  .yb-cal-month-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+  }
+
+  .yb-cal-month-btn.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .yb-cal-body {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .yb-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .yb-cal-weekdays .is-sun {
+    color: #b83b3b;
+  }
+
+  .yb-cal-weekdays .is-sat {
+    color: #2f5580;
+  }
+
+  .yb-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell) {
+    min-height: 54px;
+    border-radius: 8px;
+    border: 1px solid #e7ece8;
+    background: #fafbfa;
+    padding: 5px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell.is-pad) {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell.has-events) {
+    background: #ffffff;
+    border-color: #cfe0d3;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell:not(.is-pad):hover) {
+    border-color: var(--color-primary);
+    background: #f3faf5;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell.is-selected) {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell.is-today:not(.is-selected)) {
+    box-shadow: inset 0 0 0 1.5px #b86e14;
+  }
+
+  .yb-cal-grid :global(.yb-cal-day-num) {
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell.is-sun:not(.is-selected) .yb-cal-day-num) {
+    color: #b83b3b;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell.is-sat:not(.is-selected) .yb-cal-day-num) {
+    color: #2f5580;
+  }
+
+  .yb-cal-grid :global(.yb-cal-day-count) {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #edf6f0;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
+  }
+
+  .yb-cal-grid :global(.yb-cal-cell.is-selected .yb-cal-day-count) {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .yb-cal-grid :global(.yb-cal-day-empty) {
+    font-size: 0.72rem;
+    color: #cfd6d0;
+    line-height: 1;
+  }
+
+  .yb-cal-panel {
+    background: #f9fbf9;
+    border: 1px solid #e2eae4;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    max-height: 410px;
+    overflow-y: auto;
+  }
+
+  .yb-cal-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2eae4;
+  }
+
+  .yb-cal-panel-title {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+
+  .yb-cal-panel-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .yb-cal-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .yb-cal-list :global(.yb-cal-empty) {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 16px 4px;
+    text-align: center;
+  }
+
+  .yb-cal-list :global(.yb-cal-item-link) {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2eae4;
+    transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .yb-cal-list :global(.yb-cal-item-link:hover) {
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .yb-cal-list :global(.yb-cal-item-meta) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .yb-cal-list :global(.yb-cal-item-group) {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #edf6f0;
+    color: var(--color-primary-dark);
+  }
+
+  .yb-cal-list :global(.yb-cal-item-group[data-group='pacifico']) {
+    background: #eef4fa;
+    color: #2f5580;
+  }
+
+  .yb-cal-list :global(.yb-cal-item-group[data-group='akarenga']) {
+    background: #f9eef4;
+    color: #8f355d;
+  }
+
+  .yb-cal-list :global(.yb-cal-item-group[data-group='bayarea']) {
+    background: #fdf0e6;
+    color: #a8561e;
+  }
+
+  .yb-cal-list :global(.yb-cal-item-period) {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #b86e14;
+  }
+
+  .yb-cal-list :global(.yb-cal-item-title) {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+  }
+
+  .yb-cal-list :global(.yb-cal-item-foot) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .yb-cal-list :global(.yb-cal-item-arrow) {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .yb-cal-body {
+      grid-template-columns: 1fr;
+    }
+
+    .yb-cal-panel {
+      max-height: none;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .yb-cal-drawer {
+      padding: 14px 12px;
+    }
+
+    .yb-cal-grid :global(.yb-cal-cell) {
+      min-height: 46px;
+      padding: 4px 2px;
+    }
+
+    .yb-cal-grid :global(.yb-cal-day-count) {
+      font-size: 0.6rem;
+      padding: 1px 4px;
+    }
+  }
+</style>

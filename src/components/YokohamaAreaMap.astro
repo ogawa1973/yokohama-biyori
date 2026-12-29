@@ -597,6 +597,15 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
     function setOpen(isOpen: boolean) {
       if (!drawer) return;
       if (isOpen) {
+        const calDrawer = document.getElementById('yb-cal-drawer');
+        const calToggle = document.querySelector('[data-yb-cal-toggle]');
+        if (calDrawer && !calDrawer.hasAttribute('hidden')) {
+          calDrawer.setAttribute('hidden', '');
+          if (calToggle) {
+            calToggle.setAttribute('aria-expanded', 'false');
+            calToggle.classList.remove('is-active');
+          }
+        }
         drawer.removeAttribute('hidden');
         if (canvas) ensureMapInitialized(canvas, drawer);
       } else {

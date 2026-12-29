@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+import YokohamaEventCalendar, { type CalendarEventItem } from '../../components/YokohamaEventCalendar.astro';
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.id.startsWith('event-') || entry.id === 'yokohama-36')
@@ -27,6 +28,49 @@ const akarengaIds = new Set([
   'event-nabegoya-2027',
   'event-strawberry-2027',
 ]);
+
+const EVENT_SCHEDULE: Record<string, { start: string; end: string; periodLabel: string; venue: string }> = {
+  'event-yorunoyo-2026': { start: '2026-12-04', end: '2026-12-30', periodLabel: '12/4〜12/30', venue: '大さん橋・山下公園・みなとみらい' },
+  'event-pandorobou-yokohama': { start: '2026-12-12', end: '2027-01-11', periodLabel: '12/12〜1/11', venue: '横浜赤レンガ倉庫 1号館2F' },
+  'event-artrink-2027': { start: '2026-12-01', end: '2027-02-14', periodLabel: '〜2/14開催中', venue: '横浜赤レンガ倉庫 イベント広場' },
+  'event-hakkeijima-newyear-2027': { start: '2026-12-26', end: '2027-01-11', periodLabel: '12/26〜1/11', venue: '横浜・八景島シーパラダイス' },
+  'event-pacifico-lightscape': { start: '2026-12-01', end: '2027-03-31', periodLabel: '毎日17:00〜24:00', venue: 'パシフィコ横浜 海辺エリア' },
+  'event-petpaku-2027': { start: '2027-01-09', end: '2027-01-11', periodLabel: '1/9〜1/11', venue: 'パシフィコ横浜 展示ホールA' },
+  'event-gcg-expo-2027': { start: '2027-01-16', end: '2027-01-17', periodLabel: '1/16〜1/17', venue: 'パシフィコ横浜 展示ホールC・D' },
+  'event-nabegoya-2027': { start: '2027-01-16', end: '2027-01-31', periodLabel: '1/16〜1/31', venue: '横浜赤レンガ倉庫 イベント広場' },
+  'event-shunsetsu-2027': { start: '2027-01-20', end: '2027-02-28', periodLabel: '1/20〜2/28', venue: '横浜中華街・みなとみらい約65会場' },
+  'event-tsurifest-2027': { start: '2027-01-22', end: '2027-01-24', periodLabel: '1/22〜1/24', venue: 'パシフィコ横浜 展示ホール' },
+  'event-dxpo-2027': { start: '2027-01-26', end: '2027-01-29', periodLabel: '1/26〜1/29', venue: 'パシフィコ横浜 展示ホールB〜D' },
+  'event-strawberry-2027': { start: '2027-02-04', end: '2027-02-28', periodLabel: '2/4〜2/28', venue: '横浜赤レンガ倉庫 イベント広場' },
+  'event-nostalgic-2027': { start: '2027-02-20', end: '2027-02-21', periodLabel: '2/20〜2/21', venue: 'パシフィコ横浜 展示ホール・国立大ホール' },
+  'event-cpplus-2027': { start: '2027-02-25', end: '2027-02-28', periodLabel: '2/25〜2/28', venue: 'パシフィコ横浜 展示ホールほか' },
+  'yokohama-36': { start: '2027-01-01', end: '2027-02-28', periodLabel: '2027年1〜2月まとめ', venue: 'パシフィコ横浜' },
+};
+
+const calendarEvents: CalendarEventItem[] = entries
+  .map((e) => {
+    const sch = EVENT_SCHEDULE[e.id];
+    if (!sch) return null;
+    const group: 'pacifico' | 'akarenga' | 'bayarea' = pacificoIds.has(e.id)
+      ? 'pacifico'
+      : akarengaIds.has(e.id)
+        ? 'akarenga'
+        : 'bayarea';
+    const groupLabel =
+      group === 'pacifico' ? 'パシフィコ横浜' : group === 'akarenga' ? '赤レンガ倉庫' : '横浜全域';
+    return {
+      id: e.id,
+      title: e.data.title,
+      venue: sch.venue,
+      periodLabel: sch.periodLabel,
+      startDate: sch.start,
+      endDate: sch.end,
+      href: `/articles/${e.id}/`,
+      group,
+      groupLabel,
+    };
+  })
+  .filter((x): x is CalendarEventItem => Boolean(x));
 
 const groups = [
   {
@@ -62,4 +106,6 @@ const groups = [
   heroDescription="パシフィコ横浜・赤レンガ倉庫・中華街・八景島など、横浜全域の季節イベントと展示会まとめ。"
   entries={entries}
   groups={groups}
-/>
+>
+  <YokohamaEventCalendar slot="calendar" events={calendarEvents} />
+</GuideCategoryPage>
