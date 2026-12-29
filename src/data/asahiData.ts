@@ -93,6 +93,9 @@ export const LOCAL_TAGS = [
   '#雨の日OK',
   '#住みやすさ',
   '#横浜駅',
+  '#横浜中華街',
+  '#Kアリーナ横浜',
+  '#新横浜',
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
