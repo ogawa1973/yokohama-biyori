@@ -2,7 +2,7 @@
 title: "【パシフィコ横浜】2027年1〜2月注目イベント＆アクセス・周辺ランチ"
 excerpt: "みなとみらいの大型コンベンション施設「パシフィコ横浜」で開催される2027年1月〜2月の注目イベント（Pet博・釣りフェス・Nostalgic 2days・CP+2027等）と、毎晩楽しめる夜景演出LIGHTSCAPE、相鉄線からのアクセス・周辺ランチをまとめました。"
 category: "spot"
-categoryLabel: "おでかけ"
+categoryLabel: "イベント"
 area: "みなとみらい・パシフィコ"
 date: "2026.12.27"
 image: "/images/spot-pacifico-hall.jpg"
