@@ -37,7 +37,7 @@ async function handleVotes(request, env) {
     if (!VALID_ID_RE.test(id)) {
       return jsonResponse({ error: 'Invalid article id' }, 400);
     }
-    const counts = await readCounts(env?.VOTES_KV, id);
+    const counts = await readCounts(env?.VOTES_KV || env?.KV, id);
     return jsonResponse(counts);
   }
 
@@ -57,7 +57,7 @@ async function handleVotes(request, env) {
       return jsonResponse({ error: 'Invalid parameters' }, 400);
     }
 
-    const kv = env?.VOTES_KV;
+    const kv = env?.VOTES_KV || env?.KV;
     if (!kv) {
       return jsonResponse({ helpful: 0, want: 0, configured: false });
     }
