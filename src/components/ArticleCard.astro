@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import type { CollectionEntry } from 'astro:content';
 import { WRITERS } from '../data/writers';
 import { resolveArticleCoord } from '../data/articleCoords';
@@ -11,6 +13,18 @@ const { entry } = Astro.props;
 const article = entry.data;
 const writer = WRITERS[article.writerId];
 const coord = resolveArticleCoord(entry.id, article.area);
+
+function resolveCardThumb(imagePath: string): string {
+  if (!/^\/images\/.+\.(jpe?g|png|webp)$/i.test(imagePath)) {
+    return imagePath;
+  }
+  const baseName = path.basename(imagePath, path.extname(imagePath));
+  const thumbRel = `/images/thumbs/${baseName}.webp`;
+  const thumbAbs = path.resolve(process.cwd(), 'public', 'images', 'thumbs', `${baseName}.webp`);
+  return fs.existsSync(thumbAbs) ? thumbRel : imagePath;
+}
+
+const cardThumbSrc = resolveCardThumb(article.image);
 ---
 
 <article
@@ -23,7 +37,7 @@ const coord = resolveArticleCoord(entry.id, article.area);
 >
   <a href={`/articles/${entry.id}/`} class="card-link">
     <div class="card-thumb">
-      <img src={article.image} alt={article.title} width="640" height="400" loading="lazy" decoding="async" />
+      <img src={cardThumbSrc} alt={article.title} width="640" height="400" loading="lazy" decoding="async" />
       {article.isNew && <span class="new-badge">NEW</span>}
       <button
         type="button"
@@ -32,7 +46,7 @@ const coord = resolveArticleCoord(entry.id, article.area);
         data-wishlist-id={entry.id}
         data-wishlist-title={article.title}
         data-wishlist-area={article.area}
-        data-wishlist-image={article.image}
+        data-wishlist-image={cardThumbSrc}
         data-wishlist-href={`/articles/${entry.id}/`}
       >♡</button>
       <span class="area-chip">{article.area}</span>
