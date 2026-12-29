@@ -4,7 +4,7 @@ excerpt: "2026年12月30日〜2027年1月3日の横浜市内18区休日急患診
 category: "news"
 categoryLabel: "ニュース"
 area: "横浜市全域（全18区）"
-date: "2026.12.29"
+date: "2026.12.30"
 image: "/images/news-medical-yokohama.jpg"
 tags: ["#横浜", "#ニュース", "#年末年始", "#休日急患診療所", "#救急", "#子育て"]
 isNew: true

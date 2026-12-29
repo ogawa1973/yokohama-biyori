@@ -183,9 +183,10 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
     gap: 3px;
     padding: 10px 16px;
     border-radius: var(--radius-md);
-    background: linear-gradient(135deg, #2c5e42 0%, #3b7a57 100%);
-    color: #ffffff;
-    box-shadow: 0 6px 18px rgba(44, 94, 66, 0.22);
+    background: #ffffff;
+    border: 1.5px solid #c8dccf;
+    color: var(--text-main);
+    box-shadow: 0 4px 12px rgba(44, 94, 66, 0.08);
     flex-shrink: 0;
     text-align: center;
   }
@@ -194,7 +195,7 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
-    color: #fde68a;
+    color: var(--color-primary-dark);
     white-space: nowrap;
   }
 
@@ -209,7 +210,7 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
   .cd-unit {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #ecfdf5;
+    color: var(--text-muted);
   }
 
   .cd-days {
@@ -217,7 +218,7 @@ const featuredPicks = hist2 ? [...topThree, hist2] : expoEntries.slice(0, 4);
     font-size: 2rem;
     font-weight: 800;
     line-height: 1;
-    color: #fde047;
+    color: var(--color-primary-dark);
     letter-spacing: -0.02em;
   }
 

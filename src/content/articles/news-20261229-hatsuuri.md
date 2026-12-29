@@ -4,7 +4,7 @@ excerpt: "2027年お正月の横浜高島屋・そごう横浜店・相鉄ジョ
 category: "news"
 categoryLabel: "ニュース"
 area: "横浜駅・みなとみらい"
-date: "2026.12.29"
+date: "2026.12.30"
 image: "/images/news-hatsuuri-yokohama.jpg"
 tags: ["#横浜", "#ニュース", "#年末年始", "#初売り", "#横浜駅", "#みなとみらい"]
 isNew: true

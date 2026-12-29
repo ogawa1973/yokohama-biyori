@@ -4,7 +4,7 @@ excerpt: "2026年年末〜2027年年始の相鉄線（12/30〜1/3土休日ダイ
 category: "news"
 categoryLabel: "ニュース"
 area: "横浜市全域（相鉄線・市営地下鉄・横浜駅）"
-date: "2026.12.29"
+date: "2026.12.30"
 image: "/images/news-transit-subway.jpg"
 tags: ["#横浜", "#ニュース", "#年末年始", "#相鉄線", "#横浜市営地下鉄", "#終夜運転"]
 isNew: true
