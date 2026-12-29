@@ -73,10 +73,6 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'yokohama-42': { lat: 35.4658, lng: 139.6223, place: '横浜駅（横浜高島屋・そごう横浜ほか）' },
   'yokohama-43': { lat: 35.4426, lng: 139.6458, place: '横浜中華街' },
 
-  // グルメ
-  'gourmet-futamatagawa-ginji': { lat: 35.4642, lng: 139.5326, place: '二俣川駅北口' },
-  'gourmet-tsurugamine-kenkenpa': { lat: 35.4754, lng: 139.5522, place: '鶴ヶ峰駅周辺' },
-
   // 暮らし・人気ハブ駅
   'move-01': { lat: 35.4638, lng: 139.5324, place: '二俣川駅（旭区）' },
   'move-02': { lat: 35.4751, lng: 139.5520, place: '鶴ヶ峰駅（旭区）' },
