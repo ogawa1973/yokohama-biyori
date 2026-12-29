@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
 const cultureLivingIds = new Set(['ent-2', 'ent-1', 'ppl-4', 'ppl-3']);
-const childcareDisasterIds = new Set(['move-life-1', 'move-life-2', 'move-life-3']);
+const childcareDisasterIds = new Set(['move-life-1', 'move-life-2', 'move-life-3', 'move-life-4']);
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'realestate' || cultureLivingIds.has(entry.id))
@@ -34,7 +34,7 @@ const groups = [
   },
   {
     key: 'childcare-disaster',
-    label: '子育て・防災',
+    label: '子育て・防災・救急',
     desc: 'クイックカード・夜間休日急患・#7119・#8000・ハザードマップ・小児医療費助成',
     tone: 'rose' as const,
     callout: {
