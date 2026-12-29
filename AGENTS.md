@@ -1,5 +1,11 @@
 # AGENTS.md — 横浜日和（yokohama-biyori）共通開発・執筆ルール
 
+> **【最優先・セッション開始時の自動実行ルール】**
+> ユーザーが何も指示しなくても、新しいセッションで作業を始める前に必ず以下を実行して最新状態を確認すること：
+> 1. `git status --short` でローカルの未コミット変更を確認する
+> 2. 未コミットの競合がなければ `git pull --rebase` を実行し、リモート側の最新変更を取り込む
+> 3. `git log -n 5 --oneline` を確認し、直前の変更（もう一方のエージェントが行った作業）を把握してから作業に入る
+
 このファイルは **Muse Code** / **Antigravity** など、本リポジトリで作業するすべての AI コーディングエージェントが共通で守るプロジェクト規約です。詳細は [SEO_GUIDELINES.md](./SEO_GUIDELINES.md) および [SAFE_AI_PIPELINE.md](./SAFE_AI_PIPELINE.md) も参照してください。
 
 ---
