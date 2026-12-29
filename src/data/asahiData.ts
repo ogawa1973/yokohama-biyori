@@ -503,8 +503,8 @@ export const LATEST_NEWS: NewsItem[] = [
     id: 'news-people',
     date: '2026.12.24',
     tag: '歴史・人物',
-    area: '旭区全域',
-    title: '横浜市旭区出身・ゆかりの有名人まとめ＆旭区の歴史（1969年分区〜現在）を公開',
+    area: '横浜全域',
+    title: '横浜の有名人・出身校別まとめ（横浜・慶應・聖光・桐蔭・県立旭ほか）を公開',
     href: '/articles/ppl-3/',
   },
 ];

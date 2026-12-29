@@ -125,6 +125,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'hist-11': { lat: 35.3446, lng: 139.6295, place: '称名寺・県立金沢文庫（金沢区）' },
   'hist-12': { lat: 35.4541, lng: 139.6744, place: '横浜ベイブリッジ・みなとみらい21' },
   'ent-1': { lat: 35.4508, lng: 139.6353, place: 'みなとみらい・横浜聖地エリア' },
+  'ppl-3': { lat: 35.4437, lng: 139.6401, place: '横浜公園・関内（横浜出身有名人ゆかり）' },
 
   // EXPO 2027
   'expo-1': { lat: 35.4832, lng: 139.4867, place: '旧上瀬谷通信施設（EXPO会場）' },
