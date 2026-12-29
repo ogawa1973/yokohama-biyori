@@ -1,0 +1,717 @@
+---
+---
+
+<section class="expo-tools-section" id="expo-tools" aria-label="GREEN×EXPO 2027 実用ツール">
+  <div class="tools-head">
+    <div>
+      <span class="section-eyebrow">PRACTICAL TOOLS</span>
+      <h2 class="tools-title">行く前に使える！準備＆アクセス実用ツール</h2>
+    </div>
+  </div>
+
+  <div class="tools-grid">
+    <!-- 1. チケット最安診断 & 来場準備チェックリスト -->
+    <div class="tool-card">
+      <div class="tool-card-head">
+        <span class="tool-badge">TOOL 01</span>
+        <h3>チケット最安診断＆準備チェック</h3>
+      </div>
+
+      <div class="calc-box">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label for="calc-adult">大人（18歳〜）</label>
+            <select id="calc-adult">
+              <option value="0">0人</option>
+              <option value="1">1人</option>
+              <option value="2" selected>2人</option>
+              <option value="3">3人</option>
+              <option value="4">4人</option>
+              <option value="5">5人</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calc-youth">中人（12〜17歳）</label>
+            <select id="calc-youth">
+              <option value="0" selected>0人</option>
+              <option value="1">1人</option>
+              <option value="2">2人</option>
+              <option value="3">3人</option>
+              <option value="4">4人</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calc-child">小人（4〜11歳）</label>
+            <select id="calc-child">
+              <option value="0">0人</option>
+              <option value="1" selected>1人</option>
+              <option value="2">2人</option>
+              <option value="3">3人</option>
+              <option value="4">4人</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calc-row calc-row-2">
+          <div class="calc-field">
+            <label for="calc-visits">行く予定回数</label>
+            <select id="calc-visits">
+              <option value="1" selected>1回</option>
+              <option value="2">2回</option>
+              <option value="3">3回</option>
+              <option value="4">4回</option>
+              <option value="5">5回</option>
+              <option value="6">6回以上</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calc-style">主な時間帯・時期</label>
+            <select id="calc-style">
+              <option value="day" selected>昼メイン（全期間）</option>
+              <option value="summer">夏休み（7〜8月中心）</option>
+              <option value="night">17時以降の夜間</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="calc-early-check">
+          <input type="checkbox" id="calc-early" checked />
+          <span>開幕前日（2027年3月18日）までに早割購入する</span>
+        </label>
+
+        <div class="calc-result" id="calc-result" aria-live="polite">
+          <div class="result-top">
+            <span class="result-label">最安おすすめプラン</span>
+            <span class="result-save" id="calc-save"></span>
+          </div>
+          <div class="result-price-row">
+            <strong class="result-total" id="calc-total">¥11,200</strong>
+            <span class="result-note">※3歳以下は入場無料</span>
+          </div>
+          <ul class="result-breakdown" id="calc-breakdown"></ul>
+        </div>
+      </div>
+
+      <div class="checklist-box">
+        <div class="checklist-head">
+          <h4>来場準備チェックリスト（自動保存）</h4>
+          <span class="checklist-progress" id="checklist-progress">0 / 6 完了</span>
+        </div>
+        <ul class="checklist-items" id="expo-checklist">
+          <li>
+            <label>
+              <input type="checkbox" data-check-id="ticket" />
+              <span>入場チケットを購入した（早割は2027/3/18まで）</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check-id="date" />
+              <span>来場日時を予約した（入場時間帯を確保）</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check-id="bus" />
+              <span>4駅シャトルバス・駐車場を事前予約した</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check-id="qr" />
+              <span>チケットQR画面・スクショをスマホに保存した</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check-id="shoes" />
+              <span>歩きやすい靴・帽子・日傘/雨具を準備した</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" data-check-id="battery" />
+              <span>モバイルバッテリー・飲み物を用意した</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. 出発地別 シャトルバス・最適ルートナビ -->
+    <div class="tool-card">
+      <div class="tool-card-head">
+        <span class="tool-badge">TOOL 02</span>
+        <h3>出発地別 シャトルバス最適ルートナビ</h3>
+      </div>
+
+      <p class="route-intro">
+        出発エリアを選ぶと、4駅シャトルバス（瀬谷・三ツ境・南町田GP・十日市場）のうち最もスムーズな乗り換えルートを表示します。
+      </p>
+
+      <div class="route-origin-grid" id="route-origin-grid" role="tablist" aria-label="出発地を選択">
+        <button type="button" class="origin-btn is-active" data-origin="yokohama">横浜駅</button>
+        <button type="button" class="origin-btn" data-origin="futamatagawa">二俣川・旭区</button>
+        <button type="button" class="origin-btn" data-origin="ebina">海老名・大和</button>
+        <button type="button" class="origin-btn" data-origin="shinyokohama">新横浜（新幹線）</button>
+        <button type="button" class="origin-btn" data-origin="shibuya">渋谷（東急線）</button>
+        <button type="button" class="origin-btn" data-origin="tokyo">東京・品川・新宿</button>
+        <button type="button" class="origin-btn" data-origin="machida">町田・八王子</button>
+        <button type="button" class="origin-btn" data-origin="local">瀬谷・周辺（徒歩）</button>
+      </div>
+
+      <div class="route-result-card" id="route-result" aria-live="polite">
+        <div class="route-station-row">
+          <span class="route-station-label">おすすめシャトル駅</span>
+          <strong class="route-station-name" id="route-station">瀬谷駅（北口）または 三ツ境駅（北口）</strong>
+        </div>
+
+        <dl class="route-dl">
+          <div>
+            <dt>乗車ルート</dt>
+            <dd id="route-path">横浜駅 → 相鉄本線（特急・急行・快速）で三ツ境駅（約16分）または瀬谷駅（約19分）</dd>
+          </div>
+          <div>
+            <dt>バス所要・運賃</dt>
+            <dd id="route-bus">シャトルバス約10〜15分（片道 大人200円・小児100円／全便予約制）</dd>
+          </div>
+          <div>
+            <dt>ポイント</dt>
+            <dd id="route-tip">横浜駅からは相鉄線1本でアクセス可能。混雑時は急行・各停の使い分けも便利です。</dd>
+          </div>
+        </dl>
+
+        <div class="route-links">
+          <a href="/articles/expo-2/" class="route-detail-link">4駅シャトルバス完全ガイドを見る →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 1. チケット最安診断ロジック
+  const PRICES = {
+    early: { label: '早割1日券', adult: 4900, youth: 3000, child: 1400 },
+    regular: { label: '通常1日券', adult: 5500, youth: 3300, child: 1500 },
+    night: { label: '夜間券（17時〜）', adult: 3500, youth: 1900, child: 900 },
+    summer: { label: '夏パス（7〜8月）', adult: 12000, youth: 7000, child: 3000 },
+    season: { label: '通期パス', adult: 28000, youth: 16000, child: 6500 },
+  };
+
+  function bestForGroup(count: number, key: 'adult' | 'youth' | 'child', visits: number, style: string, isEarly: boolean) {
+    if (count === 0) return null;
+    const single = isEarly ? PRICES.early : PRICES.regular;
+    const candidates: Array<{ name: string; unitTotal: number }> = [
+      { name: single.label, unitTotal: single[key] * visits },
+      { name: PRICES.season.label, unitTotal: PRICES.season[key] },
+    ];
+    if (style === 'night') {
+      candidates.push({ name: PRICES.night.label, unitTotal: PRICES.night[key] * visits });
+    }
+    if (style === 'summer') {
+      candidates.push({ name: PRICES.summer.label, unitTotal: PRICES.summer[key] });
+    }
+    candidates.sort((a, b) => a.unitTotal - b.unitTotal);
+    const best = candidates[0];
+    return {
+      name: best.name,
+      total: best.unitTotal * count,
+      regularTotal: PRICES.regular[key] * visits * count,
+    };
+  }
+
+  function updateTicketCalc() {
+    const adult = Number((document.getElementById('calc-adult') as HTMLSelectElement)?.value || 0);
+    const youth = Number((document.getElementById('calc-youth') as HTMLSelectElement)?.value || 0);
+    const child = Number((document.getElementById('calc-child') as HTMLSelectElement)?.value || 0);
+    const visits = Number((document.getElementById('calc-visits') as HTMLSelectElement)?.value || 1);
+    const style = (document.getElementById('calc-style') as HTMLSelectElement)?.value || 'day';
+    const isEarly = Boolean((document.getElementById('calc-early') as HTMLInputElement)?.checked);
+
+    const aRes = bestForGroup(adult, 'adult', visits, style, isEarly);
+    const yRes = bestForGroup(youth, 'youth', visits, style, isEarly);
+    const cRes = bestForGroup(child, 'child', visits, style, isEarly);
+
+    const total = (aRes?.total ?? 0) + (yRes?.total ?? 0) + (cRes?.total ?? 0);
+    const regularTotal = (aRes?.regularTotal ?? 0) + (yRes?.regularTotal ?? 0) + (cRes?.regularTotal ?? 0);
+    const saved = Math.max(0, regularTotal - total);
+
+    const totalEl = document.getElementById('calc-total');
+    const saveEl = document.getElementById('calc-save');
+    const listEl = document.getElementById('calc-breakdown');
+
+    if (totalEl) totalEl.textContent = `¥${total.toLocaleString()}`;
+    if (saveEl) {
+      saveEl.textContent = saved > 0 ? `通常1日券より ¥${saved.toLocaleString()} お得` : '標準料金';
+    }
+    if (listEl) {
+      const items: string[] = [];
+      if (aRes) items.push(`<li>大人 ${adult}名：<strong>${aRes.name}</strong>（¥${aRes.total.toLocaleString()}）</li>`);
+      if (yRes) items.push(`<li>中人 ${youth}名：<strong>${yRes.name}</strong>（¥${yRes.total.toLocaleString()}）</li>`);
+      if (cRes) items.push(`<li>小人 ${child}名：<strong>${cRes.name}</strong>（¥${cRes.total.toLocaleString()}）</li>`);
+      if (!items.length) items.push('<li>人数を1名以上選択してください。</li>');
+      listEl.innerHTML = items.join('');
+    }
+  }
+
+  ['calc-adult', 'calc-youth', 'calc-child', 'calc-visits', 'calc-style', 'calc-early'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('change', updateTicketCalc);
+  });
+  updateTicketCalc();
+
+  // 2. 来場準備チェックリスト（localStorage保存）
+  const CHECKLIST_KEY = 'yb_expo_checklist_v1';
+  const checklistRoot = document.getElementById('expo-checklist');
+  const progressEl = document.getElementById('checklist-progress');
+
+  function loadChecks(): Record<string, boolean> {
+    try {
+      const raw = localStorage.getItem(CHECKLIST_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveChecks(state: Record<string, boolean>) {
+    try {
+      localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function refreshProgress() {
+    if (!checklistRoot || !progressEl) return;
+    const boxes = Array.from(checklistRoot.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+    const done = boxes.filter((b) => b.checked).length;
+    progressEl.textContent = `${done} / ${boxes.length} 完了`;
+    progressEl.classList.toggle('is-complete', done === boxes.length && boxes.length > 0);
+  }
+
+  if (checklistRoot) {
+    const saved = loadChecks();
+    const boxes = Array.from(checklistRoot.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+    boxes.forEach((box) => {
+      const key = box.dataset.checkId || '';
+      if (key && saved[key]) box.checked = true;
+      box.addEventListener('change', () => {
+        const next = loadChecks();
+        if (key) next[key] = box.checked;
+        saveChecks(next);
+        refreshProgress();
+      });
+    });
+    refreshProgress();
+  }
+
+  // 3. 出発地別 シャトルバス最適ルートナビ
+  const ROUTES: Record<string, { station: string; path: string; bus: string; tip: string }> = {
+    yokohama: {
+      station: '瀬谷駅（北口）または 三ツ境駅（北口）',
+      path: '横浜駅 → 相鉄本線（特急・急行・快速）で三ツ境駅（約16分）または瀬谷駅（約19分）',
+      bus: 'シャトルバス約10〜15分（片道 大人200円・小児100円／全便予約制）',
+      tip: '横浜駅からは相鉄線1本でアクセス可能。急行・快速が停まる三ツ境駅か、バス所要時間が最短の瀬谷駅を選べます。',
+    },
+    futamatagawa: {
+      station: '三ツ境駅（北口）または 瀬谷駅（北口）',
+      path: '二俣川駅・鶴ヶ峰駅・希望ヶ丘駅 → 相鉄本線で三ツ境駅（二俣川から約4分）または瀬谷駅（約7分）',
+      bus: 'シャトルバス約10〜15分（全便事前予約制）',
+      tip: '旭区・相鉄沿線からは乗り換えなしで直結駅へ移動可能。三ツ境・瀬谷の混雑が少ない方の便を選べます。',
+    },
+    ebina: {
+      station: '瀬谷駅（北口）',
+      path: '海老名駅・大和駅 → 相鉄本線で瀬谷駅（大和から約3分／海老名から約11分）',
+      bus: 'シャトルバス約10分（4駅の中で会場まで最短！）',
+      tip: '小田急線（海老名・大和乗り換え）や県央エリアからは「瀬谷駅」ルートが圧倒的に短時間でスムーズです。',
+    },
+    shinyokohama: {
+      station: '三ツ境駅（北口）または 十日市場駅（北口）',
+      path: '新横浜駅 → 相鉄新横浜線で二俣川乗換→三ツ境駅（約20分）／またはJR横浜線で十日市場駅（約12分）',
+      bus: '三ツ境から約15分 ／ 十日市場から約25分（全便予約制）',
+      tip: '新幹線利用の方は、電車の乗り換えがシンプルなJR横浜線（十日市場駅）か、バスが短い相鉄線（三ツ境駅）の比較がおすすめです。',
+    },
+    shibuya: {
+      station: '南町田グランベリーパーク駅（北口）または 三ツ境駅（北口）',
+      path: '渋谷駅 → 東急田園都市線（急行）で南町田GP駅（約34分）／または東横線・相鉄直通線経由で三ツ境駅',
+      bus: '南町田GPから約20分 ／ 三ツ境から約15分（全便予約制）',
+      tip: '東急田園都市線沿線なら乗り換えなしの「南町田グランベリーパーク駅」が最も楽です。',
+    },
+    tokyo: {
+      station: '三ツ境駅（北口）または 十日市場駅（北口）',
+      path: 'JR東海道線・横須賀線等で横浜駅へ → 相鉄本線に乗り換えて三ツ境駅／瀬谷駅',
+      bus: 'シャトルバス約10〜15分（全便事前予約制）',
+      tip: '横浜駅での相鉄線乗り換えは案内表示が多くスムーズ。都心西側（新宿方面）からは湘南新宿ラインで横浜経由が便利です。',
+    },
+    machida: {
+      station: '十日市場駅（北口）または 南町田GP駅（北口）',
+      path: '八王子・橋本・町田駅 → JR横浜線で十日市場駅（町田から約7分）／または隣駅の南町田GP駅',
+      bus: '十日市場から約25分 ／ 南町田GPから約20分（全便予約制）',
+      tip: 'JR横浜線（八王子・相模原・町田）沿線の方は、1本で着く十日市場駅が分かりやすいルートです。',
+    },
+    local: {
+      station: '相鉄線「瀬谷駅」徒歩ルート（または旭区・瀬谷区から徒歩）',
+      path: '瀬谷駅北口から徒歩約2km（約25〜30分）で会場へアクセス可能',
+      bus: 'シャトルバスの予約枠を気にせず移動したい方向け',
+      tip: '気候の良い春秋シーズンや帰りの混雑回避に有効。ただし会場内でもよく歩くため、体力と相談して活用しましょう。',
+    },
+  };
+
+  const originGrid = document.getElementById('route-origin-grid');
+  originGrid?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement)?.closest('.origin-btn') as HTMLElement | null;
+    if (!btn) return;
+    const key = btn.dataset.origin || 'yokohama';
+    const data = ROUTES[key];
+    if (!data) return;
+
+    originGrid.querySelectorAll('.origin-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+    const st = document.getElementById('route-station');
+    const pa = document.getElementById('route-path');
+    const bu = document.getElementById('route-bus');
+    const ti = document.getElementById('route-tip');
+    if (st) st.textContent = data.station;
+    if (pa) pa.textContent = data.path;
+    if (bu) bu.textContent = data.bus;
+    if (ti) ti.textContent = data.tip;
+  });
+</script>
+
+<style>
+  .expo-tools-section {
+    margin: 0 0 38px;
+  }
+
+  .tools-head {
+    margin-bottom: 16px;
+  }
+
+  .tools-title {
+    margin: 4px 0 0;
+    font-size: 1.3rem;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  .tool-card {
+    background-color: var(--bg-surface);
+    border: 1px solid #d7e5dc;
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .tool-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tool-badge {
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+
+  .tool-card-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .calc-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .calc-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .calc-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .calc-field label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .calc-field select {
+    width: 100%;
+    padding: 7px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 0.84rem;
+    color: var(--text-main);
+  }
+
+  .calc-early-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .calc-result {
+    margin-top: 4px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background-color: #f4f9f5;
+    border: 1px solid #cce0d2;
+  }
+
+  .result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .result-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .result-save {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    border: 1px solid #c5dacd;
+    color: #b45309;
+  }
+
+  .result-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .result-total {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+  }
+
+  .result-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .result-breakdown {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .checklist-box {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-subtle);
+  }
+
+  .checklist-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .checklist-head h4 {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .checklist-progress {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+  }
+
+  .checklist-progress.is-complete {
+    background-color: var(--bg-accent-soft);
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+  }
+
+  .checklist-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+  }
+
+  .checklist-items label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .checklist-items input:checked + span {
+    text-decoration: line-through;
+    color: var(--text-light);
+  }
+
+  .route-intro {
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .route-origin-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .origin-btn {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-warm);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .origin-btn:hover {
+    border-color: var(--color-primary);
+  }
+
+  .origin-btn.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .route-result-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background-color: #f6faf7;
+    border: 1px solid #d5e5da;
+  }
+
+  .route-station-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #dce9e0;
+  }
+
+  .route-station-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .route-station-name {
+    font-size: 1.02rem;
+    color: var(--color-primary-dark);
+  }
+
+  .route-dl {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .route-dl > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .route-dl dt {
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .route-dl dd {
+    margin: 0;
+    color: var(--text-main);
+  }
+
+  .route-links {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #d5e5da;
+  }
+
+  .route-detail-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .route-detail-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tool-card {
+      padding: 18px 16px;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import Header from '../../components/Header.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import Footer from '../../components/Footer.astro';
 import YokohamaAreaMap, { type MapPin } from '../../components/YokohamaAreaMap.astro';
+import ExpoTools from '../../components/ExpoTools.astro';
 import { resolveArticleCoord } from '../../data/articleCoords';
 
 const expoEntries = (await getCollection('articles'))
@@ -224,6 +225,8 @@ const expoJsonLd = [
             </ol>
           </div>
         </div>
+
+        <ExpoTools />
 
         <div class="section-header">
           <div class="section-title-wrap">
