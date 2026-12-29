@@ -17,6 +17,7 @@ sourceInfo:
       url: "https://www.canon-eagles.jp/"
     - label: "ジャパンラグビー リーグワン 公式ホームページ"
       url: "https://league-one.jp/"
+ctaType: "hotel"
 ---
 
 地域ウォッチャーの拓海（たくみ）です。2019年ラグビーワールドカップ決勝の舞台となった「日産スタジアム」を擁する横浜は、日本屈指のラグビー熱を誇る街です。

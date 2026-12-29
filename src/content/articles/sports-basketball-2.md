@@ -19,6 +19,7 @@ sourceInfo:
       url: "https://budokan.buntai.jp/"
     - label: "B.LEAGUE（Bリーグ）公式ホームページ"
       url: "https://www.bleague.jp/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。横浜にはもうひとつ、地元密着の温かい熱気と迫力満点のプレーでファンを増やし続けているプロバスケットボールクラブがあります。それが**「横浜エクセレンス（YOKOHAMA EXCELLENCE）」**です。

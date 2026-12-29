@@ -11,6 +11,13 @@ writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "大和市 公式ホームページ"
+      url: "https://www.city.yamato.lg.jp/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、会社員ライターの健太（けんた）です。相鉄線沿線で住み替え先を探すとき、「横浜方面だけでなく、町田・新宿・湘南方面へも動きやすい街がいい」という方に強い支持を得ているのが、神奈川県大和市の中心駅 **「大和（やまと）駅」** です。
 

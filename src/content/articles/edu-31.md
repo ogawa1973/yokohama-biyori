@@ -21,6 +21,7 @@ sourceInfo:
       url: "https://www.baystars.co.jp/school/"
     - label: "横浜ビー・コルセアーズ バスケットボールアカデミー 公式"
       url: "https://ybc-academy.com/"
+ctaType: "education"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。横浜で子どもにスポーツ系の習い事を始めさせる最大の魅力といえば、**プロスポーツチーム（マリノス・横浜FC・ベイスターズ・ビーコル）の公式スクールが市内全域に充実していること**です。

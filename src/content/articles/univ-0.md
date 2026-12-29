@@ -22,6 +22,7 @@ sourceInfo:
       url: "https://www.keio.ac.jp/"
     - label: "神奈川大学 公式サイト"
       url: "https://www.kanagawa-u.ac.jp/"
+ctaType: "moving"
 ---
 
 こんにちは、教育・子育て担当ライターの美和（みわ）です。人口370万人超を擁する横浜市は、実は全国有数の**「大学が集まる文教都市」**でもあります。

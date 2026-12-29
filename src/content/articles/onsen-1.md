@@ -23,6 +23,7 @@ sourceInfo:
   sources:
     - label: "横濱スパヒルズ 竜泉寺の湯 公式サイト"
       url: "https://tsurugamine.ryusenjinoyu.com/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。横浜市旭区民にとって「週末のリフレッシュといえばここ！」と真っ先に挙がる定番スーパー銭湯が、旭区白根の高台にある**横濱スパヒルズ 竜泉寺の湯**です。

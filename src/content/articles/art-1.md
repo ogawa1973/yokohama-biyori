@@ -17,6 +17,7 @@ spotInfo:
   closed: "フェスタ開催期間外は大花壇エリア立入不可"
   officialUrl: "https://www.satoyama-garden.jp/"
   officialLabel: "里山ガーデンフェスタ公式サイト"
+ctaType: "hotel"
 ---
 
 こんにちは、希望が丘で暮らしながら街歩きを楽しんでいるライターの美和（みわ）です。旭区の北西部に位置する上白根エリアには、季節の移ろいを全身で感じられる **「里山ガーデン」** があります。

@@ -26,6 +26,7 @@ sourceInfo:
       url: "https://www.keio.ac.jp/ja/maps/hiyoshi.html"
     - label: "慶應義塾大学 公式サイト（矢上キャンパス案内）"
       url: "https://www.keio.ac.jp/ja/maps/yagami.html"
+ctaType: "moving"
 ---
 
 こんにちは、教育・子育て担当ライターの美和です。私学の雄・**慶應義塾大学**といえば三田キャンパスを思い浮かべる方も多いですが、実はほとんどの学部生が大学生活のスタート（1〜2年次）を過ごし、理工学部の研究拠点ともなっているのが横浜市港北区の**日吉キャンパス・矢上キャンパス**です。

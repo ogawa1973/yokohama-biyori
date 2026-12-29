@@ -1,5 +1,5 @@
 ---
-title: "【クラシック・ライブハウス】横浜みなとみらいホール＆KT Zepp Yokohama 鑑賞ガイド"
+title: "【横浜みなとみらいホール＆KT Zepp】クラシック・ライブ鑑賞ガイド"
 excerpt: "パイプオルガン「ルーシー」を擁する日本屈指のクラシック殿堂「横浜みなとみらいホール」と、人気アーティストを至近距離で体感できる「KT Zepp Yokohama」の鑑賞完全ガイド！アクセス、音響の魅力、1コインコンサート情報まで解説します。"
 category: "people"
 categoryLabel: "エンタメ鑑賞"
@@ -17,6 +17,7 @@ sourceInfo:
       url: "https://yokohama-minatomiraihall.jp/"
     - label: "KT Zepp Yokohama 公式ホームページ"
       url: "https://www.zepp.co.jp/hall/yokohama/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。横浜・みなとみらいエリアには、数万人規模の大型アリーナだけでなく、**「音の美しさ」と「アーティストとの近さ」**を極めた2つの名門音楽施設があります。

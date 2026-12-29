@@ -1,5 +1,5 @@
 ---
-title: "【横浜市旭区 価格相場】賃貸・マンション・戸建て相場｜東京・横浜他区とのコスパ徹底比較"
+title: "【横浜市旭区 価格相場】賃貸・マンション・戸建て相場と他区コスパ比較"
 excerpt: "相鉄・JR＆東急直通線で都心や新横浜へのアクセスが向上した横浜市旭区。東京都内や横浜市の中心部・人気区と比べて、賃貸家賃・中古マンション・一戸建てがどれだけ割安なのか、相場目安と理由を分かりやすく比較します。"
 category: "living"
 categoryLabel: "暮らし"
@@ -12,6 +12,13 @@ writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 218
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、会社員ライターの健太（けんた）です。マイホーム購入やファミリー向けの住み替え先を探すとき、多くの方が直面するのが **「東京都内や横浜駅・東横線沿線は、家賃も物件価格も高すぎる…」** という悩みです。
 

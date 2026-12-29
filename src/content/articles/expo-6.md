@@ -9,6 +9,14 @@ image: "/images/expo-zoorasia-tour.jpg"
 tags: ["#GREEN×EXPO2027", "#里山ガーデン", "#ズーラシア", "#おでかけ"]
 writerId: "miwa"
 order: 38
+ctaType: "hotel"
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "里山ガーデン 公式ホームページ"
+      url: "https://www.satoyama-garden.jp/"
+    - label: "よこはま動物園ズーラシア 公式サイト"
+      url: "https://www.hama-midorinokyokai.or.jp/zoo/zoorasia/"
 ---
 
 こんにちは、希望が丘のライター・美和（みわ）です。2027年春から秋にかけて開かれる **GREEN×EXPO 2027** の会場周辺は、もともと旭区が誇る花と緑のスポットが集まる「横浜の里山エリア」でもあります。

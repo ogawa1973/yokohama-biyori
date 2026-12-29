@@ -11,6 +11,13 @@ writerId: "miwa"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、希望が丘で暮らしているフリーランスライターの美和（みわ）です。相鉄本線で二俣川駅のすぐ隣に位置する **「希望が丘（きぼうがおか）駅」** は、その明るく前向きな駅名だけでなく、昭和の面影を残す温かい商店街と、穏やかな住宅街が調和した街として長く愛されています。
 

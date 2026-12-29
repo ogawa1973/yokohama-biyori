@@ -26,6 +26,7 @@ sourceInfo:
       url: "https://univ.kanto-gakuin.ac.jp/"
     - label: "関東学院大学 入試情報サイト"
       url: "https://univ.kanto-gakuin.ac.jp/admissions/"
+ctaType: "moving"
 ---
 
 こんにちは、教育・子育て担当ライターの美和です。1884年創立の横浜バプテスト神学校を源流に持ち、横浜の歴史とともに歩んできた総合私立大学が**関東学院大学**です。

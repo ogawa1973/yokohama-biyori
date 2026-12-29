@@ -19,6 +19,7 @@ sourceInfo:
       url: "https://www.nissan-stadium.jp/shinyoko-park/waterpark/"
     - label: "横浜市スポーツ協会（市内プール・スポーツ施設案内）"
       url: "https://www.yspc.or.jp/"
+ctaType: "hotel"
 ---
 
 こんにちは、横浜在住の主婦ライター・咲良（さくら）です。「雨の日でも子どもを思い切り泳がせたい！」「夏休みにお得な市民プールへ行きたい」「大人が健康づくりで通える温水プールを探したい」——そんなときに役立つ、**横浜市内の主要プール完全一覧**をまとめました。

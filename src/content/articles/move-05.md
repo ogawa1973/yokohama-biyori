@@ -11,6 +11,13 @@ writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、主婦ライターの咲良（さくら）です。旭区と瀬谷区のちょうど境目に位置する相鉄本線 **「三ツ境（みつきょう）駅」** は、駅直結の商業施設があって雨の日でも買い物がしやすく、さらに **ズーラシア・里山ガーデン・GREEN×EXPO 2027 へのバス玄関口** としても知られる便利な街です。
 

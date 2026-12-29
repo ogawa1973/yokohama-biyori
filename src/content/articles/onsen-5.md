@@ -25,6 +25,7 @@ sourceInfo:
       url: "https://www.kohokunoyu.com/"
     - label: "すすき野 湯けむりの里 公式サイト"
       url: "https://www.yukemurinosato.com/susukino/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太です。都筑区（港北ニュータウン）・青葉区・港北区・緑区といった**横浜北部エリアで本格的なスーパー銭湯**へ行くなら、押さえておきたい2大名店が都筑区折本町の**天然温泉 港北の湯**と、青葉区すすき野の**すすき野 湯けむりの里**です。

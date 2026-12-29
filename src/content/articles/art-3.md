@@ -16,6 +16,7 @@ spotInfo:
   hours: "公園は終日開放（駐車場・売店・ちびっこ動物園等は施設ごとに異なります）"
   officialUrl: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/koen/koen/daihyoteki/ko-sizen.html"
   officialLabel: "横浜市 こども自然公園ページ"
+ctaType: "hotel"
 ---
 
 こんにちは、二俣川在住の主婦ライター・咲良（さくら）です。「週末、お金をかけずに子どもが思いっきり遊べる場所に行きたい！」というとき、旭区ファミリーの定番といえばやっぱり **「こども自然公園（大池公園）」** ですよね。

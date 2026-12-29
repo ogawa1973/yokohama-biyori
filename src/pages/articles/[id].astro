@@ -71,8 +71,8 @@ const encodedTitle = encodeURIComponent(`${article.title} | 横浜日和`);
 const CTA_MAP = {
   hotel: {
     eyebrow: 'HOTEL & TRAVEL GUIDE',
-    title: 'GREEN×EXPO 2027 遠征の宿泊先を探す',
-    desc: '新横浜・横浜・町田・海老名などシャトルバス発着駅へアクセスしやすいホテルの空室・早割プランを比較して、早めの確保がおすすめです。',
+    title: '横浜・みなとみらい・新横浜周辺のおすすめホテルを探す',
+    desc: '横浜駅・みなとみらい・新横浜・相鉄線沿線など、おでかけやイベント・遠征に便利な周辺ホテルの空室・早割プランを比較できます。',
     btnText: MONETIZE_CONFIG.ctaLinks.hotel.url
       ? MONETIZE_CONFIG.ctaLinks.hotel.label
       : `${MONETIZE_CONFIG.ctaLinks.hotel.label}（準備中）`,
@@ -82,8 +82,8 @@ const CTA_MAP = {
   },
   moving: {
     eyebrow: 'MOVING & REAL ESTATE',
-    title: '相鉄線沿線での住まい探し・引っ越し準備',
-    desc: '複数社の引っ越し見積もり比較や、二俣川・鶴ヶ峰・緑園都市など希望エリアの物件相場チェックで、納得のいく住まい選びを。',
+    title: '横浜・相鉄線沿線での住まい探し・引っ越し準備',
+    desc: '複数社の引っ越し見積もり比較や、横浜市内・相鉄線沿線の希望エリアの物件相場チェックで、納得のいく住まい選びを。',
     btnText: MONETIZE_CONFIG.ctaLinks.moving.url
       ? MONETIZE_CONFIG.ctaLinks.moving.label
       : `${MONETIZE_CONFIG.ctaLinks.moving.label}（準備中）`,
@@ -93,7 +93,7 @@ const CTA_MAP = {
   },
   education: {
     eyebrow: 'KIDS & EDUCATION',
-    title: '旭区・相鉄線沿線の習い事・学習サービスを探す',
+    title: '横浜・相鉄線沿線の習い事・学習サービスを探す',
     desc: 'お子さまの年齢や通いやすさに合わせて、無料体験レッスンや資料請求で教室の雰囲気・カリキュラムを比べてみましょう。',
     btnText: MONETIZE_CONFIG.ctaLinks.education.url
       ? MONETIZE_CONFIG.ctaLinks.education.label
@@ -427,6 +427,25 @@ const quickSpecs = isSpotLike
           <div class="article-markdown">
             <Content />
           </div>
+
+          {
+            ctaInfo && (
+              <aside class="cta-inline-box" data-cta={article.ctaType} aria-label="関連サービス案内">
+                <div class="cta-inline-meta">
+                  {ctaInfo.isPr && <span class="cta-pr-badge">PR</span>}
+                  <span class="cta-inline-title">{ctaInfo.title}</span>
+                </div>
+                <a
+                  href={ctaInfo.href}
+                  class="cta-inline-link"
+                  target={ctaInfo.isExternal ? '_blank' : undefined}
+                  rel={ctaInfo.isExternal ? 'sponsored noopener noreferrer' : undefined}
+                >
+                  {ctaInfo.btnText} {ctaInfo.isExternal ? '↗' : '→'}
+                </a>
+              </aside>
+            )
+          }
 
           <div class="article-tags article-tags-bottom">
             {article.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
@@ -1289,6 +1308,45 @@ const quickSpecs = isSpotLike
   .cta-btn:hover {
     background-color: var(--color-primary-dark);
     transform: translateY(-2px);
+  }
+
+  .cta-inline-box {
+    margin-top: 24px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid #dce6df;
+    background-color: #f7faf8;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+
+  .cta-inline-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .cta-inline-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .cta-inline-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .cta-inline-link:hover {
+    color: var(--color-primary-dark);
   }
 
   .spot-info-box {

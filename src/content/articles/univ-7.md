@@ -26,6 +26,7 @@ sourceInfo:
       url: "https://www.meijigakuin.ac.jp/"
     - label: "明治学院大学 入試情報サイト"
       url: "https://www.meijigakuin.ac.jp/admissions/"
+ctaType: "moving"
 ---
 
 こんにちは、教育・子育て担当ライターの美和です。ヘボン式ローマ字で知られる宣教師J.C.ヘボン博士が1863年に横浜で開いた「ヘボン塾」をルーツに持ち、首都圏の人気私立大学群“成成明学獨國武”の一角を占める名門校が**明治学院大学**です。

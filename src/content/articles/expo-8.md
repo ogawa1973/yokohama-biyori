@@ -1,5 +1,5 @@
 ---
-title: "【GREEN×EXPO 2027 公式アンバサダー】芦田愛菜さん＆ゆず就任・CM＆コラボソング「White Bird」まとめ"
+title: "【GREEN×EXPO 2027】アンバサダー芦田愛菜＆ゆず公式ソングまとめ"
 excerpt: "2027年国際園芸博覧会（GREEN×EXPO 2027）の公式アンバサダーを務める俳優・芦田愛菜さんと横浜出身デュオ「ゆず」の活動を完全まとめ！就任の経緯、2026年12月公開の初CM「人生に一度の感動が 毎日つづく」篇、ゆず書き下ろしコラボソング「White Bird」まで解説します。"
 category: "news"
 categoryLabel: "EXPO 2027"
@@ -24,6 +24,7 @@ sourceInfo:
   sources:
     - label: "GREEN×EXPO 2027 公式ウェブサイト"
       url: "https://expo2027yokohama.or.jp/"
+ctaType: "hotel"
 ---
 
 こんにちは、地元ガイド担当の美和です。2027年3月19日の開幕までいよいよカウントダウンが進む**「GREEN×EXPO 2027（2027年国際園芸博覧会）」**。

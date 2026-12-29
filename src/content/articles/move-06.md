@@ -11,6 +11,13 @@ writerId: "takumi"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市瀬谷区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/seya/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 地域ウォッチャーの拓海（たくみ）です。長年横浜西部を見つめてきた立場から、今もっとも「将来性」という点で注目度が高まっている相鉄本線 **「瀬谷（せや）駅」** の暮らしやすさと、旧上瀬谷通信施設跡地開発に伴う街の変化をお伝えします。
 

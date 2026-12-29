@@ -11,6 +11,13 @@ writerId: "takumi"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 地域ウォッチャーの拓海（たくみ）です。長年このエリアを見てきた立場から、「横浜市旭区の地形と街並みに合わせた一戸建て・マンション選びの判断基準」を詳しくお伝えします。
 

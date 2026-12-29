@@ -1,5 +1,5 @@
 ---
-title: "【二俣川・鶴ヶ峰・西谷】共働き・DINKs世帯が選ぶ理由｜新横浜×横浜のダブルアクセス"
+title: "【二俣川・鶴ヶ峰・西谷】共働き世帯が選ぶ理由｜新横浜×横浜の2拠点利便"
 excerpt: "平日忙しい共働き・DINKs世帯こそ「二俣川・鶴ヶ峰・西谷」がちょうどいい理由を解説。新横浜駅への直結アクセス、駅ビルでの時短買い物、住居費の余裕まで徹底整理。"
 category: "living"
 categoryLabel: "暮らし"
@@ -11,6 +11,13 @@ writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、会社員ライターの健太（けんた）です。夫婦ともにフルタイムで働く共働き世帯や DINKs（共働きで子どもを持たない世帯）が住まいを選ぶとき、最優先になるのは **「平日の通勤・家事のタイムパフォーマンス（時短）」** と **「週末のリフレッシュや将来の資産・貯蓄バランス」** です。
 

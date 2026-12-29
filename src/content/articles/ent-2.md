@@ -1,5 +1,5 @@
 ---
-title: "【横浜 聖地巡礼 完全ガイド】『逃げ恥』『あぶない刑事』『コクリコ坂から』『文豪ストレイドッグス』名作ロケ地めぐり"
+title: "【横浜 聖地巡礼】逃げ恥・あぶデカ・コクリコ坂・文ストの名作ロケ地巡り"
 excerpt: "ドラマ『逃げるは恥だが役に立つ（逃げ恥）』、刑事ドラマの金字塔『あぶない刑事』、ジブリ映画『コクリコ坂から』、大人気アニメ『文豪ストレイドッグス』まで！横浜を舞台にした名作の聖地・ロケ地を、エリア別＆1日で巡れるモデルコース付きでたっぷり解説します。"
 category: "living"
 categoryLabel: "暮らし"
@@ -17,6 +17,7 @@ sourceInfo:
       url: "https://www.welcome.city.yokohama.jp/"
     - label: "横浜市環境創造局 港の見える丘公園"
       url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/koen/koen/daihyo/kouen007.html"
+ctaType: "hotel"
 ---
 
 こんにちは、地元ガイド担当の美和です。映画やテレビドラマ、アニメを見ていると、「あ、ここ横浜だ！」と気づく瞬間って本当に多いですよね。

@@ -19,6 +19,7 @@ sourceInfo:
       url: "https://www.princehotels.co.jp/skate/shinyokohama/"
     - label: "アジアリーグアイスホッケー 公式ホームページ"
       url: "https://asiaicehockey.com/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。「氷上の格闘技」とも呼ばれるスピード感と迫力が魅力の**アイスホッケー**。実は横浜・新横浜には、国内トップリーグ（アジアリーグアイスホッケー）に参戦するプロチーム**「横浜GRITS（グリッツ）」**が本拠地を構えています。

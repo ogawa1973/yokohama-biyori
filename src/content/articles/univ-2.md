@@ -26,6 +26,7 @@ sourceInfo:
       url: "https://www.yokohama-cu.ac.jp/"
     - label: "横浜市立大学 入試情報"
       url: "https://www.yokohama-cu.ac.jp/admissions/"
+ctaType: "moving"
 ---
 
 こんにちは、教育・子育て担当ライターの美和です。横浜国立大学と並び、横浜の高等教育を牽引する名門公立大学が**横浜市立大学（YCU）**です。

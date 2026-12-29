@@ -1,5 +1,5 @@
 ---
-title: "【Yokohama Strawberry Festival 2027】2/4〜28 横浜赤レンガ倉庫で開催！いちごスイーツ特集"
+title: "【横浜ストロベリーフェスティバル2027】2/4〜28 赤レンガ倉庫開催"
 excerpt: "2027年2月4日(木)〜28日(日)に横浜赤レンガ倉庫で開催される人気いちごイベント「Yokohama Strawberry Festival 2027」の開催日程、見どころ、売り切れ対策や周辺の楽しみ方をまとめました。"
 category: "spot"
 categoryLabel: "イベント"

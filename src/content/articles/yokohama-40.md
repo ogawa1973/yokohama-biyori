@@ -1,5 +1,5 @@
 ---
-title: "【横浜の映画館一覧】営業中シネコン＆ミニシアター完全ガイド｜T・ジョイ横浜・ブルク13・109シネマズゆめが丘・STYLE-S比較"
+title: "【横浜の映画館一覧】シネコン＆ミニシアター完全比較｜横浜駅・みなとみらい"
 excerpt: "横浜駅・みなとみらい・桜木町・ゆめが丘・港北ニュータウン・上大岡・鴨居・関内の営業中映画館（シネコン＆ミニシアター）を徹底比較！IMAX・Dolby Cinema・4DX・ScreenX対応状況や、2026年9月末閉館の相鉄ムービル注意点まで完全網羅しました。"
 category: "people"
 categoryLabel: "エンタメ鑑賞"
@@ -23,6 +23,7 @@ sourceInfo:
       url: "https://www.unitedcinemas.jp/minatomirai/"
     - label: "イオンシネマみなとみらい 公式ホームページ"
       url: "https://www.aeoncinema.com/cinema/minatomirai/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。雨の日のおでかけや仕事帰りのレイトショー、週末のデート・家族レジャーの定番といえば**「映画館」**。

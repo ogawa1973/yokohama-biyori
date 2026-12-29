@@ -11,6 +11,13 @@ writerId: "takumi"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市瀬谷区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/seya/"
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
 ---
 地域ウォッチャーの拓海（たくみ）です。長年横浜西部を見てきた立場から、「旧上瀬谷通信施設跡地の開発計画が、相鉄線沿線・旭区周辺の暮らしと将来性に与える長期的なインパクト」をお伝えします。
 

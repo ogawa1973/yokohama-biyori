@@ -17,6 +17,7 @@ sourceInfo:
       url: "https://www.baystars.co.jp/"
     - label: "横浜スタジアム 公式ホームページ"
       url: "https://www.yokohama-stadium.co.jp/"
+ctaType: "hotel"
 ---
 
 地域ウォッチャーの拓海（たくみ）です。横浜のプロスポーツを象徴する存在といえば、セ・リーグの強豪**「横浜DeNAベイスターズ」**と、その本拠地である**「横浜スタジアム（通称：ハマスタ）」**。

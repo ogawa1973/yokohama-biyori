@@ -19,6 +19,7 @@ sourceInfo:
       url: "https://www.fleague.jp/"
     - label: "横浜武道館 公式ホームページ"
       url: "https://budokan.buntai.jp/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。サッカーの華麗な足技と、バスケットボールのようなスピーディな攻守の切り替えを、完全屋内のアリーナで間近に味わえるのが**プロフットサル（Fリーグ）**です。

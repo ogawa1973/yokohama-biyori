@@ -11,6 +11,13 @@ writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市保土ケ谷区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/hodogaya/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、会社員ライターの健太（けんた）です。相鉄線沿線の中で「旭区（二俣川・鶴ヶ峰）よりもさらに横浜駅・都心に近いエリアに住みたい」という共働き世帯や単身・DINKs から注目されているのが、横浜市保土ケ谷区の **「西谷（にしや）・星川（ほしかわ）・天王町（てんのうちょう）」** エリアです。
 

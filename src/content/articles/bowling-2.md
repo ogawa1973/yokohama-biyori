@@ -25,6 +25,7 @@ sourceInfo:
       url: "https://www.round1.co.jp/shop/tenpo/kanagawa-yokohama.html"
     - label: "ラウンドワン 公式サイト（料金・アプリ案内）"
       url: "https://www.round1.co.jp/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太です。横浜駅西口の繁華街・南幸（みなみさいわい）エリア、横浜ビブレすぐそばにある**ラウンドワン 横浜駅西口店**は、学生・社会人グループ・ファミリーまで幅広い層に支持される大型複合エンターテインメント施設です。

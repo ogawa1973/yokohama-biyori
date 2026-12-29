@@ -25,6 +25,7 @@ sourceInfo:
       url: "https://www.round1.co.jp/shop/tenpo/kanagawa-tsunashima.html"
     - label: "ラウンドワン 公式サイト（無料シャトルバス案内）"
       url: "https://www.round1.co.jp/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太です。港北区・都筑区・青葉区・鶴見区といった**横浜北部エリアで車で行けるボウリング場**を探すなら、真っ先に候補になるのが港北区樽町（綱島街道・鶴見川近く）にある**ラウンドワン 横浜綱島店**です。

@@ -11,6 +11,13 @@ writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、主婦ライターの咲良（さくら）です。「間取りも家賃も理想通りだったのに、住んでみたら毎日の坂道が想像以上に大変だった…」というのは、実は横浜市旭区の引っ越しで一番多い後悔ポイントです。
 

@@ -26,6 +26,7 @@ sourceInfo:
       url: "https://www.kanagawa-u.ac.jp/"
     - label: "神奈川大学 入試情報サイト"
       url: "https://www.kanagawa-u.ac.jp/admissions/"
+ctaType: "moving"
 ---
 
 こんにちは、教育・子育て担当ライターの美和です。1928年に横浜で創立され、地元から「神大（じんだい）」の愛称で親しまれる総合私立大学が**神奈川大学**です。

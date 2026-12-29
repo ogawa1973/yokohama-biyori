@@ -1,5 +1,5 @@
 ---
-title: "【GCG EXPO 2027 in YOKOHAMA】1/16〜17 パシフィコ横浜で開催！注目企画・アクセス・混雑対策"
+title: "【GCG EXPO 2027】1/16〜17 パシフィコ横浜｜企画・混雑対策"
 excerpt: "2027年1月16日(土)・17日(日)にパシフィコ横浜 展示ホールC・Dで開催される「GCG EXPO 2027 in YOKOHAMA」の開催概要、予選大会や物販・展示の楽しみ方、相鉄線からのアクセスをまとめました。"
 category: "spot"
 categoryLabel: "イベント"

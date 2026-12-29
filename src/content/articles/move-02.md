@@ -11,6 +11,13 @@ writerId: "takumi"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 
 地域ウォッチャーの拓海（たくみ）です。相鉄線への引っ越しを考える際、ターミナルの二俣川駅と並んで必ず比較対象になるのが、隣駅の**「鶴ヶ峰（つるがみね）駅」**です。二俣川が商業・交通の拠点なら、鶴ヶ峰は**「旭区役所や図書館などの生活行政機能と、地元密着の商店街・水辺の緑道が身近にそろう暮らしの拠点」**といえます。地元目線でその魅力と注意点をまとめました。

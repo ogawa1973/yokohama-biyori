@@ -19,6 +19,7 @@ sourceInfo:
       url: "https://kanagawa-park.or.jp/hodogaya/"
     - label: "横浜市市民利用施設予約システム（スポーツ施設案内）"
       url: "https://www.city.yokohama.lg.jp/kanko-bunka/sports/shisetsu/"
+ctaType: "hotel"
 ---
 
 地域ウォッチャーの拓海（たくみ）です。プロ野球・横浜DeNAベイスターズの本拠地であり、全国屈指の激戦区・神奈川高校野球の熱戦が繰り広げられる横浜は、まさに日本有数の「野球の街」です。

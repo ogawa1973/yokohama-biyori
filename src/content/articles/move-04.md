@@ -11,6 +11,13 @@ writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、二俣川在住の主婦ライター・咲良（さくら）です。「小さな子どもをのびのび育てられる環境へ引っ越したいけれど、通勤の便も捨てがたい…」というご家庭にぜひ候補に入れてほしいのが、相鉄いずみ野線の **「南万騎が原（みなみまきがはら）駅」** です。
 

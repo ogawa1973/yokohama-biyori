@@ -19,6 +19,7 @@ sourceInfo:
       url: "https://www.round1.co.jp/"
     - label: "神奈川県ボウリング場協会"
       url: "https://www.bpak.jp/"
+ctaType: "hotel"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。雨の日の週末お出かけや、家族でのレジャー、仕事帰り・友人同士の二次会にぴったりな**「ボウリング」**。

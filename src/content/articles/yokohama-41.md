@@ -30,6 +30,7 @@ sourceInfo:
       url: "https://yokohama-air-cabin.jp/"
     - label: "OMO5横浜馬車道（星野リゾート）公式サイト"
       url: "https://hoshinoresorts.com/ja/hotels/omo5yokohamabashamichi/"
+ctaType: "hotel"
 ---
 
 こんにちは、フリーランスライターの美和（みわ）です。海と高層ビル群が織りなす横浜の夜景は、日本屈指の美しさを誇ります。ただし、横浜の展望スポットをめぐる際は**最新の営業状況（2026〜2027年時点）**を知っておくことがとても重要です。

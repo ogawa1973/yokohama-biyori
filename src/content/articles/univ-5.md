@@ -26,6 +26,7 @@ sourceInfo:
       url: "https://www.ferris.ac.jp/"
     - label: "フェリス女学院大学 入試情報"
       url: "https://www.ferris.ac.jp/admission/"
+ctaType: "moving"
 ---
 
 こんにちは、教育・子育て担当ライターの美和です。1870年に横浜・山手で創立された日本最古の近代女子教育機関をルーツに持ち、相鉄いずみ野線「緑園都市駅」の象徴ともいえる存在が**フェリス女学院大学**です。

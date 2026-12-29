@@ -11,6 +11,13 @@ writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、会社員ライターの健太（けんた）です。横浜市旭区や相鉄線沿線への引っ越しを検討するとき、まず最初に名前が挙がるのが**「二俣川（ふたまたがわ）駅」**です。相鉄本線といずみ野線が分岐する交通の要衝であり、駅前の再開発によって生活利便性が大きく向上した二俣川。実際に住む目線でメリットと注意点を整理しました。
 

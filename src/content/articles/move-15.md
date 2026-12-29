@@ -11,6 +11,13 @@ writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "横浜市旭区 公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、主婦ライターの咲良（さくら）です。新居が決まってワクワクする一方で、意外と大きな出費になるのが **「引っ越し代」** ですよね。とくに家族での引っ越しや繁忙期（3〜4月）は、業者や日程の選び方だけで **数万円〜10万円以上の差** がつくことも珍しくありません。
 

@@ -11,6 +11,13 @@ writerId: "sakura"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "海老名市 公式ホームページ"
+      url: "https://www.city.ebina.kanagawa.jp/"
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
 ---
 こんにちは、主婦ライターの咲良（さくら）です。相鉄本線の終点であり始発駅でもある **「海老名（えびな）駅」** は、近年「ららぽーと海老名」や「ViNA GARDENS」などの大型開発によって、神奈川県央エリアでもトップクラスの人気を誇る街へと成長しました。
 

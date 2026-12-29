@@ -11,6 +11,13 @@ writerId: "kenta"
 guideType: "realestate"
 ctaType: "moving"
 order: 200
+sourceInfo:
+  lastChecked: "2026.12.29"
+  sources:
+    - label: "相鉄グループ（相模鉄道）公式サイト"
+      url: "https://www.sotetsu.co.jp/"
+    - label: "東急電鉄 公式サイト"
+      url: "https://www.tokyu.co.jp/"
 ---
 こんにちは、会社員ライターの健太（けんた）です。かつて相鉄線沿線といえば「横浜駅へ出るためのローカル路線」という印象を持たれがちでした。しかし、**相鉄・JR直通線**と**相鉄・東急直通線（相鉄新横浜線・東急新横浜線）**の開業により、相鉄線沿線の交通地図は劇的に変わりました。「都心へ通勤しながら、横浜・旭区の緑豊かな街に住む」という選択肢のリアルを整理します。
 
