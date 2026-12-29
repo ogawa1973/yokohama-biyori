@@ -189,6 +189,36 @@ const expoJsonLd = [
               </a>
             </div>
           </div>
+
+          <div class="intro-ticket-box" aria-label="チケット購入方法と入場までの3ステップ">
+            <div class="ticket-box-head">
+              <div>
+                <span class="section-eyebrow">HOW TO BUY TICKETS</span>
+                <h3 class="ticket-box-title">チケット購入方法と入場までの3ステップ</h3>
+              </div>
+              <a href="/articles/expo-3/" class="ticket-more-link">料金表・詳細ガイドを見る →</a>
+            </div>
+            <p class="ticket-routes">
+              <strong>主な購入場所：</strong>公式チケットサイト（デジタルチケット）／指定プレイガイド・旅行会社（JTB等）／主要コンビニ（セブン-イレブン・ローソン・ファミリーマート等）
+            </p>
+            <ol class="ticket-steps">
+              <li>
+                <span class="step-badge">STEP 1</span>
+                <strong>チケットを購入</strong>
+                <p>早割1日券（大人4,900円・2027年3月18日まで）／通常1日券（5,500円）／夜間券（3,500円）／通期パス（28,000円）等を購入（3歳以下無料）。</p>
+              </li>
+              <li>
+                <span class="step-badge">STEP 2</span>
+                <strong>来場日時を予約</strong>
+                <p>購入したチケットに紐づけて、来場日と入場時間帯を事前に予約します（※一部日時指定券を除く）。</p>
+              </li>
+              <li>
+                <span class="step-badge">STEP 3</span>
+                <strong>交通手段を予約</strong>
+                <p>直結4駅からのシャトルバスや駐車場を利用する場合は、来場日時に合わせて交通予約もセットで行います。</p>
+              </li>
+            </ol>
+          </div>
         </div>
 
         <div class="section-header">
@@ -537,7 +567,91 @@ const expoJsonLd = [
     color: var(--text-muted);
   }
 
+  .intro-ticket-box {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .ticket-box-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ticket-box-title {
+    margin: 2px 0 0;
+    font-size: 1.08rem;
+    color: var(--text-main);
+  }
+
+  .ticket-more-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .ticket-more-link:hover {
+    text-decoration: underline;
+  }
+
+  .ticket-routes {
+    margin: 0 0 14px;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .ticket-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ticket-steps li {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background-color: #f9fbf9;
+    border: 1px solid #dce9e0;
+  }
+
+  .step-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .ticket-steps li strong {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: var(--text-main);
+  }
+
+  .ticket-steps li p {
+    margin: 0;
+    font-size: 0.79rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
   @media (max-width: 900px) {
+    .ticket-steps {
+      grid-template-columns: 1fr;
+    }
     .expo-intro-panel {
       padding: 20px 16px;
     }
@@ -901,7 +1015,91 @@ const expoJsonLd = [
     color: var(--text-muted);
   }
 
+  .intro-ticket-box {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .ticket-box-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ticket-box-title {
+    margin: 2px 0 0;
+    font-size: 1.08rem;
+    color: var(--text-main);
+  }
+
+  .ticket-more-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .ticket-more-link:hover {
+    text-decoration: underline;
+  }
+
+  .ticket-routes {
+    margin: 0 0 14px;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .ticket-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ticket-steps li {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background-color: #f9fbf9;
+    border: 1px solid #dce9e0;
+  }
+
+  .step-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .ticket-steps li strong {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: var(--text-main);
+  }
+
+  .ticket-steps li p {
+    margin: 0;
+    font-size: 0.79rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
   @media (max-width: 900px) {
+    .ticket-steps {
+      grid-template-columns: 1fr;
+    }
     .expo-intro-panel {
       padding: 20px 16px;
     }
