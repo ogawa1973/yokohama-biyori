@@ -144,6 +144,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'expo-6': { lat: 35.4960, lng: 139.5270, place: '里山ガーデン＆ズーラシア' },
   'expo-7': { lat: 35.4838, lng: 139.4820, place: '旧上瀬谷通信施設（テストラン会場）' },
   'expo-8': { lat: 35.4820, lng: 139.4840, place: '旧上瀬谷通信施設（出展パビリオン）' },
+  'expo-9': { lat: 35.5150, lng: 139.5668, place: '神奈川運輸支局（横浜ナンバー交換窓口）' },
   'stay-01': { lat: 35.5075, lng: 139.6176, place: '新横浜駅周辺ホテルエリア' },
   'stay-02': { lat: 35.4658, lng: 139.6223, place: '横浜駅周辺ホテルエリア' },
   'stay-03': { lat: 35.5422, lng: 139.4468, place: '町田・南町田・十日市場エリア' },
