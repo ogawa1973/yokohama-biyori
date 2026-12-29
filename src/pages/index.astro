@@ -358,8 +358,8 @@ const homeJsonLd = [
   .tags-inner {
     display: flex;
     align-items: center;
-    gap: 8px 12px;
-    flex-wrap: wrap;
+    gap: 12px;
+    flex-wrap: nowrap;
   }
 
   .tags-label {
@@ -367,13 +367,21 @@ const homeJsonLd = [
     font-weight: 700;
     color: var(--text-muted);
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .tags-list {
     display: flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tags-list::-webkit-scrollbar {
+    display: none;
   }
 
   .tag-pill {
