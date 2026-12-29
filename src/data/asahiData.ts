@@ -75,7 +75,6 @@ export interface NewsItem {
 export const NAV_ITEMS = [
   { label: 'EXPO 2027', href: '/expo-2027/', filter: 'all' },
   { label: 'ニュース', href: '/news/', filter: 'all' },
-  { label: 'グルメ', href: '/gourmet/', filter: 'all' },
   { label: 'おでかけ', href: '/spot/', filter: 'all' },
   { label: 'イベント', href: '/events/', filter: 'all' },
   { label: 'エンタメ鑑賞', href: '/entertainment/', filter: 'all' },
