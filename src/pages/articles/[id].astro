@@ -156,8 +156,9 @@ const articleJsonLd: Record<string, unknown> = {
   image: [new URL(article.image, siteOrigin).toString()],
   mainEntityOfPage: articleUrl,
   author: {
-    '@type': 'Person',
-    name: `${writer.name}（${writer.role}）`,
+    '@type': 'Organization',
+    name: `横浜日和編集部（担当：${writer.name}）`,
+    url: `${siteOrigin}/writers/#${writer.id}`,
   },
   publisher: {
     '@type': 'Organization',

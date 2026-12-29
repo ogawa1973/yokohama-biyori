@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { WRITERS } from '../../data/writers';
+
+const writerList = Object.values(WRITERS);
+---
+
+<BaseLayout
+  title="編集部・執筆方針 | 横浜日和"
+  description="横浜日和編集部の運営体制、取材・一次情報確認ポリシー、および記事を担当する4名の編集部ライターの担当領域をご紹介します。"
+>
+  <Header />
+
+  <main class="writers-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">編集部・執筆方針</span>
+      </nav>
+
+      <header class="writers-hero">
+        <span class="eyebrow">EDITORIAL TEAM &amp; POLICY</span>
+        <h1>編集部・執筆方針</h1>
+        <p>
+          「横浜日和」は、横浜全域のおでかけ・イベント・住まい・教育・歴史に関する実用的で信頼できる情報を届ける地域WEBマガジンです。編集部の取材・一次情報検証体制と、各分野を担当する4つの編集部視点（ライターキャラクター）をご紹介します。
+        </p>
+      </header>
+
+      <section class="policy-card" aria-label="編集・情報検証ポリシー">
+        <h2>1. 情報収集と一次情報検証のポリシー</h2>
+        <ul class="policy-list">
+          <li>
+            <strong>公式一次情報の確認</strong>：開館時間・料金・交通アクセス・イベント開催日程・自治体制度等は、横浜市・各施設・鉄道会社・主催者の公式サイトを直接確認し、記事末尾に参照URLと最終確認日（<code>lastChecked</code>）を明記しています。
+          </li>
+          <li>
+            <strong>実物写真と権利表記の徹底</strong>：掲載写真は著作権・利用規約を確認した一次素材（Wikimedia Commons 等の CC ライセンスおよび公式提供素材）を使用し、出典・ライセンスを明記しています。
+          </li>
+          <li>
+            <strong>PR・広告の透明性</strong>：アフィリエイトプログラムや広告リンクを含む箇所には「PR」「広告」表記を行い、景品表示法等の関連法令を遵守しています。
+          </li>
+          <li>
+            <strong>誤記・変更への迅速な対応</strong>：施設・店舗の営業変更や読者からの情報提供を受けた際は、速やかに内容を確認・更新しています（<a href="/contact/">情報提供窓口はこちら</a>）。
+          </li>
+        </ul>
+      </section>
+
+      <section class="writers-section" aria-label="編集部ライター一覧">
+        <h2>2. 担当ライター紹介（横浜日和編集部）</h2>
+        <p class="writers-lead">
+          横浜日和の記事は編集部が一次情報をもとに構成・執筆し、読者の目的に寄り添いやすくするため、以下の4つの担当視点に分かれてご案内しています。
+        </p>
+        <div class="writers-grid">
+          {
+            writerList.map((w) => (
+              <article class="writer-card" id={w.id}>
+                <div class="writer-card-head">
+                  <span class="writer-avatar" style={`background-color: ${w.badgeColor};`}>
+                    {w.initials}
+                  </span>
+                  <div>
+                    <h3>{w.name}（{w.age}歳）</h3>
+                    <p class="writer-role">{w.role}｜{w.area}</p>
+                  </div>
+                </div>
+                <p class="writer-desc">{w.personality}</p>
+                <p class="writer-note">{w.styleNote}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .writers-page {
+    padding: 24px 0 64px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .writers-hero {
+    margin-bottom: 28px;
+    padding: 28px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+  }
+
+  .writers-hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    color: var(--text-main);
+  }
+
+  .writers-hero p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .policy-card {
+    margin-bottom: 32px;
+    padding: 24px 28px;
+    background-color: #f7faf8;
+    border: 1px solid #d7e5dc;
+    border-radius: var(--radius-md);
+  }
+
+  .policy-card h2,
+  .writers-section h2 {
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+    color: var(--text-main);
+  }
+
+  .policy-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+
+  .policy-list a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .writers-lead {
+    margin: 0 0 18px;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .writers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .writer-card {
+    padding: 22px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  .writer-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .writer-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .writer-card-head h3 {
+    margin: 0 0 2px;
+    font-size: 1.05rem;
+    color: var(--text-main);
+  }
+
+  .writer-role {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .writer-desc {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-main);
+  }
+
+  .writer-note {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .writers-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .writers-hero,
+    .policy-card {
+      padding: 20px;
+    }
+  }
+</style>
