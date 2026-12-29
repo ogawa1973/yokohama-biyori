@@ -21,7 +21,6 @@ export const GET: APIRoute = async ({ site }) => {
 
   const staticPaths = [
     '/',
-    '/area/',
     '/expo-2027/',
     '/events/',
     '/news/',
