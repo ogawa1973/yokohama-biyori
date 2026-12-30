@@ -251,8 +251,8 @@ import Footer from '../../components/Footer.astro';
             </div>
             <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
 
-            <div class="review-section">
-              <h3>この区のふりかえり＆関連記事</h3>
+            <div class="review-section" id="review-section" hidden>
+              <h3 id="review-section-title">これまでのふりかえり＆関連記事</h3>
               <ul class="review-list" id="review-list"></ul>
             </div>
           </div>
@@ -803,6 +803,8 @@ import Footer from '../../components/Footer.astro';
   const resultRank = document.getElementById('result-rank')!;
   const nextStageBtn = document.getElementById('next-stage-btn') as HTMLButtonElement;
   const retryBtn = document.getElementById('retry-btn') as HTMLButtonElement;
+  const reviewSection = document.getElementById('review-section')!;
+  const reviewSectionTitle = document.getElementById('review-section-title')!;
   const reviewList = document.getElementById('review-list')!;
   const shareCopied = document.getElementById('share-copied')!;
 
@@ -834,6 +836,12 @@ import Footer from '../../components/Footer.astro';
     }
   }
   let results: { item: QuizItem; chosen: ChoiceKey | 'TIMEOUT'; isCorrect: boolean }[] = [];
+  let runHistory: {
+    stageIdx: number;
+    ward: string;
+    score: number;
+    items: { item: QuizItem; isCorrect: boolean }[];
+  }[] = [];
   let currentStageItems: QuizItem[] = [];
   const OWNERSHIP_FACILITIES: { ward: string; name: string; answer: ChoiceKey; note: string; href?: string; linkLabel?: string }[] = [
     { ward: '瀬谷区', name: '相模鉄道「瀬谷駅」', answer: 'D', note: '民間鉄道会社の相模鉄道（相鉄）が運営する駅です。', href: '/articles/move-06/', linkLabel: '瀬谷駅ガイド' },
@@ -1492,6 +1500,7 @@ import Footer from '../../components/Footer.astro';
   document.getElementById('opening-go-btn')?.addEventListener('click', () => {
     openingActive = false;
     stopSpeech();
+    runHistory = [];
     startStage(0);
   });
 
@@ -1761,25 +1770,51 @@ import Footer from '../../components/Footer.astro';
     }
 
     shareCopied.hidden = true;
-    reviewList.innerHTML = '';
-    results.forEach(({ item, isCorrect }) => {
-      const li = document.createElement('li');
-      li.className = `review-item ${isCorrect ? 'is-ok' : 'is-ng'}`;
-      const badge = isCorrect ? '⭕' : '❌';
-      const ansText = getChoiceLabel(item, item.answer);
-      const linkHtml = item.href && item.linkLabel
-        ? ` <a href="${item.href}" class="review-link">${item.linkLabel} →</a>`
-        : '';
-      li.innerHTML = `
-        <div class="review-top">
-          <span class="review-badge">${badge}</span>
-          <strong>${item.q}</strong>
-          <span class="review-ans">${ansText}</span>
-        </div>
-        <p class="review-note">${item.note}${linkHtml}</p>
-      `;
-      reviewList.appendChild(li);
+    runHistory.push({
+      stageIdx: currentStageIdx,
+      ward: stage.ward,
+      score: stageScore,
+      items: results.map(({ item, isCorrect }) => ({ item, isCorrect })),
     });
+
+    const showReview = !passed || isFinal;
+    reviewSection.hidden = !showReview;
+    reviewList.innerHTML = '';
+
+    if (showReview) {
+      reviewSectionTitle.textContent =
+        runHistory.length > 1
+          ? `これまでのふりかえり＆関連記事（1〜${runHistory.length}区）`
+          : 'この区のふりかえり＆関連記事';
+
+      runHistory.forEach((entry, idx) => {
+        if (runHistory.length > 1) {
+          const headLi = document.createElement('li');
+          headLi.className = 'review-ward-head';
+          headLi.textContent = `STAGE ${idx + 1}：${entry.ward}（${entry.items.length}問中${entry.score}問正解）`;
+          reviewList.appendChild(headLi);
+        }
+        entry.items.forEach(({ item, isCorrect }) => {
+          const li = document.createElement('li');
+          li.className = `review-item ${isCorrect ? 'is-ok' : 'is-ng'}`;
+          const badge = isCorrect ? '⭕' : '❌';
+          const ansText = getChoiceLabel(item, item.answer);
+          const linkHtml =
+            item.href && item.linkLabel
+              ? ` <a href="${item.href}" class="review-link">${item.linkLabel} →</a>`
+              : '';
+          li.innerHTML = `
+            <div class="review-top">
+              <span class="review-badge">${badge}</span>
+              <strong>${item.q}</strong>
+              <span class="review-ans">${ansText}</span>
+            </div>
+            <p class="review-note">${item.note}${linkHtml}</p>
+          `;
+          reviewList.appendChild(li);
+        });
+      });
+    }
   }
 
   function closeArticleModal() {
@@ -1808,7 +1843,12 @@ import Footer from '../../components/Footer.astro';
   nextStageBtn.addEventListener('click', () => {
     if (currentStageIdx + 1 < STAGES.length) startStage(currentStageIdx + 1);
   });
-  retryBtn.addEventListener('click', () => startStage(currentStageIdx));
+  retryBtn.addEventListener('click', () => {
+    if (runHistory.length > 0 && runHistory[runHistory.length - 1].stageIdx === currentStageIdx) {
+      runHistory.pop();
+    }
+    startStage(currentStageIdx);
+  });
 
   document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
     const stage = STAGES[currentStageIdx];
@@ -2848,6 +2888,16 @@ import Footer from '../../components/Footer.astro';
     padding: 0;
     display: grid;
     gap: 10px;
+  }
+
+  .review-list :global(.review-ward-head) {
+    margin-top: 6px;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    background: #eef3ef;
+    color: var(--color-primary-dark);
+    font-size: 0.84rem;
+    font-weight: 800;
   }
 
   .review-item {
