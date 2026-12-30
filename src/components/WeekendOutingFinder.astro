@@ -254,11 +254,10 @@ const finderItems = candidateEntries.map((e) => {
 
         <div class="finder-right">
           <div class="finder-results-header">
-            <span class="finder-result-label" id="finder-result-summary">おすすめ候補（3件）</span>
-            <button type="button" class="finder-shuffle-btn" id="finder-shuffle-btn">別の候補 ↻</button>
+            <span class="finder-result-label" id="finder-result-summary">おすすめ候補</span>
           </div>
 
-          <div class="finder-grid" id="finder-results-grid"></div>
+          <ol class="finder-legend-list" id="finder-results-grid"></ol>
         </div>
       </div>
     </div>
@@ -271,7 +270,6 @@ const finderItems = candidateEntries.map((e) => {
     const items = JSON.parse(finderEl.getAttribute('data-items') || '[]');
     const grid = document.getElementById('finder-results-grid');
     const summaryEl = document.getElementById('finder-result-summary');
-    const shuffleBtn = document.getElementById('finder-shuffle-btn');
     const stayBtns = Array.from(finderEl.querySelectorAll('[data-stay]')) as HTMLButtonElement[];
     const adultsEl = document.getElementById('finder-adults') as HTMLSelectElement | null;
     const childrenEl = document.getElementById('finder-children') as HTMLSelectElement | null;
@@ -280,7 +278,6 @@ const finderItems = candidateEntries.map((e) => {
     const budgetEl = document.getElementById('finder-budget') as HTMLSelectElement | null;
 
     let stayMode = 'day';
-    let offset = 0;
     let userPickedOther = false;
 
     function weatherIconAndText(code: number) {
@@ -338,7 +335,6 @@ const finderItems = candidateEntries.map((e) => {
 
         if (isRainy && !userPickedOther && otherEl) {
           otherEl.value = 'rain';
-          offset = 0;
           renderFinder();
         }
       } catch {
@@ -386,20 +382,22 @@ const finderItems = candidateEntries.map((e) => {
         .sort((a: any, b: any) => b.score - a.score);
 
       const topSpots = scoredSpots.filter((s: any) => s.score > 0);
-      const pool = topSpots.length >= 3 ? topSpots : scoredSpots;
+      const pool = topSpots.length >= 6 ? topSpots : scoredSpots;
 
       const picks: Array<{ item: any; totalCost: number }> = [];
-      const spotCount = isOvernight && stayPool.length > 0 ? 2 : 3;
-      for (let i = 0; i < Math.min(spotCount, pool.length); i++) {
-        picks.push(pool[(offset + i) % pool.length]);
+      const spotLimit = isOvernight && stayPool.length > 0 ? 10 : 12;
+      for (let i = 0; i < Math.min(spotLimit, pool.length); i++) {
+        picks.push(pool[i]);
       }
 
       if (isOvernight && stayPool.length > 0) {
-        const stayItem = stayPool[offset % stayPool.length];
-        picks.push({
-          item: stayItem,
-          totalCost: calcPartyCost(stayItem, adults, children, true),
-        });
+        for (let i = 0; i < Math.min(3, stayPool.length); i++) {
+          const stayItem = stayPool[i];
+          picks.unshift({
+            item: stayItem,
+            totalCost: calcPartyCost(stayItem, adults, children, true),
+          });
+        }
       }
 
       if (summaryEl) {
@@ -409,70 +407,44 @@ const finderItems = candidateEntries.map((e) => {
       }
 
       grid.innerHTML = picks
-        .map(({ item, totalCost }) => {
-          const costBadge =
+        .map(({ item, totalCost }, idx) => {
+          const costText =
             totalCost === 0
               ? '入場無料クラス'
-              : `${isOvernight ? '宿泊込' : '体験'}目安 ¥${totalCost.toLocaleString()}`;
-          const stayBadge = item.isStayGuide ? '<span class="finder-stay-badge">🏨 宿泊ガイド</span>' : '';
+              : `${isOvernight ? '宿泊込' : '目安'} ¥${totalCost.toLocaleString()}`;
+          const stayTag = item.isStayGuide ? '<span class="finder-stay-tag">🏨 宿</span>' : '';
           return `
-          <article class="finder-card">
-            <a href="${item.href}" class="finder-card-link">
-              <div class="finder-body">
-                <div class="finder-badges-row">
-                  <span class="finder-area-inline">${item.area}</span>
-                  ${stayBadge}
-                  <span class="finder-cost-badge">${costBadge}</span>
-                </div>
-                <h3 class="finder-card-title">${item.title}</h3>
-              </div>
+          <li class="finder-legend-item">
+            <a href="${item.href}" class="finder-legend-link">
+              <span class="finder-legend-num">${idx + 1}</span>
+              <span class="finder-legend-main">
+                <span class="finder-legend-meta">${stayTag}${item.area} ・ ${costText}</span>
+                <span class="finder-legend-title">${item.title}</span>
+              </span>
+              <span class="finder-go">記事 →</span>
             </a>
-            <div class="finder-card-actions">
-              <a href="${item.href}" class="finder-read-link">記事を読む →</a>
-              <button
-                type="button"
-                class="wishlist-inline-btn"
-                data-wishlist-id="${item.id}"
-                data-wishlist-title="${item.title.replace(/"/g, '&quot;')}"
-                data-wishlist-area="${item.area.replace(/"/g, '&quot;')}"
-                data-wishlist-image="${item.image}"
-                data-wishlist-href="${item.href}"
-              >♡ 行きたい</button>
-            </div>
-          </article>
+          </li>
         `;
         })
         .join('');
-
-      if ((window as any).__ybSyncWishlistButtons) {
-        (window as any).__ybSyncWishlistButtons();
-      }
     }
 
     stayBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         stayMode = btn.dataset.stay || 'day';
         stayBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        offset = 0;
         renderFinder();
       });
     });
 
     [adultsEl, childrenEl, transitEl, budgetEl].forEach((el) => {
       el?.addEventListener('change', () => {
-        offset = 0;
         renderFinder();
       });
     });
 
     otherEl?.addEventListener('change', () => {
       userPickedOther = true;
-      offset = 0;
-      renderFinder();
-    });
-
-    shuffleBtn?.addEventListener('click', () => {
-      offset += 2;
       renderFinder();
     });
 
@@ -721,74 +693,83 @@ const finderItems = candidateEntries.map((e) => {
     background: var(--bg-accent-soft);
   }
 
-  .finder-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+  .finder-legend-list {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #d5e2d4;
+    border-radius: 12px;
+    max-height: 360px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  :global(.finder-legend-item) {
+    border-radius: 8px;
+    transition: background-color 0.14s ease;
+  }
+
+  :global(.finder-legend-item:hover) {
+    background-color: #f3f8f5;
+  }
+
+  :global(.finder-legend-link) {
+    display: flex;
+    align-items: center;
     gap: 10px;
+    padding: 8px 10px;
+    text-decoration: none;
+    color: inherit;
   }
 
-  :global(.finder-card) {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow-card);
+  :global(.finder-legend-num) {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-display), sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
-  :global(.finder-card-link) {
+  :global(.finder-legend-main) {
     display: flex;
     flex-direction: column;
+    gap: 2px;
+    min-width: 0;
     flex: 1;
   }
 
-  :global(.finder-body) {
-    padding: 11px 13px 9px;
-  }
-
-  :global(.finder-badges-row) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-    margin-bottom: 5px;
-  }
-
-  :global(.finder-area-inline) {
-    display: inline-block;
-    padding: 1px 8px;
-    border-radius: var(--radius-pill);
-    background: var(--bg-accent-soft);
-    font-size: 0.68rem;
+  :global(.finder-legend-meta) {
+    font-size: 0.72rem;
     font-weight: 700;
     color: var(--color-primary-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  :global(.finder-stay-badge) {
+  :global(.finder-stay-tag) {
     display: inline-block;
-    padding: 1px 7px;
-    border-radius: var(--radius-pill);
+    margin-right: 4px;
+    padding: 0 5px;
+    border-radius: 4px;
     background: #fef3c7;
-    font-size: 0.68rem;
-    font-weight: 700;
     color: #92400e;
   }
 
-  :global(.finder-cost-badge) {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: var(--radius-pill);
-    background: #eef4fa;
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: #2f5580;
-  }
-
-  :global(.finder-card-title) {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.48;
+  :global(.finder-legend-title) {
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.4;
     color: var(--text-main);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -796,46 +777,26 @@ const finderItems = candidateEntries.map((e) => {
     overflow: hidden;
   }
 
-  :global(.finder-card-actions) {
-    padding: 7px 13px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    border-top: 1px dashed var(--border-subtle);
-    margin-top: auto;
-  }
-
-  :global(.finder-read-link) {
-    font-size: 0.78rem;
+  :global(.finder-go) {
+    flex-shrink: 0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid #cde0d4;
+    background-color: #ffffff;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--color-primary-dark);
+    white-space: nowrap;
   }
 
-  :global(.wishlist-inline-btn) {
-    appearance: none;
-    background: var(--bg-body);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-pill);
-    padding: 4px 10px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--text-main);
-    cursor: pointer;
-  }
-
-  :global(.wishlist-inline-btn.is-saved) {
-    background: #fff0f2;
-    border-color: #f3b5be;
-    color: #c93b52;
+  :global(.finder-legend-item:hover .finder-go) {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
   }
 
   @media (max-width: 900px) {
     .finder-layout {
-      grid-template-columns: 1fr;
-    }
-
-    .finder-grid {
       grid-template-columns: 1fr;
     }
   }
