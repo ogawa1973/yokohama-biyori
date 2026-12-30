@@ -190,10 +190,12 @@ import Footer from '../../components/Footer.astro';
                 ▶ スタート
               </button>
 
+              <p class="intro-best-record" id="intro-best-record" hidden></p>
+
               <details class="transfer-restore-details">
-                <summary>🔑 合言葉からつづきを復元</summary>
+                <summary>🔑 合言葉で最高記録を復元</summary>
                 <div class="transfer-restore-body">
-                  <p class="transfer-hint">前回の「合言葉（英字5文字）」を入力すると制覇状況を復元できます。</p>
+                  <p class="transfer-hint">前回の「合言葉（英字5文字）」を入力すると最高記録を復元できます。</p>
                   <div class="transfer-input-row">
                     <input type="text" id="transfer-input" class="transfer-input" placeholder="例：RINGO" aria-label="引き継ぎ合言葉" />
                     <button type="button" id="transfer-restore-btn" class="transfer-btn">復元</button>
@@ -258,10 +260,11 @@ import Footer from '../../components/Footer.astro';
 
             <div class="result-actions">
               <button type="button" class="result-btn is-primary" id="next-stage-btn" hidden>次の区へ進む →</button>
-              <button type="button" class="result-btn is-primary" id="retry-btn" hidden>もう一度挑戦する</button>
+              <button type="button" class="result-btn is-primary" id="retry-btn" hidden>最初からやり直す（瀬谷区へ）</button>
               <button type="button" class="result-btn" id="share-copy-btn">結果をコピーしてシェア</button>
             </div>
             <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
+            <p class="result-best-record" id="result-best-record" hidden></p>
 
             <div class="transfer-save-box" id="transfer-save-box" hidden>
               <div class="transfer-save-row">
@@ -830,10 +833,12 @@ import Footer from '../../components/Footer.astro';
   const shareCopied = document.getElementById('share-copied')!;
 
   const STORAGE_KEY = 'yb_quiz_cleared_v1';
+  const BEST_KEY = 'yb_quiz_best_v1';
   let currentStageIdx = 0;
   let currentQIdx = 0;
   let stageScore = 0;
   let clearedStages = new Set<number>();
+  let bestClearedCount = 0;
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -844,13 +849,20 @@ import Footer from '../../components/Footer.astro';
         });
       }
     }
+    const savedBest = Number(localStorage.getItem(BEST_KEY) || '0');
+    if (Number.isFinite(savedBest) && savedBest > 0) {
+      bestClearedCount = Math.min(18, savedBest);
+    }
+    bestClearedCount = Math.max(bestClearedCount, clearedStages.size);
   } catch {
     // ignore storage errors
   }
 
   function saveProgress() {
+    bestClearedCount = Math.max(bestClearedCount, clearedStages.size);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(clearedStages)));
+      localStorage.setItem(BEST_KEY, String(bestClearedCount));
       window.dispatchEvent(new CustomEvent('yb:quiz-progress'));
     } catch {
       // ignore storage errors
@@ -1215,10 +1227,23 @@ import Footer from '../../components/Footer.astro';
   const transferCodeDisplay = document.getElementById('transfer-code-display');
   const transferInput = document.getElementById('transfer-input') as HTMLInputElement | null;
   const transferMsg = document.getElementById('transfer-msg');
+  const introBestRecord = document.getElementById('intro-best-record');
+  const resultBestRecord = document.getElementById('result-best-record');
 
   function updateRouteUI() {
     wardProgressLabel.textContent = `${clearedStages.size}/${STAGES.length}区制覇`;
-    const code = encodeTransferCode(clearedStages);
+    const bestText = bestClearedCount > 0 ? `🏆 最高記録：${bestClearedCount} / ${STAGES.length}区制覇` : '';
+    if (introBestRecord) {
+      introBestRecord.textContent = bestText;
+      introBestRecord.hidden = !bestText;
+    }
+    if (resultBestRecord) {
+      resultBestRecord.textContent = bestText;
+      resultBestRecord.hidden = !bestText;
+    }
+    const bestSet = new Set<number>();
+    for (let i = 0; i < bestClearedCount; i += 1) bestSet.add(i);
+    const code = encodeTransferCode(bestSet);
     if (transferSaveBox) {
       transferSaveBox.hidden = !code;
     }
@@ -1231,8 +1256,12 @@ import Footer from '../../components/Footer.astro';
     });
   }
 
+  updateRouteUI();
+
   document.getElementById('transfer-copy-btn')?.addEventListener('click', async () => {
-    const code = encodeTransferCode(clearedStages);
+    const bestSet = new Set<number>();
+    for (let i = 0; i < bestClearedCount; i += 1) bestSet.add(i);
+    const code = encodeTransferCode(bestSet);
     if (!code) return;
     try {
       await navigator.clipboard.writeText(code);
@@ -1248,8 +1277,6 @@ import Footer from '../../components/Footer.astro';
     }
   });
 
-  let restoredStartIdx = 0;
-
   document.getElementById('transfer-restore-btn')?.addEventListener('click', () => {
     if (!transferInput || !transferMsg) return;
     const restored = decodeTransferCode(transferInput.value);
@@ -1259,17 +1286,10 @@ import Footer from '../../components/Footer.astro';
       transferMsg.hidden = false;
       return;
     }
-    clearedStages = restored;
-    restoredStartIdx = 0;
-    for (let i = 0; i < STAGES.length; i += 1) {
-      if (!clearedStages.has(i)) {
-        restoredStartIdx = i;
-        break;
-      }
-    }
+    bestClearedCount = Math.max(bestClearedCount, restored.size);
     saveProgress();
     updateRouteUI();
-    transferMsg.textContent = `${clearedStages.size} / 18区の記録を復元しました！「▶ スタート」で「${STAGES[restoredStartIdx].ward}」から再開します。`;
+    transferMsg.textContent = `🏆 最高記録「${restored.size} / 18区制覇」を復元しました！`;
     transferMsg.className = 'transfer-msg is-ok';
     transferMsg.hidden = false;
   });
@@ -1564,13 +1584,9 @@ import Footer from '../../components/Footer.astro';
     openingActive = false;
     stopSpeech();
     runHistory = [];
-    if (restoredStartIdx === 0) {
-      clearedStages.clear();
-      saveProgress();
-    }
-    const startIdx = restoredStartIdx;
-    restoredStartIdx = 0;
-    startStage(startIdx);
+    clearedStages.clear();
+    saveProgress();
+    startStage(0);
   });
 
   document.getElementById('intro-start-btn')?.addEventListener('click', () => {
@@ -1850,8 +1866,8 @@ import Footer from '../../components/Footer.astro';
       nextStageBtn.textContent = `次の「${STAGES[currentStageIdx + 1].ward}」へ →`;
       retryBtn.hidden = true;
     } else {
-      resultRank.textContent = `あと ${PASS_SCORE - stageScore}問でクリア！もう一度「${stage.ward}」に挑戦しよう`;
-      setMc('shock', `「くっ、ここで足踏みか…！だが何度でも挑戦できるぞ、立て！」`);
+      resultRank.textContent = `あと ${PASS_SCORE - stageScore}問でクリア！瀬谷区から再挑戦しよう`;
+      setMc('shock', `「くっ、ここでゲームオーバーか…！また瀬谷区から這い上がるんだ！」`);
       nextStageBtn.hidden = true;
       retryBtn.hidden = false;
       retryBtn.classList.add('is-primary');
@@ -1932,10 +1948,10 @@ import Footer from '../../components/Footer.astro';
     if (currentStageIdx + 1 < STAGES.length) startStage(currentStageIdx + 1);
   });
   retryBtn.addEventListener('click', () => {
-    if (runHistory.length > 0 && runHistory[runHistory.length - 1].stageIdx === currentStageIdx) {
-      runHistory.pop();
-    }
-    startStage(currentStageIdx);
+    runHistory = [];
+    clearedStages.clear();
+    saveProgress();
+    startStage(0);
   });
 
   document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
@@ -2968,6 +2984,15 @@ import Footer from '../../components/Footer.astro';
   .review-section h3 {
     margin: 0 0 12px;
     font-size: 1rem;
+  }
+
+  .intro-best-record,
+  .result-best-record {
+    margin: 10px auto 0;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+    text-align: center;
   }
 
   .transfer-restore-details {

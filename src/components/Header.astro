@@ -1029,7 +1029,8 @@ import { NAV_ITEMS } from '../data/asahiData';
     try {
       const raw = localStorage.getItem('yb_quiz_cleared_v1');
       const cleared: number[] = raw ? JSON.parse(raw) : [];
-      const isMaster = Array.isArray(cleared) && (cleared.length >= 18 || cleared.includes(17));
+      const best = Number(localStorage.getItem('yb_quiz_best_v1') || '0');
+      const isMaster = best >= 18 || (Array.isArray(cleared) && (cleared.length >= 18 || cleared.includes(17)));
       const count = Array.isArray(cleared) ? cleared.length : 0;
       document.querySelectorAll('[data-game-badge]').forEach((el) => {
         if (isMaster) {
