@@ -644,15 +644,102 @@ import Footer from '../../components/Footer.astro';
     });
   }
 
+  let bgmTimer = 0;
+  let bgmStep = 0;
+  let bgmMode: 'map' | 'play' = 'map';
+
+  // 8-bar 3/4 European mystery-waltz loop (24 beats)
+  const WALTZ_STEPS: { mel?: number; bass?: number; chord?: [number, number] }[] = [
+    // Bar 1: Am
+    { mel: 659.25, bass: 110.0 },
+    { mel: 523.25, chord: [261.63, 329.63] },
+    { mel: 493.88, chord: [261.63, 329.63] },
+    // Bar 2: Am -> Dm
+    { mel: 440.0, bass: 110.0 },
+    { mel: 523.25, chord: [261.63, 329.63] },
+    { mel: 587.33, chord: [261.63, 329.63] },
+    // Bar 3: Dm
+    { mel: 659.25, bass: 146.83 },
+    { mel: 698.46, chord: [293.66, 349.23] },
+    { mel: 659.25, chord: [293.66, 349.23] },
+    // Bar 4: E7
+    { mel: 587.33, bass: 82.41 },
+    { mel: 493.88, chord: [207.65, 293.66] },
+    { mel: 329.63, chord: [207.65, 293.66] },
+    // Bar 5: F
+    { mel: 440.0, bass: 87.31 },
+    { mel: 523.25, chord: [220.0, 261.63] },
+    { mel: 587.33, chord: [220.0, 261.63] },
+    // Bar 6: Dm
+    { mel: 659.25, bass: 146.83 },
+    { mel: 587.33, chord: [293.66, 349.23] },
+    { mel: 523.25, chord: [293.66, 349.23] },
+    // Bar 7: E7
+    { mel: 493.88, bass: 82.41 },
+    { mel: 440.0, chord: [207.65, 293.66] },
+    { mel: 415.3, chord: [207.65, 293.66] },
+    // Bar 8: Am
+    { mel: 440.0, bass: 110.0 },
+    { chord: [261.63, 329.63] },
+    { chord: [261.63, 329.63] },
+  ];
+
+  function stopBgm() {
+    if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = 0;
+    }
+  }
+
+  function stepBgm() {
+    if (!soundEnabled || document.hidden) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const s = WALTZ_STEPS[bgmStep % WALTZ_STEPS.length];
+    const beatDur = bgmMode === 'play' ? 0.31 : 0.44;
+    if (s.bass) tone(ctx, s.bass, 0, beatDur * 0.9, 'triangle', 0.045);
+    if (s.chord) {
+      tone(ctx, s.chord[0], 0, beatDur * 0.55, 'sine', 0.022);
+      tone(ctx, s.chord[1], 0, beatDur * 0.55, 'sine', 0.022);
+    }
+    if (s.mel) tone(ctx, s.mel, 0, beatDur * 0.85, 'triangle', 0.038);
+    bgmStep = (bgmStep + 1) % WALTZ_STEPS.length;
+  }
+
+  function startBgm() {
+    stopBgm();
+    if (!soundEnabled) return;
+    const stepMs = bgmMode === 'play' ? 340 : 480;
+    stepBgm();
+    bgmTimer = window.setInterval(stepBgm, stepMs);
+  }
+
+  function setBgmMode(mode: 'map' | 'play') {
+    if (bgmMode === mode && bgmTimer) return;
+    bgmMode = mode;
+    if (soundEnabled) startBgm();
+  }
+
   document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       syncSoundButtons();
-      if (soundEnabled) playSound('start');
+      if (soundEnabled) {
+        playSound('start');
+        startBgm();
+      } else {
+        stopBgm();
+      }
     });
   });
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopBgm();
+    else if (soundEnabled) startBgm();
+  });
+
   function showScreen(target: 'start' | 'play' | 'result') {
+    setBgmMode(target === 'play' ? 'play' : 'map');
     startScreen.hidden = target !== 'start';
     playScreen.hidden = target !== 'play';
     resultScreen.hidden = target !== 'result';
