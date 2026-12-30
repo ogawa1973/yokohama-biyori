@@ -6,6 +6,7 @@
  *   - demand:   Pick 1 non-duplicate high-demand topic, fetch official sources, extract JSON (null-strict),
  *               write 2100+ char article with writer voice rules, run separate AI fact-check.
  *   - events:   Check future/ongoing event articles (event-*.md) against their official URLs for schedule/fee changes.
+ *   - freshness: Rotate through stale articles (missing lastChecked or >= 90 days old, up to 2/day) and safely update if official pages changed.
  * Outputs to GITHUB_OUTPUT:
  *   status = PASS_CHANGED | NO_CHANGES | HOLD | SKIPPED_NO_KEY
  *   files  = space-separated list of changed/created article paths
@@ -601,6 +602,156 @@ ${JSON.stringify(extracted, null, 2)}`;
   }
 }
 
+function updateFrontmatterLastChecked(rawMd, fetchedAt, fallbackUrl = '') {
+  const normalized = rawMd.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  const parts = normalized.split(/^---\s*$/m);
+  if (parts.length < 3) return rawMd;
+  let fm = parts[1];
+  if (/^\s*lastChecked:\s*["']?[0-9.\-]+["']?\s*$/m.test(fm)) {
+    fm = fm.replace(/^(\s*lastChecked:\s*).*$/m, `$1"${fetchedAt}"`);
+  } else if (/^sourceInfo:\s*$/m.test(fm)) {
+    fm = fm.replace(/^(sourceInfo:\s*\n)/m, `$1  lastChecked: "${fetchedAt}"\n`);
+  } else {
+    const safeUrl = fallbackUrl || 'https://www.city.yokohama.lg.jp/';
+    fm = `${fm.trimEnd()}\nsourceInfo:\n  lastChecked: "${fetchedAt}"\n  sources:\n    - label: "公式ホームページ"\n      url: "${safeUrl}"\n`;
+  }
+  return `---${fm}---${parts.slice(2).join('---')}`;
+}
+
+async function runStaleArticlesCheck(fetchedAt, holds, changedFiles) {
+  const staleThresholdDays = 90;
+  const maxPerRun = 2;
+  const nowMs = Date.parse(`${todayJst('-')}T00:00:00+09:00`);
+
+  const candidates = [];
+  const files = fs
+    .readdirSync(articlesDir)
+    .filter((f) => f.endsWith('.md') && !f.startsWith('event-'))
+    .sort();
+
+  for (const f of files) {
+    const absPath = path.join(articlesDir, f);
+    const rawMd = fs.readFileSync(absPath, 'utf8');
+    const fm = rawMd.split(/^---\s*$/m)[1] || '';
+    const lastCheckedRaw = fm.match(/^\s*lastChecked:\s*["']?([0-9.\-]+)["']?\s*$/m)?.[1] || '';
+    let staleDays = 9999;
+    if (lastCheckedRaw) {
+      const refStr = lastCheckedRaw.replace(/\./g, '-');
+      const refMs = Date.parse(`${refStr}T00:00:00+09:00`);
+      if (!Number.isNaN(refMs) && !Number.isNaN(nowMs)) {
+        staleDays = Math.floor((nowMs - refMs) / (24 * 60 * 60 * 1000));
+      }
+    }
+    if (staleDays >= staleThresholdDays) {
+      const urls = extractArticleOfficialUrls(rawMd);
+      if (urls.length > 0) {
+        candidates.push({ file: f, absPath, rawMd, urls, staleDays, lastCheckedRaw });
+      }
+    }
+  }
+
+  candidates.sort((a, b) => b.staleDays - a.staleDays || a.file.localeCompare(b.file));
+  const batch = candidates.slice(0, maxPerRun);
+  console.log(`FRESHNESS_CHECK: Found ${candidates.length} stale/unchecked articles, processing ${batch.length}.`);
+
+  for (const item of batch) {
+    const slug = item.file.replace(/\.md$/, '');
+    const runDir = path.join(rootDir, 'pipeline-runs', `freshness-check-${slug}`);
+    const { sourceText, fetchedSources } = await fetchPages(item.urls, runDir);
+    if (fetchedSources.length === 0) {
+      console.warn(`FRESHNESS_CHECK [${slug}]: Could not fetch official URLs, skipping.`);
+      continue;
+    }
+
+    const extractPrompt = `あなたは地域メディア「横浜日和」の厳格なファクトチェッカーです。
+以下の「公式ページ原文」と「既存記事」を比較し、営業時間・入園料/料金・休園/休館日・アクセス・施設制度・廃止/移転など、読者のために記事内容を更新すべき明確な事実の変更点があるか判定してください。
+
+厳格ルール:
+- 原文に明記されていない項目・数値・日程は推測せず、必ず null を出力すること。
+- 記事内の事実が公式ページと矛盾していない場合や、些細な言い回しの違いのみの場合は hasNewUpdate: false にすること。
+
+出力JSONスキーマ:
+{
+  "hasNewUpdate": boolean,
+  "summary": string | null,
+  "facts": [
+    {
+      "topic": string,
+      "detail": string | null,
+      "sourceUrl": string
+    }
+  ]
+}
+
+【既存記事: ${item.file}】
+${item.rawMd.slice(0, 4500)}
+
+【公式ページ原文（取得日: ${fetchedAt}）】
+${sourceText}`;
+
+    const extracted = await callGemini(extractPrompt, true);
+    fs.writeFileSync(
+      path.join(runDir, 'facts.json'),
+      JSON.stringify({ fetchedAt, sources: fetchedSources, ...extracted }, null, 2),
+      'utf8'
+    );
+
+    if (!extracted.hasNewUpdate || !Array.isArray(extracted.facts) || extracted.facts.length === 0) {
+      const touchedMd = updateFrontmatterLastChecked(item.rawMd, fetchedAt, fetchedSources[0]?.url);
+      const mech = mechanicalCheck(touchedMd);
+      if (mech.ok && touchedMd !== item.rawMd) {
+        fs.writeFileSync(item.absPath, touchedMd, 'utf8');
+        const targetRel = `src/content/articles/${item.file}`;
+        changedFiles.push(targetRel);
+        console.log(`FRESHNESS_VERIFIED_NO_CHANGES: ${targetRel} (updated lastChecked to ${fetchedAt})`);
+      } else {
+        console.log(`FRESHNESS_CHECK [${slug}]: NO_CHANGES`);
+      }
+      continue;
+    }
+
+    const writePrompt = `あなたは「横浜日和・旭便り」の編集者です。
+以下の「既存記事」に対し、「抽出済みJSON（facts.json）」で検出された変更点だけを正確に反映して更新した完全なMarkdownファイル全文を出力してください。
+
+厳格ルール:
+- 出力はMarkdown本文（先頭の --- から始まるfrontmatterを含む）のみ。コードブロック(\`\`\`)で囲まないこと。
+- facts.json にない数値・料金・営業時間・体験談は絶対に書かないこと。
+- frontmatter の date と sourceInfo.lastChecked を "${fetchedAt}" に更新すること。
+- 本文プレーンテキストは 2,050文字以上を維持すること。
+
+【既存記事】
+${item.rawMd}
+
+【抽出済みJSON (facts.json)】
+${JSON.stringify(extracted, null, 2)}`;
+
+    let updatedMd = (await callGemini(writePrompt, false)).trim();
+    updatedMd = updatedMd.replace(/^```(?:markdown|md)?\r?\n/i, '').replace(/\r?\n```$/i, '').trim() + '\n';
+    updatedMd = updateFrontmatterLastChecked(updatedMd, fetchedAt, fetchedSources[0]?.url);
+
+    const mech = mechanicalCheck(updatedMd);
+    if (!mech.ok) {
+      recordHold(holds, `鮮度ローテーション更新(${item.file})`, `機械チェック不合格: ${mech.errors.join(', ')}`);
+      continue;
+    }
+
+    const checkResult = await aiFactCheck(sourceText, updatedMd);
+    if (!checkResult.pass) {
+      recordHold(
+        holds,
+        `鮮度ローテーション更新(${item.file})`,
+        `別AIファクトチェック不合格: ${(checkResult.issues || []).join(' / ')}`
+      );
+      continue;
+    }
+
+    fs.writeFileSync(item.absPath, updatedMd, 'utf8');
+    const targetRel = `src/content/articles/${item.file}`;
+    changedFiles.push(targetRel);
+    console.log(`FRESHNESS_UPDATED: ${targetRel} (${mech.chars} chars)`);
+  }
+}
+
 async function main() {
   if (!API_KEY) {
     console.log('GEMINI_API_KEY is not set; skipping run.');
@@ -620,6 +771,9 @@ async function main() {
   }
   if (MODE === 'events' || MODE === 'both') {
     await runFutureEventsCheck(fetchedAt, holds, changedFiles);
+  }
+  if (MODE === 'freshness' || MODE === 'both') {
+    await runStaleArticlesCheck(fetchedAt, holds, changedFiles);
   }
 
   if (holds.length > 0) {

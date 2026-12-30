@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Execution mode (both / official / demand / events)'
+        description: 'Execution mode (both / official / demand / events / freshness)'
         required: false
         default: 'both'
 
