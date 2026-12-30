@@ -152,36 +152,6 @@ import Footer from '../../components/Footer.astro';
             </button>
           </div>
 
-          <!-- Start / 18-Ward Map Screen -->
-          <div class="quiz-screen" id="quiz-start-screen" hidden>
-            <div class="start-hero-cta">
-              <button type="button" class="big-start-btn" id="start-journey-btn">
-                🚀 第1ステージ「瀬谷区」から18区制覇をスタート →
-              </button>
-            </div>
-
-            <h2 class="quiz-step-title">好きな区からプレイ（全18ステージ・各3問）</h2>
-            <div class="ward-grid" id="ward-grid"></div>
-            <p class="quiz-hint">※PCではキーボードの <code>1</code>〜<code>4</code>（2択時は <code>←</code> / <code>→</code>）でも回答できます。</p>
-
-            <details class="transfer-box" id="transfer-box">
-              <summary class="transfer-summary">🔑 合言葉で記録を保存・復元する（別端末やキャッシュ削除対策）</summary>
-              <div class="transfer-body">
-                <div class="transfer-row">
-                  <span class="transfer-label">現在の合言葉：</span>
-                  <code class="transfer-code" id="transfer-code-display">YB-00000</code>
-                  <button type="button" class="transfer-btn" id="transfer-copy-btn">コピー</button>
-                </div>
-                <div class="transfer-row">
-                  <label for="transfer-input" class="transfer-label">合言葉を入力：</label>
-                  <input type="text" id="transfer-input" class="transfer-input" placeholder="例：YB-XXXXX" maxlength="12" />
-                  <button type="button" class="transfer-btn is-primary" id="transfer-restore-btn">復元する</button>
-                </div>
-                <p class="transfer-msg" id="transfer-msg" hidden></p>
-              </div>
-            </details>
-          </div>
-
           <!-- Play Screen -->
           <div class="quiz-screen" id="quiz-play-screen" hidden>
             <div class="timer-wrap" aria-live="off">
@@ -226,8 +196,7 @@ import Footer from '../../components/Footer.astro';
 
             <div class="result-actions">
               <button type="button" class="result-btn is-primary" id="next-stage-btn" hidden>次の区へ進む →</button>
-              <button type="button" class="result-btn is-primary" id="retry-btn">この区をやり直す</button>
-              <button type="button" class="result-btn" id="switch-mode-btn">18区一覧へ</button>
+              <button type="button" class="result-btn is-primary" id="retry-btn" hidden>もう一度挑戦する</button>
               <button type="button" class="result-btn" id="share-copy-btn">結果をコピーしてシェア</button>
             </div>
             <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
@@ -476,7 +445,6 @@ import Footer from '../../components/Footer.astro';
   const quizCard = document.getElementById('yokohama-quiz')!;
   const quizWardBg = document.getElementById('quiz-ward-bg') as HTMLElement;
   const wardStrip = document.getElementById('ward-strip')!;
-  const wardGrid = document.getElementById('ward-grid')!;
   const wardProgressLabel = document.getElementById('ward-progress-label')!;
   const mcAvatar = document.getElementById('mc-avatar')!;
   const mcBubble = document.getElementById('mc-bubble')!;
@@ -668,7 +636,6 @@ import Footer from '../../components/Footer.astro';
   const openingScreen = document.getElementById('quiz-opening-screen')!;
   const introSoundOnBtn = document.getElementById('intro-sound-on') as HTMLButtonElement;
   const introSoundOffBtn = document.getElementById('intro-sound-off') as HTMLButtonElement;
-  const startScreen = document.getElementById('quiz-start-screen')!;
   const playScreen = document.getElementById('quiz-play-screen')!;
   const resultScreen = document.getElementById('quiz-result-screen')!;
 
@@ -738,7 +705,7 @@ import Footer from '../../components/Footer.astro';
   let soundEnabled = false;
   let audioCtx: AudioContext | null = null;
 
-  // Build 18-ward strip and selector cards
+  // Build 18-ward strip
   STAGES.forEach((s, idx) => {
     const li = document.createElement('li');
     li.className = `ward-pip${idx === 17 ? ' is-goal' : ''}`;
@@ -746,18 +713,6 @@ import Footer from '../../components/Footer.astro';
     li.title = `${idx + 1}. ${s.ward}`;
     li.textContent = idx === 17 ? '中区' : s.ward.replace(/区$/, '');
     wardStrip.appendChild(li);
-
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = `ward-card-btn${idx === 17 ? ' is-final' : ''}`;
-    card.setAttribute('data-start-stage', String(idx));
-    card.innerHTML = `
-      <span class="wc-num">${idx === 17 ? 'GOAL 18' : `STAGE ${idx + 1}`}</span>
-      <strong>${s.ward}</strong>
-      <span class="wc-sub">${s.areaLabel}</span>
-    `;
-    card.addEventListener('click', () => startStage(idx));
-    wardGrid.appendChild(card);
   });
 
   function applyWardBackground(stageIdx: number) {
@@ -805,9 +760,6 @@ import Footer from '../../components/Footer.astro';
     wardStrip.querySelectorAll('[data-ward-pip]').forEach((el, idx) => {
       el.classList.toggle('is-done', clearedStages.has(idx));
       el.classList.toggle('is-current', idx === currentStageIdx);
-    });
-    wardGrid.querySelectorAll('[data-start-stage]').forEach((el, idx) => {
-      el.classList.toggle('is-done', clearedStages.has(idx));
     });
   }
 
@@ -1148,7 +1100,7 @@ import Footer from '../../components/Footer.astro';
     playOpeningPage(0);
   });
 
-  function showScreen(target: 'intro' | 'opening' | 'start' | 'play' | 'result') {
+  function showScreen(target: 'intro' | 'opening' | 'play' | 'result') {
     const isIntro = target === 'intro';
     if (target !== 'opening') openingActive = false;
     wardProgressWrap.hidden = isIntro;
@@ -1156,7 +1108,6 @@ import Footer from '../../components/Footer.astro';
     setBgmMode(target === 'play' ? 'play' : 'map');
     introScreen.hidden = !isIntro;
     openingScreen.hidden = target !== 'opening';
-    startScreen.hidden = target !== 'start';
     playScreen.hidden = target !== 'play';
     resultScreen.hidden = target !== 'result';
   }
@@ -1323,8 +1274,9 @@ import Footer from '../../components/Footer.astro';
           : '❌ ざんねん！';
     feedbackAnswer.textContent = `正解：${ansLabel}`;
     feedbackNote.textContent = item.note;
-    if (item.link) {
-      feedbackArticleLink.href = item.link;
+    if (item.href) {
+      feedbackArticleLink.href = item.href;
+      feedbackArticleLink.textContent = item.linkLabel ? `📖 ${item.linkLabel} →` : '📖 関連記事を読む →';
       feedbackArticleLink.hidden = false;
     } else {
       feedbackArticleLink.hidden = true;
@@ -1370,17 +1322,18 @@ import Footer from '../../components/Footer.astro';
       resultRank.textContent = '🎉 横浜市役所（中区）へゴール到達！18区めぐり制覇おめでとうございます！';
       setMc('happy', '「ついに横浜市役所へ到達したか！君こそ真の『横浜マスター』だ！！」');
       nextStageBtn.hidden = true;
-      retryBtn.classList.remove('is-primary');
+      retryBtn.hidden = true;
     } else if (passed) {
       resultRank.textContent = `✨ ${stage.ward}突破！（${PASS_SCORE}問以上でクリア）次は「${STAGES[currentStageIdx + 1].ward}」へ`;
       setMc('happy', `「${stage.ward}突破おめでとう！さあ、次の『${STAGES[currentStageIdx + 1].ward}』が待っているぞ！」`);
       nextStageBtn.hidden = false;
       nextStageBtn.textContent = `次の「${STAGES[currentStageIdx + 1].ward}」へ →`;
-      retryBtn.classList.remove('is-primary');
+      retryBtn.hidden = true;
     } else {
       resultRank.textContent = `あと ${PASS_SCORE - stageScore}問でクリア！もう一度「${stage.ward}」に挑戦しよう`;
       setMc('shock', `「くっ、ここで足踏みか…！だが何度でも挑戦できるぞ、立て！」`);
       nextStageBtn.hidden = true;
+      retryBtn.hidden = false;
       retryBtn.classList.add('is-primary');
     }
 
@@ -1406,7 +1359,6 @@ import Footer from '../../components/Footer.astro';
     });
   }
 
-  document.getElementById('start-journey-btn')?.addEventListener('click', () => startStage(0));
   choiceABtn.addEventListener('click', () => submitAnswer('A'));
   choiceBBtn.addEventListener('click', () => submitAnswer('B'));
   choiceCBtn.addEventListener('click', () => submitAnswer('C'));
@@ -1417,10 +1369,6 @@ import Footer from '../../components/Footer.astro';
     if (currentStageIdx + 1 < STAGES.length) startStage(currentStageIdx + 1);
   });
   retryBtn.addEventListener('click', () => startStage(currentStageIdx));
-  document.getElementById('switch-mode-btn')?.addEventListener('click', () => {
-    updateRouteUI();
-    showScreen('start');
-  });
 
   document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
     const stage = STAGES[currentStageIdx];
