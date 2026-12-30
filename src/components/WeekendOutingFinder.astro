@@ -408,7 +408,7 @@ const finderItems = candidateEntries.map((e) => {
       }
 
       grid.innerHTML = picks
-        .map(({ item, totalCost }, idx) => {
+        .map(({ item, totalCost }) => {
           const costText =
             totalCost === 0
               ? '入場無料クラス'
@@ -417,7 +417,6 @@ const finderItems = candidateEntries.map((e) => {
           return `
           <li class="finder-legend-item">
             <a href="${item.href}" class="finder-legend-link">
-              <span class="finder-legend-num">${idx + 1}</span>
               <span class="finder-legend-main">
                 <span class="finder-legend-meta">${stayTag}${item.area} ・ ${costText}</span>
                 <span class="finder-legend-title">${item.title}</span>
@@ -731,21 +730,6 @@ const finderItems = candidateEntries.map((e) => {
     padding: 8px 10px;
     text-decoration: none;
     color: inherit;
-  }
-
-  :global(.finder-legend-num) {
-    width: 22px;
-    height: 22px;
-    border-radius: 999px;
-    background-color: var(--color-primary);
-    color: #ffffff;
-    font-family: var(--font-display), sans-serif;
-    font-size: 0.72rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
   }
 
   :global(.finder-legend-main) {
