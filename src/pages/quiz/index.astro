@@ -137,11 +137,6 @@ import Footer from '../../components/Footer.astro';
             <div class="mc-avatar" id="mc-avatar" aria-hidden="true">
               <svg viewBox="0 0 160 160" width="196" height="196">
                 <defs>
-                  <radialGradient id="mcSpotBg" cx="50%" cy="32%" r="68%">
-                    <stop offset="0%" stop-color="#1e4968" />
-                    <stop offset="55%" stop-color="#0d2235" />
-                    <stop offset="100%" stop-color="#060e18" />
-                  </radialGradient>
                   <linearGradient id="mcMicHead" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#2a3441" />
                     <stop offset="100%" stop-color="#0b1017" />
@@ -152,10 +147,6 @@ import Footer from '../../components/Footer.astro';
                     <stop offset="100%" stop-color="#9e7012" />
                   </linearGradient>
                 </defs>
-
-                <!-- Dramatic Dark Studio Spotlight Background -->
-                <rect width="160" height="160" fill="url(#mcSpotBg)" />
-                <polygon points="45,0 115,0 145,160 15,160" fill="#5ec8f2" opacity="0.07" />
 
                 <!-- Ornate Gold-Trimmed Stage Jacket -->
                 <path d="M16 160 C20 124 44 112 80 112 C116 112 140 124 144 160 Z" fill="#131c29" />
@@ -218,9 +209,9 @@ import Footer from '../../components/Footer.astro';
                 </text>
               </svg>
             </div>
-            <div class="mc-bubble">
+            <div class="mc-bubble" id="mc-bubble" hidden>
               <span class="mc-name">司会｜Mr.ハマ</span>
-              <p class="mc-line" id="mc-line">「さあ諸君！『横浜市民クイズ！』開幕だ！3秒以内に答えて全18区を制覇せよ！」</p>
+              <p class="mc-line" id="mc-line"></p>
             </div>
           </div>
 
@@ -579,6 +570,7 @@ import Footer from '../../components/Footer.astro';
   const wardGrid = document.getElementById('ward-grid')!;
   const wardProgressLabel = document.getElementById('ward-progress-label')!;
   const mcAvatar = document.getElementById('mc-avatar')!;
+  const mcBubble = document.getElementById('mc-bubble')!;
   const mcLine = document.getElementById('mc-line')!;
 
   const MC_OK_LINES = [
@@ -592,8 +584,32 @@ import Footer from '../../components/Footer.astro';
   ];
 
   let readFallbackTimer = 0;
+  let mcTypeTimer = 0;
+  let mcFullLine = '';
+  let speechRunId = 0;
 
-  function speakMc(line: string, onDone?: () => void) {
+  function pickJaVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | undefined {
+    const voices = synth.getVoices().filter((v) => v.lang.startsWith('ja'));
+    return (
+      voices.find((v) => /Google|Nanami|Keita|Kyoko|Otoya/i.test(v.name)) ||
+      voices[0]
+    );
+  }
+
+  function splitExpressivePhrases(text: string): string[] {
+    const parts = text.match(/[^。！？、…]+[。！？、…]*/g);
+    if (!parts) return [text];
+    return parts.map((p) => p.trim()).filter(Boolean);
+  }
+
+  function speakMc(
+    line: string,
+    onDone?: () => void,
+    onTargetIndex?: (charIndex: number) => void,
+    mood: 'normal' | 'happy' | 'shock' = 'normal'
+  ) {
+    speechRunId += 1;
+    const myRunId = speechRunId;
     if (!soundEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) {
       if (onDone) onDone();
       return;
@@ -606,38 +622,97 @@ import Footer from '../../components/Footer.astro';
         if (onDone) onDone();
         return;
       }
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ja-JP';
-      utter.rate = 1.12;
-      utter.pitch = 0.88;
-      utter.volume = 0.88;
-      const jaVoice = synth.getVoices().find((v) => v.lang.startsWith('ja'));
-      if (jaVoice) utter.voice = jaVoice;
+      const phrases = splitExpressivePhrases(text);
+      const jaVoice = pickJaVoice(synth);
+      const moodPitch = mood === 'happy' ? 0.06 : mood === 'shock' ? -0.08 : 0;
 
-      if (onDone) {
-        let finished = false;
-        const finish = () => {
-          if (finished) return;
-          finished = true;
-          if (readFallbackTimer) {
-            clearTimeout(readFallbackTimer);
-            readFallbackTimer = 0;
-          }
-          onDone();
+      let finished = false;
+      const finish = () => {
+        if (finished || myRunId !== speechRunId) return;
+        finished = true;
+        if (readFallbackTimer) {
+          clearTimeout(readFallbackTimer);
+          readFallbackTimer = 0;
+        }
+        if (onTargetIndex) onTargetIndex(line.length);
+        if (onDone) onDone();
+      };
+
+      const maxWait = Math.min(11000, Math.max(2500, text.length * 190));
+      readFallbackTimer = window.setTimeout(finish, maxWait);
+
+      let charCursor = line.startsWith('「') ? 1 : 0;
+
+      const speakPhrase = (idx: number) => {
+        if (myRunId !== speechRunId || !soundEnabled) return;
+        if (idx >= phrases.length) {
+          finish();
+          return;
+        }
+        const phrase = phrases[idx];
+        const phraseStart = charCursor;
+        const phraseEnd = Math.min(line.length, charCursor + phrase.length);
+        charCursor = phraseEnd;
+
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.lang = 'ja-JP';
+        if (jaVoice) utter.voice = jaVoice;
+        utter.volume = 0.92;
+
+        // Apply natural TV-MC intonation based on punctuation
+        if (phrase.endsWith('！') || phrase.endsWith('!')) {
+          utter.pitch = Math.min(1.4, Math.max(0.7, 1.16 + moodPitch));
+          utter.rate = 1.18;
+        } else if (phrase.endsWith('？') || phrase.endsWith('?')) {
+          utter.pitch = Math.min(1.4, Math.max(0.7, 1.15 + moodPitch));
+          utter.rate = 1.06;
+        } else if (phrase.endsWith('…')) {
+          utter.pitch = Math.min(1.4, Math.max(0.7, 0.86 + moodPitch));
+          utter.rate = 0.94;
+        } else {
+          utter.pitch = Math.min(1.4, Math.max(0.7, 0.95 + moodPitch));
+          utter.rate = 1.07;
+        }
+
+        utter.onstart = () => {
+          if (myRunId !== speechRunId) return;
+          if (onTargetIndex) onTargetIndex(Math.min(phraseEnd, phraseStart + 2));
         };
-        utter.onend = finish;
-        utter.onerror = finish;
-        const maxWait = Math.min(7000, Math.max(2200, text.length * 170));
-        readFallbackTimer = window.setTimeout(finish, maxWait);
-      }
 
-      synth.speak(utter);
+        utter.onboundary = (ev) => {
+          if (myRunId !== speechRunId || !onTargetIndex) return;
+          if (typeof ev.charIndex === 'number') {
+            onTargetIndex(Math.min(phraseEnd, phraseStart + ev.charIndex + 1));
+          }
+        };
+
+        utter.onend = () => {
+          if (myRunId !== speechRunId) return;
+          if (onTargetIndex) onTargetIndex(phraseEnd);
+          const pauseMs = phrase.endsWith('。') || phrase.endsWith('！') ? 90 : 40;
+          window.setTimeout(() => speakPhrase(idx + 1), pauseMs);
+        };
+
+        utter.onerror = () => {
+          if (myRunId !== speechRunId) return;
+          speakPhrase(idx + 1);
+        };
+
+        synth.speak(utter);
+      };
+
+      speakPhrase(0);
     } catch {
       if (onDone) onDone();
     }
   }
 
   function stopSpeech() {
+    speechRunId += 1;
+    if (mcTypeTimer) {
+      clearInterval(mcTypeTimer);
+      mcTypeTimer = 0;
+    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
@@ -648,9 +723,49 @@ import Footer from '../../components/Footer.astro';
   }
 
   function setMc(mood: 'normal' | 'happy' | 'shock', line: string) {
-    mcLine.textContent = line;
+    if (mcTypeTimer) {
+      clearInterval(mcTypeTimer);
+      mcTypeTimer = 0;
+    }
+    mcFullLine = line;
     mcAvatar.className = `mc-avatar is-${mood}`;
-    speakMc(line);
+    mcBubble.hidden = false;
+    mcBubble.classList.remove('is-pop');
+    void mcBubble.offsetWidth;
+    mcBubble.classList.add('is-pop');
+
+    const chars = Array.from(line);
+    let shown = 0;
+    let target = soundEnabled ? 1 : chars.length;
+    mcLine.textContent = '';
+
+    const stepMs = soundEnabled ? 34 : 42;
+    mcTypeTimer = window.setInterval(() => {
+      if (shown < target) {
+        shown += 1;
+        mcLine.textContent = chars.slice(0, shown).join('');
+      } else if (!soundEnabled && shown < chars.length) {
+        shown += 1;
+        mcLine.textContent = chars.slice(0, shown).join('');
+      }
+      if (shown >= chars.length) {
+        clearInterval(mcTypeTimer);
+        mcTypeTimer = 0;
+      }
+    }, stepMs);
+
+    if (soundEnabled) {
+      speakMc(
+        line,
+        () => {
+          target = chars.length;
+        },
+        (idx) => {
+          target = Math.max(target, Math.min(chars.length, idx));
+        },
+        mood
+      );
+    }
   }
 
   const wardProgressWrap = document.getElementById('ward-progress-wrap')!;
@@ -975,7 +1090,7 @@ import Footer from '../../components/Footer.astro';
       if (soundEnabled) {
         playSound('start');
         startBgm();
-        speakMc(mcLine.textContent || '');
+        speakMc(mcFullLine || mcLine.textContent || '');
       } else {
         stopBgm();
         stopSpeech();
@@ -1012,7 +1127,7 @@ import Footer from '../../components/Footer.astro';
       startBgm();
     }
     showScreen('start');
-    setMc('normal', '「横浜市民の皆様もそうでない方も、横浜のことを良く知ってほしい。さぁ、横浜クイズのはじまりだぁ！」');
+    setMc('normal', '「横浜市民の皆様もそうでない方も、もっと横浜のことを良く知ってほしい。さぁ、横浜クイズのはじまりだぁ！」');
   });
 
   function showScreen(target: 'intro' | 'start' | 'play' | 'result') {
@@ -1050,10 +1165,9 @@ import Footer from '../../components/Footer.astro';
     const stage = STAGES[stageIdx];
     playModeLabel.textContent = `STAGE ${stageIdx + 1} / 18｜${stage.ward}`;
     questionSub.textContent = `${stage.ward}（${stage.areaLabel}）`;
-    mcLine.textContent = `「STAGE ${stageIdx + 1}『${stage.ward}』！問題をよく聞いて答えるんだ！」`;
-    mcAvatar.className = 'mc-avatar is-normal';
     playSound('start');
     showScreen('play');
+    setMc('normal', `「STAGE ${stageIdx + 1}『${stage.ward}』！問題をよく聞いて答えるんだ！」`);
     renderQuestion();
   }
 
@@ -1473,23 +1587,20 @@ import Footer from '../../components/Footer.astro';
     align-items: center;
     gap: 18px;
     margin-bottom: 16px;
-    padding: 14px 16px;
-    border-radius: var(--radius-md);
-    background: #1f2937;
-    color: #ffffff;
-    border: 2px solid #e5c158;
+    padding: 0;
+    background: transparent;
+    border: none;
   }
 
   .mc-avatar {
     flex-shrink: 0;
     width: 196px;
     height: 196px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 2px solid #e5c158;
-    background: #0f1d2e;
+    background: transparent;
+    border: none;
     line-height: 0;
     transition: transform 0.18s ease;
+    filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.22));
   }
 
   .mc-avatar svg {
@@ -1507,41 +1618,104 @@ import Footer from '../../components/Footer.astro';
   }
 
   .mc-bubble {
+    position: relative;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: var(--color-ink);
+    border: 2px solid #1f2937;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+  }
+
+  .mc-bubble::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 10px 12px 10px 0;
+    border-style: solid;
+    border-color: transparent #1f2937 transparent transparent;
+  }
+
+  .mc-bubble::after {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 8px 10px 8px 0;
+    border-style: solid;
+    border-color: transparent #ffffff transparent transparent;
+  }
+
+  .mc-bubble.is-pop {
+    animation: mcBubblePop 0.22s ease-out;
+  }
+
+  @keyframes mcBubblePop {
+    from {
+      opacity: 0;
+      transform: scale(0.94) translateX(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateX(0);
+    }
   }
 
   .mc-name {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 800;
     letter-spacing: 0.06em;
-    color: #f3d577;
+    color: var(--color-primary-dark);
   }
 
   .mc-line {
     margin: 0;
-    font-size: 1.05rem;
+    min-height: 1.6em;
+    font-size: 1.08rem;
     font-weight: 700;
-    line-height: 1.55;
-    color: #ffffff;
+    line-height: 1.6;
+    color: var(--color-ink);
   }
 
   @media (max-width: 600px) {
     .mc-stage-bar {
       flex-direction: column;
       text-align: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .mc-avatar {
       width: 168px;
       height: 168px;
     }
+
+    .mc-bubble::before {
+      left: 50%;
+      top: -12px;
+      transform: translateX(-50%);
+      border-width: 0 10px 12px 10px;
+      border-color: transparent transparent #1f2937 transparent;
+    }
+
+    .mc-bubble::after {
+      left: 50%;
+      top: -9px;
+      transform: translateX(-50%);
+      border-width: 0 8px 10px 8px;
+      border-color: transparent transparent #ffffff transparent;
+    }
   }
 
   .quiz-intro-screen[hidden],
   .mc-stage-bar[hidden],
+  .mc-bubble[hidden],
   .ward-progress-wrap[hidden] {
     display: none;
   }
