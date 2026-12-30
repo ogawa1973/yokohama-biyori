@@ -693,7 +693,9 @@ import Footer from '../../components/Footer.astro';
       ng: string[];
       pinchOneWrong: string[];
       reachOneWin: string[];
+      reachOneWinFinal: string[];
       decider: string[];
+      deciderFinal: string[];
       timeout: string;
     }
   > = {
@@ -729,10 +731,20 @@ import Footer from '../../components/Footer.astro';
         '「王手だっ！あと1問正解すれば次の区へ進めるぞ！」',
         '「いい流れだ！あと1問正解で一気に突破だ！」',
       ],
+      reachOneWinFinal: [
+        '「よし、リーチだ！あと1問正解で完全制覇だぞ！」',
+        '「王手だっ！あと1問正解すれば全18区完全制覇だ！」',
+        '「いい流れだ！あと1問正解でついにゴールだ！」',
+      ],
       decider: [
         '「運命の最終問題！あと1問正解でクリア、間違えればゲームオーバーだ！」',
         '「泣いても笑ってもラスト1問！決めれば突破、落とせば終了だ！」',
         '「1勝1敗のクライマックス！あと1問でクリアかゲームオーバーか決まるぞ！」',
+      ],
+      deciderFinal: [
+        '「運命の最終問題！あと1問正解で完全制覇、間違えればゲームオーバーだ！」',
+        '「泣いても笑ってもラスト1問！決めれば全区制覇、落とせば終了だ！」',
+        '「正念場のクライマックス！あと1問で完全制覇かゲームオーバーか決まるぞ！」',
       ],
       timeout: '「時間切れだっ！7秒の壁は容赦ないぞ！」',
     },
@@ -768,10 +780,20 @@ import Footer from '../../components/Footer.astro';
         '「リーチね！あと1問正解で次の区へ進めるわよ♪」',
         '「あと1問正解でクリア！このまま一気に突破しちゃいましょ！」',
       ],
+      reachOneWinFinal: [
+        '「いい感じ♪ あと1問正解で完全制覇よ、サクッと決めちゃいましょ！」',
+        '「リーチね！あと1問正解で全18区完全制覇よ♪」',
+        '「あと1問正解でゴール！このまま一気に制覇しちゃいましょ！」',
+      ],
       decider: [
         '「運命のラスト問題！あと1問正解でクリア、外せばゲームオーバーよ！」',
         '「ドキドキの最終問題ね！決めれば突破、落とせば終了よ〜♪」',
         '「1勝1敗でクライマックス！あと1問でクリアか終了か決まるわよ！」',
+      ],
+      deciderFinal: [
+        '「運命のラスト問題！あと1問正解で完全制覇、外せばゲームオーバーよ！」',
+        '「ドキドキの最終問題ね！決めれば全区制覇、落とせば終了よ〜♪」',
+        '「正念場のクライマックス！あと1問で完全制覇か終了か決まるわよ！」',
       ],
       timeout: '「あ〜あ、時間切れ！7秒って意外とあっという間でしょ？」',
     },
@@ -2003,7 +2025,7 @@ import Footer from '../../components/Footer.astro';
     } else {
       reaction = mcProfile.ng[Math.floor(Math.random() * mcProfile.ng.length)];
     }
-    const { pass: stagePass } = getStageConfig(currentStageIdx);
+    const { isFinal, pass: stagePass } = getStageConfig(currentStageIdx);
     const answeredCount = currentQIdx + 1;
     const wrongCount = answeredCount - stageScore;
     const maxWrongAllowed = currentStageItems.length - stagePass;
@@ -2014,11 +2036,13 @@ import Footer from '../../components/Footer.astro';
     const oneRightToWin = stageScore === stagePass - 1 && !stageFailed;
     if (hasMoreQuestions) {
       if (oneWrongToLose && oneRightToWin) {
-        reaction = mcProfile.decider[Math.floor(Math.random() * mcProfile.decider.length)];
+        const lines = isFinal ? mcProfile.deciderFinal : mcProfile.decider;
+        reaction = lines[Math.floor(Math.random() * lines.length)];
       } else if (oneWrongToLose) {
         reaction = mcProfile.pinchOneWrong[Math.floor(Math.random() * mcProfile.pinchOneWrong.length)];
       } else if (oneRightToWin) {
-        reaction = mcProfile.reachOneWin[Math.floor(Math.random() * mcProfile.reachOneWin.length)];
+        const lines = isFinal ? mcProfile.reachOneWinFinal : mcProfile.reachOneWin;
+        reaction = lines[Math.floor(Math.random() * lines.length)];
       }
     }
     setMc(isCorrect ? 'happy' : 'shock', reaction, undefined, `${reaction} 正解は${ansLabel}。${item.note}`);
