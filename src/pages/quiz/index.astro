@@ -1215,6 +1215,8 @@ import Footer from '../../components/Footer.astro';
     }
   });
 
+  let restoredStartIdx = 0;
+
   document.getElementById('transfer-restore-btn')?.addEventListener('click', () => {
     if (!transferInput || !transferMsg) return;
     const restored = decodeTransferCode(transferInput.value);
@@ -1225,9 +1227,16 @@ import Footer from '../../components/Footer.astro';
       return;
     }
     clearedStages = restored;
+    restoredStartIdx = 0;
+    for (let i = 0; i < STAGES.length; i += 1) {
+      if (!clearedStages.has(i)) {
+        restoredStartIdx = i;
+        break;
+      }
+    }
     saveProgress();
     updateRouteUI();
-    transferMsg.textContent = `${clearedStages.size} / 18区の記録を復元しました！`;
+    transferMsg.textContent = `${clearedStages.size} / 18区の記録を復元しました！「▶ スタート」で「${STAGES[restoredStartIdx].ward}」から再開します。`;
     transferMsg.className = 'transfer-msg is-ok';
     transferMsg.hidden = false;
   });
@@ -1522,7 +1531,13 @@ import Footer from '../../components/Footer.astro';
     openingActive = false;
     stopSpeech();
     runHistory = [];
-    startStage(0);
+    if (restoredStartIdx === 0) {
+      clearedStages.clear();
+      saveProgress();
+    }
+    const startIdx = restoredStartIdx;
+    restoredStartIdx = 0;
+    startStage(startIdx);
   });
 
   document.getElementById('intro-start-btn')?.addEventListener('click', () => {
@@ -1734,7 +1749,14 @@ import Footer from '../../components/Footer.astro';
       currentArticleHref = '';
       feedbackArticleBtn.hidden = true;
     }
-    feedbackNextBtn.textContent = currentQIdx + 1 < currentStageItems.length ? '次の問題へ →' : '結果を見る →';
+    const isLastQ = currentQIdx + 1 >= currentStageItems.length;
+    if (!isLastQ) {
+      feedbackNextBtn.textContent = '次の問題へ →';
+    } else if (stageScore >= PASS_SCORE && currentStageIdx + 1 < STAGES.length) {
+      feedbackNextBtn.textContent = `次の「${STAGES[currentStageIdx + 1].ward}」へ →`;
+    } else {
+      feedbackNextBtn.textContent = '結果を見る →';
+    }
   }
 
   function advanceQuestion() {
@@ -1743,6 +1765,18 @@ import Footer from '../../components/Footer.astro';
     if (currentQIdx + 1 < currentStageItems.length) {
       currentQIdx += 1;
       renderQuestion();
+    } else if (stageScore >= PASS_SCORE && currentStageIdx + 1 < STAGES.length) {
+      const stage = STAGES[currentStageIdx];
+      runHistory.push({
+        stageIdx: currentStageIdx,
+        ward: stage.ward,
+        score: stageScore,
+        items: results.map(({ item, isCorrect }) => ({ item, isCorrect })),
+      });
+      clearedStages.add(currentStageIdx);
+      saveProgress();
+      playSound('clear');
+      startStage(currentStageIdx + 1);
     } else {
       showResult();
     }
