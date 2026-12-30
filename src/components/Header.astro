@@ -364,9 +364,12 @@ import { NAV_ITEMS } from '../data/asahiData';
   }
 
   .game-crown-badge.is-master {
-    background: #fff5cc;
-    color: #8a6200;
-    border-color: #e6c656;
+    margin-left: 2px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-size: 0.95em;
+    line-height: 1;
   }
 
   .game-crown-badge[hidden] {
@@ -1030,7 +1033,7 @@ import { NAV_ITEMS } from '../data/asahiData';
       const raw = localStorage.getItem('yb_quiz_cleared_v1');
       const cleared: number[] = raw ? JSON.parse(raw) : [];
       const best = Number(localStorage.getItem('yb_quiz_best_v1') || '0');
-      const isMaster = best >= 18 || (Array.isArray(cleared) && (cleared.length >= 18 || cleared.includes(17)));
+      const isMaster = best >= 18 || (Array.isArray(cleared) && cleared.length >= 18);
       const count = Array.isArray(cleared) ? cleared.length : 0;
       document.querySelectorAll('[data-game-badge]').forEach((el) => {
         if (isMaster) {
