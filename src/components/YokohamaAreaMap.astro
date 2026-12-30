@@ -616,7 +616,7 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
         btn.setAttribute('aria-expanded', String(isOpen));
         btn.classList.toggle('is-open', isOpen);
         const label = btn.querySelector('[data-map-btn-label]');
-        if (label) label.textContent = isOpen ? 'マップを閉じる' : 'マップで確認';
+        if (label) label.textContent = isOpen ? 'マップを閉じる' : 'マップで探す';
       });
     }
 

@@ -109,7 +109,7 @@ const { events } = Astro.props;
             mapToggle.setAttribute('aria-expanded', 'false');
             mapToggle.classList.remove('is-open');
             const lbl = mapToggle.querySelector('[data-map-btn-label]');
-            if (lbl) lbl.textContent = 'マップで確認';
+            if (lbl) lbl.textContent = 'マップで探す';
           }
         }
         window.dispatchEvent(new CustomEvent('yb:close-finder'));
