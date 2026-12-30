@@ -261,7 +261,7 @@ import Footer from '../../components/Footer.astro';
 
             <div class="result-actions">
               <button type="button" class="result-btn is-primary" id="next-stage-btn" hidden>次の区へ進む →</button>
-              <button type="button" class="result-btn is-primary" id="retry-btn" hidden>最初からやり直す（瀬谷区へ）</button>
+              <button type="button" class="result-btn is-primary" id="retry-btn" hidden>最初からやり直す</button>
               <button type="button" class="result-btn" id="share-copy-btn">結果をコピーしてシェア</button>
             </div>
             <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
@@ -569,7 +569,7 @@ import Footer from '../../components/Footer.astro';
       rateScale: 1,
       opening: [
         '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。」',
-        '「スタートは、GREEN×EXPO 2027が開かれる瀬谷区。各区3問中2問正解で次の区へ進んで、ゴールは市役所のある中区です！」',
+        '「スタートは毎回ランダム！各区3問中2問正解で横浜18区をめぐって、最終ゴールは市役所のある中区です！」',
         '「地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」',
       ],
       stageIntro: (idx, ward) => `「STAGE ${idx + 1}『${ward}』！3問中2問正解でクリアだ！」`,
@@ -605,7 +605,7 @@ import Footer from '../../components/Footer.astro';
       rateScale: 0.96,
       opening: [
         '「はーい、こんにちは！横浜の知られざる魅力、どこまで見抜けるかしら？楽しいクイズの始まりよ♪」',
-        '「スタートは瀬谷区！各区3問中2問正解で次の区へ進んで、ゴールの市役所・中区を目指しましょ！」',
+        '「スタートは毎回ランダム！各区3問中2問正解で進んで、ゴールの市役所・中区を目指しましょ！」',
         '「迷ってる暇はないわよ〜。準備はいい？さあ、さっそく始めましょう！」',
       ],
       stageIntro: (idx, ward) => `「STAGE ${idx + 1}は『${ward}』ね！3問中2問正解でクリアよ♪」`,
@@ -1191,18 +1191,40 @@ import Footer from '../../components/Footer.astro';
   let soundEnabled = false;
   let audioCtx: AudioContext | null = null;
 
-  // Build 18-ward strip
-  STAGES.forEach((s, idx) => {
-    const li = document.createElement('li');
-    li.className = `ward-pip${idx === 17 ? ' is-goal' : ''}`;
-    li.setAttribute('data-ward-pip', String(idx));
-    li.title = `${idx + 1}. ${s.ward}`;
-    li.textContent = idx === 17 ? '中区' : s.ward.replace(/区$/, '');
-    wardStrip.appendChild(li);
-  });
+  // 18-ward route order: stages 1..17 randomized each run, final goal always 中区 (index 17)
+  let stageOrder: number[] = Array.from({ length: STAGES.length }, (_, i) => i);
 
-  function applyWardBackground(stageIdx: number) {
-    const stage = STAGES[stageIdx];
+  function shuffleStageOrder() {
+    const first17 = Array.from({ length: STAGES.length - 1 }, (_, i) => i);
+    for (let i = first17.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [first17[i], first17[j]] = [first17[j], first17[i]];
+    }
+    stageOrder = [...first17, STAGES.length - 1];
+    buildWardStrip();
+  }
+
+  function getStage(stepIdx: number): WardStage {
+    return STAGES[stageOrder[stepIdx] ?? 0];
+  }
+
+  function buildWardStrip() {
+    wardStrip.innerHTML = '';
+    stageOrder.forEach((wardIdx, stepIdx) => {
+      const s = STAGES[wardIdx];
+      const li = document.createElement('li');
+      li.className = `ward-pip${wardIdx === STAGES.length - 1 ? ' is-goal' : ''}`;
+      li.setAttribute('data-ward-pip', String(stepIdx));
+      li.title = `${stepIdx + 1}. ${s.ward}`;
+      li.textContent = wardIdx === STAGES.length - 1 ? '中区' : s.ward.replace(/区$/, '');
+      wardStrip.appendChild(li);
+    });
+  }
+
+  shuffleStageOrder();
+
+  function applyWardBackground(stepIdx: number) {
+    const stage = getStage(stepIdx);
     quizWardBg.style.backgroundImage = `url('${stage.bg}')`;
     quizCard.style.setProperty('--ward-tint', stage.tint);
   }
@@ -1622,6 +1644,7 @@ import Footer from '../../components/Footer.astro';
     runHistory = [];
     clearedStages.clear();
     saveProgress();
+    shuffleStageOrder();
     startStage(0);
   });
 
@@ -1673,10 +1696,11 @@ import Footer from '../../components/Footer.astro';
     currentQIdx = 0;
     stageScore = 0;
     results = [];
-    currentStageItems = drawStageItems(stageIdx, 3);
+    const wardIdx = stageOrder[stageIdx] ?? 0;
+    currentStageItems = drawStageItems(wardIdx, 3);
     applyWardBackground(stageIdx);
     updateRouteUI();
-    const stage = STAGES[stageIdx];
+    const stage = getStage(stageIdx);
     const nextWardName = stage.ward.replace(/（.*）/, '');
     playSound('start');
     showScreen('play');
@@ -1703,7 +1727,7 @@ import Footer from '../../components/Footer.astro';
   function renderQuestion() {
     clearTimers();
     locked = false;
-    const stage = STAGES[currentStageIdx];
+    const stage = getStage(currentStageIdx);
     const item = currentStageItems[currentQIdx];
     const hasFour = Boolean(item.labelC && item.labelD);
     choiceGrid.classList.toggle('is-four', hasFour);
@@ -1862,7 +1886,7 @@ import Footer from '../../components/Footer.astro';
     if (!isLastQ) {
       feedbackNextBtn.textContent = '次の問題へ →';
     } else if (stageScore >= PASS_SCORE && currentStageIdx + 1 < STAGES.length) {
-      feedbackNextBtn.textContent = `次の「${STAGES[currentStageIdx + 1].ward}」へ →`;
+      feedbackNextBtn.textContent = `次の「${getStage(currentStageIdx + 1).ward}」へ →`;
     } else {
       feedbackNextBtn.textContent = '結果を見る →';
     }
@@ -1875,7 +1899,7 @@ import Footer from '../../components/Footer.astro';
       currentQIdx += 1;
       renderQuestion();
     } else if (stageScore >= PASS_SCORE && currentStageIdx + 1 < STAGES.length) {
-      const stage = STAGES[currentStageIdx];
+      const stage = getStage(currentStageIdx);
       const clearedInfo = {
         ward: stage.ward.replace(/（.*）/, ''),
         score: stageScore,
@@ -1899,7 +1923,7 @@ import Footer from '../../components/Footer.astro';
   function showResult() {
     clearTimers();
     showScreen('result');
-    const stage = STAGES[currentStageIdx];
+    const stage = getStage(currentStageIdx);
     const passed = stageScore >= PASS_SCORE;
     const isFinal = currentStageIdx === STAGES.length - 1;
 
@@ -1925,14 +1949,15 @@ import Footer from '../../components/Footer.astro';
       nextStageBtn.hidden = true;
       retryBtn.hidden = true;
     } else if (passed) {
-      resultRank.textContent = `✨ ${stage.ward}突破！（${PASS_SCORE}問以上でクリア）次は「${STAGES[currentStageIdx + 1].ward}」へ`;
-      setMc('happy', `「${stage.ward}突破おめでとう！さあ、次の『${STAGES[currentStageIdx + 1].ward}』が待っているぞ！」`);
+      const nextStage = getStage(currentStageIdx + 1);
+      resultRank.textContent = `✨ ${stage.ward}突破！（${PASS_SCORE}問以上でクリア）次は「${nextStage.ward}」へ`;
+      setMc('happy', `「${stage.ward}突破おめでとう！さあ、次の『${nextStage.ward}』が待っているぞ！」`);
       nextStageBtn.hidden = false;
-      nextStageBtn.textContent = `次の「${STAGES[currentStageIdx + 1].ward}」へ →`;
+      nextStageBtn.textContent = `次の「${nextStage.ward}」へ →`;
       retryBtn.hidden = true;
     } else {
-      resultRank.textContent = `あと ${PASS_SCORE - stageScore}問でクリア！瀬谷区から再挑戦しよう`;
-      setMc('shock', `「くっ、ここでゲームオーバーか…！また瀬谷区から這い上がるんだ！」`);
+      resultRank.textContent = `あと ${PASS_SCORE - stageScore}問でクリア！また最初から挑戦しよう`;
+      setMc('shock', `「くっ、ここでゲームオーバーか…！また最初から這い上がるんだ！」`);
       nextStageBtn.hidden = true;
       retryBtn.hidden = false;
       retryBtn.classList.add('is-primary');
@@ -2013,11 +2038,12 @@ import Footer from '../../components/Footer.astro';
     runHistory = [];
     clearedStages.clear();
     saveProgress();
+    shuffleStageOrder();
     startStage(0);
   });
 
   document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
-    const stage = STAGES[currentStageIdx];
+    const stage = getStage(currentStageIdx);
     const text = `【横浜クイズ】${clearedStages.size}/18区制覇（最新：${stage.ward} ${stageScore}/3問）\nhttps://yokohama-biyori.com/quiz/`;
     try {
       await navigator.clipboard.writeText(text);
