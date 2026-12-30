@@ -5,13 +5,20 @@ import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 const juniorExamIds = new Set([
   'edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09', 'edu-25', 'edu-30',
 ]);
+const juniorGuideIds = new Set(['edu-16', 'edu-17', 'edu-30', 'edu-25', 'edu-09']);
 const cramIds = new Set(['edu-01', 'edu-24', 'edu-26', 'edu-27', 'edu-28', 'edu-29']);
+const cramGuideIds = new Set(['edu-26', 'edu-01', 'edu-24']);
 const univIds = new Set(['univ-0', 'univ-1', 'univ-2', 'univ-3', 'univ-4', 'univ-5', 'univ-6', 'univ-7']);
+const univGuideIds = new Set(['univ-0']);
 const vocationalIds = new Set(['edu-vocational-1']);
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'education')
   .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id));
+
+const juniorEntries = entries.filter((e) => juniorExamIds.has(e.id));
+const cramEntries = entries.filter((e) => cramIds.has(e.id));
+const univEntries = entries.filter((e) => univIds.has(e.id));
 
 const groups = [
   {
@@ -26,21 +33,57 @@ const groups = [
     label: '中学受験',
     desc: '神奈川男子・女子御三家や公立中高一貫校の比較・学園祭・通学・塾戦略',
     tone: 'rose' as const,
-    entries: entries.filter((e) => juniorExamIds.has(e.id)),
+    entries: juniorEntries,
+    subSections: [
+      {
+        key: 'junior-guide',
+        label: '比較・受験ガイド',
+        entries: juniorEntries.filter((e) => juniorGuideIds.has(e.id)),
+      },
+      {
+        key: 'junior-school',
+        label: '学校別ガイド',
+        entries: juniorEntries.filter((e) => !juniorGuideIds.has(e.id)),
+      },
+    ],
   },
   {
     key: 'cram',
     label: '高校受験',
     desc: '横浜翠嵐・希望ケ丘・YSFHなど代表校の偏差値・進学実績と塾・特色検査対策',
     tone: 'indigo' as const,
-    entries: entries.filter((e) => cramIds.has(e.id)),
+    entries: cramEntries,
+    subSections: [
+      {
+        key: 'cram-guide',
+        label: '比較・受験ガイド',
+        entries: cramEntries.filter((e) => cramGuideIds.has(e.id)),
+      },
+      {
+        key: 'cram-school',
+        label: '学校別ガイド',
+        entries: cramEntries.filter((e) => !cramGuideIds.has(e.id)),
+      },
+    ],
   },
   {
     key: 'university',
     label: '大学',
     desc: '横浜国立大学・横浜市立大学・慶應日吉・神奈川大MM・フェリス・関東学院・明治学院ほか',
     tone: 'blue' as const,
-    entries: entries.filter((e) => univIds.has(e.id)),
+    entries: univEntries,
+    subSections: [
+      {
+        key: 'univ-guide',
+        label: '比較・大学ガイド',
+        entries: univEntries.filter((e) => univGuideIds.has(e.id)),
+      },
+      {
+        key: 'univ-school',
+        label: '学校別ガイド',
+        entries: univEntries.filter((e) => !univGuideIds.has(e.id)),
+      },
+    ],
   },
   {
     key: 'vocational',

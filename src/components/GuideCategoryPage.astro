@@ -9,6 +9,12 @@ import Footer from './Footer.astro';
 import TopicDropdown, { type DropdownOption } from './TopicDropdown.astro';
 import { resolveArticleCoord } from '../data/articleCoords';
 
+export interface CategorySubSection {
+  key: string;
+  label: string;
+  entries: CollectionEntry<'articles'>[];
+}
+
 export interface CategoryGroup {
   key: string;
   label: string;
@@ -23,6 +29,7 @@ export interface CategoryGroup {
     cta?: string;
   };
   entries: CollectionEntry<'articles'>[];
+  subSections?: CategorySubSection[];
 }
 
 interface Props {
@@ -266,13 +273,42 @@ const categoryJsonLd = [
                       </a>
                     )}
 
-                    <div class="category-grid">
-                      {group.entries.map((entry) => (
-                        <div class="category-card-wrap">
-                          <ArticleCard entry={entry} />
+                    {group.subSections && group.subSections.length > 0 ? (
+                      <>
+                        <div class="category-grid topic-summary-grid">
+                          {group.entries.map((entry) => (
+                            <div class="category-card-wrap">
+                              <ArticleCard entry={entry} />
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
+                        <div class="topic-sub-sections">
+                          {group.subSections.map((sub) => (
+                            <div class="topic-sub-section" data-sub-section={sub.key}>
+                              <div class="topic-sub-head">
+                                <h3 class="topic-sub-title">{sub.label}</h3>
+                                <span class="topic-sub-count">{sub.entries.length}記事</span>
+                              </div>
+                              <div class="category-grid">
+                                {sub.entries.map((entry) => (
+                                  <div class="category-card-wrap">
+                                    <ArticleCard entry={entry} />
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    ) : (
+                      <div class="category-grid">
+                        {group.entries.map((entry) => (
+                          <div class="category-card-wrap">
+                            <ArticleCard entry={entry} />
+                          </div>
+                        ))}
+                      </div>
+                    )}
 
                     {group.entries.length > 1 && (
                       <div class="topic-more-footer">
@@ -855,6 +891,46 @@ const categoryJsonLd = [
     background: var(--color-primary);
     border-color: var(--color-primary);
     color: #ffffff;
+  }
+
+  .cat-topic-groups.is-summary-mode .topic-sub-sections {
+    display: none;
+  }
+
+  .cat-topic-groups:not(.is-summary-mode) .topic-summary-grid {
+    display: none;
+  }
+
+  .topic-sub-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .topic-sub-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--color-border);
+  }
+
+  .topic-sub-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .topic-sub-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    padding: 2px 9px;
+    border-radius: 999px;
   }
 
   /* 右サイドバーなしの一覧ページ：PCは3列（1行＝3記事上限） */
