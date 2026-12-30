@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Weekly SEO Analysis Runner (Sunday 09:00 JST)
- * - Checks article health (chars, sourceInfo, SVG diagrams)
+ * - Checks article health (chars, sourceInfo, lastChecked freshness, SVG diagrams)
  * - If GSC_SERVICE_ACCOUNT_JSON is set, fetches last 28 days Search Console data
  *   (queries, pages, and high-impression / low-CTR title-improvement candidates)
  * - Picks timely articles to share on X/SNS (upcoming events, deadlines, seasonal/municipal news)
@@ -157,15 +157,60 @@ async function main() {
     const isNew = /^isNew:\s*true\s*$/m.test(fm);
     const plain = body.replace(/[#>*`\-|\[\]()]/g, '').replace(/\s+/g, '');
     const hasSource = /sourceInfo:/m.test(fm) || /officialUrl:/m.test(fm);
+    const lastCheckedRaw = fm.match(/^\s*lastChecked:\s*["']?([0-9.\-]+)["']?\s*$/m)?.[1] || '';
+    const dateRaw = fm.match(/^date:\s*["']?([0-9.\-]+)["']?\s*$/m)?.[1] || '';
+    const refDateStr = (lastCheckedRaw || dateRaw).replace(/\./g, '-');
+    let staleDays = null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(refDateStr)) {
+      const refMs = Date.parse(`${refDateStr}T00:00:00+09:00`);
+      const nowMs = Date.parse(`${todayJst()}T00:00:00+09:00`);
+      if (!Number.isNaN(refMs) && !Number.isNaN(nowMs)) {
+        staleDays = Math.floor((nowMs - refMs) / (24 * 60 * 60 * 1000));
+      }
+    }
+    const officialUrl =
+      fm.match(/^\s*-\s*label:.*\n\s*url:\s*["']?(https?:\/\/[^\s"']+)["']?/m)?.[1] ||
+      fm.match(/^\s*officialUrl:\s*["']?(https?:\/\/[^\s"']+)["']?\s*$/m)?.[1] ||
+      '';
     const svgCount = (body.match(/\.svg\)/g) || []).length;
     const id = file.replace(/\.md$/, '');
-    const url = `https://yokohama-biyori.com/articles/${id}`;
-    return { id, file, title, area, category, isNew, url, chars: plain.length, hasSource, svgCount };
+    const url = `https://yokohama-biyori.com/articles/${id}/`;
+    return {
+      id,
+      file,
+      title,
+      area,
+      category,
+      isNew,
+      url,
+      chars: plain.length,
+      hasSource,
+      lastChecked: lastCheckedRaw,
+      staleDays,
+      officialUrl,
+      svgCount,
+    };
   });
 
   const under5 = stats.filter((s) => s.chars < 2001);
   const noSource = stats.filter((s) => !s.hasSource);
   const noSvg = stats.filter((s) => s.svgCount === 0);
+  const noLastChecked = stats.filter((s) => !s.lastChecked);
+  const staleThresholdDays = 90;
+  const staleArticles = stats
+    .filter((s) => s.staleDays !== null && s.staleDays >= staleThresholdDays)
+    .sort((a, b) => (b.staleDays ?? 0) - (a.staleDays ?? 0));
+  const freshnessLines = [
+    ...noLastChecked.slice(0, 5).map(
+      (s) => `- [lastChecked未設定] ${s.id}: ${s.title}${s.officialUrl ? ` （公式: ${s.officialUrl}）` : ''}`
+    ),
+    ...staleArticles.slice(0, 10).map(
+      (s) => `- [${s.staleDays}日経過 / 確認日:${s.lastChecked || '不明'}] ${s.id}: ${s.title}${s.officialUrl ? ` （公式: ${s.officialUrl}）` : ''}`
+    ),
+  ];
+  const freshnessSection = freshnessLines.length
+    ? freshnessLines.join('\n')
+    : `（\`lastChecked\` 未設定および ${staleThresholdDays}日以上経過した記事はありません）`;
 
   // Pick timely articles for X/SNS sharing (deadlines, upcoming events, municipal/seasonal news)
   const shareCandidates = stats
@@ -236,8 +281,13 @@ async function main() {
 
 - 5分未満（2,001字未満）: ${under5.length}件
 - 一次ソース未明記: ${noSource.length}件
+- lastChecked未設定: ${noLastChecked.length}件
+- 最終確認から${staleThresholdDays}日以上経過: ${staleArticles.length}件
 - 本文SVG図解なし: ${noSvg.length}件
 ${gscPromptData}
+【鮮度アラート（確認日未設定・90日以上経過の更新候補）】
+${freshnessSection}
+
 【今週のSNSシェア候補記事】
 ${shareText}
 
@@ -257,7 +307,12 @@ ${summaryText}`
 * **総記事数**: ${stats.length} 記事
 * **5分未満（2,001字未満）**: ${under5.length} 記事
 * **一次ソース未設定**: ${noSource.length} 記事
+* **lastChecked未設定**: ${noLastChecked.length} 記事
+* **最終確認から${staleThresholdDays}日以上経過**: ${staleArticles.length} 記事
 * **本文SVG図解なし**: ${noSvg.length} 記事
+
+## 鮮度アラート（更新候補TOP10・公式サイト確認推奨）
+${freshnessSection}
 
 ## Google Search Console データ
 ${gscSection}
