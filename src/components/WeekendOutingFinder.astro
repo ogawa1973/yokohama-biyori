@@ -167,15 +167,17 @@ const finderItems = candidateEntries.map((e) => {
           <span class="finder-eyebrow">OUTING PLANNER</span>
           <h2 class="finder-title">条件でさがす！横浜おでかけ候補</h2>
         </div>
-        <p class="finder-sub">日程・人数・交通手段・こだわり・費用目安からぴったりの候補と概算予算を表示します。</p>
+        <button type="button" class="finder-close-btn" data-yb-finder-close>閉じる ✕</button>
       </div>
 
-      <div class="finder-weather-bar" id="finder-weather-bar" hidden>
-        <span class="weather-pill" id="finder-weather-pill"></span>
-        <span class="weather-advice" id="finder-weather-advice"></span>
-      </div>
+      <div class="finder-layout">
+        <div class="finder-left">
+          <div class="finder-weather-bar" id="finder-weather-bar" hidden>
+            <span class="weather-pill" id="finder-weather-pill"></span>
+            <span class="weather-advice" id="finder-weather-advice"></span>
+          </div>
 
-      <div class="finder-controls">
+          <div class="finder-controls">
         <!-- 1. 日程（日帰り・1泊） -->
         <div class="finder-group finder-group-full">
           <span class="finder-step-label">1. 日程</span>
@@ -247,14 +249,18 @@ const finderItems = candidateEntries.map((e) => {
             <option value="over30000">30,000円〜（宿泊・レジャー満喫）</option>
           </select>
         </label>
-      </div>
+          </div>
+        </div>
 
-      <div class="finder-results-header">
-        <span class="finder-result-label" id="finder-result-summary">おすすめ候補（3件）</span>
-        <button type="button" class="finder-shuffle-btn" id="finder-shuffle-btn">別の候補 ↻</button>
-      </div>
+        <div class="finder-right">
+          <div class="finder-results-header">
+            <span class="finder-result-label" id="finder-result-summary">おすすめ候補（3件）</span>
+            <button type="button" class="finder-shuffle-btn" id="finder-shuffle-btn">別の候補 ↻</button>
+          </div>
 
-      <div class="finder-grid" id="finder-results-grid"></div>
+          <div class="finder-grid" id="finder-results-grid"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -496,10 +502,43 @@ const finderItems = candidateEntries.map((e) => {
   .finder-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
     margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d5e2d4;
+  }
+
+  .finder-close-btn {
+    appearance: none;
+    background: #ffffff;
+    border: 1px solid #c8d6ca;
+    border-radius: var(--radius-pill);
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .finder-close-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+  }
+
+  .finder-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 1.35fr);
+    gap: 18px 22px;
+    align-items: start;
+  }
+
+  .finder-left,
+  .finder-right {
+    min-width: 0;
   }
 
   .finder-eyebrow {
@@ -684,8 +723,8 @@ const finderItems = candidateEntries.map((e) => {
 
   .finder-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   :global(.finder-card) {
@@ -792,6 +831,10 @@ const finderItems = candidateEntries.map((e) => {
   }
 
   @media (max-width: 900px) {
+    .finder-layout {
+      grid-template-columns: 1fr;
+    }
+
     .finder-grid {
       grid-template-columns: 1fr;
     }

@@ -112,6 +112,7 @@ const { events } = Astro.props;
             if (lbl) lbl.textContent = 'マップで確認';
           }
         }
+        window.dispatchEvent(new CustomEvent('yb:close-finder'));
         drawer.removeAttribute('hidden');
         renderCalendar();
       } else {

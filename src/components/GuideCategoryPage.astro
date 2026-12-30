@@ -310,24 +310,54 @@ const categoryJsonLd = [
 
 <script>
   const finderToggleBtns = Array.from(document.querySelectorAll('[data-yb-finder-toggle]'));
+  const finderCloseBtns = Array.from(document.querySelectorAll('[data-yb-finder-close]'));
   const finderPanel = document.getElementById('category-finder-panel');
+
+  function setFinderOpen(willOpen: boolean) {
+    if (!finderPanel) return;
+    if (willOpen) {
+      const mapDrawer = document.querySelector('[data-yb-map-drawer]');
+      const mapToggle = document.querySelector('[data-yb-map-toggle]');
+      if (mapDrawer && !mapDrawer.hasAttribute('hidden')) {
+        mapDrawer.setAttribute('hidden', '');
+        if (mapToggle) {
+          mapToggle.setAttribute('aria-expanded', 'false');
+          mapToggle.classList.remove('is-open');
+          const lbl = mapToggle.querySelector('[data-map-btn-label]');
+          if (lbl) lbl.textContent = 'マップで確認';
+        }
+      }
+      const calDrawer = document.getElementById('yb-cal-drawer');
+      const calToggle = document.querySelector('[data-yb-cal-toggle]');
+      if (calDrawer && !calDrawer.hasAttribute('hidden')) {
+        calDrawer.setAttribute('hidden', '');
+        if (calToggle) {
+          calToggle.setAttribute('aria-expanded', 'false');
+          calToggle.classList.remove('is-active', 'is-open');
+        }
+      }
+      finderPanel.removeAttribute('hidden');
+    } else {
+      finderPanel.setAttribute('hidden', '');
+    }
+    finderToggleBtns.forEach((b) => {
+      b.classList.toggle('is-open', willOpen);
+      b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      const lbl = b.querySelector('[data-finder-btn-label]');
+      if (lbl) lbl.textContent = willOpen ? '条件検索を閉じる' : '条件で探す';
+    });
+  }
+
   if (finderToggleBtns.length && finderPanel) {
     finderToggleBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const willOpen = finderPanel.hasAttribute('hidden');
-        if (willOpen) {
-          finderPanel.removeAttribute('hidden');
-        } else {
-          finderPanel.setAttribute('hidden', '');
-        }
-        finderToggleBtns.forEach((b) => {
-          b.classList.toggle('is-open', willOpen);
-          b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-          const lbl = b.querySelector('[data-finder-btn-label]');
-          if (lbl) lbl.textContent = willOpen ? '条件検索を閉じる' : '条件で探す';
-        });
+        setFinderOpen(finderPanel.hasAttribute('hidden'));
       });
     });
+    finderCloseBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setFinderOpen(false));
+    });
+    window.addEventListener('yb:close-finder', () => setFinderOpen(false));
   }
 
   const gridContainer = document.getElementById('category-article-grid');

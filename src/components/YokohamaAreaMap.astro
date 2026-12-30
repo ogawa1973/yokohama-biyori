@@ -603,9 +603,10 @@ const mapId = `yb-area-map-${Math.random().toString(36).slice(2, 8)}`;
           calDrawer.setAttribute('hidden', '');
           if (calToggle) {
             calToggle.setAttribute('aria-expanded', 'false');
-            calToggle.classList.remove('is-active');
+            calToggle.classList.remove('is-active', 'is-open');
           }
         }
+        window.dispatchEvent(new CustomEvent('yb:close-finder'));
         drawer.removeAttribute('hidden');
         if (canvas) ensureMapInitialized(canvas, drawer);
       } else {
