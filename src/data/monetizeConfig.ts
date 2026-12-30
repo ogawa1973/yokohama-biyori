@@ -32,5 +32,11 @@ export const MONETIZE_CONFIG = {
       label: 'AmazonのオーディオブックAudibleを試してみる',
       isPr: true,
     },
+    internet: {
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UC+F9J44Y+1MWA+2Z7YC2', // NTTフレッツ光・ひかり電話（A8.net）
+      pixelUrl: 'https://www13.a8.net/0.gif?a8mat=4BJ3UC+F9J44Y+1MWA+2Z7YC2',
+      label: 'NTTフレッツ光・ひかり電話の詳細・エリア確認をする',
+      isPr: true,
+    },
   },
 } as const;
