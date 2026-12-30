@@ -1,4 +1,6 @@
 import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const HOST = 'yokohama-biyori.com';
 const KEY = 'cf1ffe242631daf4e7c0c0e59904d291';
@@ -45,21 +47,50 @@ async function waitForKeyReady(maxWaitMs = 120000) {
   return false;
 }
 
+function getAllUrls() {
+  const urls = new Set([
+    `https://${HOST}/`,
+    `https://${HOST}/expo-2027/`,
+    `https://${HOST}/news/`,
+    `https://${HOST}/spot/`,
+    `https://${HOST}/events/`,
+    `https://${HOST}/entertainment/`,
+    `https://${HOST}/sports/`,
+    `https://${HOST}/moving/`,
+    `https://${HOST}/education/`,
+    `https://${HOST}/history/`,
+    `https://${HOST}/emergency/`,
+    `https://${HOST}/guides/`,
+  ]);
+  const articlesDir = path.join(process.cwd(), 'src', 'content', 'articles');
+  for (const file of fs.readdirSync(articlesDir)) {
+    if (file.endsWith('.md')) {
+      const slug = file.slice(0, -3);
+      urls.add(`https://${HOST}/articles/${slug}/`);
+    }
+  }
+  return urls;
+}
+
 async function main() {
-  const files = getChangedFiles();
-  const urls = new Set();
-  for (const f of files) {
-    const u = mapFileToUrl(f);
-    if (u) urls.add(u);
-  }
+  const isAll = process.argv.includes('--all');
+  const urls = isAll ? getAllUrls() : new Set();
 
-  if (urls.size === 0) {
-    console.log('IndexNow: No article or page URLs changed in latest commit. Skipping.');
-    return;
-  }
+  if (!isAll) {
+    const files = getChangedFiles();
+    for (const f of files) {
+      const u = mapFileToUrl(f);
+      if (u) urls.add(u);
+    }
 
-  // Always include homepage and sitemap when content updates
-  urls.add(`https://${HOST}/`);
+    if (urls.size === 0) {
+      console.log('IndexNow: No article or page URLs changed in latest commit. Skipping.');
+      return;
+    }
+
+    // Always include homepage when content updates
+    urls.add(`https://${HOST}/`);
+  }
 
   const ready = await waitForKeyReady();
   if (!ready) {
