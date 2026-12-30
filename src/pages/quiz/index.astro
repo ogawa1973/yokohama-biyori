@@ -175,8 +175,10 @@ import Footer from '../../components/Footer.astro';
             </div>
 
             <div class="feedback-box" id="feedback-box" hidden>
-              <strong class="feedback-verdict" id="feedback-verdict"></strong>
-              <p class="feedback-answer" id="feedback-answer"></p>
+              <div class="feedback-head">
+                <strong class="feedback-verdict" id="feedback-verdict"></strong>
+                <span class="feedback-answer" id="feedback-answer"></span>
+              </div>
               <div class="feedback-explain">
                 <span class="feedback-explain-badge">解説</span>
                 <p class="feedback-note" id="feedback-note"></p>
@@ -2157,12 +2159,19 @@ import Footer from '../../components/Footer.astro';
     background: #fdf2f2;
   }
 
+  .feedback-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
   .feedback-verdict {
-    display: block;
     font-size: 1.04rem;
     line-height: 1.4;
     font-weight: 800;
-    margin-bottom: 6px;
   }
 
   .feedback-box.is-ok .feedback-verdict {
@@ -2174,8 +2183,7 @@ import Footer from '../../components/Footer.astro';
   }
 
   .feedback-answer {
-    margin: 0 0 12px;
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     font-weight: 800;
     color: var(--color-ink);
   }
