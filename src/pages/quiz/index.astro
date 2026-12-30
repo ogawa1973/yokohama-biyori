@@ -137,56 +137,85 @@ import Footer from '../../components/Footer.astro';
             <div class="mc-avatar" id="mc-avatar" aria-hidden="true">
               <svg viewBox="0 0 160 160" width="196" height="196">
                 <defs>
-                  <linearGradient id="mcBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#19324d" />
-                    <stop offset="100%" stop-color="#0f1d2e" />
+                  <radialGradient id="mcSpotBg" cx="50%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#1e4968" />
+                    <stop offset="55%" stop-color="#0d2235" />
+                    <stop offset="100%" stop-color="#060e18" />
+                  </radialGradient>
+                  <linearGradient id="mcMicHead" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2a3441" />
+                    <stop offset="100%" stop-color="#0b1017" />
+                  </linearGradient>
+                  <linearGradient id="mcGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fae08c" />
+                    <stop offset="50%" stop-color="#d4a02c" />
+                    <stop offset="100%" stop-color="#9e7012" />
                   </linearGradient>
                 </defs>
-                <rect width="160" height="160" fill="url(#mcBgGrad)" />
-                <!-- Harbor wave & moon backdrop -->
-                <circle cx="122" cy="36" r="14" fill="#f5d56e" opacity="0.22" />
-                <path d="M0 132 Q40 124 80 132 T160 132 L160 160 L0 160 Z" fill="#21466b" opacity="0.55" />
 
-                <!-- Seagull MC Body & Tuxedo -->
-                <path d="M36 160 C36 118 52 106 80 106 C108 106 124 118 124 160 Z" fill="#111827" />
-                <!-- Tuxedo Lapels -->
-                <polygon points="80,106 60,136 80,148 100,136" fill="#ffffff" />
-                <polygon points="62,107 52,126 67,134" fill="#1e293b" />
-                <polygon points="98,107 108,126 93,134" fill="#1e293b" />
-                <!-- Crimson Bowtie -->
-                <polygon points="66,108 80,115 66,122" fill="#c23b4e" />
-                <polygon points="94,108 80,115 94,122" fill="#c23b4e" />
-                <circle cx="80" cy="115" r="4" fill="#e04f63" />
+                <!-- Dramatic Dark Studio Spotlight Background -->
+                <rect width="160" height="160" fill="url(#mcSpotBg)" />
+                <polygon points="45,0 115,0 145,160 15,160" fill="#5ec8f2" opacity="0.07" />
 
-                <!-- Seagull Neck & Head -->
-                <path d="M56 108 C52 94 48 80 50 66 C52 46 64 38 80 38 C96 38 108 46 110 66 C112 80 108 94 104 108 Z" fill="#ffffff" />
-                <!-- Subtle wing/feather shading on sides -->
-                <path d="M50 74 Q54 90 62 98" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M110 74 Q106 90 98 98" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Ornate Gold-Trimmed Stage Jacket -->
+                <path d="M16 160 C20 124 44 112 80 112 C116 112 140 124 144 160 Z" fill="#131c29" />
+                <path d="M22 158 C26 130 44 118 62 115 L54 160 Z" fill="#1d2b3e" stroke="url(#mcGoldTrim)" stroke-width="2" />
+                <path d="M138 158 C134 130 116 118 98 115 L106 160 Z" fill="#1d2b3e" stroke="url(#mcGoldTrim)" stroke-width="2" />
+                <!-- Gold Shoulder Epaulet Dots -->
+                <circle cx="34" cy="136" r="2.2" fill="#f5d56e" />
+                <circle cx="42" cy="131" r="2.2" fill="#f5d56e" />
+                <circle cx="126" cy="136" r="2.2" fill="#f5d56e" />
+                <circle cx="118" cy="131" r="2.2" fill="#f5d56e" />
 
-                <!-- Dapper Top Hat (Marine Navy + Gold Band) -->
-                <rect x="52" y="14" width="56" height="28" rx="4" fill="#111827" stroke="#e5c158" stroke-width="2" />
-                <rect x="52" y="34" width="56" height="6" fill="#c23b4e" />
-                <rect x="40" y="40" width="80" height="7" rx="3.5" fill="#111827" stroke="#e5c158" stroke-width="1.8" />
+                <!-- Ruffled White Jabot Collar -->
+                <path d="M52 114 Q62 126 70 116 Q80 128 90 116 Q98 126 108 114 L102 138 Q80 146 58 138 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
 
-                <!-- Seagull Eyes & Stylish Glasses -->
-                <circle cx="66" cy="65" r="4.5" fill="#111827" />
-                <circle cx="67.5" cy="63.5" r="1.5" fill="#ffffff" />
-                <circle cx="94" cy="65" r="4.5" fill="#111827" />
-                <circle cx="95.5" cy="63.5" r="1.5" fill="#ffffff" />
-                <rect x="56" y="57" width="20" height="15" rx="4" fill="none" stroke="#e5c158" stroke-width="2.2" />
-                <rect x="84" y="57" width="20" height="15" rx="4" fill="none" stroke="#e5c158" stroke-width="2.2" />
-                <line x1="76" y1="64" x2="84" y2="64" stroke="#e5c158" stroke-width="2.2" />
+                <!-- Intense Seagull MC Head (Close-up Dramatic Framing) -->
+                <path d="M40 114 C34 94 34 64 42 42 C50 22 66 16 80 16 C94 16 110 22 118 42 C126 64 126 94 120 114 Z" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5" />
+                <!-- Dramatic Side Rim Shadow -->
+                <path d="M108 32 C120 50 122 84 114 112 L120 114 C126 94 126 64 118 42 Z" fill="#cbd5e1" opacity="0.55" />
 
-                <!-- Seagull Golden-Orange Beak -->
-                <path d="M68 77 Q80 71 92 77 Q94 87 80 91 Q66 87 68 77 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.4" />
-                <path d="M71 82 Q80 86 89 82" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Stylized Swept Crest / Forehead Feather Curl -->
+                <path d="M46 32 Q62 10 86 14 Q108 16 116 32 Q98 22 82 26 Q86 38 74 44 Q78 34 72 28 Q58 26 46 32 Z" fill="#1e293b" stroke="#7dd3fc" stroke-width="1" />
 
-                <!-- Retro Golden Microphone -->
-                <line x1="122" y1="152" x2="132" y2="96" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
-                <ellipse cx="133" cy="88" rx="8.5" ry="11" fill="#e5c158" stroke="#111827" stroke-width="2" />
-                <line x1="127" y1="86" x2="139" y2="86" stroke="#111827" stroke-width="1.3" />
-                <line x1="127" y1="90" x2="139" y2="90" stroke="#111827" stroke-width="1.3" />
+                <!-- Furrowed Passionate Eyebrows -->
+                <path d="M48 48 L72 56" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M112 48 L88 56" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+                <!-- Furrow lines between brows -->
+                <line x1="77" y1="53" x2="77" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="83" y1="53" x2="83" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+
+                <!-- Sharp Intense Eyes -->
+                <ellipse cx="62" cy="63" rx="9" ry="6" fill="#ffffff" stroke="#111827" stroke-width="2" />
+                <circle cx="63" cy="63" r="4" fill="#1e293b" />
+                <circle cx="64.5" cy="61.5" r="1.4" fill="#ffffff" />
+                <ellipse cx="98" cy="63" rx="9" ry="6" fill="#ffffff" stroke="#111827" stroke-width="2" />
+                <circle cx="97" cy="63" r="4" fill="#1e293b" />
+                <circle cx="98.5" cy="61.5" r="1.4" fill="#ffffff" />
+
+                <!-- Passionate Shouting Seagull Beak -->
+                <path d="M62 78 Q80 68 98 78 Q94 94 80 96 Q66 94 62 78 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.6" />
+                <path d="M68 83 Q80 95 92 83 Q80 86 68 83 Z" fill="#7f1d1d" />
+
+                <!-- Big Front-Center Studio Microphone -->
+                <ellipse cx="80" cy="112" rx="20" ry="24" fill="url(#mcMicHead)" stroke="#475569" stroke-width="1.8" />
+                <ellipse cx="75" cy="105" rx="6" ry="9" fill="#475569" opacity="0.35" />
+
+                <!-- Gold Ring & "横浜" Mic Badge -->
+                <circle cx="80" cy="142" r="16" fill="none" stroke="url(#mcGoldTrim)" stroke-width="4.5" />
+                <rect x="57" y="130" width="46" height="22" rx="4" fill="#111827" stroke="url(#mcGoldTrim)" stroke-width="2" />
+                <text
+                  x="80"
+                  y="146"
+                  text-anchor="middle"
+                  fill="#fae08c"
+                  font-size="14"
+                  font-weight="800"
+                  letter-spacing="2"
+                  font-family="'Zen Kaku Gothic New', sans-serif"
+                >
+                  横浜
+                </text>
               </svg>
             </div>
             <div class="mc-bubble">
