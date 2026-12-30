@@ -2903,23 +2903,86 @@ import Footer from '../../components/Footer.astro';
   }
 
   @media (max-width: 520px) {
+    .quiz-page {
+      padding: 4px 0 12px;
+    }
+
+    .breadcrumb {
+      display: none;
+    }
+
     .quiz-card-inner {
-      padding: 12px 10px 16px;
+      padding: 4px 4px 10px;
+    }
+
+    .ward-progress-wrap {
+      padding: 5px 8px;
+      margin-bottom: 4px;
     }
 
     .ward-progress-head {
       gap: 6px;
+      margin-bottom: 4px;
     }
 
     .ward-progress-label,
     .ward-progress-title {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       white-space: nowrap;
     }
 
     .ward-progress-head .sound-toggle-btn {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+    }
+
+    .ward-strip {
+      gap: 2px;
+    }
+
+    .ward-strip :global(.ward-pip) {
+      height: 18px;
+      font-size: 0.62rem;
+      padding: 0 5px 0 3px;
+    }
+
+    .mc-stage-bar {
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .mc-avatar {
+      width: 68px;
+      height: 68px;
+    }
+
+    .mc-name {
+      font-size: 0.7rem;
+    }
+
+    .mc-bubble {
+      padding: 6px 9px;
+      min-height: 58px;
+    }
+
+    .mc-line {
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .timer-wrap {
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+
+    .play-score-status,
+    .timer-sec {
       font-size: 0.74rem;
-      padding: 4px 8px;
+    }
+
+    .question-box {
+      padding: 7px 10px;
+      margin-bottom: 6px;
     }
 
     .ward-grid {
@@ -2937,26 +3000,37 @@ import Footer from '../../components/Footer.astro';
     }
 
     .question-text {
-      font-size: 0.86rem;
-      line-height: 1.45;
+      font-size: 0.84rem;
+      line-height: 1.38;
     }
 
     .choice-btn {
       font-size: 0.8rem;
-      padding: 10px 6px;
+      padding: 8px 6px;
       line-height: 1.2;
     }
 
     .choice-grid.is-four .choice-btn {
-      font-size: 0.76rem;
-      padding: 10px 2px;
+      font-size: 0.74rem;
+      padding: 8px 2px;
       white-space: nowrap;
+    }
+
+    .feedback-box {
+      margin-top: 6px;
+      padding: 8px 10px;
     }
 
     .feedback-top-row {
       flex-direction: column;
       align-items: stretch;
-      gap: 6px;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .feedback-verdict,
+    .feedback-answer {
+      font-size: 0.9rem;
     }
 
     .feedback-foot {
@@ -2970,6 +3044,21 @@ import Footer from '../../components/Footer.astro';
       font-size: 0.72rem;
       padding: 5px 9px;
       white-space: nowrap;
+    }
+
+    .feedback-explain {
+      padding: 6px 8px;
+      gap: 6px;
+    }
+
+    .feedback-explain-badge {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+    }
+
+    .feedback-note {
+      font-size: 0.74rem;
+      line-height: 1.35;
     }
   }
 </style>
