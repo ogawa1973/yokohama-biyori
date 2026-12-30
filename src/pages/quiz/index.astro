@@ -32,7 +32,7 @@ import Footer from '../../components/Footer.astro';
 
         <div class="quiz-card-inner">
           <!-- 18-Ward Compact Progress Strip -->
-          <div class="ward-progress-wrap">
+          <div class="ward-progress-wrap" id="ward-progress-wrap" hidden>
             <div class="ward-progress-head">
               <span class="ward-progress-label" id="ward-progress-label">制覇状況：0 / 18区</span>
               <button type="button" class="sound-toggle-btn" data-sound-toggle aria-pressed="false">🔇 サウンド OFF</button>
@@ -41,7 +41,7 @@ import Footer from '../../components/Footer.astro';
           </div>
 
           <!-- Quiz Host (MC) Speech Bar -->
-          <div class="mc-stage-bar" id="mc-stage-bar">
+          <div class="mc-stage-bar" id="mc-stage-bar" hidden>
             <div class="mc-avatar" id="mc-avatar" aria-hidden="true">
               <svg viewBox="0 0 64 64" width="54" height="54">
                 <circle cx="32" cy="32" r="30" fill="#1f2937" stroke="#e5c158" stroke-width="2" />
@@ -72,8 +72,56 @@ import Footer from '../../components/Footer.astro';
             </div>
           </div>
 
+          <!-- Initial Opening Screen (MC + Speech Bubble + Sound ON/OFF + Start) -->
+          <div class="quiz-screen quiz-intro-screen" id="quiz-intro-screen">
+            <div class="intro-mc-stage">
+              <div class="intro-mc-avatar" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="84" height="84">
+                  <circle cx="32" cy="32" r="30" fill="#1f2937" stroke="#e5c158" stroke-width="2.2" />
+                  <rect x="20" y="9" width="24" height="12" rx="2" fill="#111827" stroke="#e5c158" stroke-width="1.2" />
+                  <rect x="15" y="19" width="34" height="3.5" rx="1.5" fill="#111827" stroke="#e5c158" stroke-width="1" />
+                  <circle cx="32" cy="30" r="9.5" fill="#f7d7b5" />
+                  <rect x="24.5" y="27" width="6" height="4" rx="1" fill="#111827" />
+                  <rect x="33.5" y="27" width="6" height="4" rx="1" fill="#111827" />
+                  <line x1="30.5" y1="29" x2="33.5" y2="29" stroke="#e5c158" stroke-width="1.2" />
+                  <path d="M28.5 34.5 Q32 37.5 35.5 34.5" fill="none" stroke="#8c3b2b" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M16 56 C16 44 22 41 32 41 C42 41 48 44 48 56 Z" fill="#111827" />
+                  <polygon points="32,41 27,50 37,50" fill="#ffffff" />
+                  <polygon points="27,41 32,43.5 27,46" fill="#c23b4e" />
+                  <polygon points="37,41 32,43.5 37,46" fill="#c23b4e" />
+                  <line x1="47" y1="53" x2="52" y2="35" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                  <ellipse cx="52.5" cy="33" rx="3.2" ry="4.2" fill="#e5c158" stroke="#111827" stroke-width="1" />
+                </svg>
+              </div>
+              <div class="intro-speech-bubble">
+                <span class="mc-name">司会｜Mr.ハマ</span>
+                <p class="intro-speech-text">
+                  「横浜市民の皆様もそうでない方も、横浜のことを良く知ってほしい。さぁ、横浜クイズのはじまりだぁ！」
+                </p>
+              </div>
+            </div>
+
+            <div class="intro-sound-select" role="group" aria-label="サウンド設定">
+              <p class="intro-sound-label">サウンド設定を選んでください</p>
+              <div class="intro-sound-choices">
+                <button type="button" class="intro-sound-btn" id="intro-sound-on" aria-pressed="false">
+                  🔊 サウンド ON
+                  <small>BGM・効果音・読み上げあり</small>
+                </button>
+                <button type="button" class="intro-sound-btn is-selected" id="intro-sound-off" aria-pressed="true">
+                  🔇 サウンド OFF
+                  <small>無音でプレイ</small>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="big-start-btn intro-start-btn" id="intro-start-btn">
+              スタート！ →
+            </button>
+          </div>
+
           <!-- Start / 18-Ward Map Screen -->
-          <div class="quiz-screen" id="quiz-start-screen">
+          <div class="quiz-screen" id="quiz-start-screen" hidden>
             <div class="start-hero-cta">
               <button type="button" class="big-start-btn" id="start-journey-btn">
                 🚀 第1ステージ「瀬谷区」から18区制覇をスタート →
@@ -476,6 +524,11 @@ import Footer from '../../components/Footer.astro';
     speakMc(line);
   }
 
+  const wardProgressWrap = document.getElementById('ward-progress-wrap')!;
+  const mcStageBar = document.getElementById('mc-stage-bar')!;
+  const introScreen = document.getElementById('quiz-intro-screen')!;
+  const introSoundOnBtn = document.getElementById('intro-sound-on') as HTMLButtonElement;
+  const introSoundOffBtn = document.getElementById('intro-sound-off') as HTMLButtonElement;
   const startScreen = document.getElementById('quiz-start-screen')!;
   const playScreen = document.getElementById('quiz-play-screen')!;
   const resultScreen = document.getElementById('quiz-result-screen')!;
@@ -704,6 +757,10 @@ import Footer from '../../components/Footer.astro';
       btn.classList.toggle('is-on', soundEnabled);
       btn.textContent = soundEnabled ? '🔊 サウンド ON' : '🔇 サウンド OFF';
     });
+    introSoundOnBtn.classList.toggle('is-selected', soundEnabled);
+    introSoundOnBtn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+    introSoundOffBtn.classList.toggle('is-selected', !soundEnabled);
+    introSoundOffBtn.setAttribute('aria-pressed', soundEnabled ? 'false' : 'true');
   }
 
   let bgmTimer = 0;
@@ -806,8 +863,36 @@ import Footer from '../../components/Footer.astro';
     }
   });
 
-  function showScreen(target: 'start' | 'play' | 'result') {
+  introSoundOnBtn.addEventListener('click', () => {
+    soundEnabled = true;
+    syncSoundButtons();
+    playSound('start');
+    startBgm();
+    speakMc('横浜市民の皆様もそうでない方も、横浜のことを良く知ってほしい。さぁ、横浜クイズのはじまりだぁ！');
+  });
+
+  introSoundOffBtn.addEventListener('click', () => {
+    soundEnabled = false;
+    syncSoundButtons();
+    stopBgm();
+    stopSpeech();
+  });
+
+  document.getElementById('intro-start-btn')?.addEventListener('click', () => {
+    if (soundEnabled) {
+      playSound('start');
+      startBgm();
+    }
+    showScreen('start');
+    setMc('normal', '「さあ諸君！挑戦する区を選んでくれ！第1ステージは瀬谷区からだ！」');
+  });
+
+  function showScreen(target: 'intro' | 'start' | 'play' | 'result') {
+    const isIntro = target === 'intro';
+    wardProgressWrap.hidden = isIntro;
+    mcStageBar.hidden = isIntro;
     setBgmMode(target === 'play' ? 'play' : 'map');
+    introScreen.hidden = !isIntro;
     startScreen.hidden = target !== 'start';
     playScreen.hidden = target !== 'play';
     resultScreen.hidden = target !== 'result';
@@ -1096,6 +1181,8 @@ import Footer from '../../components/Footer.astro';
 
   applyWardBackground(0);
   updateRouteUI();
+  syncSoundButtons();
+  showScreen('intro');
 </script>
 
 <style>
@@ -1275,6 +1362,145 @@ import Footer from '../../components/Footer.astro';
     font-weight: 700;
     line-height: 1.45;
     color: #ffffff;
+  }
+
+  .quiz-intro-screen[hidden],
+  .mc-stage-bar[hidden],
+  .ward-progress-wrap[hidden] {
+    display: none;
+  }
+
+  .quiz-intro-screen {
+    display: grid;
+    gap: 20px;
+    padding-block: 10px 4px;
+  }
+
+  .intro-mc-stage {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: rgba(24, 34, 48, 0.94);
+    border: 2px solid #e5c158;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  }
+
+  .intro-mc-avatar {
+    flex-shrink: 0;
+    line-height: 0;
+  }
+
+  .intro-speech-bubble {
+    position: relative;
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    color: var(--color-ink);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .intro-speech-bubble::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 9px 10px 9px 0;
+    border-style: solid;
+    border-color: transparent #ffffff transparent transparent;
+  }
+
+  .intro-speech-bubble .mc-name {
+    display: inline-block;
+    margin-bottom: 4px;
+    color: #9e6b00;
+  }
+
+  .intro-speech-text {
+    margin: 0;
+    font-size: clamp(1rem, 2.2vw, 1.16rem);
+    font-weight: 800;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+
+  .intro-sound-select {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--color-border);
+  }
+
+  .intro-sound-label {
+    margin: 0 0 10px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    text-align: center;
+  }
+
+  .intro-sound-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .intro-sound-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 12px 10px;
+    border-radius: var(--radius-sm);
+    border: 2px solid #d4ddd7;
+    background: #ffffff;
+    color: var(--color-ink);
+    font-size: 0.96rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .intro-sound-btn small {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+  }
+
+  .intro-sound-btn:hover {
+    border-color: var(--color-primary);
+  }
+
+  .intro-sound-btn.is-selected {
+    border-color: var(--color-primary);
+    background: #eef8f1;
+    color: var(--color-primary-dark);
+    box-shadow: 0 2px 8px rgba(47, 107, 79, 0.16);
+  }
+
+  .intro-start-btn {
+    font-size: 1.12rem;
+    padding: 16px 20px;
+  }
+
+  @media (max-width: 600px) {
+    .intro-mc-stage {
+      flex-direction: column;
+      text-align: center;
+      gap: 12px;
+      padding: 16px 14px;
+    }
+
+    .intro-speech-bubble::before {
+      left: 50%;
+      top: -10px;
+      transform: translateX(-50%);
+      border-width: 0 9px 10px 9px;
+      border-color: transparent transparent #ffffff transparent;
+    }
   }
 
   .start-hero-cta {
