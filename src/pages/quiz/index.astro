@@ -2,11 +2,68 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import { MONETIZE_CONFIG } from '../../data/monetizeConfig';
+
+const quizFaqItems = [
+  {
+    q: '横浜クイズのクリア条件と制限時間は？',
+    a: '1〜17区目はランダムな順番で出題され、各区3問中2問正解で次の区へ進めます。最終ゴールの中区（横浜市役所）は7問中5問正解で全18区完全制覇となります。1問あたりの制限時間は5秒です。',
+  },
+  {
+    q: 'サウンドOFF（無音）でも遊べますか？',
+    a: 'はい。スタート画面およびプレイ中のヘッダーで「サウンド ON / OFF」をいつでも切り替えられます。通勤・通学中や外出先でも無音でそのまま遊べます。',
+  },
+  {
+    q: '最高記録や合言葉の引き継ぎとは何ですか？',
+    a: '到達した制覇区数はブラウザに自動保存されます。さらに1区以上クリアすると5文字の「合言葉」が表示され、別端末やキャッシュ削除後に合言葉を入力して最高記録を復元できます。',
+  },
+  {
+    q: '出題される問題の解説や記事は読めますか？',
+    a: 'はい。回答後の解説にあるガイドボタンから記事プレビューを開けるほか、ゲーム終了後の「ふりかえり＆関連記事」から横浜日和の詳しい解説記事へ直接アクセスできます。',
+  },
+];
+
+const quizJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://yokohama-biyori.com/' },
+      { '@type': 'ListItem', position: 2, name: '横浜クイズ', item: 'https://yokohama-biyori.com/quiz/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: '横浜クイズ 〜全18区めぐり5秒チャレンジ〜',
+    alternateName: ['よこはまくいず', '横浜18区クイズ', '横浜検定クイズ'],
+    url: 'https://yokohama-biyori.com/quiz/',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'All',
+    inLanguage: 'ja',
+    description:
+      '制限時間5秒！司会者Mr.ハマ＆Ms.ミナトと全18区をめぐり、横浜市役所のある中区を目指す横浜日和の地域クイズゲーム。',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: quizFaqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
 ---
 
 <BaseLayout
   title="横浜クイズ 〜全18区めぐり5秒チャレンジ〜 | 横浜日和"
-  description="制限時間5秒！司会者Mr.ハマ＆Ms.ミナトと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズです。"
+  description="制限時間5秒！司会者Mr.ハマ＆Ms.ミナトと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズ（よこはまくいず）です。"
+  ogImage="/images/yokohama-city-hall.jpg"
+  jsonLd={quizJsonLd}
 >
   <Header />
 
@@ -412,6 +469,56 @@ import Footer from '../../components/Footer.astro';
               <h3 id="review-section-title">これまでのふりかえり＆関連記事</h3>
               <ul class="review-list" id="review-list"></ul>
             </div>
+
+            {
+              MONETIZE_CONFIG.ctaLinks.hotel.url && (
+                <aside class="quiz-result-pr" aria-label="横浜エリアの宿泊案内">
+                  <div class="quiz-pr-meta">
+                    <span class="quiz-pr-badge">PR</span>
+                    <span class="quiz-pr-title">横浜18区めぐり・観光の宿泊予約</span>
+                  </div>
+                  <a
+                    href={MONETIZE_CONFIG.ctaLinks.hotel.url}
+                    class="quiz-pr-link"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                  >
+                    {MONETIZE_CONFIG.ctaLinks.hotel.label} ↗
+                  </a>
+                </aside>
+              )
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz-seo-guide" aria-label="横浜クイズの遊び方と出題エリア">
+        <div class="quiz-seo-card">
+          <h2>横浜クイズ（よこはまくいず）とは？</h2>
+          <p>
+            <strong>横浜クイズ</strong>は、地域WEBマガジン「横浜日和（よこはまびより）」が公開している無料のご当地クイズゲームです。
+            GREEN×EXPO 2027（グリーンエキスポ2027）の開催地・瀬谷区をはじめ、横浜市内全18区から出題されるおでかけスポット・歴史・人口統計・駅・学校などの問題に制限時間5秒で挑戦し、最終ゴールである横浜市役所（中区）を目指します。
+          </p>
+
+          <div class="quiz-seo-links">
+            <a href="/expo-2027/">EXPO 2027特集</a>
+            <a href="/spot/">おでかけガイド</a>
+            <a href="/events/">イベント情報</a>
+            <a href="/history/">横浜の歴史</a>
+            <a href="/education/">学校・教育</a>
+            <a href="/moving/">暮らし・交通</a>
+          </div>
+
+          <h3>よくある質問（FAQ）</h3>
+          <div class="quiz-faq-list">
+            {
+              quizFaqItems.map((item) => (
+                <details class="quiz-faq-item">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))
+            }
           </div>
         </div>
       </section>
@@ -3577,6 +3684,128 @@ import Footer from '../../components/Footer.astro';
     font-weight: 700;
     color: var(--color-primary-dark);
     text-decoration: underline;
+  }
+
+  .quiz-result-pr {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #d7e3db;
+    background: #f6faf7;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .quiz-pr-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quiz-pr-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .quiz-pr-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .quiz-pr-link {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .quiz-seo-guide {
+    margin-top: 24px;
+  }
+
+  .quiz-seo-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+
+  .quiz-seo-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    color: var(--color-ink);
+  }
+
+  .quiz-seo-card h3 {
+    margin: 18px 0 10px;
+    font-size: 0.96rem;
+    color: var(--color-ink);
+  }
+
+  .quiz-seo-card p {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #334155;
+  }
+
+  .quiz-seo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .quiz-seo-links a {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: #f8faf9;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    text-decoration: none;
+  }
+
+  .quiz-seo-links a:hover {
+    background: #edf5ef;
+  }
+
+  .quiz-faq-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .quiz-faq-item {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #fbfcfb;
+  }
+
+  .quiz-faq-item summary {
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .quiz-faq-item p {
+    margin: 8px 0 0;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: #334155;
   }
 
   @media (max-width: 760px) {
