@@ -2098,11 +2098,12 @@ import Footer from '../../components/Footer.astro';
         ? 'GOAL! YOKOHAMA CITY HALL'
         : 'WARD CLEAR!'
       : 'TRY AGAIN';
+    resultScore.hidden = passed && isFinal;
     resultScore.textContent = `${stage.ward}：${currentStageItems.length}問中 ${stageScore}問正解！`;
 
     if (passed && isFinal) {
-      resultRank.textContent = '🎉 横浜市役所（中区）へゴール到達！18区めぐり制覇おめでとうございます！';
-      setMc('happy', '「ついに横浜市役所へ到達したか！君こそ真の『横浜マスター』だ！！」');
+      resultRank.textContent = '横浜全区を制覇！あなたこそ横浜クイズ王（女王）です！';
+      setMc('happy', '「ついに横浜市役所へ到達したか！君こそ真の『横浜クイズ王』だ！！」');
       nextStageBtn.hidden = true;
       retryBtn.hidden = true;
     } else if (passed) {
