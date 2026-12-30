@@ -808,11 +808,15 @@ import Footer from '../../components/Footer.astro';
     resultScreen.hidden = target !== 'result';
   }
 
+  let readRafId = 0;
+
   function clearTimers() {
     if (rafId) cancelAnimationFrame(rafId);
+    if (readRafId) cancelAnimationFrame(readRafId);
     if (nextTimer) clearTimeout(nextTimer);
     if (readFallbackTimer) clearTimeout(readFallbackTimer);
     rafId = 0;
+    readRafId = 0;
     nextTimer = 0;
     readFallbackTimer = 0;
   }
@@ -853,7 +857,16 @@ import Footer from '../../components/Footer.astro';
     choiceDBtn.hidden = !hasFour;
 
     playProgress.textContent = `${currentQIdx + 1} / ${stage.items.length}`;
-    questionText.textContent = item.q;
+    questionText.innerHTML = '';
+    const charSpans: HTMLSpanElement[] = [];
+    for (const ch of Array.from(item.q)) {
+      const span = document.createElement('span');
+      span.className = 'q-char';
+      span.textContent = ch;
+      questionText.appendChild(span);
+      charSpans.push(span);
+    }
+
     (['A', 'B', 'C', 'D'] as ChoiceKey[]).forEach((k) => {
       const btn = choiceBtns[k];
       btn.textContent = getChoiceLabel(item, k);
@@ -864,8 +877,20 @@ import Footer from '../../components/Footer.astro';
     timerBarFill.style.width = '100%';
     timerBarFill.classList.remove('is-urgent');
 
+    const markSungUpTo = (count: number) => {
+      const limit = Math.min(charSpans.length, Math.max(0, count));
+      for (let i = 0; i < limit; i += 1) {
+        charSpans[i].classList.add('is-sung');
+      }
+    };
+
     const startCountdown = () => {
       if (locked) return;
+      if (readRafId) {
+        cancelAnimationFrame(readRafId);
+        readRafId = 0;
+      }
+      markSungUpTo(charSpans.length);
       timerSec.textContent = '3.0秒';
       questionStart = performance.now();
       const tick = (now: number) => {
@@ -885,11 +910,25 @@ import Footer from '../../components/Footer.astro';
       rafId = requestAnimationFrame(tick);
     };
 
+    const totalChars = Math.max(1, charSpans.length);
+    const estReadMs = Math.min(2600, Math.max(950, totalChars * 68));
+    const readStart = performance.now();
+    timerSec.textContent = '出題中';
+
+    const animateKaraoke = (now: number) => {
+      if (locked) return;
+      const ratio = Math.min(1, (now - readStart) / estReadMs);
+      markSungUpTo(Math.floor(ratio * totalChars));
+      if (ratio < 1) {
+        readRafId = requestAnimationFrame(animateKaraoke);
+      } else if (!soundEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        startCountdown();
+      }
+    };
+    readRafId = requestAnimationFrame(animateKaraoke);
+
     if (soundEnabled && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      timerSec.textContent = '出題中';
       speakMc(item.q, startCountdown);
-    } else {
-      startCountdown();
     }
   }
 
@@ -897,6 +936,7 @@ import Footer from '../../components/Footer.astro';
     if (locked) return;
     locked = true;
     clearTimers();
+    questionText.querySelectorAll('.q-char').forEach((el) => el.classList.add('is-sung'));
 
     const stage = STAGES[currentStageIdx];
     const item = stage.items[currentQIdx];
@@ -1496,6 +1536,15 @@ import Footer from '../../components/Footer.astro';
     line-height: 1.35;
     font-weight: 800;
     color: var(--color-ink);
+  }
+
+  .question-text :global(.q-char) {
+    color: #9aa59e;
+    transition: color 0.12s ease;
+  }
+
+  .question-text :global(.q-char.is-sung) {
+    color: #16442c;
   }
 
   .choice-grid {
