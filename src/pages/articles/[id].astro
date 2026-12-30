@@ -525,6 +525,26 @@ const quickSpecs = isSpotLike
                     />
                   </>
                 )}
+                {effectiveCtaType === 'textbook' && MONETIZE_CONFIG.ctaLinks.medicalBook.url && (
+                  <>
+                    <a
+                      href={MONETIZE_CONFIG.ctaLinks.medicalBook.url}
+                      class="cta-inline-link"
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                    >
+                      {MONETIZE_CONFIG.ctaLinks.medicalBook.label} ↗
+                    </a>
+                    <img
+                      src={MONETIZE_CONFIG.ctaLinks.medicalBook.pixelUrl}
+                      width="1"
+                      height="1"
+                      alt=""
+                      loading="lazy"
+                      style="border:0;position:absolute;width:1px;height:1px;opacity:0;"
+                    />
+                  </>
+                )}
                 {'pixelUrl' in ctaInfo && ctaInfo.pixelUrl && (
                   <img src={ctaInfo.pixelUrl} width="1" height="1" alt="" loading="lazy" style="border:0;position:absolute;width:1px;height:1px;opacity:0;" />
                 )}

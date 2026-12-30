@@ -56,5 +56,11 @@ export const MONETIZE_CONFIG = {
       label: '大学教科書・専門書・医学書 専門買取「専門書アカデミー」を見る',
       isPr: true,
     },
+    medicalBook: {
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UD+1SBLE+33C2+IEIB6', // メディカルマイスター（A8.net）
+      pixelUrl: 'https://www14.a8.net/0.gif?a8mat=4BJ3UD+1SBLE+33C2+IEIB6',
+      label: '医学書・医学専門書 専門買取「メディカルマイスター」を見る',
+      isPr: true,
+    },
   },
 } as const;
