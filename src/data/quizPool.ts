@@ -729,4 +729,14 @@ export const EXTRA_QUIZ_ITEMS: ExtraQuizItem[] = [
     linkLabel: 'プラネタリアYOKOHAMA',
     sourceStageIdx: 16,
   },
+  {
+    q: 'JR本郷台駅徒歩3分の「あーすぷらざ（かながわプラザ）」で5階常設展示室の体験ができる施設の特徴は？',
+    labelA: '国際理解・ファンタジー展示',
+    labelB: 'プラネタリウム宇宙劇場',
+    answer: 'A',
+    note: 'あーすぷらざは国際理解やこどもファンタジー展示室が魅力の県立施設です（プラネタリウムは洋光台のはまぎん宇宙科学館）。',
+    href: '/articles/yokohama-47/',
+    linkLabel: 'あーすぷらざガイド',
+    sourceStageIdx: 11,
+  },
 ];
