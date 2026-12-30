@@ -184,7 +184,7 @@ import Footer from '../../components/Footer.astro';
                 <p class="feedback-note" id="feedback-note"></p>
               </div>
               <div class="feedback-foot">
-                <a class="feedback-article-link" id="feedback-article-link" href="#" target="_blank" rel="noopener" hidden>📖 関連記事を読む →</a>
+                <button type="button" class="feedback-article-link" id="feedback-article-btn" hidden>📖 関連記事を見る</button>
                 <button type="button" class="feedback-next-btn" id="feedback-next-btn">次の問題へ →</button>
               </div>
             </div>
@@ -210,6 +210,16 @@ import Footer from '../../components/Footer.astro';
           </div>
         </div>
       </section>
+    </div>
+
+    <div class="article-modal" id="article-modal" hidden role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+      <div class="article-modal-dialog">
+        <div class="article-modal-head">
+          <span class="article-modal-title" id="article-modal-title">📖 関連記事</span>
+          <button type="button" class="article-modal-close" id="article-modal-close">✕ クイズに戻る</button>
+        </div>
+        <iframe id="article-modal-frame" title="関連記事プレビュー"></iframe>
+      </div>
     </div>
   </main>
 
@@ -662,8 +672,13 @@ import Footer from '../../components/Footer.astro';
   const feedbackVerdict = document.getElementById('feedback-verdict')!;
   const feedbackAnswer = document.getElementById('feedback-answer')!;
   const feedbackNote = document.getElementById('feedback-note')!;
-  const feedbackArticleLink = document.getElementById('feedback-article-link') as HTMLAnchorElement;
+  const feedbackArticleBtn = document.getElementById('feedback-article-btn') as HTMLButtonElement;
   const feedbackNextBtn = document.getElementById('feedback-next-btn') as HTMLButtonElement;
+  const articleModal = document.getElementById('article-modal')!;
+  const articleModalTitle = document.getElementById('article-modal-title')!;
+  const articleModalFrame = document.getElementById('article-modal-frame') as HTMLIFrameElement;
+  const articleModalClose = document.getElementById('article-modal-close') as HTMLButtonElement;
+  let currentArticleHref = '';
 
   const resultEyebrow = document.getElementById('result-eyebrow')!;
   const resultScore = document.getElementById('result-score')!;
@@ -1280,11 +1295,12 @@ import Footer from '../../components/Footer.astro';
     feedbackAnswer.textContent = `正解：${ansLabel}`;
     feedbackNote.textContent = item.note;
     if (item.href) {
-      feedbackArticleLink.href = item.href;
-      feedbackArticleLink.textContent = item.linkLabel ? `📖 ${item.linkLabel} →` : '📖 関連記事を読む →';
-      feedbackArticleLink.hidden = false;
+      currentArticleHref = item.href;
+      feedbackArticleBtn.textContent = item.linkLabel ? `📖 ${item.linkLabel}` : '📖 関連記事を見る';
+      feedbackArticleBtn.hidden = false;
     } else {
-      feedbackArticleLink.hidden = true;
+      currentArticleHref = '';
+      feedbackArticleBtn.hidden = true;
     }
     feedbackNextBtn.textContent = currentQIdx + 1 < stage.items.length ? '次の問題へ →' : '結果を見る →';
   }
@@ -1365,6 +1381,23 @@ import Footer from '../../components/Footer.astro';
     });
   }
 
+  function closeArticleModal() {
+    articleModal.hidden = true;
+    articleModalFrame.src = 'about:blank';
+  }
+
+  feedbackArticleBtn.addEventListener('click', () => {
+    if (!currentArticleHref) return;
+    articleModalTitle.textContent = feedbackArticleBtn.textContent || '📖 関連記事';
+    articleModalFrame.src = currentArticleHref;
+    articleModal.hidden = false;
+  });
+
+  articleModalClose.addEventListener('click', closeArticleModal);
+  articleModal.addEventListener('click', (e) => {
+    if (e.target === articleModal) closeArticleModal();
+  });
+
   choiceABtn.addEventListener('click', () => submitAnswer('A'));
   choiceBBtn.addEventListener('click', () => submitAnswer('B'));
   choiceCBtn.addEventListener('click', () => submitAnswer('C'));
@@ -1388,6 +1421,10 @@ import Footer from '../../components/Footer.astro';
   });
 
   window.addEventListener('keydown', (e) => {
+    if (!articleModal.hidden) {
+      if (e.key === 'Escape') closeArticleModal();
+      return;
+    }
     if (playScreen.hidden) return;
     if (!locked) {
       if (e.key === '1' || (choiceCBtn.hidden && e.key === 'ArrowLeft')) submitAnswer('A');
@@ -2234,7 +2271,72 @@ import Footer from '../../components/Footer.astro';
     color: var(--color-primary-dark);
     font-size: 0.86rem;
     font-weight: 700;
-    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .article-modal[hidden] {
+    display: none;
+  }
+
+  .article-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .article-modal-dialog {
+    width: 100%;
+    max-width: 900px;
+    height: min(86vh, 760px);
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+  }
+
+  .article-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #f8faf9;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article-modal-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .article-modal-close {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .article-modal-close:hover {
+    background: var(--color-primary-dark);
+  }
+
+  #article-modal-frame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #ffffff;
   }
 
   .feedback-article-link:hover {
