@@ -1876,18 +1876,13 @@ import Footer from '../../components/Footer.astro';
     reviewList.innerHTML = '';
 
     if (showReview) {
-      reviewSectionTitle.textContent =
-        runHistory.length > 1
-          ? `これまでのふりかえり＆関連記事（1〜${runHistory.length}区）`
-          : 'この区のふりかえり＆関連記事';
+      reviewSectionTitle.textContent = 'ふりかえり';
 
-      runHistory.forEach((entry, idx) => {
-        if (runHistory.length > 1) {
-          const headLi = document.createElement('li');
-          headLi.className = 'review-ward-head';
-          headLi.textContent = `STAGE ${idx + 1}：${entry.ward}（${entry.items.length}問中${entry.score}問正解）`;
-          reviewList.appendChild(headLi);
-        }
+      runHistory.forEach((entry) => {
+        const headLi = document.createElement('li');
+        headLi.className = 'review-ward-head';
+        headLi.textContent = `${entry.ward}（${entry.items.length}問中${entry.score}問正解）`;
+        reviewList.appendChild(headLi);
         entry.items.forEach(({ item, isCorrect }) => {
           const li = document.createElement('li');
           li.className = `review-item ${isCorrect ? 'is-ok' : 'is-ng'}`;
