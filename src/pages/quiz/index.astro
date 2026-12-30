@@ -5,8 +5,8 @@ import Footer from '../../components/Footer.astro';
 ---
 
 <BaseLayout
-  title="横浜市民クイズ！〜全18区めぐり3秒チャレンジ〜 | 横浜日和"
-  description="制限時間3秒！司会者Mr.ハマと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜市民クイズ！です。"
+  title="横浜クイズ 〜全18区めぐり3秒チャレンジ〜 | 横浜日和"
+  description="制限時間3秒！司会者Mr.ハマと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズです。"
 >
   <Header />
 
@@ -15,11 +15,11 @@ import Footer from '../../components/Footer.astro';
       <nav class="breadcrumb" aria-label="パンくずリスト">
         <a href="/">ホーム</a>
         <span aria-hidden="true">/</span>
-        <span class="current">横浜市民クイズ！</span>
+        <span class="current">横浜クイズ</span>
       </nav>
 
       <section class="quiz-hero">
-        <h1 class="quiz-title-text">横浜クイズ！</h1>
+        <h1 class="quiz-title-text">横浜クイズ</h1>
       </section>
 
       <section class="quiz-card" id="yokohama-quiz">
@@ -141,7 +141,7 @@ import Footer from '../../components/Footer.astro';
               </div>
 
               <button type="button" class="intro-start-btn" id="intro-start-btn">
-                ▶ 横浜市民クイズスタート！
+                ▶ 横浜クイズスタート！
               </button>
             </div>
           </div>
@@ -1444,7 +1444,7 @@ import Footer from '../../components/Footer.astro';
 
   document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
     const stage = STAGES[currentStageIdx];
-    const text = `【横浜市民クイズ！】${clearedStages.size}/18区制覇（最新：${stage.ward} ${stageScore}/3問）\nhttps://yokohama-biyori.com/quiz/`;
+    const text = `【横浜クイズ】${clearedStages.size}/18区制覇（最新：${stage.ward} ${stageScore}/3問）\nhttps://yokohama-biyori.com/quiz/`;
     try {
       await navigator.clipboard.writeText(text);
       shareCopied.hidden = false;
@@ -1502,7 +1502,7 @@ import Footer from '../../components/Footer.astro';
   .quiz-hero h1,
   .quiz-title-text {
     margin: 0;
-    font-size: clamp(1.55rem, 4vw, 2.15rem);
+    font-size: 1.55rem;
     font-weight: 800;
     color: #b81d38;
     letter-spacing: 0.04em;
