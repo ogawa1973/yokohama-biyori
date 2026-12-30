@@ -5,8 +5,8 @@ import Footer from '../../components/Footer.astro';
 ---
 
 <BaseLayout
-  title="横浜クイズ 〜全18区めぐり7秒チャレンジ〜 | 横浜日和"
-  description="制限時間7秒！司会者Mr.ハマ＆Ms.ミナトと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズです。"
+  title="横浜クイズ 〜全18区めぐり5秒チャレンジ〜 | 横浜日和"
+  description="制限時間5秒！司会者Mr.ハマ＆Ms.ミナトと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズです。"
 >
   <Header />
 
@@ -189,7 +189,7 @@ import Footer from '../../components/Footer.astro';
               <button type="button" class="intro-start-btn" id="intro-start-btn">
                 ▶ スタート
               </button>
-              <p class="intro-rule-note">各区3問中2問正解でクリア（制限時間7秒）</p>
+              <p class="intro-rule-note">各区3問中2問正解でクリア（制限時間5秒）</p>
 
               <p class="intro-best-record" id="intro-best-record" hidden></p>
 
@@ -221,7 +221,7 @@ import Footer from '../../components/Footer.astro';
               <div class="timer-bar-bg">
                 <div class="timer-bar-fill" id="timer-bar-fill"></div>
               </div>
-              <span class="timer-sec" id="timer-sec">7.0秒</span>
+              <span class="timer-sec" id="timer-sec">5.0秒</span>
             </div>
 
             <div class="question-box" id="question-box" hidden>
@@ -666,7 +666,7 @@ import Footer from '../../components/Footer.astro';
   ];
 
   const PASS_SCORE = 2;
-  const DURATION_MS = 7000;
+  const DURATION_MS = 5000;
   const AUTO_NEXT_MS = 3400;
 
   const quizCard = document.getElementById('yokohama-quiz')!;
@@ -746,7 +746,7 @@ import Footer from '../../components/Footer.astro';
         '「泣いても笑ってもラスト1問！決めれば全区制覇、落とせば終了だ！」',
         '「正念場のクライマックス！あと1問で完全制覇かゲームオーバーか決まるぞ！」',
       ],
-      timeout: '「時間切れだっ！7秒の壁は容赦ないぞ！」',
+      timeout: '「時間切れだっ！5秒の壁は容赦ないぞ！」',
     },
     minato: {
       name: 'Ms.ミナト',
@@ -795,7 +795,7 @@ import Footer from '../../components/Footer.astro';
         '「ドキドキの最終問題ね！決めれば全区制覇、落とせば終了よ〜♪」',
         '「正念場のクライマックス！あと1問で完全制覇か終了か決まるわよ！」',
       ],
-      timeout: '「あ〜あ、時間切れ！7秒って意外とあっという間でしょ？」',
+      timeout: '「あ〜あ、時間切れ！5秒って意外とあっという間でしょ？」',
     },
   };
 
@@ -1882,11 +1882,9 @@ import Footer from '../../components/Footer.astro';
       playSound('start');
       startBgm();
     }
-    openingActive = false;
-    runHistory = [];
-    clearedStages.clear();
-    for (let i = 0; i < STAGES.length - 1; i += 1) clearedStages.add(i);
-    startStage(STAGES.length - 1);
+    showScreen('opening');
+    openingActive = true;
+    playOpeningPage(0);
   });
 
   function showScreen(target: 'intro' | 'opening' | 'play' | 'result') {
@@ -1934,7 +1932,7 @@ import Footer from '../../components/Footer.astro';
     currentStageItems = drawStageItems(wardIdx, total);
     playScoreStatus.textContent = `0/${total}問正解`;
     timerBarFill.style.width = '100%';
-    timerSec.textContent = '7.0秒';
+    timerSec.textContent = '5.0秒';
     questionBox.hidden = true;
     choiceGrid.hidden = true;
     feedbackBox.hidden = true;
@@ -2019,7 +2017,7 @@ import Footer from '../../components/Footer.astro';
         readRafId = 0;
       }
       markSungUpTo(charSpans.length);
-      timerSec.textContent = '7.0秒';
+      timerSec.textContent = '5.0秒';
       questionStart = performance.now();
       let lastBeepSec = 4;
       const tick = (now: number) => {
