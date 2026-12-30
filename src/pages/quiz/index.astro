@@ -19,7 +19,103 @@ import Footer from '../../components/Footer.astro';
       </nav>
 
       <section class="quiz-hero">
-        <h1>横浜市民クイズ！</h1>
+        <h1 class="quiz-logo-heading" aria-label="横浜市民クイズ">
+          <svg
+            class="quiz-title-logo-svg"
+            viewBox="0 0 560 124"
+            role="img"
+            aria-label="横浜市民クイズ"
+          >
+            <defs>
+              <linearGradient id="quizLogoGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3b8861" />
+                <stop offset="100%" stop-color="#21533a" />
+              </linearGradient>
+              <linearGradient id="quizLogoGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f5d56e" />
+                <stop offset="50%" stop-color="#e5b83b" />
+                <stop offset="100%" stop-color="#f5d56e" />
+              </linearGradient>
+            </defs>
+
+            <!-- Decorative Yokohama Skyline & Ferris Wheel Silhouette -->
+            <g opacity="0.2" fill="#2f6b4f">
+              <!-- Landmark-like tower -->
+              <polygon points="84,82 90,26 98,26 104,82" />
+              <!-- Ferris wheel -->
+              <circle cx="468" cy="54" r="22" fill="none" stroke="#2f6b4f" stroke-width="2.5" />
+              <circle cx="468" cy="54" r="4" />
+              <line x1="468" y1="32" x2="468" y2="76" stroke="#2f6b4f" stroke-width="1.5" />
+              <line x1="446" y1="54" x2="490" y2="54" stroke="#2f6b4f" stroke-width="1.5" />
+              <line x1="452" y1="38" x2="484" y2="70" stroke="#2f6b4f" stroke-width="1.5" />
+              <line x1="484" y1="38" x2="452" y2="70" stroke="#2f6b4f" stroke-width="1.5" />
+            </g>
+
+            <!-- Sparkle stars -->
+            <g fill="#e5b83b">
+              <polygon points="58,36 61,44 69,47 61,50 58,58 55,50 47,47 55,44" />
+              <polygon points="502,28 504,34 510,36 504,38 502,44 500,38 494,36 500,34" />
+              <circle cx="44" cy="70" r="3" opacity="0.7" />
+              <circle cx="516" cy="72" r="3" opacity="0.7" />
+            </g>
+
+            <!-- Top mini ribbon -->
+            <rect x="190" y="10" width="180" height="22" rx="11" fill="#1f2937" stroke="#e5c158" stroke-width="1.5" />
+            <text
+              x="280"
+              y="25"
+              text-anchor="middle"
+              fill="#f8df89"
+              font-size="11.5"
+              font-weight="700"
+              letter-spacing="2.4"
+              font-family="Outfit, 'Zen Kaku Gothic New', sans-serif"
+            >
+              YOKOHAMA QUIZ
+            </text>
+
+            <!-- Main Handwritten Game Title Outline + Fill -->
+            <text
+              x="280"
+              y="84"
+              text-anchor="middle"
+              font-family="'Yomogi', 'Klee One', 'Zen Kaku Gothic New', sans-serif"
+              font-size="50"
+              font-weight="700"
+              letter-spacing="3"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="10"
+              stroke-linejoin="round"
+            >
+              横浜市民クイズ
+            </text>
+            <text
+              x="280"
+              y="84"
+              text-anchor="middle"
+              font-family="'Yomogi', 'Klee One', 'Zen Kaku Gothic New', sans-serif"
+              font-size="50"
+              font-weight="700"
+              letter-spacing="3"
+              fill="url(#quizLogoGreen)"
+              stroke="#1f2937"
+              stroke-width="2"
+              paint-order="stroke fill"
+            >
+              横浜市民クイズ
+            </text>
+
+            <!-- Wave accent underline -->
+            <path
+              d="M 118 102 Q 158 94 198 102 T 278 102 T 358 102 T 442 102"
+              fill="none"
+              stroke="url(#quizLogoGold)"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </h1>
       </section>
 
       <section class="quiz-card" id="yokohama-quiz">
@@ -88,7 +184,7 @@ import Footer from '../../components/Footer.astro';
               </div>
 
               <button type="button" class="intro-start-btn" id="intro-start-btn">
-                ▶ 横浜クイズ スタート！
+                ▶ 横浜市民クイズスタート！
               </button>
             </div>
           </div>
@@ -1180,8 +1276,21 @@ import Footer from '../../components/Footer.astro';
   .quiz-hero {
     max-width: 860px;
     margin-inline: auto;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     text-align: center;
+  }
+
+  .quiz-logo-heading {
+    margin: 0;
+    line-height: 0;
+  }
+
+  .quiz-title-logo-svg {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin-inline: auto;
   }
 
   .quiz-eyebrow {
