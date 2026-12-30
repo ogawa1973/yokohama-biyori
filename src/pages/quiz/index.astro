@@ -1555,23 +1555,25 @@ import Footer from '../../components/Footer.astro';
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    gap: 5px;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
   }
 
   .ward-strip :global(.ward-pip) {
+    flex: 1 1 auto;
     height: 22px;
-    padding: 0 10px 0 6px;
+    padding: 0 9px 0 5px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 800;
     white-space: nowrap;
     background: #ebe9e2;
     color: #4b5563;
-    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%);
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%);
   }
 
   .ward-strip :global(.ward-pip.is-current) {
@@ -2206,7 +2208,7 @@ import Footer from '../../components/Footer.astro';
     align-items: baseline;
     justify-content: center;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .feedback-verdict {
@@ -2476,9 +2478,11 @@ import Footer from '../../components/Footer.astro';
     text-decoration: underline;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     .ward-strip {
+      display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
     }
 
     .ward-grid {
