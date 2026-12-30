@@ -5,7 +5,7 @@ category: "living"
 categoryLabel: "暮らし"
 area: "横浜全域（中区・日本大通り・赤レンガ・子安）"
 date: "2026.12.31"
-image: "/images/living-abunai-deka.png"
+image: "/images/living-abunai-akarenga.jpg"
 tags: ["#横浜", "#暮らし", "#カルチャー", "#あぶない刑事", "#聖地巡礼", "#ロケ地"]
 isNew: true
 writerId: "takumi"
@@ -24,8 +24,8 @@ ctaType: "audible"
 
 タカ（鷹山敏樹／舘ひろし）とユージ（大下勇次／柴田恭兵）の最強バディが、銀色の日産レパードやバイクで駆け抜けた横浜の街並みは、2024年公開の映画『帰ってきた あぶない刑事』に至るまで、横浜のカッコよさを全国に発信し続けてきました。この記事では、定番の「港署」ゆかりの地から赤レンガ倉庫、子安の老舗バー「スターダスト」まで、**いま歩ける横浜ロケ地・聖地巡礼ガイド**をお届けします。
 
-![夜の横浜赤レンガ倉庫と港の夜景をイメージしたイラスト](/images/living-abunai-deka.png)
-*※画像は夜の横浜港と赤レンガ倉庫周辺をイメージしたイラストです（制作：横浜日和編集部）*
+![ライトアップされた夜の横浜赤レンガ倉庫](/images/living-abunai-akarenga.jpg)
+*ライトアップされた夜の横浜赤レンガ倉庫とみなとみらいの夜景（出典：Wikimedia Commons / Matthide127 / CC0）*
 
 ---
 
