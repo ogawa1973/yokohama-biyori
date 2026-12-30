@@ -638,7 +638,7 @@ import Footer from '../../components/Footer.astro';
         if (onDone) onDone();
       };
 
-      const maxWait = Math.min(11000, Math.max(2500, text.length * 190));
+      const maxWait = Math.min(28000, Math.max(3000, text.length * 200));
       readFallbackTimer = window.setTimeout(finish, maxWait);
 
       let charCursor = line.startsWith('「') ? 1 : 0;
@@ -654,7 +654,9 @@ import Footer from '../../components/Footer.astro';
         const phraseEnd = Math.min(line.length, charCursor + phrase.length);
         charCursor = phraseEnd;
 
-        const spokenPhrase = phrase.replace(/そうでない方も/g, 'そうでないかたも');
+        const spokenPhrase = phrase
+          .replace(/そうでない方も/g, 'そうでないかたも')
+          .replace(/GREEN×EXPO 2027（グリーンエキスポ2027）/g, 'グリーンエキスポ2027');
         const utter = new SpeechSynthesisUtterance(spokenPhrase);
         utter.lang = 'ja-JP';
         if (jaVoice) utter.voice = jaVoice;
@@ -863,7 +865,7 @@ import Footer from '../../components/Footer.astro';
     li.className = `ward-pip${idx === 17 ? ' is-goal' : ''}`;
     li.setAttribute('data-ward-pip', String(idx));
     li.title = `${idx + 1}. ${s.ward}`;
-    li.textContent = idx === 17 ? '🏁' : String(idx + 1);
+    li.textContent = s.ward.replace(/区$/, '');
     wardStrip.appendChild(li);
 
     const card = document.createElement('button');
@@ -1235,7 +1237,10 @@ import Footer from '../../components/Footer.astro';
     showScreen('start');
     window.setTimeout(() => {
       if (!startScreen.hidden) {
-        setMc('normal', '「横浜市民の皆様もそうでない方も、もっと横浜のことを良く知ってほしい。さぁ、横浜クイズのはじまりだぁ！」');
+        setMc(
+          'normal',
+          '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。\n\nスタートは、GREEN×EXPO 2027（グリーンエキスポ2027）が開かれる瀬谷区。そこから横浜の各区をぐるっと回って、ゴールは市役所のある中区です。\n\n地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」'
+        );
       }
     }, 280);
   });
@@ -1663,18 +1668,20 @@ import Footer from '../../components/Footer.astro';
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(18, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 5px;
   }
 
   .ward-strip :global(.ward-pip) {
-    height: 24px;
+    height: 26px;
+    padding: 0 4px;
     border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.72rem;
     font-weight: 800;
+    white-space: nowrap;
     background: #f1f0ec;
     color: #6b7280;
     border: 1px solid #dedbd4;
@@ -1816,10 +1823,11 @@ import Footer from '../../components/Footer.astro';
   .mc-line {
     margin: 0;
     min-height: 1.6em;
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.6;
     color: var(--color-ink);
+    white-space: pre-line;
   }
 
   @media (max-width: 600px) {
@@ -2476,7 +2484,7 @@ import Footer from '../../components/Footer.astro';
 
   @media (max-width: 720px) {
     .ward-strip {
-      grid-template-columns: repeat(9, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
     .ward-grid {
