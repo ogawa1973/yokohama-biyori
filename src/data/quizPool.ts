@@ -869,4 +869,14 @@ export const EXTRA_QUIZ_ITEMS: ExtraQuizItem[] = [
     linkLabel: '横浜の動物園・動物比較',
     sourceStageIdx: 17,
   },
+  {
+    q: '旭区・こども自然公園内にある「万騎が原ちびっこ動物園」は、どの市立動物園の分園？',
+    labelA: '野毛山動物園',
+    labelB: '金沢動物園',
+    answer: 'A',
+    note: '入園無料でモルモットや日本鶏に会える「万騎が原ちびっこ動物園」は、横浜市立野毛山動物園の分園です。',
+    href: '/articles/yokohama-50/',
+    linkLabel: '万騎が原ちびっこ動物園',
+    sourceStageIdx: 17,
+  },
 ];
