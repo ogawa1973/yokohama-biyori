@@ -111,3 +111,12 @@ ctaType: "hotel"
 ## まとめ
 
 横浜のお土産は、**日持ち・常温重視なら「真空パックシウマイ」「横濱ハーバー」「横濱煉瓦」「ビスカウト」「横濱ミルフィユ」**、**特別感・トレンド重視なら「ショーコラ」や「レーズンサンド」**を選ぶと間違いありません。横浜駅（高島屋・そごう）や新横浜駅の売場を活用して、相手やシーンにぴったりの一品を見つけてみてください。
+
+<div class="pr-box" style="margin-top:24px;padding:16px 18px;border:1px solid #d9e0d9;border-radius:12px;background:#fafbf9;">
+  <p style="margin:0 0 6px;font-size:0.75rem;font-weight:700;color:#6b7280;letter-spacing:0.08em;">PR</p>
+  <p style="margin:0 0 8px;font-size:0.94rem;font-weight:700;">横浜の焼き菓子・スイーツと一緒に楽しめるお茶・ギフト</p>
+  <p style="margin:0;font-size:0.9rem;">
+    <a href="https://px.a8.net/svt/ejp?a8mat=4BJ32F+87WGFM+5Z46+5YRHE" rel="sponsored noopener noreferrer" target="_blank">森から届くフレーバーティー『霧ト晴レ』 from Kawane</a>
+    <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BJ32F+87WGFM+5Z46+5YRHE" alt="" />
+  </p>
+</div>
