@@ -632,7 +632,9 @@ import Footer from '../../components/Footer.astro';
     }
   }
 
-  function setMc(mood: 'normal' | 'happy' | 'shock', line: string) {
+  let openingActive = false;
+
+  function setMc(mood: 'normal' | 'happy' | 'shock', line: string, onFinish?: () => void) {
     if (mcTypeTimer) {
       clearInterval(mcTypeTimer);
       mcTypeTimer = 0;
@@ -649,11 +651,16 @@ import Footer from '../../components/Footer.astro';
     let target = soundEnabled ? 1 : chars.length;
     let typingDone = false;
     let speechDone = !soundEnabled;
+    let finishCalled = false;
     mcLine.textContent = '';
 
     const maybeStopTalking = () => {
-      if (typingDone && speechDone) {
+      if (typingDone && speechDone && !finishCalled) {
+        finishCalled = true;
         mcAvatar.classList.remove('is-talking');
+        if (onFinish) {
+          window.setTimeout(onFinish, 350);
+        }
       }
     };
 
@@ -1134,27 +1141,42 @@ import Footer from '../../components/Footer.astro';
     stopSpeech();
   });
 
+  mcBubble.addEventListener('click', () => {
+    if (openingActive) {
+      openingActive = false;
+      stopSpeech();
+      startStage(0);
+    }
+  });
+
   document.getElementById('intro-start-btn')?.addEventListener('click', () => {
     if (soundEnabled) {
       playSound('start');
       startBgm();
     }
+    openingActive = true;
     mcBubble.hidden = true;
     mcLine.textContent = '';
     mcAvatar.className = 'mc-avatar is-normal';
-    showScreen('start');
+    showScreen('opening');
     window.setTimeout(() => {
-      if (!startScreen.hidden) {
-        setMc(
-          'normal',
-          '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。\n\nスタートは、GREEN×EXPO 2027が開かれる瀬谷区。そこから横浜の各区をぐるっと回って、ゴールは市役所のある中区です。\n\n地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」'
-        );
-      }
+      if (!openingActive) return;
+      setMc(
+        'normal',
+        '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。\n\nスタートは、GREEN×EXPO 2027が開かれる瀬谷区。そこから横浜の各区をぐるっと回って、ゴールは市役所のある中区です。\n\n地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」',
+        () => {
+          if (openingActive) {
+            openingActive = false;
+            startStage(0);
+          }
+        }
+      );
     }, 280);
   });
 
-  function showScreen(target: 'intro' | 'start' | 'play' | 'result') {
+  function showScreen(target: 'intro' | 'opening' | 'start' | 'play' | 'result') {
     const isIntro = target === 'intro';
+    if (target !== 'opening') openingActive = false;
     wardProgressWrap.hidden = isIntro;
     mcStageBar.hidden = isIntro;
     setBgmMode(target === 'play' ? 'play' : 'map');
