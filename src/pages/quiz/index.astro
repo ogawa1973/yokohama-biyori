@@ -145,6 +145,13 @@ import Footer from '../../components/Footer.astro';
             </div>
           </div>
 
+          <!-- Opening Monologue Action Screen -->
+          <div class="quiz-screen quiz-opening-screen" id="quiz-opening-screen" hidden>
+            <button type="button" class="intro-start-btn" id="opening-go-btn">
+              ▶ クイズをはじめる！
+            </button>
+          </div>
+
           <!-- Start / 18-Ward Map Screen -->
           <div class="quiz-screen" id="quiz-start-screen" hidden>
             <div class="start-hero-cta">
@@ -657,6 +664,7 @@ import Footer from '../../components/Footer.astro';
   const wardProgressWrap = document.getElementById('ward-progress-wrap')!;
   const mcStageBar = document.getElementById('mc-stage-bar')!;
   const introScreen = document.getElementById('quiz-intro-screen')!;
+  const openingScreen = document.getElementById('quiz-opening-screen')!;
   const introSoundOnBtn = document.getElementById('intro-sound-on') as HTMLButtonElement;
   const introSoundOffBtn = document.getElementById('intro-sound-off') as HTMLButtonElement;
   const startScreen = document.getElementById('quiz-start-screen')!;
@@ -1103,25 +1111,26 @@ import Footer from '../../components/Footer.astro';
   let openingPageIdx = 0;
 
   function playOpeningPage(idx: number) {
-    if (!openingActive) return;
-    if (idx >= OPENING_PAGES.length) {
-      openingActive = false;
-      startStage(0);
-      return;
-    }
+    if (!openingActive || idx >= OPENING_PAGES.length) return;
     openingPageIdx = idx;
     setMc('normal', OPENING_PAGES[idx], () => {
-      if (openingActive && openingPageIdx === idx) {
+      if (openingActive && openingPageIdx === idx && idx + 1 < OPENING_PAGES.length) {
         playOpeningPage(idx + 1);
       }
     });
   }
 
   mcBubble.addEventListener('click', () => {
-    if (openingActive) {
+    if (openingActive && openingPageIdx + 1 < OPENING_PAGES.length) {
       stopSpeech();
       playOpeningPage(openingPageIdx + 1);
     }
+  });
+
+  document.getElementById('opening-go-btn')?.addEventListener('click', () => {
+    openingActive = false;
+    stopSpeech();
+    startStage(0);
   });
 
   document.getElementById('intro-start-btn')?.addEventListener('click', () => {
@@ -1144,6 +1153,7 @@ import Footer from '../../components/Footer.astro';
     mcStageBar.hidden = isIntro;
     setBgmMode(target === 'play' ? 'play' : 'map');
     introScreen.hidden = !isIntro;
+    openingScreen.hidden = target !== 'opening';
     startScreen.hidden = target !== 'start';
     playScreen.hidden = target !== 'play';
     resultScreen.hidden = target !== 'result';
@@ -1757,10 +1767,15 @@ import Footer from '../../components/Footer.astro';
   }
 
   .quiz-intro-screen[hidden],
+  .quiz-opening-screen[hidden],
   .mc-stage-bar[hidden],
   .mc-bubble[hidden],
   .ward-progress-wrap[hidden] {
     display: none;
+  }
+
+  .quiz-opening-screen {
+    padding-top: 8px;
   }
 
   .quiz-intro-screen {
