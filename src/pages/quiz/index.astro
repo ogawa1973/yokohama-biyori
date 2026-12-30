@@ -378,6 +378,8 @@ import Footer from '../../components/Footer.astro';
 </BaseLayout>
 
 <script>
+  import { EXTRA_QUIZ_ITEMS } from '../../data/quizPool';
+
   type ChoiceKey = 'A' | 'B' | 'C' | 'D';
 
   interface QuizItem {
@@ -1201,6 +1203,7 @@ import Footer from '../../components/Footer.astro';
       };
     }),
     ...POPULATION_QUIZ_ITEMS,
+    ...EXTRA_QUIZ_ITEMS,
   ].filter((it) => Boolean(it.href));
   const usedPoolIndices = new Set<number>();
 
