@@ -50,5 +50,11 @@ export const MONETIZE_CONFIG = {
       label: '最大36,000円キャッシュバック【SoftBank光】を見る',
       isPr: true,
     },
+    textbook: {
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UD+LGDU+33C2+BX3J6', // 専門書アカデミー（A8.net）
+      pixelUrl: 'https://www10.a8.net/0.gif?a8mat=4BJ3UD+LGDU+33C2+BX3J6',
+      label: '大学教科書・専門書・医学書 専門買取「専門書アカデミー」を見る',
+      isPr: true,
+    },
   },
 } as const;

@@ -113,11 +113,25 @@ const CTA_MAP = {
     isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.audible.url),
     isPr: Boolean(MONETIZE_CONFIG.ctaLinks.audible.url && MONETIZE_CONFIG.ctaLinks.audible.isPr),
   },
+  textbook: {
+    eyebrow: 'TEXTBOOK & STUDY',
+    title: '読み終えた大学教科書・専門書・赤本の整理に',
+    desc: '進級や卒業で不要になった専門書・医学書・資格テキストをまとめて査定・買取に出せます。',
+    btnText: MONETIZE_CONFIG.ctaLinks.textbook.url
+      ? MONETIZE_CONFIG.ctaLinks.textbook.label
+      : `${MONETIZE_CONFIG.ctaLinks.textbook.label}（準備中）`,
+    href: MONETIZE_CONFIG.ctaLinks.textbook.url || '/contact/',
+    pixelUrl: MONETIZE_CONFIG.ctaLinks.textbook.pixelUrl,
+    isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.textbook.url),
+    isPr: Boolean(MONETIZE_CONFIG.ctaLinks.textbook.url && MONETIZE_CONFIG.ctaLinks.textbook.isPr),
+  },
 } as const;
 
 const effectiveCtaType =
-  article.ctaType ??
-  (article.category === 'people' || article.category === 'culture' ? 'audible' : undefined);
+  entry.id.startsWith('univ-') || entry.id.startsWith('edu-vocational-')
+    ? 'textbook'
+    : article.ctaType ??
+      (article.category === 'people' || article.category === 'culture' ? 'audible' : undefined);
 const ctaInfo = effectiveCtaType ? CTA_MAP[effectiveCtaType] : null;
 
 const FIBER_OPTIONS = [
