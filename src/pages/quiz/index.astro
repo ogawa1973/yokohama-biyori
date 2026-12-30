@@ -241,6 +241,8 @@ import Footer from '../../components/Footer.astro';
     note: string;
     href?: string;
     linkLabel?: string;
+    sourceWard?: string;
+    sourceArea?: string;
   }
 
   interface WardStage {
@@ -718,6 +720,48 @@ import Footer from '../../components/Footer.astro';
     }
   }
   let results: { item: QuizItem; chosen: ChoiceKey | 'TIMEOUT'; isCorrect: boolean }[] = [];
+  let currentStageItems: QuizItem[] = [];
+  const ALL_POOL: QuizItem[] = STAGES.flatMap((s) =>
+    s.items.map((it) => ({ ...it, sourceWard: s.ward, sourceArea: s.areaLabel }))
+  );
+  const usedPoolIndices = new Set<number>();
+
+  function shuffleItemChoices(item: QuizItem): QuizItem {
+    const keys: ChoiceKey[] = item.labelC && item.labelD ? ['A', 'B', 'C', 'D'] : ['A', 'B'];
+    const entries = keys.map((k) => ({
+      isAnswer: k === item.answer,
+      label: k === 'A' ? item.labelA : k === 'B' ? item.labelB : k === 'C' ? item.labelC || '' : item.labelD || '',
+    }));
+    for (let i = entries.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [entries[i], entries[j]] = [entries[j], entries[i]];
+    }
+    const answerIdx = entries.findIndex((e) => e.isAnswer);
+    return {
+      ...item,
+      labelA: entries[0].label,
+      labelB: entries[1].label,
+      labelC: entries[2]?.label,
+      labelD: entries[3]?.label,
+      answer: (['A', 'B', 'C', 'D'] as ChoiceKey[])[answerIdx] || 'A',
+    };
+  }
+
+  function drawStageItems(count = 3): QuizItem[] {
+    let available = ALL_POOL.map((_, idx) => idx).filter((idx) => !usedPoolIndices.has(idx));
+    if (available.length < count) {
+      usedPoolIndices.clear();
+      available = ALL_POOL.map((_, idx) => idx);
+    }
+    for (let i = available.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [available[i], available[j]] = [available[j], available[i]];
+    }
+    return available.slice(0, count).map((idx) => {
+      usedPoolIndices.add(idx);
+      return shuffleItemChoices(ALL_POOL[idx]);
+    });
+  }
   let rafId = 0;
   let nextTimer = 0;
   let questionStart = 0;
@@ -1151,10 +1195,10 @@ import Footer from '../../components/Footer.astro';
     currentQIdx = 0;
     stageScore = 0;
     results = [];
+    currentStageItems = drawStageItems(3);
     applyWardBackground(stageIdx);
     updateRouteUI();
     const stage = STAGES[stageIdx];
-    questionSub.textContent = `${stage.ward}（${stage.areaLabel}）`;
     playSound('start');
     showScreen('play');
     setMc('normal', `「STAGE ${stageIdx + 1}『${stage.ward}』！問題をよく聞いて答えるんだ！」`);
@@ -1172,13 +1216,14 @@ import Footer from '../../components/Footer.astro';
     clearTimers();
     locked = false;
     const stage = STAGES[currentStageIdx];
-    const item = stage.items[currentQIdx];
+    const item = currentStageItems[currentQIdx];
     const hasFour = Boolean(item.labelC && item.labelD);
     choiceGrid.classList.toggle('is-four', hasFour);
     choiceCBtn.hidden = !hasFour;
     choiceDBtn.hidden = !hasFour;
 
-    playScoreStatus.textContent = `${stage.items.length}問中${stageScore}問正解`;
+    questionSub.textContent = `${stage.ward}ステージ｜${item.sourceWard || stage.ward}（${item.sourceArea || stage.areaLabel}）`;
+    playScoreStatus.textContent = `${currentStageItems.length}問中${stageScore}問正解`;
     questionText.innerHTML = '';
     const charSpans: HTMLSpanElement[] = [];
     for (const ch of Array.from(item.q)) {
@@ -1260,14 +1305,13 @@ import Footer from '../../components/Footer.astro';
     clearTimers();
     questionText.querySelectorAll('.q-char').forEach((el) => el.classList.add('is-sung'));
 
-    const stage = STAGES[currentStageIdx];
-    const item = stage.items[currentQIdx];
+    const item = currentStageItems[currentQIdx];
     const isCorrect = chosen === item.answer;
     const ansLabel = getChoiceLabel(item, item.answer);
     let reaction = '';
     if (isCorrect) {
       stageScore += 1;
-      playScoreStatus.textContent = `${stage.items.length}問中${stageScore}問正解`;
+      playScoreStatus.textContent = `${currentStageItems.length}問中${stageScore}問正解`;
       reaction = MC_OK_LINES[Math.floor(Math.random() * MC_OK_LINES.length)];
     } else if (chosen === 'TIMEOUT') {
       reaction = '「時間切れだっ！3秒の壁は容赦ないぞ！」';
@@ -1304,14 +1348,13 @@ import Footer from '../../components/Footer.astro';
       currentArticleHref = '';
       feedbackArticleBtn.hidden = true;
     }
-    feedbackNextBtn.textContent = currentQIdx + 1 < stage.items.length ? '次の問題へ →' : '結果を見る →';
+    feedbackNextBtn.textContent = currentQIdx + 1 < currentStageItems.length ? '次の問題へ →' : '結果を見る →';
   }
 
   function advanceQuestion() {
     clearTimers();
     stopSpeech();
-    const stage = STAGES[currentStageIdx];
-    if (currentQIdx + 1 < stage.items.length) {
+    if (currentQIdx + 1 < currentStageItems.length) {
       currentQIdx += 1;
       renderQuestion();
     } else {
@@ -1340,7 +1383,7 @@ import Footer from '../../components/Footer.astro';
         ? 'GOAL! YOKOHAMA CITY HALL'
         : 'WARD CLEAR!'
       : 'TRY AGAIN';
-    resultScore.textContent = `${stage.ward}：${stage.items.length}問中 ${stageScore}問正解！`;
+    resultScore.textContent = `${stage.ward}：${currentStageItems.length}問中 ${stageScore}問正解！`;
 
     if (passed && isFinal) {
       resultRank.textContent = '🎉 横浜市役所（中区）へゴール到達！18区めぐり制覇おめでとうございます！';
