@@ -115,7 +115,7 @@ import Footer from '../../components/Footer.astro';
               </div>
               <span class="mc-name">Mr.ハマ</span>
             </div>
-            <div class="mc-bubble" id="mc-bubble" hidden>
+            <div class="mc-bubble" id="mc-bubble">
               <p class="mc-line" id="mc-line"></p>
             </div>
           </div>
@@ -630,67 +630,27 @@ import Footer from '../../components/Footer.astro';
     mcFullLine = line;
     mcAvatar.className = `mc-avatar is-${mood} is-talking`;
     mcBubble.hidden = false;
-    mcBubble.classList.remove('is-pop');
-    void mcBubble.offsetWidth;
-    mcBubble.classList.add('is-pop');
+    mcLine.classList.remove('is-fade');
+    void mcLine.offsetWidth;
+    mcLine.textContent = line;
+    mcLine.scrollTop = 0;
+    mcLine.classList.add('is-fade');
 
-    let typingDone = false;
-    let speechDone = !soundEnabled;
     let finishCalled = false;
-    mcLine.textContent = '';
-
-    const maybeStopTalking = () => {
-      if (typingDone && speechDone && !finishCalled) {
-        finishCalled = true;
-        mcAvatar.classList.remove('is-talking');
-        if (onFinish) {
-          window.setTimeout(onFinish, 350);
-        }
+    const done = () => {
+      if (finishCalled) return;
+      finishCalled = true;
+      mcAvatar.classList.remove('is-talking');
+      if (onFinish) {
+        window.setTimeout(onFinish, 320);
       }
     };
 
     if (soundEnabled) {
-      let maxRevealed = 0;
-      const revealTo = (idx: number) => {
-        maxRevealed = Math.max(maxRevealed, Math.min(line.length, idx));
-        mcLine.textContent = line.slice(0, maxRevealed);
-        mcLine.scrollTop = mcLine.scrollHeight;
-      };
-      speakMc(
-        line,
-        () => {
-          revealTo(line.length);
-          typingDone = true;
-          speechDone = true;
-          maybeStopTalking();
-        },
-        (idx) => {
-          revealTo(idx);
-        },
-        mood
-      );
+      speakMc(line, done, undefined, mood);
     } else {
-      const chunks = line.match(/[^。！？、\n]+[。！？、\n]*/g) || [line];
-      let chunkIdx = 0;
-      let acc = '';
-      const showNextChunk = () => {
-        acc += chunks[chunkIdx] || '';
-        chunkIdx += 1;
-        mcLine.textContent = acc;
-        mcLine.scrollTop = mcLine.scrollHeight;
-        if (chunkIdx >= chunks.length) {
-          if (mcTypeTimer) {
-            clearInterval(mcTypeTimer);
-            mcTypeTimer = 0;
-          }
-          typingDone = true;
-          maybeStopTalking();
-        }
-      };
-      showNextChunk();
-      if (chunks.length > 1) {
-        mcTypeTimer = window.setInterval(showNextChunk, 380);
-      }
+      const readMs = Math.min(3400, Math.max(1600, line.length * 48));
+      mcTypeTimer = window.setTimeout(done, readMs);
     }
   }
 
@@ -1135,11 +1095,32 @@ import Footer from '../../components/Footer.astro';
     stopSpeech();
   });
 
+  const OPENING_PAGES = [
+    '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。」',
+    '「スタートは、GREEN×EXPO 2027が開かれる瀬谷区。そこから横浜の各区をぐるっと回って、ゴールは市役所のある中区です。」',
+    '「地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」',
+  ];
+  let openingPageIdx = 0;
+
+  function playOpeningPage(idx: number) {
+    if (!openingActive) return;
+    if (idx >= OPENING_PAGES.length) {
+      openingActive = false;
+      startStage(0);
+      return;
+    }
+    openingPageIdx = idx;
+    setMc('normal', OPENING_PAGES[idx], () => {
+      if (openingActive && openingPageIdx === idx) {
+        playOpeningPage(idx + 1);
+      }
+    });
+  }
+
   mcBubble.addEventListener('click', () => {
     if (openingActive) {
-      openingActive = false;
       stopSpeech();
-      startStage(0);
+      playOpeningPage(openingPageIdx + 1);
     }
   });
 
@@ -1149,23 +1130,11 @@ import Footer from '../../components/Footer.astro';
       startBgm();
     }
     openingActive = true;
-    mcBubble.hidden = true;
+    openingPageIdx = 0;
     mcLine.textContent = '';
     mcAvatar.className = 'mc-avatar is-normal';
     showScreen('opening');
-    window.setTimeout(() => {
-      if (!openingActive) return;
-      setMc(
-        'normal',
-        '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。\n\nスタートは、GREEN×EXPO 2027が開かれる瀬谷区。そこから横浜の各区をぐるっと回って、ゴールは市役所のある中区です。\n\n地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」',
-        () => {
-          if (openingActive) {
-            openingActive = false;
-            startStage(0);
-          }
-        }
-      );
-    }, 280);
+    playOpeningPage(0);
   });
 
   function showScreen(target: 'intro' | 'opening' | 'start' | 'play' | 'result') {
@@ -1747,6 +1716,21 @@ import Footer from '../../components/Footer.astro';
     line-height: 1.6;
     color: var(--color-ink);
     white-space: pre-line;
+  }
+
+  .mc-line.is-fade {
+    animation: mcTextFade 0.18s ease-out;
+  }
+
+  @keyframes mcTextFade {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @media (max-width: 600px) {
