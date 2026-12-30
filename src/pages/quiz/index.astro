@@ -186,7 +186,7 @@ import Footer from '../../components/Footer.astro';
 
                 <!-- Passionate Shouting Seagull Beak -->
                 <path d="M62 78 Q80 68 98 78 Q94 94 80 96 Q66 94 62 78 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.6" />
-                <path d="M68 83 Q80 95 92 83 Q80 86 68 83 Z" fill="#7f1d1d" />
+                <path class="mc-beak-mouth" d="M68 83 Q80 95 92 83 Q80 86 68 83 Z" fill="#7f1d1d" />
 
                 <!-- Big Front-Center Studio Microphone -->
                 <ellipse cx="80" cy="112" rx="20" ry="24" fill="url(#mcMicHead)" stroke="#475569" stroke-width="1.8" />
@@ -709,6 +709,7 @@ import Footer from '../../components/Footer.astro';
 
   function stopSpeech() {
     speechRunId += 1;
+    mcAvatar.classList.remove('is-talking');
     if (mcTypeTimer) {
       clearInterval(mcTypeTimer);
       mcTypeTimer = 0;
@@ -728,7 +729,7 @@ import Footer from '../../components/Footer.astro';
       mcTypeTimer = 0;
     }
     mcFullLine = line;
-    mcAvatar.className = `mc-avatar is-${mood}`;
+    mcAvatar.className = `mc-avatar is-${mood} is-talking`;
     mcBubble.hidden = false;
     mcBubble.classList.remove('is-pop');
     void mcBubble.offsetWidth;
@@ -737,7 +738,15 @@ import Footer from '../../components/Footer.astro';
     const chars = Array.from(line);
     let shown = 0;
     let target = soundEnabled ? 1 : chars.length;
+    let typingDone = false;
+    let speechDone = !soundEnabled;
     mcLine.textContent = '';
+
+    const maybeStopTalking = () => {
+      if (typingDone && speechDone) {
+        mcAvatar.classList.remove('is-talking');
+      }
+    };
 
     const stepMs = soundEnabled ? 34 : 42;
     mcTypeTimer = window.setInterval(() => {
@@ -751,6 +760,8 @@ import Footer from '../../components/Footer.astro';
       if (shown >= chars.length) {
         clearInterval(mcTypeTimer);
         mcTypeTimer = 0;
+        typingDone = true;
+        maybeStopTalking();
       }
     }, stepMs);
 
@@ -759,6 +770,8 @@ import Footer from '../../components/Footer.astro';
         line,
         () => {
           target = chars.length;
+          speechDone = true;
+          maybeStopTalking();
         },
         (idx) => {
           target = Math.max(target, Math.min(chars.length, idx));
@@ -1181,8 +1194,15 @@ import Footer from '../../components/Footer.astro';
       playSound('start');
       startBgm();
     }
+    mcBubble.hidden = true;
+    mcLine.textContent = '';
+    mcAvatar.className = 'mc-avatar is-normal';
     showScreen('start');
-    setMc('normal', '「横浜市民の皆様もそうでない方も、もっと横浜のことを良く知ってほしい。さぁ、横浜クイズのはじまりだぁ！」');
+    window.setTimeout(() => {
+      if (!startScreen.hidden) {
+        setMc('normal', '「横浜市民の皆様もそうでない方も、もっと横浜のことを良く知ってほしい。さぁ、横浜クイズのはじまりだぁ！」');
+      }
+    }, 280);
   });
 
   function showScreen(target: 'intro' | 'start' | 'play' | 'result') {
@@ -1670,6 +1690,34 @@ import Footer from '../../components/Footer.astro';
 
   .mc-avatar.is-shock {
     transform: rotate(-5deg);
+  }
+
+  .mc-avatar.is-talking svg {
+    animation: mcTalkBounce 0.34s ease-in-out infinite alternate;
+  }
+
+  .mc-avatar.is-talking :global(.mc-beak-mouth) {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: mcBeakTalk 0.18s ease-in-out infinite alternate;
+  }
+
+  @keyframes mcTalkBounce {
+    from {
+      transform: translateY(0) scale(1);
+    }
+    to {
+      transform: translateY(-4px) scale(1.02);
+    }
+  }
+
+  @keyframes mcBeakTalk {
+    from {
+      transform: scaleY(0.35);
+    }
+    to {
+      transform: scaleY(1.22);
+    }
   }
 
   .mc-bubble {
