@@ -40,6 +40,38 @@ import Footer from '../../components/Footer.astro';
             <ol class="ward-strip" id="ward-strip" aria-label="横浜18区進行状況"></ol>
           </div>
 
+          <!-- Quiz Host (MC) Speech Bar -->
+          <div class="mc-stage-bar" id="mc-stage-bar">
+            <div class="mc-avatar" id="mc-avatar" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="54" height="54">
+                <circle cx="32" cy="32" r="30" fill="#1f2937" stroke="#e5c158" stroke-width="2" />
+                <!-- Top Hat -->
+                <rect x="20" y="9" width="24" height="12" rx="2" fill="#111827" stroke="#e5c158" stroke-width="1.2" />
+                <rect x="15" y="19" width="34" height="3.5" rx="1.5" fill="#111827" stroke="#e5c158" stroke-width="1" />
+                <!-- Face -->
+                <circle cx="32" cy="30" r="9.5" fill="#f7d7b5" />
+                <!-- Sharp Glasses -->
+                <rect x="24.5" y="27" width="6" height="4" rx="1" fill="#111827" />
+                <rect x="33.5" y="27" width="6" height="4" rx="1" fill="#111827" />
+                <line x1="30.5" y1="29" x2="33.5" y2="29" stroke="#e5c158" stroke-width="1.2" />
+                <!-- Smile -->
+                <path d="M28.5 34.5 Q32 37.5 35.5 34.5" fill="none" stroke="#8c3b2b" stroke-width="1.5" stroke-linecap="round" />
+                <!-- Tuxedo & Bowtie -->
+                <path d="M16 56 C16 44 22 41 32 41 C42 41 48 44 48 56 Z" fill="#111827" />
+                <polygon points="32,41 27,50 37,50" fill="#ffffff" />
+                <polygon points="27,41 32,43.5 27,46" fill="#c23b4e" />
+                <polygon points="37,41 32,43.5 37,46" fill="#c23b4e" />
+                <!-- Retro Mic -->
+                <line x1="47" y1="53" x2="52" y2="35" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                <ellipse cx="52.5" cy="33" rx="3.2" ry="4.2" fill="#e5c158" stroke="#111827" stroke-width="1" />
+              </svg>
+            </div>
+            <div class="mc-bubble">
+              <span class="mc-name">司会｜Mr.ハマ</span>
+              <p class="mc-line" id="mc-line">「さあ諸君！横浜18区制覇への挑戦だ！迷わず3秒で答えろ！」</p>
+            </div>
+          </div>
+
           <!-- Start / 18-Ward Map Screen -->
           <div class="quiz-screen" id="quiz-start-screen">
             <div class="start-hero-cta">
@@ -365,6 +397,23 @@ import Footer from '../../components/Footer.astro';
   const wardStrip = document.getElementById('ward-strip')!;
   const wardGrid = document.getElementById('ward-grid')!;
   const wardProgressLabel = document.getElementById('ward-progress-label')!;
+  const mcAvatar = document.getElementById('mc-avatar')!;
+  const mcLine = document.getElementById('mc-line')!;
+
+  const MC_OK_LINES = [
+    '「見事だ！その決断力、まさにハマっ子の鑑だ！」',
+    '「大正解！横浜の知識が冴えわたっているな！」',
+    '「よしっ！迷いのない一撃、素晴らしい！」',
+  ];
+  const MC_NG_LINES = [
+    '「惜しいっ！だが勝負はまだここからだ！」',
+    '「むむっ、引っかかったか！次で取り返せ！」',
+  ];
+
+  function setMc(mood: 'normal' | 'happy' | 'shock', line: string) {
+    mcLine.textContent = line;
+    mcAvatar.className = `mc-avatar is-${mood}`;
+  }
 
   const startScreen = document.getElementById('quiz-start-screen')!;
   const playScreen = document.getElementById('quiz-play-screen')!;
@@ -627,6 +676,7 @@ import Footer from '../../components/Footer.astro';
     const stage = STAGES[stageIdx];
     playModeLabel.textContent = `STAGE ${stageIdx + 1} / 18｜${stage.ward}`;
     questionSub.textContent = `${stage.ward}（${stage.areaLabel}）`;
+    setMc('normal', `「STAGE ${stageIdx + 1}『${stage.ward}』へようこそ！3秒以内に答えるんだ！」`);
     playSound('start');
     showScreen('play');
     renderQuestion();
@@ -688,7 +738,14 @@ import Footer from '../../components/Footer.astro';
     const stage = STAGES[currentStageIdx];
     const item = stage.items[currentQIdx];
     const isCorrect = chosen === item.answer;
-    if (isCorrect) stageScore += 1;
+    if (isCorrect) {
+      stageScore += 1;
+      setMc('happy', MC_OK_LINES[Math.floor(Math.random() * MC_OK_LINES.length)]);
+    } else if (chosen === 'TIMEOUT') {
+      setMc('shock', '「時間切れだっ！3秒の壁は容赦ないぞ！」');
+    } else {
+      setMc('shock', MC_NG_LINES[Math.floor(Math.random() * MC_NG_LINES.length)]);
+    }
     results.push({ item, chosen, isCorrect });
     playSound(isCorrect ? 'correct' : 'wrong');
 
@@ -750,15 +807,18 @@ import Footer from '../../components/Footer.astro';
 
     if (passed && isFinal) {
       resultRank.textContent = '🎉 横浜市役所（中区）へゴール到達！18区めぐり制覇おめでとうございます！';
+      setMc('happy', '「ついに横浜市役所へ到達したか！君こそ真の『横浜マスター』だ！！」');
       nextStageBtn.hidden = true;
       retryBtn.classList.remove('is-primary');
     } else if (passed) {
       resultRank.textContent = `✨ ${stage.ward}突破！（${PASS_SCORE}問以上でクリア）次は「${STAGES[currentStageIdx + 1].ward}」へ`;
+      setMc('happy', `「${stage.ward}突破おめでとう！さあ、次の『${STAGES[currentStageIdx + 1].ward}』が待っているぞ！」`);
       nextStageBtn.hidden = false;
       nextStageBtn.textContent = `次の「${STAGES[currentStageIdx + 1].ward}」へ →`;
       retryBtn.classList.remove('is-primary');
     } else {
       resultRank.textContent = `あと ${PASS_SCORE - stageScore}問でクリア！もう一度「${stage.ward}」に挑戦しよう`;
+      setMc('shock', `「くっ、ここで足踏みか…！だが何度でも挑戦できるぞ、立て！」`);
       nextStageBtn.hidden = true;
       retryBtn.classList.add('is-primary');
     }
@@ -959,6 +1019,53 @@ import Footer from '../../components/Footer.astro';
     background: #e1f3e7;
     border-color: #2f7d4b;
     color: #1f5c35;
+  }
+
+  .mc-stage-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    background: #1f2937;
+    color: #ffffff;
+    border: 2px solid #e5c158;
+  }
+
+  .mc-avatar {
+    flex-shrink: 0;
+    line-height: 0;
+    transition: transform 0.18s ease;
+  }
+
+  .mc-avatar.is-happy {
+    transform: translateY(-3px) scale(1.06);
+  }
+
+  .mc-avatar.is-shock {
+    transform: rotate(-5deg);
+  }
+
+  .mc-bubble {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mc-name {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #f3d577;
+  }
+
+  .mc-line {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #ffffff;
   }
 
   .start-hero-cta {
