@@ -199,6 +199,9 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'news-20261229-hatsuuri': { lat: 35.4654, lng: 139.6251, place: '横浜駅東口・西口商業施設エリア' },
   'local-20261226-1': { lat: 35.4748, lng: 139.5447, place: '旭区役所（鶴ヶ峰）' },
   'news-20261231-population': { lat: 35.4508, lng: 139.6342, place: '横浜市役所（中区本町）' },
+  'expo-10': { lat: 35.4832, lng: 139.4867, place: 'GREEN×EXPO 2027 会場（旧上瀬谷通信施設）' },
+  'yokohama-51': { lat: 35.5244, lng: 139.6272, place: '大倉山公園梅林ほか横浜の梅・早咲き桜スポット' },
+  'move-29': { lat: 35.4638, lng: 139.5324, place: '二俣川・旭区ほか相鉄線沿線エリア' },
 };
 
 /**
