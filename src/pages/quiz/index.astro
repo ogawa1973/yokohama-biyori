@@ -224,11 +224,11 @@ import Footer from '../../components/Footer.astro';
               <span class="timer-sec" id="timer-sec">7.0秒</span>
             </div>
 
-            <div class="question-box">
+            <div class="question-box" id="question-box" hidden>
               <h2 class="question-text" id="question-text"></h2>
             </div>
 
-            <div class="choice-grid" id="choice-grid">
+            <div class="choice-grid" id="choice-grid" hidden>
               <button type="button" class="choice-btn" id="choice-a" data-choice="A"></button>
               <button type="button" class="choice-btn" id="choice-b" data-choice="B"></button>
               <button type="button" class="choice-btn" id="choice-c" data-choice="C" hidden></button>
@@ -1001,6 +1001,7 @@ import Footer from '../../components/Footer.astro';
   const timerBarFill = document.getElementById('timer-bar-fill') as HTMLElement;
   const timerSec = document.getElementById('timer-sec')!;
   const questionText = document.getElementById('question-text')!;
+  const questionBox = document.getElementById('question-box')!;
   const choiceGrid = document.getElementById('choice-grid')!;
   const choiceABtn = document.getElementById('choice-a') as HTMLButtonElement;
   const choiceBBtn = document.getElementById('choice-b') as HTMLButtonElement;
@@ -1953,6 +1954,12 @@ import Footer from '../../components/Footer.astro';
     const { isFinal, total, pass } = getStageConfig(stageIdx);
     const wardIdx = stageOrder[stageIdx] ?? 0;
     currentStageItems = drawStageItems(wardIdx, total);
+    playScoreStatus.textContent = `0/${total}問正解`;
+    timerBarFill.style.width = '100%';
+    timerSec.textContent = '7.0秒';
+    questionBox.hidden = true;
+    choiceGrid.hidden = true;
+    feedbackBox.hidden = true;
     applyWardBackground(stageIdx);
     updateRouteUI();
     const stage = getStage(stageIdx);
@@ -1990,6 +1997,8 @@ import Footer from '../../components/Footer.astro';
   function renderQuestion() {
     clearTimers();
     locked = false;
+    questionBox.hidden = false;
+    choiceGrid.hidden = false;
     const stage = getStage(currentStageIdx);
     const item = currentStageItems[currentQIdx];
     const hasFour = Boolean(item.labelC && item.labelD);
