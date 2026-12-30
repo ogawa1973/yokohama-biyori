@@ -5,8 +5,8 @@ import Footer from '../../components/Footer.astro';
 ---
 
 <BaseLayout
-  title="3秒で答える！横浜「区・市・県」スピードクイズ | 横浜日和"
-  description="制限時間3秒！横浜市の18区か市外か？神奈川県立か横浜市立か？テンポよく遊べる2つのモードでハマっ子度をチェックできる横浜クイズです。"
+  title="3秒で答える！横浜18区めぐりクイズ（市役所ゴール） | 横浜日和"
+  description="制限時間3秒！旭・瀬谷から横浜北部・南部・西区をめぐり、横浜市役所のある「中区」をゴールに目指す全5ステージ制の横浜スピードクイズです。"
 >
   <Header />
 
@@ -15,61 +15,83 @@ import Footer from '../../components/Footer.astro';
       <nav class="breadcrumb" aria-label="パンくずリスト">
         <a href="/">ホーム</a>
         <span aria-hidden="true">/</span>
-        <span class="current">3秒横浜クイズ</span>
+        <span class="current">ゲーム（横浜3秒クイズ）</span>
       </nav>
 
       <section class="quiz-hero">
-        <span class="quiz-eyebrow">YOKOHAMA 3-SECOND GAME</span>
-        <h1>3秒で答える！横浜スピードクイズ</h1>
+        <span class="quiz-eyebrow">YOKOHAMA 5-STAGE QUEST</span>
+        <h1>横浜めぐり 3秒クイズ 〜市役所（中区）を目指せ〜</h1>
         <p class="quiz-lead">
-          1問につき制限時間は<strong>3秒</strong>！横浜の区・境界駅・公共施設からEXPO 2027・おでかけ・歴史・教育まで、全5ジャンルのクイズで遊べます。
+          1問<strong>3秒</strong>！全5ステージ（各5問）をクリアして、旭・瀬谷から北部・海沿い・横浜駅を経て<strong>横浜市役所のある「中区」</strong>を目指しましょう（各ステージ3問以上正解で次へ！）。
         </p>
       </section>
 
       <section class="quiz-card" id="yokohama-quiz">
-        <!-- Mode Select Screen -->
+        <!-- 5-Stage Ward Route Progress Bar -->
+        <ol class="stage-route" id="stage-route" aria-label="ステージ進行ルート">
+          <li class="stage-node is-current" data-stage-node="0">
+            <span class="stage-num">1</span>
+            <span class="stage-name">旭・瀬谷</span>
+          </li>
+          <li class="stage-node" data-stage-node="1">
+            <span class="stage-num">2</span>
+            <span class="stage-name">横浜北部</span>
+          </li>
+          <li class="stage-node" data-stage-node="2">
+            <span class="stage-num">3</span>
+            <span class="stage-name">金沢・磯子</span>
+          </li>
+          <li class="stage-node" data-stage-node="3">
+            <span class="stage-num">4</span>
+            <span class="stage-name">西区・横浜駅</span>
+          </li>
+          <li class="stage-node is-goal" data-stage-node="4">
+            <span class="stage-num">🏁</span>
+            <span class="stage-name">中区(市役所)</span>
+          </li>
+        </ol>
+
+        <!-- Start / Stage Map Screen -->
         <div class="quiz-screen" id="quiz-start-screen">
           <div class="quiz-start-head">
-            <h2 class="quiz-step-title">遊ぶジャンルを選んでスタート</h2>
+            <h2 class="quiz-step-title">ステージ1からスタート（好きな階も選択可）</h2>
             <button type="button" class="sound-toggle-btn" data-sound-toggle aria-pressed="false">🔇 サウンド OFF</button>
           </div>
-          <div class="quiz-mode-grid">
-            <button type="button" class="quiz-mode-btn" data-start-mode="ward">
-              <span class="mode-badge">暮らし①｜地名・駅編</span>
-              <strong>横浜の区？ それとも市外？</strong>
-              <span class="mode-desc">「青葉区」「麻生区」「たまプラーザ」「武蔵小杉」など全10問</span>
-              <span class="mode-cta">3秒チャレンジ開始 →</span>
-            </button>
 
-            <button type="button" class="quiz-mode-btn is-blue" data-start-mode="owner">
-              <span class="mode-badge">暮らし②｜公共・民間施設編（4択）</span>
-              <strong>国？ 県？ 市？ 民間？</strong>
-              <span class="mode-desc">「横浜税関」「四季の森公園」「宇宙科学館」「カップヌードル」など全10問</span>
-              <span class="mode-cta">3秒チャレンジ開始 →</span>
-            </button>
-
-            <button type="button" class="quiz-mode-btn" data-start-mode="expo">
-              <span class="mode-badge">EXPO 2027編</span>
-              <strong>GREEN×EXPO 2027 クイズ</strong>
-              <span class="mode-desc">会場・開幕日・シャトルバス4駅・公式キャラなど全6問</span>
-              <span class="mode-cta">3秒チャレンジ開始 →</span>
-            </button>
-
-            <button type="button" class="quiz-mode-btn is-rose" data-start-mode="spot">
-              <span class="mode-badge">おでかけ・エンタメ・スポーツ編</span>
-              <strong>横浜スポット＆会場クイズ</strong>
-              <span class="mode-desc">ズーラシア・ハマスタ・Kアリーナ・横アリなど全8問</span>
-              <span class="mode-cta">3秒チャレンジ開始 →</span>
-            </button>
-
-            <button type="button" class="quiz-mode-btn is-amber" data-start-mode="history">
-              <span class="mode-badge">歴史・教育編</span>
-              <strong>横浜の歴史＆学校クイズ</strong>
-              <span class="mode-desc">横浜開港・日本大通り・御三家・旭区の歴史など全8問</span>
-              <span class="mode-cta">3秒チャレンジ開始 →</span>
+          <div class="start-hero-cta">
+            <button type="button" class="big-start-btn" id="start-journey-btn">
+              🚀 ステージ1「旭・瀬谷エリア」から挑戦する →
             </button>
           </div>
-          <p class="quiz-hint">※PCではキーボードの <code>1</code> / <code>2</code> または <code>←</code> / <code>→</code> キーでも回答できます。</p>
+
+          <div class="stage-select-grid">
+            <button type="button" class="stage-card-btn" data-start-stage="0">
+              <span class="stage-badge">STAGE 1</span>
+              <strong>旭区・瀬谷区エリア</strong>
+              <span class="stage-desc">ズーラシア・GREEN×EXPO 2027・四季の森公園（5問）</span>
+            </button>
+            <button type="button" class="stage-card-btn" data-start-stage="1">
+              <span class="stage-badge">STAGE 2</span>
+              <strong>青葉・都筑・港北区エリア</strong>
+              <span class="stage-desc">たまプラーザ・新横浜・横アリ・ラー博（5問）</span>
+            </button>
+            <button type="button" class="stage-card-btn" data-start-stage="2">
+              <span class="stage-badge">STAGE 3</span>
+              <strong>金沢・磯子区エリア</strong>
+              <span class="stage-desc">シーパラ・宇宙科学館・大船境界・市立大（5問）</span>
+            </button>
+            <button type="button" class="stage-card-btn" data-start-stage="3">
+              <span class="stage-badge">STAGE 4</span>
+              <strong>西区（横浜駅・MM）</strong>
+              <span class="stage-desc">Kアリーナ・野毛山・null²ⁿ・カップヌードル（5問）</span>
+            </button>
+            <button type="button" class="stage-card-btn is-final" data-start-stage="4">
+              <span class="stage-badge">FINAL STAGE 5</span>
+              <strong>中区（横浜市役所ゴール）</strong>
+              <span class="stage-desc">国・県・市・民間4択！税関・KAAT・開港資料館（5問）</span>
+            </button>
+          </div>
+          <p class="quiz-hint">※PCではキーボードの <code>1</code>〜<code>4</code>（2択時は <code>←</code> / <code>→</code>）でも回答できます。</p>
         </div>
 
         <!-- Play Screen -->
@@ -78,7 +100,7 @@ import Footer from '../../components/Footer.astro';
             <span class="play-mode-label" id="play-mode-label"></span>
             <div class="play-top-right">
               <button type="button" class="sound-toggle-btn" data-sound-toggle aria-pressed="false">🔇 サウンド OFF</button>
-              <span class="play-progress" id="play-progress">1 / 10</span>
+              <span class="play-progress" id="play-progress">1 / 5</span>
             </div>
           </div>
 
@@ -90,7 +112,7 @@ import Footer from '../../components/Footer.astro';
           </div>
 
           <div class="question-box">
-            <p class="question-sub" id="question-sub">ここはどっち？</p>
+            <p class="question-sub" id="question-sub"></p>
             <h2 class="question-text" id="question-text"></h2>
           </div>
 
@@ -110,21 +132,22 @@ import Footer from '../../components/Footer.astro';
           </div>
         </div>
 
-        <!-- Result Screen -->
+        <!-- Stage Result / Clear / Goal Screen -->
         <div class="quiz-screen" id="quiz-result-screen" hidden>
-          <span class="result-eyebrow">RESULT</span>
+          <span class="result-eyebrow" id="result-eyebrow">STAGE RESULT</span>
           <h2 class="result-score" id="result-score"></h2>
           <p class="result-rank" id="result-rank"></p>
 
           <div class="result-actions">
-            <button type="button" class="result-btn is-primary" id="retry-btn">もう一回挑戦する</button>
-            <button type="button" class="result-btn" id="switch-mode-btn">別のモードで遊ぶ</button>
+            <button type="button" class="result-btn is-primary" id="next-stage-btn" hidden>次のステージへ進む →</button>
+            <button type="button" class="result-btn is-primary" id="retry-btn">このステージをやり直す</button>
+            <button type="button" class="result-btn" id="switch-mode-btn">ステージ一覧へ</button>
             <button type="button" class="result-btn" id="share-copy-btn">結果をコピーしてシェア</button>
           </div>
           <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
 
           <div class="review-section">
-            <h3>全10問のふりかえり＆関連記事</h3>
+            <h3>このステージのふりかえり＆関連記事</h3>
             <ul class="review-list" id="review-list"></ul>
           </div>
         </div>
@@ -140,8 +163,8 @@ import Footer from '../../components/Footer.astro';
 
   interface QuizItem {
     q: string;
-    labelA?: string;
-    labelB?: string;
+    labelA: string;
+    labelB: string;
     labelC?: string;
     labelD?: string;
     answer: ChoiceKey;
@@ -150,109 +173,84 @@ import Footer from '../../components/Footer.astro';
     linkLabel?: string;
   }
 
-  interface QuizMode {
+  interface StageDef {
+    badge: string;
     title: string;
     subPrompt: string;
-    labelA: string;
-    labelB: string;
-    labelC?: string;
-    labelD?: string;
     items: QuizItem[];
   }
 
-  const QUIZ_MODES: Record<'ward' | 'owner' | 'expo' | 'spot' | 'history', QuizMode> = {
-    ward: {
-      title: '横浜の区？ それとも市外？',
-      subPrompt: 'この地名・駅はどっち？',
-      labelA: '横浜市の区！',
-      labelB: '市外（横浜じゃない）',
-      items: [
-        { q: '青葉区', answer: 'A', note: '横浜市青葉区。たまプラーザ・あざみ野などを擁する人気エリアです。', href: '/articles/move-21/', linkLabel: 'たまプラーザ住みやすさ' },
-        { q: '麻生区', answer: 'B', note: '川崎市麻生区（あさおく）。新百合ヶ丘が中心です。' },
-        { q: '都筑区', answer: 'A', note: '横浜市都筑区。センター北・センター南の港北ニュータウンエリアです。', href: '/articles/move-22/', linkLabel: 'センター北・南ガイド' },
-        { q: '宮前区', answer: 'B', note: '川崎市宮前区。鷺沼・宮前平などがある川崎市の区です。' },
-        { q: 'たまプラーザ', answer: 'A', note: '横浜市青葉区美しが丘にあります（隣の鷺沼駅は川崎市宮前区）。', href: '/articles/move-21/', linkLabel: 'たまプラーザの記事' },
-        { q: '武蔵小杉', answer: 'B', note: '川崎市中原区にあるターミナル駅です。' },
-        { q: '長津田', answer: 'A', note: '横浜市緑区長津田。JR横浜線・東急田園都市線・こどもの国線が接続します。' },
-        { q: '新百合ヶ丘', answer: 'B', note: '川崎市麻生区にある小田急線の主要駅です。' },
-        { q: '大船駅', answer: 'B', note: '駅所在地は鎌倉市大船（北側の一部が横浜市栄区にかかります）。', href: '/articles/edu-18/', linkLabel: '栄光学園（大船）記事' },
-        { q: '二俣川', answer: 'A', note: '横浜市旭区二俣川。運転免許センターや相鉄線の拠点駅です。', href: '/articles/move-01/', linkLabel: '二俣川住みやすさ' },
-      ],
-    },
-    owner: {
-      title: '国？ 県？ 市？ 民間？ クイズ',
-      subPrompt: 'この施設を設置・所有しているのはどこ？',
-      labelA: '国（国立・国の機関）',
-      labelB: '県（神奈川県）',
-      labelC: '市（横浜市）',
-      labelD: '民間',
-      items: [
-        { q: '横浜税関（クイーンの塔）', answer: 'A', note: '財務省の地方支分部局である国の機関（横浜税関）です。' },
-        { q: '四季の森公園', answer: 'B', note: '緑区と旭区にまたがる「神奈川県立四季の森公園」です。', href: '/articles/yokohama-29/', linkLabel: '四季の森公園ガイド' },
-        { q: 'よこはま動物園ズーラシア', answer: 'C', note: '横浜市が設置する横浜市立の動物園です（旭区上白根町）。', href: '/articles/art-5/', linkLabel: 'ズーラシアガイド' },
-        { q: 'カップヌードルミュージアム', answer: 'D', note: '安藤スポーツ・食文化振興財団（民間）が運営する体験型ミュージアムです。', href: '/articles/yokohama-04/', linkLabel: 'カップヌードルミュージアム' },
-        { q: '横浜国立大学', answer: 'A', note: '国立大学法人（国）が設置する大学です（保土ケ谷区常盤台）。', href: '/articles/univ-1/', linkLabel: '横浜国立大学ガイド' },
-        { q: '保土ケ谷公園', answer: 'B', note: '保土ケ谷区にある「神奈川県立保土ケ谷公園」です。', href: '/articles/yokohama-39/', linkLabel: '保土ケ谷球場・公園' },
-        { q: 'はまぎん こども宇宙科学館', answer: 'C', note: '横浜市立の科学館です（横浜銀行が命名権＝ネーミングライツを取得）。', href: '/articles/yokohama-14/', linkLabel: '宇宙科学館ガイド' },
-        { q: '三菱みなとみらい技術館', answer: 'D', note: '三菱重工業（民間企業）が運営する科学技術体験施設です。', href: '/articles/yokohama-19/', linkLabel: '三菱みなとみらい技術館' },
-        { q: 'KAAT神奈川芸術劇場', answer: 'B', note: '神奈川県が設置し、公益財団法人が運営する県立文化施設です。', href: '/articles/ent-theater-2/', linkLabel: 'KAATガイド' },
-        { q: '新横浜ラーメン博物館', answer: 'D', note: '株式会社新横浜ラーメン博物館（民間）が運営するフードアミューズメントです。', href: '/articles/yokohama-28/', linkLabel: '新横浜ラーメン博物館' },
-      ],
-    },
-    expo: {
-      title: 'GREEN×EXPO 2027 クイズ',
+  const STAGES: StageDef[] = [
+    {
+      badge: 'STAGE 1｜旭区・瀬谷区エリア',
+      title: 'ステージ1：旭区・瀬谷区エリア',
       subPrompt: '正しいのはどっち？',
-      labelA: 'A',
-      labelB: 'B',
-      items: [
-        { q: 'GREEN×EXPO 2027 の会場は？', labelA: '旧上瀬谷通信施設', labelB: 'みなとみらい臨港パーク', answer: 'A', note: '旭区・瀬谷区にまたがる旧上瀬谷通信施設で開催されます。', href: '/articles/expo-1/', linkLabel: 'EXPO 2027完全ガイド' },
-        { q: '開幕日はいつ？', labelA: '2027年4月13日', labelB: '2027年3月19日', answer: 'B', note: '2027年3月19日〜9月26日まで開催されます。', href: '/articles/expo-7/', linkLabel: 'チケット・見どころ' },
-        { q: '公式マスコットキャラクターは？', labelA: 'トゥンクトゥンク', labelB: 'ミャクミャク', answer: 'A', note: '公式マスコットは「トゥンクトゥンク」です。', href: '/articles/expo-9/', linkLabel: '特別ナンバープレート' },
-        { q: 'シャトルバス発着駅に「二俣川駅」は含まれる？', labelA: '含まれる', labelB: '含まれない', answer: 'B', note: '発着4駅は瀬谷・三ツ境・十日市場・南町田グランベリーパークです。', href: '/articles/expo-2/', linkLabel: 'アクセス・シャトル解説' },
-        { q: 'GREEN×EXPO 2027 の博覧会クラスは？', labelA: '最上位のA1クラス', labelB: '地域限定のBクラス', answer: 'A', note: 'BIE認定・AIPH承認の国際園芸博覧会（最上位A1クラス）です。', href: '/articles/expo-1/', linkLabel: '開催概要を読む' },
-        { q: '特別仕様ナンバープレートの交付は横浜市民だけ？', labelA: '横浜市内限定', labelB: '全国で申込可能', answer: 'B', note: '全国の運輸支局・軽自動車検査協会で申込可能です。', href: '/articles/expo-9/', linkLabel: 'ナンバープレート記事' },
-      ],
-    },
-    spot: {
-      title: '横浜スポット＆会場クイズ',
-      subPrompt: '正しいのはどっち？',
-      labelA: 'A',
-      labelB: 'B',
       items: [
         { q: 'よこはま動物園ズーラシアの所在地は？', labelA: '旭区', labelB: '緑区', answer: 'A', note: '旭区上白根町にあります（隣接の四季の森公園は緑区・旭区）。', href: '/articles/art-5/', linkLabel: 'ズーラシアガイド' },
-        { q: 'Kアリーナ横浜の最大収容人数は？', labelA: '約5千人', labelB: '約2万人', answer: 'B', note: '音楽特化型としては世界最大級の約20,000席を誇ります。', href: '/articles/ent-live-2/', linkLabel: 'Kアリーナ横浜ガイド' },
-        { q: '横浜スタジアムの最寄りJR駅は？', labelA: '関内駅', labelB: '桜木町駅', answer: 'A', note: 'JR関内駅南口から徒歩約2分です。', href: '/articles/yokohama-39/', linkLabel: 'スポーツ施設ガイド' },
-        { q: '帆船日本丸が展示されているのは？', labelA: '山下公園', labelB: 'みなとみらい', answer: 'B', note: '桜木町駅徒歩5分の日本丸メモリアルパークにあります（山下公園は氷川丸）。', href: '/articles/yokohama-01/', linkLabel: 'みなとみらい散歩' },
-        { q: '横浜アリーナ（横アリ）の最寄り駅は？', labelA: '新横浜駅', labelB: '横浜駅', answer: 'A', note: '新横浜駅から徒歩約4〜5分です。', href: '/articles/ent-live-4/', linkLabel: '横浜アリーナガイド' },
-        { q: '落合陽一プロデュース常設シアター「null²ⁿ」があるのは？', labelA: 'アソビル', labelB: 'ランドマークプラザ', answer: 'B', note: 'ランドマークプラザ5Fにあります（アソビル3FはピラミッドVR）。', href: '/articles/yokohama-45/', linkLabel: 'null²ⁿガイド' },
-        { q: '横浜・八景島シーパラダイスは何区？', labelA: '金沢区', labelB: '磯子区', answer: 'A', note: '金沢区八景島にあります。', href: '/articles/yokohama-03/', linkLabel: 'シーパラガイド' },
-        { q: '「横浜ブルク13」がある商業施設は？', labelA: 'MARK IS', labelB: 'コレットマーレ', answer: 'B', note: '桜木町駅前のコレットマーレ6Fにあります。', href: '/articles/cinema-2/', linkLabel: '横浜ブルク13ガイド' },
-      ],
-    },
-    history: {
-      title: '横浜の歴史＆学校クイズ',
-      subPrompt: '正しいのはどっち？',
-      labelA: 'A',
-      labelB: 'B',
-      items: [
-        { q: '「横浜開港記念日」は毎年何月何日？', labelA: '6月2日', labelB: '7月1日', answer: 'A', note: '旧暦の安政6年6月2日にちなみ、毎年6月2日です。', href: '/articles/hist-13/', linkLabel: '幕末の横浜ガイド' },
-        { q: '1866年「豚屋火事」の後に整備された日本初の西洋式街路は？', labelA: '山下公園通り', labelB: '日本大通り', answer: 'B', note: '延焼防止の大通りとして日本大通りが整備されました。', href: '/articles/hist-13/', linkLabel: '幕末横浜史跡めぐり' },
-        { q: '神奈川「男子御三家」の3校といえば？', labelA: '聖光・栄光・浅野', labelB: '聖光・慶應・浅野', answer: 'A', note: '聖光学院・栄光学園・浅野が神奈川男子御三家です。', href: '/articles/edu-16/', linkLabel: '神奈川男子御三家比較' },
+        { q: 'GREEN×EXPO 2027 の会場は？', labelA: 'みなとみらい', labelB: '旧上瀬谷通信施設', answer: 'B', note: '旭区・瀬谷区にまたがる旧上瀬谷通信施設で開催されます。', href: '/articles/expo-1/', linkLabel: 'EXPO 2027完全ガイド' },
+        { q: 'GREEN×EXPO 2027 の開幕日は？', labelA: '2027年3月19日', labelB: '2027年4月13日', answer: 'A', note: '2027年3月19日〜9月26日まで開催されます。', href: '/articles/expo-7/', linkLabel: 'チケット・見どころ' },
         { q: '旭区が保土ケ谷区から分区して誕生したのは？', labelA: '1989年（平成元年）', labelB: '1969年（昭和44年）', answer: 'B', note: '1969年（昭和44年）10月1日に誕生しました。', href: '/articles/hist-1/', linkLabel: '旭区の歴史ガイド' },
-        { q: '1854年にペリーと日米和親条約を結んだのは現在のどこ？', labelA: '横浜開港資料館周辺', labelB: '横浜赤レンガ倉庫', answer: 'A', note: '現在の横浜開港資料館・開港広場公園の場所です。', href: '/articles/yokohama-23/', linkLabel: '横浜開港資料館' },
-        { q: '横浜市立の公立中高一貫校2校は、南高附属中とどこ？', labelA: '横浜翠嵐附属中', labelB: 'YSFH附属中', answer: 'B', note: '横浜サイエンスフロンティア高校附属中（YSFH附属）です。', href: '/articles/edu-30/', linkLabel: '公立中高一貫校ガイド' },
-        { q: '「横浜雙葉」がある最寄りエリアは？', labelA: '元町・山手', labelB: '新子安', answer: 'A', note: '中区山手町（元町・中華街駅徒歩6分）にあります（新子安は浅野）。', href: '/articles/edu-22/', linkLabel: '横浜雙葉ガイド' },
-        { q: '横浜駅きた西口徒歩1分のIT専門学校（岩崎学園）は？', labelA: '横浜デジタルアーツ', labelB: '情報科学専門学校', answer: 'B', note: '鶴屋町の情報科学専門学校（ISC）です（YDAは新横浜）。', href: '/articles/edu-vocational-2/', linkLabel: '情報科学専門学校' },
+        { q: '四季の森公園を設置・所有しているのは？', labelA: '神奈川県（県立）', labelB: '横浜市（市立）', answer: 'A', note: '緑区と旭区にまたがる「神奈川県立四季の森公園」です。', href: '/articles/yokohama-29/', linkLabel: '四季の森公園ガイド' },
       ],
     },
-  };
+    {
+      badge: 'STAGE 2｜青葉・都筑・港北区エリア',
+      title: 'ステージ2：横浜北部エリア',
+      subPrompt: '正しいのはどっち？',
+      items: [
+        { q: '「たまプラーザ駅」があるのは何区？', labelA: '横浜市青葉区', labelB: '川崎市宮前区', answer: 'A', note: '横浜市青葉区美しが丘にあります（隣の鷺沼駅は川崎市宮前区）。', href: '/articles/move-21/', linkLabel: 'たまプラーザ住みやすさ' },
+        { q: '「麻生区（新百合ヶ丘）」は横浜市の区？', labelA: '横浜市の区', labelB: '川崎市の区（市外）', answer: 'B', note: '川崎市麻生区（あさおく）です。横浜市の18区ではありません。' },
+        { q: '横浜アリーナ（横アリ）の最寄り駅は？', labelA: '新横浜駅', labelB: '横浜駅', answer: 'A', note: '新横浜駅から徒歩約4〜5分です。', href: '/articles/ent-live-4/', linkLabel: '横浜アリーナガイド' },
+        { q: '「長津田駅」があるのは何区？', labelA: '横浜市都筑区', labelB: '横浜市緑区', answer: 'B', note: '横浜市緑区長津田。JR横浜線・東急田園都市線・こどもの国線が接続します。' },
+        { q: '新横浜ラーメン博物館を運営しているのは？', labelA: '横浜市（市立）', labelB: '民間企業', answer: 'B', note: '株式会社新横浜ラーメン博物館（民間）が運営しています。', href: '/articles/yokohama-28/', linkLabel: '新横浜ラーメン博物館' },
+      ],
+    },
+    {
+      badge: 'STAGE 3｜金沢区・磯子区エリア',
+      title: 'ステージ3：金沢・磯子区エリア',
+      subPrompt: '正しいのはどっち？',
+      items: [
+        { q: '横浜・八景島シーパラダイスは何区？', labelA: '金沢区', labelB: '磯子区', answer: 'A', note: '金沢区八景島にあります。', href: '/articles/yokohama-03/', linkLabel: 'シーパラガイド' },
+        { q: '「はまぎん こども宇宙科学館」を設置しているのは？', labelA: '横浜銀行（民間）', labelB: '横浜市（市立）', answer: 'B', note: '磯子区洋光台の横浜市立施設です（横浜銀行が命名権を取得）。', href: '/articles/yokohama-14/', linkLabel: '宇宙科学館ガイド' },
+        { q: '「大船駅」の所在地は主に何市？', labelA: '横浜市', labelB: '鎌倉市', answer: 'B', note: '鎌倉市大船にあります（北側の一部が横浜市栄区にかかります）。', href: '/articles/edu-18/', linkLabel: '栄光学園（大船）記事' },
+        { q: '横浜市立の公立中高一貫校2校は、南高附属中とどこ？', labelA: 'YSFH附属中', labelB: '横浜翠嵐附属中', answer: 'A', note: '横浜サイエンスフロンティア高校附属中（YSFH附属）です。', href: '/articles/edu-30/', linkLabel: '公立中高一貫校ガイド' },
+        { q: '金沢八景にメインキャンパスがある「横浜市立大学」は？', labelA: '公立（横浜市）', labelB: '国立', answer: 'A', note: '横浜市が設置した公立大学法人横浜市立大学です。', href: '/articles/univ-2/', linkLabel: '横浜市立大学ガイド' },
+      ],
+    },
+    {
+      badge: 'STAGE 4｜西区（横浜駅・MM）',
+      title: 'ステージ4：西区（横浜駅・みなとみらい）',
+      subPrompt: '正しいのはどっち？',
+      items: [
+        { q: 'Kアリーナ横浜の最大収容人数は？', labelA: '約5千人', labelB: '約2万人', answer: 'B', note: '音楽特化型としては世界最大級の約20,000席を誇ります。', href: '/articles/ent-live-2/', linkLabel: 'Kアリーナ横浜ガイド' },
+        { q: '野毛山動物園を設置・運営しているのは？', labelA: '神奈川県（県立）', labelB: '横浜市（市立）', answer: 'B', note: '西区老松町にある入園無料の横浜市立動物園です。', href: '/articles/yokohama-08/', linkLabel: '野毛山動物園ガイド' },
+        { q: '落合陽一プロデュース常設シアター「null²ⁿ」があるのは？', labelA: 'ランドマークプラザ', labelB: 'アソビル', answer: 'A', note: 'ランドマークプラザ5Fにあります（アソビル3FはピラミッドVR）。', href: '/articles/yokohama-45/', linkLabel: 'null²ⁿガイド' },
+        { q: '横浜駅きた西口徒歩1分のIT専門学校（岩崎学園）は？', labelA: '横浜デジタルアーツ', labelB: '情報科学専門学校', answer: 'B', note: '鶴屋町の情報科学専門学校（ISC）です（YDAは新横浜）。', href: '/articles/edu-vocational-2/', linkLabel: '情報科学専門学校' },
+        { q: '「カップヌードルミュージアム」を運営しているのは？', labelA: '横浜市（市立）', labelB: '民間財団', answer: 'B', note: '安藤スポーツ・食文化振興財団（民間）が運営しています。', href: '/articles/yokohama-04/', linkLabel: 'カップヌードルミュージアム' },
+      ],
+    },
+    {
+      badge: 'FINAL STAGE 5｜中区（横浜市役所ゴール）',
+      title: 'ファイナル：中区（横浜市役所）',
+      subPrompt: '4つから選んでゴールを目指せ！',
+      items: [
+        { q: '現在の「横浜市役所」があるのは何区？', labelA: '西区', labelB: '中区', labelC: '神奈川区', labelD: '保土ケ谷区', answer: 'B', note: '中区本町（馬車道駅直結・桜木町駅徒歩3分）にあります。', href: '/articles/move-life-3/', linkLabel: '市役所・区役所手続き' },
+        { q: '「横浜税関（クイーンの塔）」を管轄しているのは？', labelA: '国（財務省）', labelB: '県（神奈川県）', labelC: '市（横浜市）', labelD: '民間', answer: 'A', note: '財務省の地方支分部局である国の機関（横浜税関）です。' },
+        { q: '「KAAT神奈川芸術劇場」を設置・所有しているのは？', labelA: '国', labelB: '県（神奈川県）', labelC: '市（横浜市）', labelD: '民間', answer: 'B', note: '神奈川県が設置した県立文化施設です（山下町）。', href: '/articles/ent-theater-2/', linkLabel: 'KAATガイド' },
+        { q: '「横浜開港資料館」を設置・所有しているのは？', labelA: '国', labelB: '県（神奈川県）', labelC: '市（横浜市）', labelD: '民間', answer: 'C', note: '中区日本大通にある横浜市が設置した歴史資料館です。', href: '/articles/yokohama-23/', linkLabel: '横浜開港資料館' },
+        { q: '1866年「豚屋火事」の後に整備された日本初の西洋式街路は？', labelA: '山下公園通り', labelB: '馬車道', labelC: '日本大通り', labelD: '伊勢佐木モール', answer: 'C', note: '延焼防止の大通りとして「日本大通り」が整備されました。', href: '/articles/hist-13/', linkLabel: '幕末の横浜ガイド' },
+      ],
+    },
+  ];
 
+  const PASS_SCORE = 3;
   const DURATION_MS = 3000;
   const AUTO_NEXT_MS = 1200;
 
   const startScreen = document.getElementById('quiz-start-screen')!;
   const playScreen = document.getElementById('quiz-play-screen')!;
   const resultScreen = document.getElementById('quiz-result-screen')!;
+  const stageNodes = Array.from(document.querySelectorAll('[data-stage-node]'));
 
   const playModeLabel = document.getElementById('play-mode-label')!;
   const playProgress = document.getElementById('play-progress')!;
@@ -276,14 +274,19 @@ import Footer from '../../components/Footer.astro';
   const feedbackNote = document.getElementById('feedback-note')!;
   const feedbackNextBtn = document.getElementById('feedback-next-btn') as HTMLButtonElement;
 
+  const resultEyebrow = document.getElementById('result-eyebrow')!;
   const resultScore = document.getElementById('result-score')!;
   const resultRank = document.getElementById('result-rank')!;
+  const nextStageBtn = document.getElementById('next-stage-btn') as HTMLButtonElement;
+  const retryBtn = document.getElementById('retry-btn') as HTMLButtonElement;
   const reviewList = document.getElementById('review-list')!;
   const shareCopied = document.getElementById('share-copied')!;
 
-  let currentModeKey: 'ward' | 'owner' | 'expo' | 'spot' | 'history' = 'ward';
-  let currentIndex = 0;
-  let score = 0;
+  let currentStageIdx = 0;
+  let currentQIdx = 0;
+  let stageScore = 0;
+  let totalCorrect = 0;
+  let clearedStages = new Set<number>();
   let results: { item: QuizItem; chosen: ChoiceKey | 'TIMEOUT'; isCorrect: boolean }[] = [];
   let rafId = 0;
   let nextTimer = 0;
@@ -319,7 +322,7 @@ import Footer from '../../components/Footer.astro';
     osc.stop(now + dur + 0.02);
   }
 
-  function playSound(kind: 'start' | 'correct' | 'wrong' | 'finish') {
+  function playSound(kind: 'start' | 'correct' | 'wrong' | 'clear' | 'fail') {
     const ctx = ensureAudio();
     if (!ctx) return;
     if (kind === 'start') {
@@ -330,10 +333,13 @@ import Footer from '../../components/Footer.astro';
     } else if (kind === 'wrong') {
       tone(ctx, 220.0, 0, 0.13, 'triangle', 0.15);
       tone(ctx, 174.61, 0.11, 0.18, 'triangle', 0.14);
-    } else if (kind === 'finish') {
+    } else if (kind === 'clear') {
       [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
         tone(ctx, f, idx * 0.08, 0.18, 'sine', 0.14);
       });
+    } else if (kind === 'fail') {
+      tone(ctx, 293.66, 0, 0.14, 'triangle', 0.13);
+      tone(ctx, 246.94, 0.13, 0.22, 'triangle', 0.13);
     }
   }
 
@@ -353,6 +359,13 @@ import Footer from '../../components/Footer.astro';
     });
   });
 
+  function updateRouteBar() {
+    stageNodes.forEach((node, idx) => {
+      node.classList.toggle('is-done', clearedStages.has(idx));
+      node.classList.toggle('is-current', idx === currentStageIdx);
+    });
+  }
+
   function showScreen(target: 'start' | 'play' | 'result') {
     startScreen.hidden = target !== 'start';
     playScreen.hidden = target !== 'play';
@@ -366,41 +379,44 @@ import Footer from '../../components/Footer.astro';
     nextTimer = 0;
   }
 
-  function getLabel(mode: QuizMode, item: QuizItem, key: ChoiceKey): string {
-    if (key === 'A') return item.labelA || mode.labelA;
-    if (key === 'B') return item.labelB || mode.labelB;
-    if (key === 'C') return item.labelC || mode.labelC || '';
-    return item.labelD || mode.labelD || '';
-  }
-
-  function startMode(modeKey: 'ward' | 'owner' | 'expo' | 'spot' | 'history') {
+  function startStage(stageIdx: number) {
     clearTimers();
-    currentModeKey = modeKey;
-    currentIndex = 0;
-    score = 0;
+    currentStageIdx = stageIdx;
+    currentQIdx = 0;
+    stageScore = 0;
     results = [];
-    const mode = QUIZ_MODES[modeKey];
-    const hasFour = Boolean(mode.labelC && mode.labelD);
-    choiceGrid.classList.toggle('is-four', hasFour);
-    choiceCBtn.hidden = !hasFour;
-    choiceDBtn.hidden = !hasFour;
-    playModeLabel.textContent = mode.title;
-    questionSub.textContent = mode.subPrompt;
+    if (stageIdx === 0) totalCorrect = 0;
+    updateRouteBar();
+    const stage = STAGES[stageIdx];
+    playModeLabel.textContent = stage.badge;
+    questionSub.textContent = stage.subPrompt;
     playSound('start');
     showScreen('play');
     renderQuestion();
   }
 
+  function getChoiceLabel(item: QuizItem, key: ChoiceKey): string {
+    if (key === 'A') return item.labelA;
+    if (key === 'B') return item.labelB;
+    if (key === 'C') return item.labelC || '';
+    return item.labelD || '';
+  }
+
   function renderQuestion() {
     clearTimers();
     locked = false;
-    const mode = QUIZ_MODES[currentModeKey];
-    const item = mode.items[currentIndex];
-    playProgress.textContent = `${currentIndex + 1} / ${mode.items.length}`;
+    const stage = STAGES[currentStageIdx];
+    const item = stage.items[currentQIdx];
+    const hasFour = Boolean(item.labelC && item.labelD);
+    choiceGrid.classList.toggle('is-four', hasFour);
+    choiceCBtn.hidden = !hasFour;
+    choiceDBtn.hidden = !hasFour;
+
+    playProgress.textContent = `${currentQIdx + 1} / ${stage.items.length}`;
     questionText.textContent = item.q;
     (['A', 'B', 'C', 'D'] as ChoiceKey[]).forEach((k) => {
       const btn = choiceBtns[k];
-      btn.textContent = getLabel(mode, item, k);
+      btn.textContent = getChoiceLabel(item, k);
       btn.disabled = false;
       btn.className = 'choice-btn';
     });
@@ -432,10 +448,13 @@ import Footer from '../../components/Footer.astro';
     locked = true;
     clearTimers();
 
-    const mode = QUIZ_MODES[currentModeKey];
-    const item = mode.items[currentIndex];
+    const stage = STAGES[currentStageIdx];
+    const item = stage.items[currentQIdx];
     const isCorrect = chosen === item.answer;
-    if (isCorrect) score += 1;
+    if (isCorrect) {
+      stageScore += 1;
+      totalCorrect += 1;
+    }
     results.push({ item, chosen, isCorrect });
     playSound(isCorrect ? 'correct' : 'wrong');
 
@@ -447,9 +466,9 @@ import Footer from '../../components/Footer.astro';
       choiceBtns[chosen].classList.add('is-wrong');
     }
 
+    const ansLabel = getChoiceLabel(item, item.answer);
     feedbackBox.hidden = false;
     feedbackBox.className = `feedback-box ${isCorrect ? 'is-ok' : 'is-ng'}`;
-    const ansLabel = getLabel(mode, item, item.answer);
     feedbackVerdict.textContent =
       chosen === 'TIMEOUT'
         ? `⏱️ 時間切れ！ 正解は「${ansLabel}」`
@@ -463,9 +482,9 @@ import Footer from '../../components/Footer.astro';
 
   function advanceQuestion() {
     clearTimers();
-    const mode = QUIZ_MODES[currentModeKey];
-    if (currentIndex + 1 < mode.items.length) {
-      currentIndex += 1;
+    const stage = STAGES[currentStageIdx];
+    if (currentQIdx + 1 < stage.items.length) {
+      currentQIdx += 1;
       renderQuestion();
     } else {
       showResult();
@@ -475,23 +494,47 @@ import Footer from '../../components/Footer.astro';
   function showResult() {
     clearTimers();
     showScreen('result');
-    playSound('finish');
-    const mode = QUIZ_MODES[currentModeKey];
-    resultScore.textContent = `${mode.items.length}問中 ${score}問正解！`;
+    const stage = STAGES[currentStageIdx];
+    const passed = stageScore >= PASS_SCORE;
+    const isFinal = currentStageIdx === STAGES.length - 1;
 
-    let rank = '横浜ビギナー（まずはおでかけ記事をチェック！）';
-    if (score === 10) rank = '👑 完璧！生粋のハマっ子マスター';
-    else if (score >= 8) rank = '✨ かなりの横浜ツウ！';
-    else if (score >= 5) rank = '🌿 横浜中級者！あともう少し';
-    resultRank.textContent = rank;
+    if (passed) {
+      clearedStages.add(currentStageIdx);
+      playSound('clear');
+    } else {
+      playSound('fail');
+    }
+    updateRouteBar();
+
+    resultEyebrow.textContent = passed
+      ? isFinal
+        ? 'GOAL! YOKOHAMA CITY HALL'
+        : 'STAGE CLEAR!'
+      : 'TRY AGAIN';
+    resultScore.textContent = `${stage.title}：${stage.items.length}問中 ${stageScore}問正解！`;
+
+    if (passed && isFinal) {
+      resultRank.textContent = '🎉 横浜市役所（中区）へゴール到達！全5ステージ制覇おめでとうございます！';
+      nextStageBtn.hidden = true;
+      retryBtn.classList.remove('is-primary');
+    } else if (passed) {
+      resultRank.textContent = `✨ ステージ${currentStageIdx + 1}突破！（${PASS_SCORE}問以上でクリア）次のエリアへ進めます`;
+      nextStageBtn.hidden = false;
+      nextStageBtn.textContent = `次の「${STAGES[currentStageIdx + 1].title}」へ →`;
+      retryBtn.classList.remove('is-primary');
+    } else {
+      resultRank.textContent = `あと ${PASS_SCORE - stageScore}問でクリア！もう一度このエリアに挑戦しよう`;
+      nextStageBtn.hidden = true;
+      retryBtn.classList.add('is-primary');
+    }
+
     shareCopied.hidden = true;
-
     reviewList.innerHTML = '';
     results.forEach(({ item, isCorrect }) => {
       const li = document.createElement('li');
       li.className = `review-item ${isCorrect ? 'is-ok' : 'is-ng'}`;
       const badge = isCorrect ? '⭕' : '❌';
-      const ansText = getLabel(mode, item, item.answer);
+      const ansText = getChoiceLabel(item, item.answer);
       const linkHtml = item.href
         ? ` <a href="${item.href}" class="review-link">${item.linkLabel || '記事を見る'} →</a>`
         : '';
@@ -507,10 +550,11 @@ import Footer from '../../components/Footer.astro';
     });
   }
 
-  document.querySelectorAll('[data-start-mode]').forEach((btn) => {
+  document.getElementById('start-journey-btn')?.addEventListener('click', () => startStage(0));
+  document.querySelectorAll('[data-start-stage]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const m = btn.getAttribute('data-start-mode') as 'ward' | 'owner' | 'expo' | 'spot' | 'history';
-      startMode(m);
+      const idx = Number(btn.getAttribute('data-start-stage') || '0');
+      startStage(idx);
     });
   });
 
@@ -520,12 +564,19 @@ import Footer from '../../components/Footer.astro';
   choiceDBtn.addEventListener('click', () => submitAnswer('D'));
   feedbackNextBtn.addEventListener('click', advanceQuestion);
 
-  document.getElementById('retry-btn')?.addEventListener('click', () => startMode(currentModeKey));
-  document.getElementById('switch-mode-btn')?.addEventListener('click', () => showScreen('start'));
+  nextStageBtn.addEventListener('click', () => {
+    if (currentStageIdx + 1 < STAGES.length) startStage(currentStageIdx + 1);
+  });
+  retryBtn.addEventListener('click', () => startStage(currentStageIdx));
+  document.getElementById('switch-mode-btn')?.addEventListener('click', () => {
+    updateRouteBar();
+    showScreen('start');
+  });
 
   document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
-    const mode = QUIZ_MODES[currentModeKey];
-    const text = `【横浜3秒クイズ】「${mode.title}」で ${mode.items.length}問中${score}問正解！\nhttps://yokohama-biyori.com/quiz/`;
+    const stage = STAGES[currentStageIdx];
+    const goalText = clearedStages.has(4) ? '🏁 横浜市役所（中区）ゴール制覇！' : `${stage.title}で ${stage.items.length}問中${stageScore}問正解！`;
+    const text = `【横浜めぐり3秒クイズ】${goalText}\nhttps://yokohama-biyori.com/quiz/`;
     try {
       await navigator.clipboard.writeText(text);
       shareCopied.hidden = false;
@@ -537,8 +588,8 @@ import Footer from '../../components/Footer.astro';
   window.addEventListener('keydown', (e) => {
     if (playScreen.hidden) return;
     if (!locked) {
-      if (e.key === '1' || e.key === 'ArrowLeft') submitAnswer('A');
-      if (e.key === '2' || e.key === 'ArrowRight') submitAnswer('B');
+      if (e.key === '1' || (choiceCBtn.hidden && e.key === 'ArrowLeft')) submitAnswer('A');
+      if (e.key === '2' || (choiceDBtn.hidden && e.key === 'ArrowRight')) submitAnswer('B');
       if (e.key === '3' && !choiceCBtn.hidden) submitAnswer('C');
       if (e.key === '4' && !choiceDBtn.hidden) submitAnswer('D');
     } else if (e.key === 'Enter' || e.key === ' ') {
@@ -593,8 +644,66 @@ import Footer from '../../components/Footer.astro';
     background: #ffffff;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    padding: 26px 24px;
-    max-width: 780px;
+    padding: 24px;
+    max-width: 820px;
+  }
+
+  .stage-route {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    background: var(--bg-warm);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .stage-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    opacity: 0.55;
+  }
+
+  .stage-node.is-current,
+  .stage-node.is-done {
+    opacity: 1;
+  }
+
+  .stage-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.84rem;
+    font-weight: 800;
+    background: #ffffff;
+    border: 2px solid #c9d3cc;
+    color: var(--color-ink);
+  }
+
+  .stage-node.is-current .stage-num {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .stage-node.is-done .stage-num {
+    border-color: #2f7d4b;
+    background: #e8f5ec;
+    color: #1f5c35;
+  }
+
+  .stage-name {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-ink);
   }
 
   .quiz-start-head {
@@ -603,12 +712,83 @@ import Footer from '../../components/Footer.astro';
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .quiz-step-title {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+  }
+
+  .start-hero-cta {
+    margin-bottom: 16px;
+  }
+
+  .big-start-btn {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 1.04rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(47, 107, 79, 0.18);
+  }
+
+  .big-start-btn:hover {
+    background: var(--color-primary-dark);
+  }
+
+  .stage-select-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stage-card-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 13px 15px;
+    border-radius: var(--radius-md);
+    border: 1px solid #d4ddd7;
+    background: #fafcfb;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .stage-card-btn:hover {
+    border-color: var(--color-primary);
+    background: #f3faf5;
+  }
+
+  .stage-card-btn.is-final {
+    grid-column: 1 / -1;
+    border-color: #e6c6cc;
+    background: #fdf6f7;
+  }
+
+  .stage-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+  }
+
+  .stage-card-btn.is-final .stage-badge {
+    color: #b53446;
+  }
+
+  .stage-card-btn strong {
+    font-size: 0.96rem;
+    color: var(--color-ink);
+  }
+
+  .stage-desc {
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
   }
 
   .play-top-right {
@@ -637,74 +817,6 @@ import Footer from '../../components/Footer.astro';
     color: var(--color-primary-dark);
   }
 
-  .quiz-mode-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .quiz-mode-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 18px;
-    border-radius: var(--radius-md);
-    border: 2px solid #cbe0d2;
-    background: #f6fbf8;
-    text-align: left;
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-
-  .quiz-mode-btn.is-blue {
-    border-color: #c8daee;
-    background: #f5f9fe;
-  }
-
-  .quiz-mode-btn.is-rose {
-    border-color: #edd0d6;
-    background: #fdf6f7;
-  }
-
-  .quiz-mode-btn.is-amber {
-    border-color: #eadbb9;
-    background: #fdfaf2;
-  }
-
-  .quiz-mode-btn:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-primary);
-  }
-
-  .mode-badge {
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--color-primary-dark);
-    background: #ffffff;
-    border: 1px solid var(--color-border);
-    padding: 2px 9px;
-    border-radius: 999px;
-  }
-
-  .quiz-mode-btn strong {
-    font-size: 1.06rem;
-    color: var(--color-ink);
-  }
-
-  .mode-desc {
-    font-size: 0.83rem;
-    color: var(--color-ink-muted);
-    line-height: 1.5;
-  }
-
-  .mode-cta {
-    margin-top: 4px;
-    font-size: 0.86rem;
-    font-weight: 800;
-    color: var(--color-primary-dark);
-  }
-
   .quiz-hint {
     margin: 14px 0 0;
     font-size: 0.8rem;
@@ -715,17 +827,19 @@ import Footer from '../../components/Footer.astro';
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
     margin-bottom: 12px;
   }
 
   .play-mode-label {
-    font-size: 0.84rem;
-    font-weight: 700;
+    font-size: 0.86rem;
+    font-weight: 800;
     color: var(--color-primary-dark);
   }
 
   .play-progress {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     font-weight: 800;
     color: var(--color-ink);
   }
@@ -881,7 +995,7 @@ import Footer from '../../components/Footer.astro';
 
   .result-score {
     margin: 4px 0 6px;
-    font-size: 1.7rem;
+    font-size: 1.55rem;
   }
 
   .result-rank {
@@ -983,10 +1097,19 @@ import Footer from '../../components/Footer.astro';
 
   @media (max-width: 640px) {
     .quiz-card {
-      padding: 18px 16px;
+      padding: 16px 14px;
     }
 
-    .quiz-mode-grid,
+    .stage-route {
+      padding: 10px 8px;
+      gap: 4px;
+    }
+
+    .stage-name {
+      font-size: 0.66rem;
+    }
+
+    .stage-select-grid,
     .choice-grid {
       grid-template-columns: 1fr;
     }
