@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
+import WeekendOutingFinder from '../../components/WeekendOutingFinder.astro';
 
 const entries = (await getCollection('articles'))
   .filter(
@@ -116,4 +117,6 @@ const groups = [
   heroDescription="横浜の公園・動物園・水族館・博物館・ボウリング場・温泉など、週末に行きたいおでかけスポットまとめ。"
   entries={entries}
   groups={groups}
-/>
+>
+  <WeekendOutingFinder slot="calendar" />
+</GuideCategoryPage>
