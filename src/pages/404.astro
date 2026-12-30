@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { NAV_ITEMS } from '../data/asahiData';
+---
+
+<BaseLayout
+  title="ページが見つかりません | 横浜日和"
+  description="お探しのページは移動または削除された可能性があります。横浜日和のトップページや各カテゴリからお探しください。"
+  noindex={true}
+>
+  <Header />
+
+  <main class="not-found-page">
+    <div class="container">
+      <div class="not-found-card">
+        <span class="nf-eyebrow">404 NOT FOUND</span>
+        <h1>お探しのページが見つかりませんでした</h1>
+        <p class="nf-lead">
+          URLが変更されたか、ページが削除・統合された可能性があります。トップページまたは下のカテゴリから引き続きご覧ください。
+        </p>
+        <div class="nf-actions">
+          <a href="/" class="nf-home-btn">トップページへ戻る →</a>
+        </div>
+        <div class="nf-cats">
+          <h2>カテゴリから探す</h2>
+          <div class="nf-cat-grid">
+            {NAV_ITEMS.map((item) => (
+              <a href={item.href} class="nf-cat-link">{item.label}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .not-found-page {
+    padding-block: 48px 64px;
+  }
+
+  .not-found-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 36px 28px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+
+  .nf-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+  }
+
+  .not-found-card h1 {
+    margin: 0 0 12px;
+    font-size: 1.55rem;
+    color: var(--color-ink);
+  }
+
+  .nf-lead {
+    margin: 0 auto 24px;
+    max-width: 560px;
+    color: var(--color-ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .nf-actions {
+    margin-bottom: 28px;
+  }
+
+  .nf-home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 24px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .nf-home-btn:hover {
+    background: var(--color-primary-dark);
+  }
+
+  .nf-cats {
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .nf-cats h2 {
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    color: var(--color-ink-muted);
+  }
+
+  .nf-cat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nf-cat-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--bg-warm);
+    color: var(--color-ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .nf-cat-link:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+  }
+</style>

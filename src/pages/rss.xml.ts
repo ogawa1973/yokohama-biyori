@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
 
 function escapeXml(str: string): string {
   return str
@@ -37,6 +39,9 @@ export const GET: APIRoute = async ({ site }) => {
       const isoDate = toIsoDate(entry.data.date);
       const pubDate = new Date(`${isoDate}T09:00:00+09:00`).toUTCString();
       const imageUrl = new URL(entry.data.image, baseUrl).toString();
+      const relImagePath = entry.data.image.replace(/^\/+/, '');
+      const absImagePath = path.resolve(process.cwd(), 'public', relImagePath);
+      const byteLength = fs.existsSync(absImagePath) ? fs.statSync(absImagePath).size : 0;
       const mimeType = entry.data.image.toLowerCase().endsWith('.svg')
         ? 'image/svg+xml'
         : entry.data.image.toLowerCase().endsWith('.png')
@@ -50,7 +55,7 @@ export const GET: APIRoute = async ({ site }) => {
     <pubDate>${pubDate}</pubDate>
     <category>${escapeXml(entry.data.categoryLabel)}</category>
     <description>${escapeXml(entry.data.excerpt)}</description>
-    <enclosure url="${escapeXml(imageUrl)}" length="0" type="${mimeType}" />
+    <enclosure url="${escapeXml(imageUrl)}" length="${byteLength}" type="${mimeType}" />
     <media:content url="${escapeXml(imageUrl)}" medium="image" />
   </item>`;
     })
