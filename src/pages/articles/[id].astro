@@ -218,6 +218,13 @@ if (faqItems.length > 0) {
 }
 
 if (isEventPage && article.spotInfo?.startDate) {
+  const isFreeEvent =
+    (article.tags || []).includes('#無料スポット') ||
+    article.title.includes('無料') ||
+    article.excerpt.includes('入場無料') ||
+    article.excerpt.includes('観覧無料');
+  const eventOfficialUrl = article.spotInfo.officialUrl || articleUrl;
+
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'Event',
@@ -233,7 +240,22 @@ if (isEventPage && article.spotInfo?.startDate) {
       name: article.spotInfo.name,
       address: article.spotInfo.address,
     },
-    url: article.spotInfo.officialUrl || articleUrl,
+    organizer: {
+      '@type': 'Organization',
+      name: article.spotInfo.officialLabel || article.spotInfo.name,
+      url: eventOfficialUrl,
+    },
+    performer: {
+      '@type': 'PerformingGroup',
+      name: titleKicker || article.spotInfo.name,
+    },
+    offers: {
+      '@type': 'Offer',
+      url: eventOfficialUrl,
+      availability: 'https://schema.org/InStock',
+      ...(isFreeEvent ? { price: 0, priceCurrency: 'JPY' } : {}),
+    },
+    url: eventOfficialUrl,
   });
 }
 
