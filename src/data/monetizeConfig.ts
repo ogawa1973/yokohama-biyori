@@ -38,5 +38,17 @@ export const MONETIZE_CONFIG = {
       label: 'NTTフレッツ光・ひかり電話の詳細・エリア確認をする',
       isPr: true,
     },
+    auHikari: {
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UC+FGOBEA+42Y0+5YJRM', // auひかり（A8.net）
+      pixelUrl: 'https://www18.a8.net/0.gif?a8mat=4BJ3UC+FGOBEA+42Y0+5YJRM',
+      label: '【auひかり】の詳細・キャンペーンを確認する',
+      isPr: true,
+    },
+    softbankHikari: {
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UC+G2PCS2+3IB8+5YRHE', // SoftBank光（A8.net）
+      pixelUrl: 'https://www15.a8.net/0.gif?a8mat=4BJ3UC+G2PCS2+3IB8+5YRHE',
+      label: '最大36,000円キャッシュバック【SoftBank光】を見る',
+      isPr: true,
+    },
   },
 } as const;
