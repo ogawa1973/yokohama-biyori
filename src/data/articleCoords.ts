@@ -77,6 +77,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'yokohama-46': { lat: 35.4622, lng: 139.6258, place: 'コニカミノルタプラネタリアYOKOHAMA（横濱ゲートタワー2F）' },
   'yokohama-47': { lat: 35.3677, lng: 139.5535, place: 'あーすぷらざ（神奈川県立地球市民かながわプラザ／本郷台）' },
   'yokohama-48': { lat: 35.4925, lng: 139.6710, place: 'キリンビール横浜工場（鶴見区生麦・横浜の工場見学）' },
+  'yokohama-49': { lat: 35.4952, lng: 139.5262, place: 'よこはま動物園ズーラシアほか横浜の動物園比較' },
   'living-yokohama-songs': { lat: 35.4437, lng: 139.6339, place: '伊勢佐木町・山下公園周辺（横浜ご当地ソングの舞台）' },
   'living-abunai-deka': { lat: 35.4526, lng: 139.6428, place: '横浜赤レンガ倉庫・日本大通り周辺（あぶない刑事ロケ地）' },
   'living-yako-kanransha': { lat: 35.4552, lng: 139.6366, place: 'みなとみらい・コスモクロック21周辺（夜行観覧車・横浜夜景ガイド）' },

@@ -23,7 +23,7 @@ const parkIds = new Set([
 ]);
 const amusementIds = new Set(['yokohama-03', 'yokohama-11', 'yokohama-05', 'yokohama-44', 'yokohama-45', 'bowling-2', 'bowling-3']);
 const aquariumIds = new Set(['yokohama-03']);
-const zooIds = new Set(['art-5', 'yokohama-08', 'yokohama-09']);
+const zooIds = new Set(['yokohama-49', 'art-5', 'yokohama-08', 'yokohama-09']);
 const museumIds = new Set([
   'yokohama-04', 'yokohama-15', 'yokohama-17',
   'yokohama-19', 'yokohama-20', 'yokohama-23', 'yokohama-47',
@@ -61,9 +61,21 @@ const groups = [
   {
     key: 'zoo',
     label: '動物園',
-    desc: 'よこはま動物園ズーラシア・野毛山動物園・金沢動物園',
+    desc: 'ズーラシア・野毛山動物園・金沢動物園・万騎が原（動物比較・料金まとめ）',
     tone: 'green' as const,
     entries: entries.filter((e) => zooIds.has(e.id)),
+    subSections: [
+      {
+        key: 'zoo-guide',
+        label: '比較・まとめガイド',
+        entries: entries.filter((e) => e.id === 'yokohama-49'),
+      },
+      {
+        key: 'zoo-spot',
+        label: '施設別ガイド',
+        entries: entries.filter((e) => zooIds.has(e.id) && e.id !== 'yokohama-49'),
+      },
+    ],
   },
   {
     key: 'museum',

@@ -272,6 +272,7 @@ const RAW_TTS_ENTRIES: [string, string][] = [
   ['大魔神', 'だいまじん'],
   ['山内図書館', 'やまうちとしょかん'],
   ['老松町', 'おいまつちょう'],
+  ['万騎が原', 'まきがはら'],
 
   // === Common misread general phrases ===
   ['そうでない方も', 'そうでないかたも'],

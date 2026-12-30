@@ -859,4 +859,14 @@ export const EXTRA_QUIZ_ITEMS: ExtraQuizItem[] = [
     linkLabel: '横浜市立図書館まとめ',
     sourceStageIdx: 17,
   },
+  {
+    q: '神奈川県内の動物園で唯一「コアラ」を見ることができる横浜市立動物園は？',
+    labelA: '金沢動物園',
+    labelB: 'よこはま動物園ズーラシア',
+    answer: 'A',
+    note: '金沢区の「金沢動物園」オセアニア区でコアラに出会えます。ズーラシアはオカピやホッキョクグマが人気です。',
+    href: '/articles/yokohama-49/',
+    linkLabel: '横浜の動物園・動物比較',
+    sourceStageIdx: 17,
+  },
 ];
