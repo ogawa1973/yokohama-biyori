@@ -29,7 +29,10 @@ import Footer from '../../components/Footer.astro';
       <section class="quiz-card" id="yokohama-quiz">
         <!-- Mode Select Screen -->
         <div class="quiz-screen" id="quiz-start-screen">
-          <h2 class="quiz-step-title">遊ぶジャンルを選んでスタート</h2>
+          <div class="quiz-start-head">
+            <h2 class="quiz-step-title">遊ぶジャンルを選んでスタート</h2>
+            <button type="button" class="sound-toggle-btn" data-sound-toggle aria-pressed="false">🔇 サウンド OFF</button>
+          </div>
           <div class="quiz-mode-grid">
             <button type="button" class="quiz-mode-btn" data-start-mode="ward">
               <span class="mode-badge">暮らし①｜地名・駅編</span>
@@ -73,7 +76,10 @@ import Footer from '../../components/Footer.astro';
         <div class="quiz-screen" id="quiz-play-screen" hidden>
           <div class="play-top">
             <span class="play-mode-label" id="play-mode-label"></span>
-            <span class="play-progress" id="play-progress">1 / 10</span>
+            <div class="play-top-right">
+              <button type="button" class="sound-toggle-btn" data-sound-toggle aria-pressed="false">🔇 サウンド OFF</button>
+              <span class="play-progress" id="play-progress">1 / 10</span>
+            </div>
           </div>
 
           <div class="timer-wrap" aria-live="off">
@@ -283,6 +289,69 @@ import Footer from '../../components/Footer.astro';
   let nextTimer = 0;
   let questionStart = 0;
   let locked = false;
+  let soundEnabled = false;
+  let audioCtx: AudioContext | null = null;
+
+  function ensureAudio(): AudioContext | null {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function tone(ctx: AudioContext, freq: number, delay: number, dur: number, type: OscillatorType, gainVal: number) {
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  function playSound(kind: 'start' | 'correct' | 'wrong' | 'finish') {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    if (kind === 'start') {
+      tone(ctx, 523.25, 0, 0.08, 'sine', 0.12);
+    } else if (kind === 'correct') {
+      tone(ctx, 659.25, 0, 0.11, 'sine', 0.16);
+      tone(ctx, 880.0, 0.08, 0.16, 'sine', 0.16);
+    } else if (kind === 'wrong') {
+      tone(ctx, 220.0, 0, 0.13, 'triangle', 0.15);
+      tone(ctx, 174.61, 0.11, 0.18, 'triangle', 0.14);
+    } else if (kind === 'finish') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        tone(ctx, f, idx * 0.08, 0.18, 'sine', 0.14);
+      });
+    }
+  }
+
+  function syncSoundButtons() {
+    document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+      btn.classList.toggle('is-on', soundEnabled);
+      btn.textContent = soundEnabled ? '🔊 サウンド ON' : '🔇 サウンド OFF';
+    });
+  }
+
+  document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      syncSoundButtons();
+      if (soundEnabled) playSound('start');
+    });
+  });
 
   function showScreen(target: 'start' | 'play' | 'result') {
     startScreen.hidden = target !== 'start';
@@ -317,6 +386,7 @@ import Footer from '../../components/Footer.astro';
     choiceDBtn.hidden = !hasFour;
     playModeLabel.textContent = mode.title;
     questionSub.textContent = mode.subPrompt;
+    playSound('start');
     showScreen('play');
     renderQuestion();
   }
@@ -367,6 +437,7 @@ import Footer from '../../components/Footer.astro';
     const isCorrect = chosen === item.answer;
     if (isCorrect) score += 1;
     results.push({ item, chosen, isCorrect });
+    playSound(isCorrect ? 'correct' : 'wrong');
 
     (['A', 'B', 'C', 'D'] as ChoiceKey[]).forEach((k) => {
       choiceBtns[k].disabled = true;
@@ -404,6 +475,7 @@ import Footer from '../../components/Footer.astro';
   function showResult() {
     clearTimers();
     showScreen('result');
+    playSound('finish');
     const mode = QUIZ_MODES[currentModeKey];
     resultScore.textContent = `${mode.items.length}問中 ${score}問正解！`;
 
@@ -525,9 +597,44 @@ import Footer from '../../components/Footer.astro';
     max-width: 780px;
   }
 
+  .quiz-start-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
   .quiz-step-title {
-    margin: 0 0 16px;
+    margin: 0;
     font-size: 1.1rem;
+  }
+
+  .play-top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sound-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    color: var(--color-ink-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sound-toggle-btn.is-on {
+    border-color: var(--color-primary);
+    background: #eef8f1;
+    color: var(--color-primary-dark);
   }
 
   .quiz-mode-grid {
