@@ -39,9 +39,9 @@ import Footer from '../../components/Footer.astro';
             </button>
 
             <button type="button" class="quiz-mode-btn is-blue" data-start-mode="owner">
-              <span class="mode-badge">暮らし②｜公共施設編</span>
-              <strong>神奈川県？ それとも横浜市？</strong>
-              <span class="mode-desc">「四季の森公園」「ズーラシア」「KAAT」「保土ケ谷公園」など全10問</span>
+              <span class="mode-badge">暮らし②｜公共・民間施設編（4択）</span>
+              <strong>国？ 県？ 市？ 民間？</strong>
+              <span class="mode-desc">「横浜税関」「四季の森公園」「宇宙科学館」「カップヌードル」など全10問</span>
               <span class="mode-cta">3秒チャレンジ開始 →</span>
             </button>
 
@@ -91,6 +91,8 @@ import Footer from '../../components/Footer.astro';
           <div class="choice-grid" id="choice-grid">
             <button type="button" class="choice-btn" id="choice-a" data-choice="A"></button>
             <button type="button" class="choice-btn" id="choice-b" data-choice="B"></button>
+            <button type="button" class="choice-btn" id="choice-c" data-choice="C" hidden></button>
+            <button type="button" class="choice-btn" id="choice-d" data-choice="D" hidden></button>
           </div>
 
           <div class="feedback-box" id="feedback-box" hidden>
@@ -128,11 +130,15 @@ import Footer from '../../components/Footer.astro';
 </BaseLayout>
 
 <script>
+  type ChoiceKey = 'A' | 'B' | 'C' | 'D';
+
   interface QuizItem {
     q: string;
     labelA?: string;
     labelB?: string;
-    answer: 'A' | 'B';
+    labelC?: string;
+    labelD?: string;
+    answer: ChoiceKey;
     note: string;
     href?: string;
     linkLabel?: string;
@@ -143,6 +149,8 @@ import Footer from '../../components/Footer.astro';
     subPrompt: string;
     labelA: string;
     labelB: string;
+    labelC?: string;
+    labelD?: string;
     items: QuizItem[];
   }
 
@@ -166,21 +174,23 @@ import Footer from '../../components/Footer.astro';
       ],
     },
     owner: {
-      title: '神奈川県？ それとも横浜市？',
-      subPrompt: 'この施設を設置・所有しているのは？',
-      labelA: '神奈川県（県立）',
-      labelB: '横浜市（市立）',
+      title: '国？ 県？ 市？ 民間？ クイズ',
+      subPrompt: 'この施設を設置・所有しているのはどこ？',
+      labelA: '国（国立・国の機関）',
+      labelB: '県（神奈川県）',
+      labelC: '市（横浜市）',
+      labelD: '民間',
       items: [
-        { q: '四季の森公園', answer: 'A', note: '緑区と旭区にまたがる「神奈川県立四季の森公園」です。', href: '/articles/yokohama-29/', linkLabel: '四季の森公園ガイド' },
-        { q: 'こども自然公園（大池公園）', answer: 'B', note: '旭区にある横浜市立の大きな公園です。', href: '/articles/art-3/', linkLabel: 'こども自然公園ガイド' },
-        { q: 'よこはま動物園ズーラシア', answer: 'B', note: '横浜市が設置する横浜市立の動物園です（旭区上白根町）。', href: '/articles/art-5/', linkLabel: 'ズーラシアガイド' },
-        { q: '保土ケ谷公園', answer: 'A', note: '神奈川区〜保土ケ谷区にある「神奈川県立保土ケ谷公園」です。', href: '/articles/yokohama-39/', linkLabel: '保土ケ谷球場・公園' },
-        { q: '横浜美術館', answer: 'B', note: 'みなとみらいにある横浜市立の美術館です。', href: '/articles/yokohama-15/', linkLabel: '横浜美術館ガイド' },
-        { q: 'KAAT神奈川芸術劇場', answer: 'A', note: '神奈川県が設置し、公益財団法人が運営する県立文化施設です。', href: '/articles/ent-theater-2/', linkLabel: 'KAATガイド' },
-        { q: '三ツ池公園', answer: 'A', note: '鶴見区にある桜の名所「神奈川県立三ツ池公園」です。', href: '/articles/yokohama-25/', linkLabel: '三ツ池公園ガイド' },
-        { q: 'はまぎん こども宇宙科学館', answer: 'B', note: '磯子区洋光台にある「横浜こども科学館」（横浜市立）です。', href: '/articles/yokohama-14/', linkLabel: '宇宙科学館ガイド' },
-        { q: '野毛山動物園', answer: 'B', note: '西区老松町にある入園無料の横浜市立動物園です。', href: '/articles/yokohama-08/', linkLabel: '野毛山動物園ガイド' },
-        { q: '横浜開港資料館', answer: 'B', note: '中区日本大通にある横浜市が設置した歴史資料館です。', href: '/articles/yokohama-23/', linkLabel: '横浜開港資料館ガイド' },
+        { q: '横浜税関（クイーンの塔）', answer: 'A', note: '財務省の地方支分部局である国の機関（横浜税関）です。' },
+        { q: '四季の森公園', answer: 'B', note: '緑区と旭区にまたがる「神奈川県立四季の森公園」です。', href: '/articles/yokohama-29/', linkLabel: '四季の森公園ガイド' },
+        { q: 'よこはま動物園ズーラシア', answer: 'C', note: '横浜市が設置する横浜市立の動物園です（旭区上白根町）。', href: '/articles/art-5/', linkLabel: 'ズーラシアガイド' },
+        { q: 'カップヌードルミュージアム', answer: 'D', note: '安藤スポーツ・食文化振興財団（民間）が運営する体験型ミュージアムです。', href: '/articles/yokohama-04/', linkLabel: 'カップヌードルミュージアム' },
+        { q: '横浜国立大学', answer: 'A', note: '国立大学法人（国）が設置する大学です（保土ケ谷区常盤台）。', href: '/articles/univ-1/', linkLabel: '横浜国立大学ガイド' },
+        { q: '保土ケ谷公園', answer: 'B', note: '保土ケ谷区にある「神奈川県立保土ケ谷公園」です。', href: '/articles/yokohama-39/', linkLabel: '保土ケ谷球場・公園' },
+        { q: 'はまぎん こども宇宙科学館', answer: 'C', note: '横浜市立の科学館です（横浜銀行が命名権＝ネーミングライツを取得）。', href: '/articles/yokohama-14/', linkLabel: '宇宙科学館ガイド' },
+        { q: '三菱みなとみらい技術館', answer: 'D', note: '三菱重工業（民間企業）が運営する科学技術体験施設です。', href: '/articles/yokohama-19/', linkLabel: '三菱みなとみらい技術館' },
+        { q: 'KAAT神奈川芸術劇場', answer: 'B', note: '神奈川県が設置し、公益財団法人が運営する県立文化施設です。', href: '/articles/ent-theater-2/', linkLabel: 'KAATガイド' },
+        { q: '新横浜ラーメン博物館', answer: 'D', note: '株式会社新横浜ラーメン博物館（民間）が運営するフードアミューズメントです。', href: '/articles/yokohama-28/', linkLabel: '新横浜ラーメン博物館' },
       ],
     },
     expo: {
@@ -244,8 +254,17 @@ import Footer from '../../components/Footer.astro';
   const timerSec = document.getElementById('timer-sec')!;
   const questionSub = document.getElementById('question-sub')!;
   const questionText = document.getElementById('question-text')!;
+  const choiceGrid = document.getElementById('choice-grid')!;
   const choiceABtn = document.getElementById('choice-a') as HTMLButtonElement;
   const choiceBBtn = document.getElementById('choice-b') as HTMLButtonElement;
+  const choiceCBtn = document.getElementById('choice-c') as HTMLButtonElement;
+  const choiceDBtn = document.getElementById('choice-d') as HTMLButtonElement;
+  const choiceBtns: Record<ChoiceKey, HTMLButtonElement> = {
+    A: choiceABtn,
+    B: choiceBBtn,
+    C: choiceCBtn,
+    D: choiceDBtn,
+  };
   const feedbackBox = document.getElementById('feedback-box')!;
   const feedbackVerdict = document.getElementById('feedback-verdict')!;
   const feedbackNote = document.getElementById('feedback-note')!;
@@ -259,7 +278,7 @@ import Footer from '../../components/Footer.astro';
   let currentModeKey: 'ward' | 'owner' | 'expo' | 'spot' | 'history' = 'ward';
   let currentIndex = 0;
   let score = 0;
-  let results: { item: QuizItem; chosen: 'A' | 'B' | 'TIMEOUT'; isCorrect: boolean }[] = [];
+  let results: { item: QuizItem; chosen: ChoiceKey | 'TIMEOUT'; isCorrect: boolean }[] = [];
   let rafId = 0;
   let nextTimer = 0;
   let questionStart = 0;
@@ -278,6 +297,13 @@ import Footer from '../../components/Footer.astro';
     nextTimer = 0;
   }
 
+  function getLabel(mode: QuizMode, item: QuizItem, key: ChoiceKey): string {
+    if (key === 'A') return item.labelA || mode.labelA;
+    if (key === 'B') return item.labelB || mode.labelB;
+    if (key === 'C') return item.labelC || mode.labelC || '';
+    return item.labelD || mode.labelD || '';
+  }
+
   function startMode(modeKey: 'ward' | 'owner' | 'expo' | 'spot' | 'history') {
     clearTimers();
     currentModeKey = modeKey;
@@ -285,10 +311,12 @@ import Footer from '../../components/Footer.astro';
     score = 0;
     results = [];
     const mode = QUIZ_MODES[modeKey];
+    const hasFour = Boolean(mode.labelC && mode.labelD);
+    choiceGrid.classList.toggle('is-four', hasFour);
+    choiceCBtn.hidden = !hasFour;
+    choiceDBtn.hidden = !hasFour;
     playModeLabel.textContent = mode.title;
     questionSub.textContent = mode.subPrompt;
-    choiceABtn.textContent = mode.labelA;
-    choiceBBtn.textContent = mode.labelB;
     showScreen('play');
     renderQuestion();
   }
@@ -300,13 +328,13 @@ import Footer from '../../components/Footer.astro';
     const item = mode.items[currentIndex];
     playProgress.textContent = `${currentIndex + 1} / ${mode.items.length}`;
     questionText.textContent = item.q;
-    choiceABtn.textContent = item.labelA || mode.labelA;
-    choiceBBtn.textContent = item.labelB || mode.labelB;
+    (['A', 'B', 'C', 'D'] as ChoiceKey[]).forEach((k) => {
+      const btn = choiceBtns[k];
+      btn.textContent = getLabel(mode, item, k);
+      btn.disabled = false;
+      btn.className = 'choice-btn';
+    });
     feedbackBox.hidden = true;
-    choiceABtn.disabled = false;
-    choiceBBtn.disabled = false;
-    choiceABtn.className = 'choice-btn';
-    choiceBBtn.className = 'choice-btn';
     timerBarFill.style.width = '100%';
     timerBarFill.classList.remove('is-urgent');
     timerSec.textContent = '3.0秒';
@@ -329,7 +357,7 @@ import Footer from '../../components/Footer.astro';
     rafId = requestAnimationFrame(tick);
   }
 
-  function submitAnswer(chosen: 'A' | 'B' | 'TIMEOUT') {
+  function submitAnswer(chosen: ChoiceKey | 'TIMEOUT') {
     if (locked) return;
     locked = true;
     clearTimers();
@@ -340,17 +368,17 @@ import Footer from '../../components/Footer.astro';
     if (isCorrect) score += 1;
     results.push({ item, chosen, isCorrect });
 
-    choiceABtn.disabled = true;
-    choiceBBtn.disabled = true;
-
-    if (item.answer === 'A') choiceABtn.classList.add('is-correct');
-    else choiceBBtn.classList.add('is-correct');
-    if (chosen === 'A' && !isCorrect) choiceABtn.classList.add('is-wrong');
-    if (chosen === 'B' && !isCorrect) choiceBBtn.classList.add('is-wrong');
+    (['A', 'B', 'C', 'D'] as ChoiceKey[]).forEach((k) => {
+      choiceBtns[k].disabled = true;
+    });
+    choiceBtns[item.answer].classList.add('is-correct');
+    if (chosen !== 'TIMEOUT' && !isCorrect) {
+      choiceBtns[chosen].classList.add('is-wrong');
+    }
 
     feedbackBox.hidden = false;
     feedbackBox.className = `feedback-box ${isCorrect ? 'is-ok' : 'is-ng'}`;
-    const ansLabel = item.answer === 'A' ? (item.labelA || mode.labelA) : (item.labelB || mode.labelB);
+    const ansLabel = getLabel(mode, item, item.answer);
     feedbackVerdict.textContent =
       chosen === 'TIMEOUT'
         ? `⏱️ 時間切れ！ 正解は「${ansLabel}」`
@@ -391,7 +419,7 @@ import Footer from '../../components/Footer.astro';
       const li = document.createElement('li');
       li.className = `review-item ${isCorrect ? 'is-ok' : 'is-ng'}`;
       const badge = isCorrect ? '⭕' : '❌';
-      const ansText = item.answer === 'A' ? (item.labelA || mode.labelA) : (item.labelB || mode.labelB);
+      const ansText = getLabel(mode, item, item.answer);
       const linkHtml = item.href
         ? ` <a href="${item.href}" class="review-link">${item.linkLabel || '記事を見る'} →</a>`
         : '';
@@ -416,6 +444,8 @@ import Footer from '../../components/Footer.astro';
 
   choiceABtn.addEventListener('click', () => submitAnswer('A'));
   choiceBBtn.addEventListener('click', () => submitAnswer('B'));
+  choiceCBtn.addEventListener('click', () => submitAnswer('C'));
+  choiceDBtn.addEventListener('click', () => submitAnswer('D'));
   feedbackNextBtn.addEventListener('click', advanceQuestion);
 
   document.getElementById('retry-btn')?.addEventListener('click', () => startMode(currentModeKey));
@@ -437,6 +467,8 @@ import Footer from '../../components/Footer.astro';
     if (!locked) {
       if (e.key === '1' || e.key === 'ArrowLeft') submitAnswer('A');
       if (e.key === '2' || e.key === 'ArrowRight') submitAnswer('B');
+      if (e.key === '3' && !choiceCBtn.hidden) submitAnswer('C');
+      if (e.key === '4' && !choiceDBtn.hidden) submitAnswer('D');
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       advanceQuestion();
@@ -627,21 +659,23 @@ import Footer from '../../components/Footer.astro';
 
   .question-box {
     text-align: center;
-    padding: 18px 12px 22px;
+    padding: 22px 16px 26px;
     margin-bottom: 18px;
     border-radius: var(--radius-md);
     background: var(--bg-warm);
   }
 
   .question-sub {
-    margin: 0 0 6px;
-    font-size: 0.84rem;
+    margin: 0 0 8px;
+    font-size: 0.96rem;
+    font-weight: 700;
     color: var(--color-ink-muted);
   }
 
   .question-text {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    line-height: 1.3;
     font-weight: 800;
     color: var(--color-ink);
   }
@@ -655,18 +689,20 @@ import Footer from '../../components/Footer.astro';
   .choice-btn {
     padding: 18px 14px;
     border-radius: var(--radius-md);
-    border: 2px solid var(--color-border);
+    border: 2px solid #c9d3cc;
     background: #ffffff;
-    font-size: 1.04rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    font-size: 1.16rem;
     font-weight: 800;
     color: var(--color-ink);
     cursor: pointer;
-    transition: border-color 0.12s ease, background-color 0.12s ease;
+    transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease;
   }
 
   .choice-btn:hover:not(:disabled) {
     border-color: var(--color-primary);
     background: #f5faf7;
+    transform: translateY(-1px);
   }
 
   .choice-btn.is-correct {
@@ -849,7 +885,12 @@ import Footer from '../../components/Footer.astro';
     }
 
     .question-text {
-      font-size: 1.35rem;
+      font-size: 1.55rem;
+    }
+
+    .choice-btn {
+      font-size: 1.06rem;
+      padding: 15px 12px;
     }
   }
 </style>
