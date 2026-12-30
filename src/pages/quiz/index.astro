@@ -189,6 +189,18 @@ import Footer from '../../components/Footer.astro';
               <button type="button" class="intro-start-btn" id="intro-start-btn">
                 ▶ スタート
               </button>
+
+              <details class="transfer-restore-details">
+                <summary>🔑 合言葉からつづきを復元</summary>
+                <div class="transfer-restore-body">
+                  <p class="transfer-hint">前回の「合言葉（YB-...）」を入力すると制覇状況を復元できます。</p>
+                  <div class="transfer-input-row">
+                    <input type="text" id="transfer-input" class="transfer-input" placeholder="例：YB-0000A" aria-label="引き継ぎ合言葉" />
+                    <button type="button" id="transfer-restore-btn" class="transfer-btn">復元</button>
+                  </div>
+                  <p class="transfer-msg" id="transfer-msg" hidden></p>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -250,6 +262,15 @@ import Footer from '../../components/Footer.astro';
               <button type="button" class="result-btn" id="share-copy-btn">結果をコピーしてシェア</button>
             </div>
             <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
+
+            <div class="transfer-save-box">
+              <div class="transfer-save-row">
+                <span class="transfer-save-label">🔑 引き継ぎ用合言葉：</span>
+                <code class="transfer-code" id="transfer-code-display">YB-0000A</code>
+                <button type="button" class="transfer-btn" id="transfer-copy-btn">コピー</button>
+              </div>
+              <p class="transfer-save-note">※記録はこの端末のブラウザに自動保存されますが、キャッシュ削除や別端末への引き継ぎ用に控えておけます。</p>
+            </div>
 
             <div class="review-section" id="review-section" hidden>
               <h3 id="review-section-title">これまでのふりかえり＆関連記事</h3>
@@ -2880,6 +2901,113 @@ import Footer from '../../components/Footer.astro';
   .review-section h3 {
     margin: 0 0 12px;
     font-size: 1rem;
+  }
+
+  .transfer-restore-details {
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .transfer-restore-details summary {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .transfer-restore-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .transfer-restore-body {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--color-border);
+  }
+
+  .transfer-hint,
+  .transfer-save-note {
+    margin: 0 0 6px;
+    font-size: 0.74rem;
+    color: var(--color-ink-muted);
+    line-height: 1.45;
+  }
+
+  .transfer-save-note {
+    margin: 4px 0 0;
+  }
+
+  .transfer-input-row,
+  .transfer-save-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .transfer-input {
+    width: 130px;
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .transfer-btn {
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-primary);
+    background: #ffffff;
+    color: var(--color-primary-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .transfer-save-box {
+    margin: 10px auto 0;
+    padding: 8px 12px;
+    max-width: 460px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px dashed var(--color-border);
+    text-align: center;
+  }
+
+  .transfer-save-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .transfer-code {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f1f5f2;
+    font-weight: 800;
+    font-size: 0.86rem;
+    color: var(--color-primary-dark);
+  }
+
+  .transfer-msg {
+    margin: 6px 0 0;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .transfer-msg.is-ok {
+    color: #1f5c35;
+  }
+
+  .transfer-msg.is-ng {
+    color: #a12626;
   }
 
   .review-list {
