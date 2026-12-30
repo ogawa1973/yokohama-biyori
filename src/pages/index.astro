@@ -1014,6 +1014,12 @@ const homeJsonLd = [
       border-top: 1px dashed var(--border-subtle);
     }
 
+    @media (max-width: 768px) {
+      .thumb-news-row:nth-child(n + 4) {
+        display: none;
+      }
+    }
+
     .thumb-news-link {
       grid-template-columns: 96px 1fr;
       gap: 10px;
