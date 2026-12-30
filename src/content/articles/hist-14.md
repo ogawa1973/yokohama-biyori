@@ -5,7 +5,7 @@ category: "people"
 categoryLabel: "歴史"
 area: "中区（横浜スタジアム・関内・横浜公園）"
 date: "2026.12.31"
-image: "/images/hist-baystars-1998.png"
+image: "/images/hist-baystars-hamasta.jpg"
 tags: ["#横浜の歴史", "#横浜ベイスターズ", "#1998年", "#横浜スタジアム", "#平成レトロ", "#野球"]
 isNew: true
 writerId: "takumi"
@@ -30,8 +30,8 @@ ctaType: "audible"
 
 大洋ホエールズ時代の1960年（昭和35年）以来、長らく優勝から遠ざかっていた地元の球団が、就任1年目の**権藤博監督**のもとで圧倒的な攻撃力と鉄壁の守護神を武器に頂点へ駆け上がった1998年。本拠地・横浜スタジアムの熱狂と、横浜の街が青く染まった優勝パレードは、いまも横浜史を彩る伝説の1ページです。
 
-![夜の横浜スタジアムの照明と祝福の紙吹雪をイメージしたイラスト](/images/hist-baystars-1998.png)
-*※画像は夜のスタジアムと日本一祝賀のイメージです（制作：横浜日和編集部）*
+![満員のスタンドと熱気に包まれる横浜スタジアム](/images/hist-baystars-hamasta.jpg)
+*満員の観客が詰めかけた横浜スタジアム（出典：Wikimedia Commons / Greg Conquest / CC BY-SA 2.0）*
 
 ---
 
