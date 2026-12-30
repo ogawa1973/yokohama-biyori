@@ -1024,96 +1024,87 @@ import Footer from '../../components/Footer.astro';
   let bgmStep = 0;
   let bgmMode: 'map' | 'play' = 'map';
 
-  // Original 8-bar 4/4 uptempo J-Pop / anime-OP style groove (64 eighth-note steps, ~162 BPM)
-  // Progression: F -> G -> Em -> Am | F -> G -> C -> C
-  const POP_STEPS: { mel?: number; bass: number; arp?: number; kick?: boolean; hat?: boolean }[] = [
-    // Bar 1: F (F3=174.61 / F2=87.31)
-    { mel: 698.46, bass: 87.31, arp: 349.23, kick: true },
-    { bass: 174.61, arp: 440.0, hat: true },
-    { mel: 783.99, bass: 87.31, arp: 523.25 },
-    { mel: 880.0, bass: 174.61, arp: 440.0, hat: true },
-    { bass: 87.31, arp: 349.23, kick: true },
-    { mel: 783.99, bass: 174.61, arp: 523.25, hat: true },
-    { mel: 698.46, bass: 87.31, arp: 440.0 },
-    { mel: 659.25, bass: 174.61, arp: 523.25, hat: true },
-    // Bar 2: G (G3=196.00 / G2=98.00)
-    { mel: 587.33, bass: 98.0, arp: 392.0, kick: true },
-    { bass: 196.0, arp: 493.88, hat: true },
-    { mel: 659.25, bass: 98.0, arp: 587.33 },
-    { mel: 783.99, bass: 196.0, arp: 493.88, hat: true },
-    { bass: 98.0, arp: 392.0, kick: true },
-    { mel: 880.0, bass: 196.0, arp: 587.33, hat: true },
-    { mel: 783.99, bass: 98.0, arp: 493.88 },
-    { mel: 659.25, bass: 196.0, arp: 587.33, hat: true },
-    // Bar 3: Em (E3=164.81 / E2=82.41)
-    { mel: 659.25, bass: 82.41, arp: 329.63, kick: true },
-    { bass: 164.81, arp: 493.88, hat: true },
-    { mel: 783.99, bass: 82.41, arp: 659.25 },
-    { mel: 987.77, bass: 164.81, arp: 493.88, hat: true },
-    { bass: 82.41, arp: 329.63, kick: true },
-    { mel: 880.0, bass: 164.81, arp: 659.25, hat: true },
-    { mel: 783.99, bass: 82.41, arp: 493.88 },
-    { mel: 659.25, bass: 164.81, arp: 659.25, hat: true },
-    // Bar 4: Am (A3=220.00 / A2=110.00)
-    { mel: 587.33, bass: 110.0, arp: 440.0, kick: true },
-    { mel: 523.25, bass: 220.0, arp: 523.25, hat: true },
-    { mel: 587.33, bass: 110.0, arp: 659.25 },
-    { mel: 659.25, bass: 220.0, arp: 523.25, hat: true },
-    { bass: 110.0, arp: 440.0, kick: true },
-    { mel: 783.99, bass: 220.0, arp: 659.25, hat: true },
-    { mel: 880.0, bass: 110.0, arp: 523.25 },
-    { bass: 220.0, arp: 659.25, hat: true },
-    // Bar 5: F
-    { mel: 1046.5, bass: 87.31, arp: 349.23, kick: true },
-    { bass: 174.61, arp: 440.0, hat: true },
-    { mel: 987.77, bass: 87.31, arp: 523.25 },
-    { mel: 880.0, bass: 174.61, arp: 440.0, hat: true },
-    { bass: 87.31, arp: 349.23, kick: true },
-    { mel: 783.99, bass: 174.61, arp: 523.25, hat: true },
-    { mel: 880.0, bass: 87.31, arp: 440.0 },
-    { mel: 1046.5, bass: 174.61, arp: 523.25, hat: true },
-    // Bar 6: G
-    { mel: 987.77, bass: 98.0, arp: 392.0, kick: true },
-    { bass: 196.0, arp: 493.88, hat: true },
-    { mel: 880.0, bass: 98.0, arp: 587.33 },
-    { mel: 783.99, bass: 196.0, arp: 493.88, hat: true },
-    { bass: 98.0, arp: 392.0, kick: true },
-    { mel: 880.0, bass: 196.0, arp: 587.33, hat: true },
-    { mel: 987.77, bass: 98.0, arp: 493.88 },
-    { mel: 1174.66, bass: 196.0, arp: 587.33, hat: true },
-    // Bar 7: C (C3=130.81 / C4=261.63)
-    { mel: 1046.5, bass: 130.81, arp: 523.25, kick: true },
-    { bass: 261.63, arp: 659.25, hat: true },
-    { mel: 880.0, bass: 130.81, arp: 783.99 },
-    { mel: 783.99, bass: 261.63, arp: 659.25, hat: true },
-    { mel: 659.25, bass: 130.81, arp: 523.25, kick: true },
-    { mel: 783.99, bass: 261.63, arp: 783.99, hat: true },
-    { mel: 880.0, bass: 130.81, arp: 659.25 },
-    { mel: 1046.5, bass: 261.63, arp: 783.99, hat: true },
-    // Bar 8: G7 turnaround -> loop
-    { mel: 987.77, bass: 98.0, arp: 392.0, kick: true },
-    { bass: 196.0, arp: 493.88, hat: true },
-    { mel: 880.0, bass: 98.0, arp: 587.33 },
-    { mel: 783.99, bass: 196.0, arp: 698.46, hat: true },
-    { mel: 783.99, bass: 98.0, arp: 392.0, kick: true },
-    { bass: 196.0, arp: 587.33, hat: true },
-    { mel: 880.0, bass: 98.0, arp: 493.88 },
-    { mel: 987.77, bass: 196.0, arp: 698.46, hat: true },
+  // Original 16-bar 4/4 uptempo J-Pop / anime-OP song (128 eighth-note steps, ~162 BPM)
+  // Structure: Aメロ (bars 0-3) -> Bメロ (bars 4-7) -> サビ (bars 8-11) -> 大サビ (+2 key modulation, bars 12-15)
+  type SongSection = 'A' | 'B' | 'C' | 'D';
+  interface BgmBar {
+    section: SongSection;
+    bassRoot: number; // MIDI note
+    chord: [number, number, number]; // MIDI triad
+    mel: number[]; // 8 eighth-note MIDI notes (0 = rest)
+    buildSnare?: boolean;
+  }
+
+  function midiHz(midi: number): number {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  const SONG_BARS: BgmBar[] = [
+    // === Aメロ (Verse: light, rhythmic, conversational) ===
+    { section: 'A', bassRoot: 48, chord: [60, 64, 67], mel: [72, 0, 74, 76, 0, 72, 74, 0] }, // C
+    { section: 'A', bassRoot: 43, chord: [59, 62, 67], mel: [71, 0, 72, 74, 0, 71, 67, 0] }, // G
+    { section: 'A', bassRoot: 45, chord: [57, 60, 64], mel: [69, 0, 72, 76, 0, 74, 72, 0] }, // Am
+    { section: 'A', bassRoot: 40, chord: [55, 59, 64], mel: [71, 0, 69, 67, 0, 69, 71, 0] }, // Em
+
+    // === Bメロ (Pre-chorus: rising tension + bar-4 snare build) ===
+    { section: 'B', bassRoot: 41, chord: [57, 60, 65], mel: [69, 72, 74, 0, 76, 74, 72, 0] }, // F
+    { section: 'B', bassRoot: 40, chord: [55, 59, 64], mel: [71, 74, 76, 0, 79, 76, 74, 0] }, // Em
+    { section: 'B', bassRoot: 38, chord: [57, 60, 65], mel: [74, 76, 77, 0, 79, 77, 76, 74] }, // Dm7
+    { section: 'B', bassRoot: 43, chord: [59, 62, 67], mel: [74, 0, 76, 0, 79, 0, 81, 83], buildSnare: true }, // G
+
+    // === サビ (Chorus: bright, soaring, full driving beat) ===
+    { section: 'C', bassRoot: 41, chord: [60, 65, 69], mel: [81, 0, 83, 84, 0, 83, 81, 79] }, // F
+    { section: 'C', bassRoot: 43, chord: [62, 67, 71], mel: [79, 0, 81, 83, 0, 84, 83, 79] }, // G
+    { section: 'C', bassRoot: 40, chord: [59, 64, 67], mel: [76, 79, 83, 0, 84, 83, 81, 79] }, // Em
+    { section: 'C', bassRoot: 45, chord: [60, 64, 69], mel: [76, 0, 79, 81, 0, 83, 84, 0] }, // Am
+
+    // === 大サビ (Grand Chorus: +2 semitone modulation! D major lift) ===
+    { section: 'D', bassRoot: 43, chord: [62, 67, 71], mel: [83, 0, 85, 86, 0, 85, 83, 81] }, // G (IV in D)
+    { section: 'D', bassRoot: 45, chord: [64, 69, 73], mel: [81, 0, 83, 85, 0, 86, 88, 0] }, // A (V in D)
+    { section: 'D', bassRoot: 42, chord: [61, 66, 69], mel: [85, 86, 88, 0, 90, 88, 86, 85] }, // F#m
+    { section: 'D', bassRoot: 45, chord: [62, 67, 71], mel: [86, 0, 85, 83, 81, 0, 79, 0] }, // A7sus4 -> loop to A
   ];
 
-  function playKick(ctx: AudioContext) {
+  let snareNoiseBuf: AudioBuffer | null = null;
+
+  function playKick(ctx: AudioContext, level = 0.08) {
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(135, now);
+    osc.frequency.setValueAtTime(140, now);
     osc.frequency.exponentialRampToValueAtTime(42, now + 0.09);
-    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.setValueAtTime(level, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.11);
+  }
+
+  function playSnare(ctx: AudioContext, level = 0.045) {
+    const now = ctx.currentTime;
+    if (!snareNoiseBuf) {
+      const len = Math.floor(ctx.sampleRate * 0.09);
+      snareNoiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = snareNoiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i += 1) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      }
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = snareNoiseBuf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.setValueAtTime(1200, now);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(level, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(now);
+    tone(ctx, 195, 0, 0.055, 'triangle', level * 0.65);
   }
 
   function stopBgm() {
@@ -1127,14 +1118,57 @@ import Footer from '../../components/Footer.astro';
     if (!soundEnabled || document.hidden) return;
     const ctx = ensureAudio();
     if (!ctx) return;
-    const s = POP_STEPS[bgmStep % POP_STEPS.length];
+
+    const totalSteps = SONG_BARS.length * 8;
+    const step = bgmStep % totalSteps;
+    const barIdx = Math.floor(step / 8);
+    const beatStep = step % 8;
+    const bar = SONG_BARS[barIdx];
     const stepDur = bgmMode === 'play' ? 0.155 : 0.18;
-    if (s.kick) playKick(ctx);
-    if (s.hat) tone(ctx, 4200, 0, 0.03, 'triangle', 0.009);
-    tone(ctx, s.bass, 0, stepDur * 0.85, 'triangle', 0.045);
-    if (s.arp) tone(ctx, s.arp, 0, stepDur * 0.75, 'sine', 0.02);
-    if (s.mel) tone(ctx, s.mel, 0, stepDur * 1.15, 'triangle', 0.036);
-    bgmStep = (bgmStep + 1) % POP_STEPS.length;
+
+    // Drums by section
+    if (bar.section === 'A') {
+      if (beatStep === 0 || beatStep === 4) playKick(ctx, 0.065);
+      if (beatStep % 2 === 1) tone(ctx, 4400, 0, 0.025, 'triangle', 0.007);
+    } else if (bar.section === 'B') {
+      if (beatStep === 0 || beatStep === 4) playKick(ctx, 0.075);
+      if (bar.buildSnare) {
+        if (beatStep >= 2) playSnare(ctx, 0.025 + beatStep * 0.004);
+      } else if (beatStep === 2 || beatStep === 6) {
+        playSnare(ctx, 0.036);
+      }
+      if (beatStep % 2 === 1) tone(ctx, 4600, 0, 0.03, 'triangle', 0.009);
+    } else {
+      // Chorus (C) & Grand Chorus (D)
+      if (beatStep === 0 || beatStep === 3 || beatStep === 4) playKick(ctx, 0.085);
+      if (beatStep === 2 || beatStep === 6) playSnare(ctx, 0.048);
+      if (beatStep % 2 === 1) tone(ctx, 4800, 0, 0.03, 'triangle', 0.011);
+    }
+
+    // Bass (driving octave bounce in B/C/D, lighter pulse in A)
+    const bassMidi = beatStep % 2 === 1 && bar.section !== 'A' ? bar.bassRoot + 12 : bar.bassRoot;
+    if (bar.section !== 'A' || beatStep % 2 === 0 || beatStep === 3 || beatStep === 7) {
+      tone(ctx, midiHz(bassMidi), 0, stepDur * 0.85, 'triangle', bar.section === 'A' ? 0.038 : 0.048);
+    }
+
+    // Sparkling chord arpeggio
+    const arpMidi = bar.chord[beatStep % bar.chord.length];
+    tone(ctx, midiHz(arpMidi), 0, stepDur * 0.72, 'sine', bar.section === 'D' ? 0.024 : 0.018);
+
+    // Lead melody (+ harmony & sparkle in Chorus / Grand Chorus)
+    const melMidi = bar.mel[beatStep];
+    if (melMidi > 0) {
+      const melLevel = bar.section === 'D' ? 0.042 : bar.section === 'C' ? 0.038 : 0.032;
+      tone(ctx, midiHz(melMidi), 0, stepDur * 1.25, 'triangle', melLevel);
+      if (bar.section === 'C' || bar.section === 'D') {
+        tone(ctx, midiHz(melMidi - 5), 0, stepDur * 1.1, 'sine', 0.014);
+      }
+      if (bar.section === 'D' && beatStep === 0) {
+        tone(ctx, midiHz(melMidi + 12), 0, stepDur * 1.6, 'sine', 0.015);
+      }
+    }
+
+    bgmStep = (bgmStep + 1) % totalSteps;
   }
 
   function startBgm() {
