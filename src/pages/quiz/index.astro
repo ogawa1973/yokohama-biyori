@@ -2905,6 +2905,8 @@ import Footer from '../../components/Footer.astro';
   @media (max-width: 520px) {
     .quiz-page {
       padding: 4px 0 12px;
+      min-height: calc(100vh - 88px);
+      min-height: calc(100dvh - 88px);
     }
 
     .breadcrumb {
@@ -2983,6 +2985,10 @@ import Footer from '../../components/Footer.astro';
     .question-box {
       padding: 7px 10px;
       margin-bottom: 6px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .ward-grid {
@@ -3049,6 +3055,7 @@ import Footer from '../../components/Footer.astro';
     .feedback-explain {
       padding: 6px 8px;
       gap: 6px;
+      min-height: 58px;
     }
 
     .feedback-explain-badge {
