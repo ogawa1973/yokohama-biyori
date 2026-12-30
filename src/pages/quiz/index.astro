@@ -216,7 +216,7 @@ import Footer from '../../components/Footer.astro';
           <!-- Play Screen -->
           <div class="quiz-screen" id="quiz-play-screen" hidden>
             <div class="timer-wrap" aria-live="off">
-              <span class="play-score-status" id="play-score-status">3問中0問正解</span>
+              <span class="play-score-status" id="play-score-status">0/3問正解</span>
               <div class="timer-bar-bg">
                 <div class="timer-bar-fill" id="timer-bar-fill"></div>
               </div>
@@ -1654,7 +1654,7 @@ import Footer from '../../components/Footer.astro';
     choiceCBtn.hidden = !hasFour;
     choiceDBtn.hidden = !hasFour;
 
-    playScoreStatus.textContent = `${currentStageItems.length}問中${stageScore}問正解`;
+    playScoreStatus.textContent = `${stageScore}/${currentStageItems.length}問正解`;
     questionText.innerHTML = '';
     const charSpans: HTMLSpanElement[] = [];
     for (const ch of Array.from(item.q)) {
@@ -1751,7 +1751,7 @@ import Footer from '../../components/Footer.astro';
     let reaction = '';
     if (isCorrect) {
       stageScore += 1;
-      playScoreStatus.textContent = `${currentStageItems.length}問中${stageScore}問正解`;
+      playScoreStatus.textContent = `${stageScore}/${currentStageItems.length}問正解`;
       reaction = mcProfile.ok[Math.floor(Math.random() * mcProfile.ok.length)];
     } else if (chosen === 'TIMEOUT') {
       reaction = mcProfile.timeout;
