@@ -91,3 +91,12 @@ sourceInfo:
 ## まとめ
 
 二俣川駅は、交通・商業・自然のバランスが非常に高いレベルでまとまった旭区の中核エリアです。まずは複数駅の相場と自分の通勤時間を比較しながら、希望に合う物件を探してみてください。
+
+<div class="pr-box" style="margin-top:24px;padding:16px 18px;border:1px solid #d9e0d9;border-radius:12px;background:#fafbf9;">
+  <p style="margin:0 0 6px;font-size:0.75rem;font-weight:700;color:#6b7280;letter-spacing:0.08em;">PR</p>
+  <p style="margin:0 0 8px;font-size:0.94rem;font-weight:700;">直通電車の通勤・通学時間を有効活用する「聴く読書」</p>
+  <p style="margin:0;font-size:0.9rem;">
+    <a href="https://px.a8.net/svt/ejp?a8mat=4BJ32F+95U5WY+5TB0+5YRHE" rel="sponsored noopener noreferrer" target="_blank">AmazonのオーディオブックAudible</a>
+    <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ32F+95U5WY+5TB0+5YRHE" alt="" />
+  </p>
+</div>

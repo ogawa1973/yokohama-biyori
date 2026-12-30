@@ -110,3 +110,12 @@ sourceInfo:
 
 ### Q. 横浜の通史（開港〜現代）もまとめて知りたいです
 **A.** 幕末の開港から関東大震災の復興、戦後、みなとみらい21、そして2027年のGREEN×EXPOまでを通しで読みたい方は、[横浜の歴史完全ガイド（1859年〜2027年）](/articles/hist-3/)もあわせてご覧ください。
+
+<div class="pr-box" style="margin-top:24px;padding:16px 18px;border:1px solid #d9e0d9;border-radius:12px;background:#fafbf9;">
+  <p style="margin:0 0 6px;font-size:0.75rem;font-weight:700;color:#6b7280;letter-spacing:0.08em;">PR</p>
+  <p style="margin:0 0 8px;font-size:0.94rem;font-weight:700;">幕末・歴史小説や教養を「聴く読書」で楽しむ</p>
+  <p style="margin:0;font-size:0.9rem;">
+    <a href="https://px.a8.net/svt/ejp?a8mat=4BJ32F+95U5WY+5TB0+5YRHE" rel="sponsored noopener noreferrer" target="_blank">AmazonのオーディオブックAudible</a>
+    <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BJ32F+95U5WY+5TB0+5YRHE" alt="" />
+  </p>
+</div>
