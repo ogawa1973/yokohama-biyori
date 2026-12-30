@@ -37,13 +37,6 @@ const groups = [
     label: '子育て・防災・救急',
     desc: 'クイックカード・夜間休日急患・#7119・#8000・ハザードマップ・小児医療費助成',
     tone: 'rose' as const,
-    callout: {
-      href: '/emergency/',
-      badge: '🚑 クイックカード',
-      title: '横浜 救急・子育てクイックカード',
-      desc: '#7119・#8000・夜間急病・避難場所を1画面でワンタップ確認',
-      cta: '開く →',
-    },
     entries: entries.filter((e) => childcareDisasterIds.has(e.id)),
   },
   {
@@ -65,4 +58,5 @@ const groups = [
   heroDescription="横浜の沿線別の住みやすさ・引っ越し準備から、子育て支援・防災・夜間急患ガイドまでまとめています。"
   entries={entries}
   groups={groups}
+  actionLink={{ href: '/emergency/', label: '救急・子育てクイックカード', tone: 'rose' }}
 />

@@ -34,6 +34,11 @@ interface Props {
   heroDescription: string;
   entries: CollectionEntry<'articles'>[];
   groups?: CategoryGroup[];
+  actionLink?: {
+    href: string;
+    label: string;
+    tone?: 'green' | 'rose';
+  };
 }
 
 const {
@@ -45,6 +50,7 @@ const {
   heroDescription,
   entries,
   groups,
+  actionLink,
 } = Astro.props;
 
 const activeGroups = groups ? groups.filter((g) => g.entries.length > 0) : null;
@@ -110,6 +116,19 @@ const categoryJsonLd = [
           <div class="hero-title-row">
             <h1>{heroTitle}</h1>
             <div class="hero-actions">
+              {actionLink && (
+                <a
+                  href={actionLink.href}
+                  class={`category-map-btn${actionLink.tone === 'rose' ? ' is-rose' : ''}`}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 6v12"></path>
+                    <path d="M6 12h12"></path>
+                    <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                  </svg>
+                  <span>{actionLink.label}</span>
+                </a>
+              )}
               {hasFinder && (
                 <button
                   type="button"
@@ -584,6 +603,18 @@ const categoryJsonLd = [
   .category-map-btn:hover,
   .category-map-btn.is-open {
     background-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .category-map-btn.is-rose {
+    border-color: #d97777;
+    background-color: #fff5f5;
+    color: #991b1b;
+  }
+
+  .category-map-btn.is-rose:hover {
+    background-color: #b91c1c;
+    border-color: #b91c1c;
     color: #ffffff;
   }
 
