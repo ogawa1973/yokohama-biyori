@@ -706,7 +706,10 @@ import Footer from '../../components/Footer.astro';
         '「スタートは毎回ランダム！各区3問中2問正解で横浜18区をめぐって、最終ゴールは市役所のある中区です！」',
         '「地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」',
       ],
-      stageIntro: (idx, ward) => `「STAGE ${idx + 1}『${ward}』！3問中2問正解でクリアだ！」`,
+      stageIntro: (idx, ward) =>
+        idx === STAGES.length - 1
+          ? '「いよいよ最終ステージ『中区』だ！7問中5問正解で全18区制覇、気合を入れていけ！」'
+          : `「STAGE ${idx + 1}『${ward}』！3問中2問正解でクリアだ！」`,
       ok: [
         '「見事だ！その決断力、まさにハマっ子の鑑だ！」',
         '「大正解！横浜の知識が冴えわたっているな！」',
@@ -742,7 +745,10 @@ import Footer from '../../components/Footer.astro';
         '「スタートは毎回ランダム！各区3問中2問正解で進んで、ゴールの市役所・中区を目指しましょ！」',
         '「迷ってる暇はないわよ〜。準備はいい？さあ、さっそく始めましょう！」',
       ],
-      stageIntro: (idx, ward) => `「STAGE ${idx + 1}は『${ward}』ね！3問中2問正解でクリアよ♪」`,
+      stageIntro: (idx, ward) =>
+        idx === STAGES.length - 1
+          ? '「ついに最終ステージ『中区』よ！7問中5問正解で全18区制覇よ、頑張って♪」'
+          : `「STAGE ${idx + 1}は『${ward}』ね！3問中2問正解でクリアよ♪」`,
       ok: [
         '「あら素敵！あなた、かなりの横浜通ね♪」',
         '「ビンゴ！そのセンス、私も見習いたいくらい！」',
@@ -1836,7 +1842,7 @@ import Footer from '../../components/Footer.astro';
     return {
       isFinal,
       total: isFinal ? 7 : 3,
-      pass: isFinal ? 4 : 2,
+      pass: isFinal ? 5 : 2,
     };
   }
 
@@ -1860,6 +1866,12 @@ import Footer from '../../components/Footer.astro';
         ? `「${clearedInfo.total}問中${clearedInfo.score}問正解で${clearedInfo.ward}をクリアしました。いよいよ最終ゴールの中区！${total}問中${pass}問正解で18区制覇です。」`
         : `「${clearedInfo.total}問中${clearedInfo.score}問正解で${clearedInfo.ward}をクリアしました。次は${nextWardName}にチャレンジです。」`;
       setMc('happy', msg, () => {
+        if (currentStageIdx === stageIdx && currentQIdx === 0) {
+          renderQuestion();
+        }
+      });
+    } else if (isFinal) {
+      setMc('normal', MC_PROFILES[activeMcKey].stageIntro(stageIdx, stage.ward), () => {
         if (currentStageIdx === stageIdx && currentQIdx === 0) {
           renderQuestion();
         }
