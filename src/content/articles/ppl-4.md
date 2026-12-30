@@ -17,7 +17,7 @@ sourceInfo:
       url: "https://www.city.yokohama.lg.jp/"
     - label: "横浜スタジアム 公式ホームページ"
       url: "https://www.yokohama-stadium.co.jp/"
-ctaType: "moving"
+ctaType: "audible"
 ---
 
 こんにちは、会社員ライターの健太（けんた）です。人口約377万人を擁する横浜は、日本のエンターテインメント・音楽・スポーツ・文化の世界へ数え切れないほどのスターを送り出してきた街です。

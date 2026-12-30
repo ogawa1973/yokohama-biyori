@@ -17,7 +17,7 @@ sourceInfo:
       url: "https://www.city.yokohama.lg.jp/"
     - label: "横浜スタジアム 公式ホームページ"
       url: "https://www.yokohama-stadium.co.jp/"
-ctaType: "moving"
+ctaType: "audible"
 ---
 
 こんにちは、ライターの美和（みわ）です。横浜市は人口377万人超を抱える大都市であり、スポーツ・音楽・芸能・文化・ビジネスの各分野へ数多くの著名人を送り出してきました。
