@@ -176,7 +176,7 @@ import Footer from '../../components/Footer.astro';
                   <button type="button" class="intro-sound-btn" id="intro-sound-on" aria-pressed="false">
                     <span class="intro-sound-icon">🔊</span>
                     <span class="intro-sound-title">サウンド ON</span>
-                    <small>BGM・効果音・読み上げあり</small>
+                    <small>BGM・効果音・読み上げ</small>
                   </button>
                   <button type="button" class="intro-sound-btn is-selected" id="intro-sound-off" aria-pressed="true">
                     <span class="intro-sound-icon">🔇</span>
@@ -2693,8 +2693,9 @@ import Footer from '../../components/Footer.astro';
     }
 
     .intro-sound-btn small {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       line-height: 1.25;
+      white-space: nowrap;
     }
 
     .intro-start-btn {
