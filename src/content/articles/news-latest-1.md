@@ -4,12 +4,12 @@ excerpt: "横浜市全18区（鶴見〜瀬谷）の年末年始スケジュー�
 category: "news"
 categoryLabel: "ニュース"
 area: "横浜市全域（全18区）"
-date: "2026.12.28"
+date: "2026.12.31"
 image: "/images/yokohama-city-hall.jpg"
 tags: ["#横浜", "#横浜市", "#年末年始", "#GREEN×EXPO2027", "#二俣川", "#鶴ヶ峰"]
 isNew: true
 writerId: "sakura"
-order: 1
+order: 0.8
 spotInfo:
   name: "横浜市 全18区 年末年始の暮らし案内"
   address: "神奈川県横浜市中区本町6-50-10（横浜市役所）ほか全18区役所"

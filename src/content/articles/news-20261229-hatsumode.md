@@ -4,7 +4,7 @@ excerpt: "2027年のお正月に参拝したい横浜の初詣スポット8選�
 category: "news"
 categoryLabel: "ニュース"
 area: "横浜全域（桜木町・中華街・港北・鶴見・金沢・旭）"
-date: "2026.12.30"
+date: "2026.12.31"
 image: "/images/news-hatsumode-yokohama.jpg"
 tags: ["#横浜", "#ニュース", "#初詣", "#2027年", "#伊勢山皇大神宮", "#おでかけ"]
 isNew: true
