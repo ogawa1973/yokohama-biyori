@@ -25,9 +25,10 @@ const amusementIds = new Set(['yokohama-03', 'yokohama-11', 'yokohama-05', 'yoko
 const aquariumIds = new Set(['yokohama-03']);
 const zooIds = new Set(['art-5', 'yokohama-08', 'yokohama-09']);
 const museumIds = new Set([
-  'yokohama-04', 'yokohama-14', 'yokohama-15', 'yokohama-17',
+  'yokohama-04', 'yokohama-15', 'yokohama-17',
   'yokohama-19', 'yokohama-20', 'yokohama-23',
 ]);
+const planetariumIds = new Set(['yokohama-14', 'yokohama-46']);
 const bowlingIds = new Set([
   'yokohama-37', 'bowling-1', 'bowling-2', 'bowling-3', 'bowling-4', 'bowling-5', 'bowling-6',
 ]);
@@ -38,7 +39,7 @@ const onsenIds = new Set([
 
 const classifiedIds = new Set([
   ...parkIds, ...amusementIds, ...aquariumIds, ...zooIds, ...museumIds,
-  ...bowlingIds, ...sportsIds, ...onsenIds,
+  ...planetariumIds, ...bowlingIds, ...sportsIds, ...onsenIds,
 ]);
 
 const groups = [
@@ -66,9 +67,16 @@ const groups = [
   {
     key: 'museum',
     label: '博物館',
-    desc: 'カップヌードルミュージアム・宇宙科学館・横浜美術館・三菱技術館・開港資料館ほか',
+    desc: 'カップヌードルミュージアム・横浜美術館・三菱技術館・開港資料館ほか',
     tone: 'indigo' as const,
     entries: entries.filter((e) => museumIds.has(e.id)),
+  },
+  {
+    key: 'planetarium',
+    label: 'プラネタリウム',
+    desc: 'コニカミノルタプラネタリアYOKOHAMA・はまぎん こども宇宙科学館（宇宙劇場）',
+    tone: 'indigo' as const,
+    entries: entries.filter((e) => planetariumIds.has(e.id)),
   },
   {
     key: 'bowling',
@@ -114,7 +122,7 @@ const groups = [
   breadcrumbLabel="おでかけ"
   eyebrow="YOKOHAMA OUTING & SPOTS"
   heroTitle="おでかけ"
-  heroDescription="横浜の公園・動物園・水族館・博物館・ボウリング場・温泉など、週末に行きたいおでかけスポットまとめ。"
+  heroDescription="横浜の公園・動物園・水族館・博物館・プラネタリウム・ボウリング場・温泉など、週末に行きたいおでかけスポットまとめ。"
   entries={entries}
   groups={groups}
 >

@@ -74,6 +74,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'yokohama-43': { lat: 35.4426, lng: 139.6458, place: '横浜中華街' },
   'yokohama-44': { lat: 35.4648, lng: 139.6238, place: 'IMMERSIVE JOURNEY 横浜（アソビル3F）' },
   'yokohama-45': { lat: 35.4546, lng: 139.6313, place: 'null²ⁿ（ヌルヌルネクサス）／ランドマークプラザ5F' },
+  'yokohama-46': { lat: 35.4622, lng: 139.6258, place: 'コニカミノルタプラネタリアYOKOHAMA（横濱ゲートタワー2F）' },
 
   // 暮らし・人気ハブ駅
   'move-01': { lat: 35.4638, lng: 139.5324, place: '二俣川駅（旭区）' },

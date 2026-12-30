@@ -719,4 +719,14 @@ export const EXTRA_QUIZ_ITEMS: ExtraQuizItem[] = [
     linkLabel: '18区人口・男女比',
     sourceStageIdx: 6,
   },
+  {
+    q: '横浜駅東口近くの横濱ゲートタワー2Fにある最新LEDドームのプラネタリウムは？',
+    labelA: 'プラネタリアYOKOHAMA',
+    labelB: 'はまぎん宇宙劇場',
+    answer: 'A',
+    note: '新高島駅徒歩1分・横浜駅東口徒歩3分の「コニカミノルタプラネタリアYOKOHAMA」です。',
+    href: '/articles/yokohama-46/',
+    linkLabel: 'プラネタリアYOKOHAMA',
+    sourceStageIdx: 16,
+  },
 ];
