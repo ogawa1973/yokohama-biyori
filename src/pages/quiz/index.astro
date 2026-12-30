@@ -1,0 +1,773 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<BaseLayout
+  title="3秒で答える！横浜「区・市・県」スピードクイズ | 横浜日和"
+  description="制限時間3秒！横浜市の18区か市外か？神奈川県立か横浜市立か？テンポよく遊べる2つのモードでハマっ子度をチェックできる横浜クイズです。"
+>
+  <Header />
+
+  <main class="quiz-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">3秒横浜クイズ</span>
+      </nav>
+
+      <section class="quiz-hero">
+        <span class="quiz-eyebrow">YOKOHAMA 3-SECOND QUIZ</span>
+        <h1>3秒で答える！横浜「区・市・県」クイズ</h1>
+        <p class="quiz-lead">
+          1問につき制限時間は<strong>3秒</strong>！迷いやすい横浜の区・境界駅・公共施設をテンポよく答えて、ハマっ子度をチェックしましょう。
+        </p>
+      </section>
+
+      <section class="quiz-card" id="yokohama-quiz">
+        <!-- Mode Select Screen -->
+        <div class="quiz-screen" id="quiz-start-screen">
+          <h2 class="quiz-step-title">遊ぶモードを選んでスタート</h2>
+          <div class="quiz-mode-grid">
+            <button type="button" class="quiz-mode-btn" data-start-mode="ward">
+              <span class="mode-badge">モード①｜地名・駅編</span>
+              <strong>横浜の区？ それとも市外？</strong>
+              <span class="mode-desc">「青葉区」「麻生区」「たまプラーザ」「武蔵小杉」など全10問</span>
+              <span class="mode-cta">3秒チャレンジ開始 →</span>
+            </button>
+
+            <button type="button" class="quiz-mode-btn is-blue" data-start-mode="owner">
+              <span class="mode-badge">モード②｜公共施設編</span>
+              <strong>神奈川県？ それとも横浜市？</strong>
+              <span class="mode-desc">「四季の森公園」「ズーラシア」「KAAT」「保土ケ谷公園」など全10問</span>
+              <span class="mode-cta">3秒チャレンジ開始 →</span>
+            </button>
+          </div>
+          <p class="quiz-hint">※PCではキーボードの <code>1</code> / <code>2</code> または <code>←</code> / <code>→</code> キーでも回答できます。</p>
+        </div>
+
+        <!-- Play Screen -->
+        <div class="quiz-screen" id="quiz-play-screen" hidden>
+          <div class="play-top">
+            <span class="play-mode-label" id="play-mode-label"></span>
+            <span class="play-progress" id="play-progress">1 / 10</span>
+          </div>
+
+          <div class="timer-wrap" aria-live="off">
+            <div class="timer-bar-bg">
+              <div class="timer-bar-fill" id="timer-bar-fill"></div>
+            </div>
+            <span class="timer-sec" id="timer-sec">3.0秒</span>
+          </div>
+
+          <div class="question-box">
+            <p class="question-sub" id="question-sub">ここはどっち？</p>
+            <h2 class="question-text" id="question-text"></h2>
+          </div>
+
+          <div class="choice-grid" id="choice-grid">
+            <button type="button" class="choice-btn" id="choice-a" data-choice="A"></button>
+            <button type="button" class="choice-btn" id="choice-b" data-choice="B"></button>
+          </div>
+
+          <div class="feedback-box" id="feedback-box" hidden>
+            <div class="feedback-head">
+              <strong class="feedback-verdict" id="feedback-verdict"></strong>
+              <button type="button" class="feedback-next-btn" id="feedback-next-btn">次へ →</button>
+            </div>
+            <p class="feedback-note" id="feedback-note"></p>
+          </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="quiz-screen" id="quiz-result-screen" hidden>
+          <span class="result-eyebrow">RESULT</span>
+          <h2 class="result-score" id="result-score"></h2>
+          <p class="result-rank" id="result-rank"></p>
+
+          <div class="result-actions">
+            <button type="button" class="result-btn is-primary" id="retry-btn">もう一回挑戦する</button>
+            <button type="button" class="result-btn" id="switch-mode-btn">別のモードで遊ぶ</button>
+            <button type="button" class="result-btn" id="share-copy-btn">結果をコピーしてシェア</button>
+          </div>
+          <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
+
+          <div class="review-section">
+            <h3>全10問のふりかえり＆関連記事</h3>
+            <ul class="review-list" id="review-list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  interface QuizItem {
+    q: string;
+    answer: 'A' | 'B';
+    note: string;
+    href?: string;
+    linkLabel?: string;
+  }
+
+  interface QuizMode {
+    title: string;
+    subPrompt: string;
+    labelA: string;
+    labelB: string;
+    items: QuizItem[];
+  }
+
+  const QUIZ_MODES: Record<'ward' | 'owner', QuizMode> = {
+    ward: {
+      title: '横浜の区？ それとも市外？',
+      subPrompt: 'この地名・駅はどっち？',
+      labelA: '横浜市の区！',
+      labelB: '市外（横浜じゃない）',
+      items: [
+        { q: '青葉区', answer: 'A', note: '横浜市青葉区。たまプラーザ・あざみ野などを擁する人気エリアです。', href: '/articles/move-21/', linkLabel: 'たまプラーザ住みやすさ' },
+        { q: '麻生区', answer: 'B', note: '川崎市麻生区（あさおく）。新百合ヶ丘が中心です。' },
+        { q: '都筑区', answer: 'A', note: '横浜市都筑区。センター北・センター南の港北ニュータウンエリアです。', href: '/articles/move-22/', linkLabel: 'センター北・南ガイド' },
+        { q: '宮前区', answer: 'B', note: '川崎市宮前区。鷺沼・宮前平などがある川崎市の区です。' },
+        { q: 'たまプラーザ', answer: 'A', note: '横浜市青葉区美しが丘にあります（隣の鷺沼駅は川崎市宮前区）。', href: '/articles/move-21/', linkLabel: 'たまプラーザの記事' },
+        { q: '武蔵小杉', answer: 'B', note: '川崎市中原区にあるターミナル駅です。' },
+        { q: '長津田', answer: 'A', note: '横浜市緑区長津田。JR横浜線・東急田園都市線・こどもの国線が接続します。' },
+        { q: '新百合ヶ丘', answer: 'B', note: '川崎市麻生区にある小田急線の主要駅です。' },
+        { q: '大船駅', answer: 'B', note: '駅所在地は鎌倉市大船（北側の一部が横浜市栄区にかかります）。', href: '/articles/edu-18/', linkLabel: '栄光学園（大船）記事' },
+        { q: '二俣川', answer: 'A', note: '横浜市旭区二俣川。運転免許センターや相鉄線の拠点駅です。', href: '/articles/move-01/', linkLabel: '二俣川住みやすさ' },
+      ],
+    },
+    owner: {
+      title: '神奈川県？ それとも横浜市？',
+      subPrompt: 'この施設を設置・所有しているのは？',
+      labelA: '神奈川県（県立）',
+      labelB: '横浜市（市立）',
+      items: [
+        { q: '四季の森公園', answer: 'A', note: '緑区と旭区にまたがる「神奈川県立四季の森公園」です。', href: '/articles/yokohama-29/', linkLabel: '四季の森公園ガイド' },
+        { q: 'こども自然公園（大池公園）', answer: 'B', note: '旭区にある横浜市立の大きな公園です。', href: '/articles/art-3/', linkLabel: 'こども自然公園ガイド' },
+        { q: 'よこはま動物園ズーラシア', answer: 'B', note: '横浜市が設置する横浜市立の動物園です（旭区上白根町）。', href: '/articles/art-5/', linkLabel: 'ズーラシアガイド' },
+        { q: '保土ケ谷公園', answer: 'A', note: '神奈川区〜保土ケ谷区にある「神奈川県立保土ケ谷公園」です。', href: '/articles/yokohama-39/', linkLabel: '保土ケ谷球場・公園' },
+        { q: '横浜美術館', answer: 'B', note: 'みなとみらいにある横浜市立の美術館です。', href: '/articles/yokohama-15/', linkLabel: '横浜美術館ガイド' },
+        { q: 'KAAT神奈川芸術劇場', answer: 'A', note: '神奈川県が設置し、公益財団法人が運営する県立文化施設です。', href: '/articles/ent-theater-2/', linkLabel: 'KAATガイド' },
+        { q: '三ツ池公園', answer: 'A', note: '鶴見区にある桜の名所「神奈川県立三ツ池公園」です。', href: '/articles/yokohama-25/', linkLabel: '三ツ池公園ガイド' },
+        { q: 'はまぎん こども宇宙科学館', answer: 'B', note: '磯子区洋光台にある「横浜こども科学館」（横浜市立）です。', href: '/articles/yokohama-14/', linkLabel: '宇宙科学館ガイド' },
+        { q: '野毛山動物園', answer: 'B', note: '西区老松町にある入園無料の横浜市立動物園です。', href: '/articles/yokohama-08/', linkLabel: '野毛山動物園ガイド' },
+        { q: '横浜開港資料館', answer: 'B', note: '中区日本大通にある横浜市が設置した歴史資料館です。', href: '/articles/yokohama-23/', linkLabel: '横浜開港資料館ガイド' },
+      ],
+    },
+  };
+
+  const DURATION_MS = 3000;
+  const AUTO_NEXT_MS = 1200;
+
+  const startScreen = document.getElementById('quiz-start-screen')!;
+  const playScreen = document.getElementById('quiz-play-screen')!;
+  const resultScreen = document.getElementById('quiz-result-screen')!;
+
+  const playModeLabel = document.getElementById('play-mode-label')!;
+  const playProgress = document.getElementById('play-progress')!;
+  const timerBarFill = document.getElementById('timer-bar-fill') as HTMLElement;
+  const timerSec = document.getElementById('timer-sec')!;
+  const questionSub = document.getElementById('question-sub')!;
+  const questionText = document.getElementById('question-text')!;
+  const choiceABtn = document.getElementById('choice-a') as HTMLButtonElement;
+  const choiceBBtn = document.getElementById('choice-b') as HTMLButtonElement;
+  const feedbackBox = document.getElementById('feedback-box')!;
+  const feedbackVerdict = document.getElementById('feedback-verdict')!;
+  const feedbackNote = document.getElementById('feedback-note')!;
+  const feedbackNextBtn = document.getElementById('feedback-next-btn') as HTMLButtonElement;
+
+  const resultScore = document.getElementById('result-score')!;
+  const resultRank = document.getElementById('result-rank')!;
+  const reviewList = document.getElementById('review-list')!;
+  const shareCopied = document.getElementById('share-copied')!;
+
+  let currentModeKey: 'ward' | 'owner' = 'ward';
+  let currentIndex = 0;
+  let score = 0;
+  let results: { item: QuizItem; chosen: 'A' | 'B' | 'TIMEOUT'; isCorrect: boolean }[] = [];
+  let rafId = 0;
+  let nextTimer = 0;
+  let questionStart = 0;
+  let locked = false;
+
+  function showScreen(target: 'start' | 'play' | 'result') {
+    startScreen.hidden = target !== 'start';
+    playScreen.hidden = target !== 'play';
+    resultScreen.hidden = target !== 'result';
+  }
+
+  function clearTimers() {
+    if (rafId) cancelAnimationFrame(rafId);
+    if (nextTimer) clearTimeout(nextTimer);
+    rafId = 0;
+    nextTimer = 0;
+  }
+
+  function startMode(modeKey: 'ward' | 'owner') {
+    clearTimers();
+    currentModeKey = modeKey;
+    currentIndex = 0;
+    score = 0;
+    results = [];
+    const mode = QUIZ_MODES[modeKey];
+    playModeLabel.textContent = mode.title;
+    questionSub.textContent = mode.subPrompt;
+    choiceABtn.textContent = mode.labelA;
+    choiceBBtn.textContent = mode.labelB;
+    showScreen('play');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    clearTimers();
+    locked = false;
+    const mode = QUIZ_MODES[currentModeKey];
+    const item = mode.items[currentIndex];
+    playProgress.textContent = `${currentIndex + 1} / ${mode.items.length}`;
+    questionText.textContent = item.q;
+    feedbackBox.hidden = true;
+    choiceABtn.disabled = false;
+    choiceBBtn.disabled = false;
+    choiceABtn.className = 'choice-btn';
+    choiceBBtn.className = 'choice-btn';
+    timerBarFill.style.width = '100%';
+    timerBarFill.classList.remove('is-urgent');
+    timerSec.textContent = '3.0秒';
+
+    questionStart = performance.now();
+    const tick = (now: number) => {
+      if (locked) return;
+      const elapsed = now - questionStart;
+      const remain = Math.max(0, DURATION_MS - elapsed);
+      const pct = (remain / DURATION_MS) * 100;
+      timerBarFill.style.width = `${pct}%`;
+      timerSec.textContent = `${(remain / 1000).toFixed(1)}秒`;
+      if (remain <= 1000) timerBarFill.classList.add('is-urgent');
+      if (remain <= 0) {
+        submitAnswer('TIMEOUT');
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function submitAnswer(chosen: 'A' | 'B' | 'TIMEOUT') {
+    if (locked) return;
+    locked = true;
+    clearTimers();
+
+    const mode = QUIZ_MODES[currentModeKey];
+    const item = mode.items[currentIndex];
+    const isCorrect = chosen === item.answer;
+    if (isCorrect) score += 1;
+    results.push({ item, chosen, isCorrect });
+
+    choiceABtn.disabled = true;
+    choiceBBtn.disabled = true;
+
+    if (item.answer === 'A') choiceABtn.classList.add('is-correct');
+    else choiceBBtn.classList.add('is-correct');
+    if (chosen === 'A' && !isCorrect) choiceABtn.classList.add('is-wrong');
+    if (chosen === 'B' && !isCorrect) choiceBBtn.classList.add('is-wrong');
+
+    feedbackBox.hidden = false;
+    feedbackBox.className = `feedback-box ${isCorrect ? 'is-ok' : 'is-ng'}`;
+    feedbackVerdict.textContent =
+      chosen === 'TIMEOUT'
+        ? `⏱️ 時間切れ！ 正解は「${item.answer === 'A' ? mode.labelA : mode.labelB}」`
+        : isCorrect
+          ? '⭕ 正解！'
+          : `❌ ざんねん！ 正解は「${item.answer === 'A' ? mode.labelA : mode.labelB}」`;
+    feedbackNote.textContent = item.note;
+
+    nextTimer = window.setTimeout(advanceQuestion, AUTO_NEXT_MS);
+  }
+
+  function advanceQuestion() {
+    clearTimers();
+    const mode = QUIZ_MODES[currentModeKey];
+    if (currentIndex + 1 < mode.items.length) {
+      currentIndex += 1;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    clearTimers();
+    showScreen('result');
+    const mode = QUIZ_MODES[currentModeKey];
+    resultScore.textContent = `${mode.items.length}問中 ${score}問正解！`;
+
+    let rank = '横浜ビギナー（まずはおでかけ記事をチェック！）';
+    if (score === 10) rank = '👑 完璧！生粋のハマっ子マスター';
+    else if (score >= 8) rank = '✨ かなりの横浜ツウ！';
+    else if (score >= 5) rank = '🌿 横浜中級者！あともう少し';
+    resultRank.textContent = rank;
+    shareCopied.hidden = true;
+
+    reviewList.innerHTML = '';
+    results.forEach(({ item, isCorrect }) => {
+      const li = document.createElement('li');
+      li.className = `review-item ${isCorrect ? 'is-ok' : 'is-ng'}`;
+      const badge = isCorrect ? '⭕' : '❌';
+      const ansText = item.answer === 'A' ? mode.labelA : mode.labelB;
+      const linkHtml = item.href
+        ? ` <a href="${item.href}" class="review-link">${item.linkLabel || '記事を見る'} →</a>`
+        : '';
+      li.innerHTML = `
+        <div class="review-top">
+          <span class="review-badge">${badge}</span>
+          <strong>${item.q}</strong>
+          <span class="review-ans">${ansText}</span>
+        </div>
+        <p class="review-note">${item.note}${linkHtml}</p>
+      `;
+      reviewList.appendChild(li);
+    });
+  }
+
+  document.querySelectorAll('[data-start-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = btn.getAttribute('data-start-mode') as 'ward' | 'owner';
+      startMode(m);
+    });
+  });
+
+  choiceABtn.addEventListener('click', () => submitAnswer('A'));
+  choiceBBtn.addEventListener('click', () => submitAnswer('B'));
+  feedbackNextBtn.addEventListener('click', advanceQuestion);
+
+  document.getElementById('retry-btn')?.addEventListener('click', () => startMode(currentModeKey));
+  document.getElementById('switch-mode-btn')?.addEventListener('click', () => showScreen('start'));
+
+  document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
+    const mode = QUIZ_MODES[currentModeKey];
+    const text = `【横浜3秒クイズ】「${mode.title}」で ${mode.items.length}問中${score}問正解！\nhttps://yokohama-biyori.com/quiz/`;
+    try {
+      await navigator.clipboard.writeText(text);
+      shareCopied.hidden = false;
+    } catch {
+      shareCopied.hidden = false;
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (playScreen.hidden) return;
+    if (!locked) {
+      if (e.key === '1' || e.key === 'ArrowLeft') submitAnswer('A');
+      if (e.key === '2' || e.key === 'ArrowRight') submitAnswer('B');
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      advanceQuestion();
+    }
+  });
+</script>
+
+<style>
+  .quiz-page {
+    padding-block: 24px 56px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 16px;
+  }
+
+  .quiz-hero {
+    margin-bottom: 20px;
+  }
+
+  .quiz-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+  }
+
+  .quiz-hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.65rem;
+    color: var(--color-ink);
+  }
+
+  .quiz-lead {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--color-ink-muted);
+    line-height: 1.7;
+  }
+
+  .quiz-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    max-width: 780px;
+  }
+
+  .quiz-step-title {
+    margin: 0 0 16px;
+    font-size: 1.1rem;
+  }
+
+  .quiz-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .quiz-mode-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    border: 2px solid #cbe0d2;
+    background: #f6fbf8;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .quiz-mode-btn.is-blue {
+    border-color: #c8daee;
+    background: #f5f9fe;
+  }
+
+  .quiz-mode-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+
+  .mode-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .quiz-mode-btn strong {
+    font-size: 1.06rem;
+    color: var(--color-ink);
+  }
+
+  .mode-desc {
+    font-size: 0.83rem;
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+  }
+
+  .mode-cta {
+    margin-top: 4px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+  }
+
+  .quiz-hint {
+    margin: 14px 0 0;
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+  }
+
+  .play-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .play-mode-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .play-progress {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .timer-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .timer-bar-bg {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: #eceae4;
+    overflow: hidden;
+  }
+
+  .timer-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--color-primary);
+    transition: background-color 0.2s ease;
+  }
+
+  .timer-bar-fill.is-urgent {
+    background: #d9534f;
+  }
+
+  .timer-sec {
+    min-width: 44px;
+    text-align: right;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .question-box {
+    text-align: center;
+    padding: 18px 12px 22px;
+    margin-bottom: 18px;
+    border-radius: var(--radius-md);
+    background: var(--bg-warm);
+  }
+
+  .question-sub {
+    margin: 0 0 6px;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+  }
+
+  .question-text {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .choice-btn {
+    padding: 18px 14px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-border);
+    background: #ffffff;
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: #f5faf7;
+  }
+
+  .choice-btn.is-correct {
+    border-color: #2f7d4b;
+    background: #ebf7ef;
+    color: #1f5c35;
+  }
+
+  .choice-btn.is-wrong {
+    border-color: #c94a4a;
+    background: #fdeeee;
+    color: #962b2b;
+  }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: #fafbf9;
+  }
+
+  .feedback-box.is-ok {
+    border-color: #a9d5b8;
+    background: #f2faf4;
+  }
+
+  .feedback-box.is-ng {
+    border-color: #ebc2c2;
+    background: #fdf5f5;
+  }
+
+  .feedback-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .feedback-verdict {
+    font-size: 0.96rem;
+  }
+
+  .feedback-next-btn {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .feedback-note {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--color-ink-muted);
+    line-height: 1.55;
+  }
+
+  .result-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary);
+  }
+
+  .result-score {
+    margin: 4px 0 6px;
+    font-size: 1.7rem;
+  }
+
+  .result-rank {
+    margin: 0 0 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .result-btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .result-btn.is-primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .share-copied {
+    margin: 0 0 14px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .review-section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .review-section h3 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+  }
+
+  .review-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .review-item {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: #fafbf9;
+  }
+
+  .review-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .review-ans {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .review-note {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+  }
+
+  .review-link {
+    display: inline-block;
+    margin-left: 6px;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .quiz-card {
+      padding: 18px 16px;
+    }
+
+    .quiz-mode-grid,
+    .choice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .question-text {
+      font-size: 1.35rem;
+    }
+  }
+</style>
