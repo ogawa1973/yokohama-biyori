@@ -82,6 +82,7 @@ export const NAV_ITEMS = [
   { label: '暮らし', href: '/moving/', filter: 'all' },
   { label: '教育', href: '/education/', filter: 'all' },
   { label: '歴史', href: '/history/', filter: 'all' },
+  { label: 'ゲーム', href: '/quiz/', filter: 'all' },
 ] as const;
 
 export const LOCAL_TAGS = [

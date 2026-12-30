@@ -19,29 +19,50 @@ import Footer from '../../components/Footer.astro';
       </nav>
 
       <section class="quiz-hero">
-        <span class="quiz-eyebrow">YOKOHAMA 3-SECOND QUIZ</span>
-        <h1>3秒で答える！横浜「区・市・県」クイズ</h1>
+        <span class="quiz-eyebrow">YOKOHAMA 3-SECOND GAME</span>
+        <h1>3秒で答える！横浜スピードクイズ</h1>
         <p class="quiz-lead">
-          1問につき制限時間は<strong>3秒</strong>！迷いやすい横浜の区・境界駅・公共施設をテンポよく答えて、ハマっ子度をチェックしましょう。
+          1問につき制限時間は<strong>3秒</strong>！横浜の区・境界駅・公共施設からEXPO 2027・おでかけ・歴史・教育まで、全5ジャンルのクイズで遊べます。
         </p>
       </section>
 
       <section class="quiz-card" id="yokohama-quiz">
         <!-- Mode Select Screen -->
         <div class="quiz-screen" id="quiz-start-screen">
-          <h2 class="quiz-step-title">遊ぶモードを選んでスタート</h2>
+          <h2 class="quiz-step-title">遊ぶジャンルを選んでスタート</h2>
           <div class="quiz-mode-grid">
             <button type="button" class="quiz-mode-btn" data-start-mode="ward">
-              <span class="mode-badge">モード①｜地名・駅編</span>
+              <span class="mode-badge">暮らし①｜地名・駅編</span>
               <strong>横浜の区？ それとも市外？</strong>
               <span class="mode-desc">「青葉区」「麻生区」「たまプラーザ」「武蔵小杉」など全10問</span>
               <span class="mode-cta">3秒チャレンジ開始 →</span>
             </button>
 
             <button type="button" class="quiz-mode-btn is-blue" data-start-mode="owner">
-              <span class="mode-badge">モード②｜公共施設編</span>
+              <span class="mode-badge">暮らし②｜公共施設編</span>
               <strong>神奈川県？ それとも横浜市？</strong>
               <span class="mode-desc">「四季の森公園」「ズーラシア」「KAAT」「保土ケ谷公園」など全10問</span>
+              <span class="mode-cta">3秒チャレンジ開始 →</span>
+            </button>
+
+            <button type="button" class="quiz-mode-btn" data-start-mode="expo">
+              <span class="mode-badge">EXPO 2027編</span>
+              <strong>GREEN×EXPO 2027 クイズ</strong>
+              <span class="mode-desc">会場・開幕日・シャトルバス4駅・公式キャラなど全6問</span>
+              <span class="mode-cta">3秒チャレンジ開始 →</span>
+            </button>
+
+            <button type="button" class="quiz-mode-btn is-rose" data-start-mode="spot">
+              <span class="mode-badge">おでかけ・エンタメ・スポーツ編</span>
+              <strong>横浜スポット＆会場クイズ</strong>
+              <span class="mode-desc">ズーラシア・ハマスタ・Kアリーナ・横アリなど全8問</span>
+              <span class="mode-cta">3秒チャレンジ開始 →</span>
+            </button>
+
+            <button type="button" class="quiz-mode-btn is-amber" data-start-mode="history">
+              <span class="mode-badge">歴史・教育編</span>
+              <strong>横浜の歴史＆学校クイズ</strong>
+              <span class="mode-desc">横浜開港・日本大通り・御三家・旭区の歴史など全8問</span>
               <span class="mode-cta">3秒チャレンジ開始 →</span>
             </button>
           </div>
@@ -109,6 +130,8 @@ import Footer from '../../components/Footer.astro';
 <script>
   interface QuizItem {
     q: string;
+    labelA?: string;
+    labelB?: string;
     answer: 'A' | 'B';
     note: string;
     href?: string;
@@ -123,7 +146,7 @@ import Footer from '../../components/Footer.astro';
     items: QuizItem[];
   }
 
-  const QUIZ_MODES: Record<'ward' | 'owner', QuizMode> = {
+  const QUIZ_MODES: Record<'ward' | 'owner' | 'expo' | 'spot' | 'history', QuizMode> = {
     ward: {
       title: '横浜の区？ それとも市外？',
       subPrompt: 'この地名・駅はどっち？',
@@ -160,6 +183,52 @@ import Footer from '../../components/Footer.astro';
         { q: '横浜開港資料館', answer: 'B', note: '中区日本大通にある横浜市が設置した歴史資料館です。', href: '/articles/yokohama-23/', linkLabel: '横浜開港資料館ガイド' },
       ],
     },
+    expo: {
+      title: 'GREEN×EXPO 2027 クイズ',
+      subPrompt: '正しいのはどっち？',
+      labelA: 'A',
+      labelB: 'B',
+      items: [
+        { q: 'GREEN×EXPO 2027 の会場は？', labelA: '旧上瀬谷通信施設', labelB: 'みなとみらい臨港パーク', answer: 'A', note: '旭区・瀬谷区にまたがる旧上瀬谷通信施設で開催されます。', href: '/articles/expo-1/', linkLabel: 'EXPO 2027完全ガイド' },
+        { q: '開幕日はいつ？', labelA: '2027年4月13日', labelB: '2027年3月19日', answer: 'B', note: '2027年3月19日〜9月26日まで開催されます。', href: '/articles/expo-7/', linkLabel: 'チケット・見どころ' },
+        { q: '公式マスコットキャラクターは？', labelA: 'トゥンクトゥンク', labelB: 'ミャクミャク', answer: 'A', note: '公式マスコットは「トゥンクトゥンク」です。', href: '/articles/expo-9/', linkLabel: '特別ナンバープレート' },
+        { q: 'シャトルバス発着駅に「二俣川駅」は含まれる？', labelA: '含まれる', labelB: '含まれない', answer: 'B', note: '発着4駅は瀬谷・三ツ境・十日市場・南町田グランベリーパークです。', href: '/articles/expo-2/', linkLabel: 'アクセス・シャトル解説' },
+        { q: 'GREEN×EXPO 2027 の博覧会クラスは？', labelA: '最上位のA1クラス', labelB: '地域限定のBクラス', answer: 'A', note: 'BIE認定・AIPH承認の国際園芸博覧会（最上位A1クラス）です。', href: '/articles/expo-1/', linkLabel: '開催概要を読む' },
+        { q: '特別仕様ナンバープレートの交付は横浜市民だけ？', labelA: '横浜市内限定', labelB: '全国で申込可能', answer: 'B', note: '全国の運輸支局・軽自動車検査協会で申込可能です。', href: '/articles/expo-9/', linkLabel: 'ナンバープレート記事' },
+      ],
+    },
+    spot: {
+      title: '横浜スポット＆会場クイズ',
+      subPrompt: '正しいのはどっち？',
+      labelA: 'A',
+      labelB: 'B',
+      items: [
+        { q: 'よこはま動物園ズーラシアの所在地は？', labelA: '旭区', labelB: '緑区', answer: 'A', note: '旭区上白根町にあります（隣接の四季の森公園は緑区・旭区）。', href: '/articles/art-5/', linkLabel: 'ズーラシアガイド' },
+        { q: 'Kアリーナ横浜の最大収容人数は？', labelA: '約5千人', labelB: '約2万人', answer: 'B', note: '音楽特化型としては世界最大級の約20,000席を誇ります。', href: '/articles/ent-live-2/', linkLabel: 'Kアリーナ横浜ガイド' },
+        { q: '横浜スタジアムの最寄りJR駅は？', labelA: '関内駅', labelB: '桜木町駅', answer: 'A', note: 'JR関内駅南口から徒歩約2分です。', href: '/articles/yokohama-39/', linkLabel: 'スポーツ施設ガイド' },
+        { q: '帆船日本丸が展示されているのは？', labelA: '山下公園', labelB: 'みなとみらい', answer: 'B', note: '桜木町駅徒歩5分の日本丸メモリアルパークにあります（山下公園は氷川丸）。', href: '/articles/yokohama-01/', linkLabel: 'みなとみらい散歩' },
+        { q: '横浜アリーナ（横アリ）の最寄り駅は？', labelA: '新横浜駅', labelB: '横浜駅', answer: 'A', note: '新横浜駅から徒歩約4〜5分です。', href: '/articles/ent-live-4/', linkLabel: '横浜アリーナガイド' },
+        { q: '落合陽一プロデュース常設シアター「null²ⁿ」があるのは？', labelA: 'アソビル', labelB: 'ランドマークプラザ', answer: 'B', note: 'ランドマークプラザ5Fにあります（アソビル3FはピラミッドVR）。', href: '/articles/yokohama-45/', linkLabel: 'null²ⁿガイド' },
+        { q: '横浜・八景島シーパラダイスは何区？', labelA: '金沢区', labelB: '磯子区', answer: 'A', note: '金沢区八景島にあります。', href: '/articles/yokohama-03/', linkLabel: 'シーパラガイド' },
+        { q: '「横浜ブルク13」がある商業施設は？', labelA: 'MARK IS', labelB: 'コレットマーレ', answer: 'B', note: '桜木町駅前のコレットマーレ6Fにあります。', href: '/articles/cinema-2/', linkLabel: '横浜ブルク13ガイド' },
+      ],
+    },
+    history: {
+      title: '横浜の歴史＆学校クイズ',
+      subPrompt: '正しいのはどっち？',
+      labelA: 'A',
+      labelB: 'B',
+      items: [
+        { q: '「横浜開港記念日」は毎年何月何日？', labelA: '6月2日', labelB: '7月1日', answer: 'A', note: '旧暦の安政6年6月2日にちなみ、毎年6月2日です。', href: '/articles/hist-13/', linkLabel: '幕末の横浜ガイド' },
+        { q: '1866年「豚屋火事」の後に整備された日本初の西洋式街路は？', labelA: '山下公園通り', labelB: '日本大通り', answer: 'B', note: '延焼防止の大通りとして日本大通りが整備されました。', href: '/articles/hist-13/', linkLabel: '幕末横浜史跡めぐり' },
+        { q: '神奈川「男子御三家」の3校といえば？', labelA: '聖光・栄光・浅野', labelB: '聖光・慶應・浅野', answer: 'A', note: '聖光学院・栄光学園・浅野が神奈川男子御三家です。', href: '/articles/edu-16/', linkLabel: '神奈川男子御三家比較' },
+        { q: '旭区が保土ケ谷区から分区して誕生したのは？', labelA: '1989年（平成元年）', labelB: '1969年（昭和44年）', answer: 'B', note: '1969年（昭和44年）10月1日に誕生しました。', href: '/articles/hist-1/', linkLabel: '旭区の歴史ガイド' },
+        { q: '1854年にペリーと日米和親条約を結んだのは現在のどこ？', labelA: '横浜開港資料館周辺', labelB: '横浜赤レンガ倉庫', answer: 'A', note: '現在の横浜開港資料館・開港広場公園の場所です。', href: '/articles/yokohama-23/', linkLabel: '横浜開港資料館' },
+        { q: '横浜市立の公立中高一貫校2校は、南高附属中とどこ？', labelA: '横浜翠嵐附属中', labelB: 'YSFH附属中', answer: 'B', note: '横浜サイエンスフロンティア高校附属中（YSFH附属）です。', href: '/articles/edu-30/', linkLabel: '公立中高一貫校ガイド' },
+        { q: '「横浜雙葉」がある最寄りエリアは？', labelA: '元町・山手', labelB: '新子安', answer: 'A', note: '中区山手町（元町・中華街駅徒歩6分）にあります（新子安は浅野）。', href: '/articles/edu-22/', linkLabel: '横浜雙葉ガイド' },
+        { q: '横浜駅きた西口徒歩1分のIT専門学校（岩崎学園）は？', labelA: '横浜デジタルアーツ', labelB: '情報科学専門学校', answer: 'B', note: '鶴屋町の情報科学専門学校（ISC）です（YDAは新横浜）。', href: '/articles/edu-vocational-2/', linkLabel: '情報科学専門学校' },
+      ],
+    },
   };
 
   const DURATION_MS = 3000;
@@ -187,7 +256,7 @@ import Footer from '../../components/Footer.astro';
   const reviewList = document.getElementById('review-list')!;
   const shareCopied = document.getElementById('share-copied')!;
 
-  let currentModeKey: 'ward' | 'owner' = 'ward';
+  let currentModeKey: 'ward' | 'owner' | 'expo' | 'spot' | 'history' = 'ward';
   let currentIndex = 0;
   let score = 0;
   let results: { item: QuizItem; chosen: 'A' | 'B' | 'TIMEOUT'; isCorrect: boolean }[] = [];
@@ -209,7 +278,7 @@ import Footer from '../../components/Footer.astro';
     nextTimer = 0;
   }
 
-  function startMode(modeKey: 'ward' | 'owner') {
+  function startMode(modeKey: 'ward' | 'owner' | 'expo' | 'spot' | 'history') {
     clearTimers();
     currentModeKey = modeKey;
     currentIndex = 0;
@@ -231,6 +300,8 @@ import Footer from '../../components/Footer.astro';
     const item = mode.items[currentIndex];
     playProgress.textContent = `${currentIndex + 1} / ${mode.items.length}`;
     questionText.textContent = item.q;
+    choiceABtn.textContent = item.labelA || mode.labelA;
+    choiceBBtn.textContent = item.labelB || mode.labelB;
     feedbackBox.hidden = true;
     choiceABtn.disabled = false;
     choiceBBtn.disabled = false;
@@ -279,12 +350,13 @@ import Footer from '../../components/Footer.astro';
 
     feedbackBox.hidden = false;
     feedbackBox.className = `feedback-box ${isCorrect ? 'is-ok' : 'is-ng'}`;
+    const ansLabel = item.answer === 'A' ? (item.labelA || mode.labelA) : (item.labelB || mode.labelB);
     feedbackVerdict.textContent =
       chosen === 'TIMEOUT'
-        ? `⏱️ 時間切れ！ 正解は「${item.answer === 'A' ? mode.labelA : mode.labelB}」`
+        ? `⏱️ 時間切れ！ 正解は「${ansLabel}」`
         : isCorrect
           ? '⭕ 正解！'
-          : `❌ ざんねん！ 正解は「${item.answer === 'A' ? mode.labelA : mode.labelB}」`;
+          : `❌ ざんねん！ 正解は「${ansLabel}」`;
     feedbackNote.textContent = item.note;
 
     nextTimer = window.setTimeout(advanceQuestion, AUTO_NEXT_MS);
@@ -319,7 +391,7 @@ import Footer from '../../components/Footer.astro';
       const li = document.createElement('li');
       li.className = `review-item ${isCorrect ? 'is-ok' : 'is-ng'}`;
       const badge = isCorrect ? '⭕' : '❌';
-      const ansText = item.answer === 'A' ? mode.labelA : mode.labelB;
+      const ansText = item.answer === 'A' ? (item.labelA || mode.labelA) : (item.labelB || mode.labelB);
       const linkHtml = item.href
         ? ` <a href="${item.href}" class="review-link">${item.linkLabel || '記事を見る'} →</a>`
         : '';
@@ -337,7 +409,7 @@ import Footer from '../../components/Footer.astro';
 
   document.querySelectorAll('[data-start-mode]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const m = btn.getAttribute('data-start-mode') as 'ward' | 'owner';
+      const m = btn.getAttribute('data-start-mode') as 'ward' | 'owner' | 'expo' | 'spot' | 'history';
       startMode(m);
     });
   });
@@ -449,6 +521,16 @@ import Footer from '../../components/Footer.astro';
   .quiz-mode-btn.is-blue {
     border-color: #c8daee;
     background: #f5f9fe;
+  }
+
+  .quiz-mode-btn.is-rose {
+    border-color: #edd0d6;
+    background: #fdf6f7;
+  }
+
+  .quiz-mode-btn.is-amber {
+    border-color: #eadbb9;
+    background: #fdfaf2;
   }
 
   .quiz-mode-btn:hover {
