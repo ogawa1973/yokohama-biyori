@@ -6,26 +6,60 @@ const cultureStageIds = new Set(['ent-2', 'ent-1', 'living-abunai-deka', 'living
 const culturePeopleIds = new Set(['ppl-4', 'ppl-3']);
 const cultureSongIds = new Set(['living-yokohama-songs']);
 const cultureLivingIds = new Set([...cultureStageIds, ...culturePeopleIds, ...cultureSongIds]);
-const childcareDisasterIds = new Set(['move-life-1', 'move-life-2', 'move-life-3', 'move-life-4', 'move-life-5']);
+const childcareDisasterIds = new Set(['move-life-1', 'move-life-2', 'move-life-3', 'move-life-4']);
+const libraryIds = new Set(['move-life-5', 'move-lib-1', 'move-lib-2', 'move-lib-3', 'move-lib-4']);
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'realestate' || cultureLivingIds.has(entry.id))
   .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id));
 
-const areaGuideIds = new Set([
-  'move-19', 'move-20', 'move-21', 'move-22', 'move-23', 'move-24',
-  'move-25', 'move-26', 'move-27', 'move-28',
-  'move-01', 'move-02', 'move-03', 'move-04', 'move-05',
-  'move-06', 'move-07', 'move-08', 'move-09', 'move-10', 'move-11',
+const majorHubAreaIds = new Set([
+  'move-19', 'move-20', 'move-21', 'move-22', 'move-23', 'move-24', 'move-26', 'move-01',
 ]);
+const sotetsuAsahiAreaIds = new Set([
+  'move-02', 'move-03', 'move-04', 'move-05', 'move-06',
+  'move-07', 'move-08', 'move-09', 'move-10', 'move-11',
+  'move-25', 'move-27', 'move-28',
+]);
+const areaGuideIds = new Set([...majorHubAreaIds, ...sotetsuAsahiAreaIds]);
+
+const extraLibraryMapPins = [
+  { id: 'lib-tsurumi', title: '鶴見図書館（全18館まとめガイド）', place: '鶴見図書館（鶴見区鶴見中央）', lat: 35.5067, lng: 139.6793, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-kanagawa', title: '神奈川図書館（全18館まとめガイド）', place: '神奈川図書館（神奈川区立町）', lat: 35.4852, lng: 139.6317, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-naka', title: '中図書館（全18館まとめガイド）', place: '中図書館（中区本牧原）', lat: 35.4256, lng: 139.6612, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-minami', title: '南図書館（全18館まとめガイド）', place: '南図書館（南区弘明寺町）', lat: 35.4239, lng: 139.5960, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-hodogaya', title: '保土ケ谷図書館（全18館まとめガイド）', place: '保土ケ谷図書館（保土ケ谷区星川）', lat: 35.4622, lng: 139.5936, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-isogo', title: '磯子図書館（全18館まとめガイド）', place: '磯子図書館（磯子区磯子）', lat: 35.3999, lng: 139.6190, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-kanazawa', title: '金沢図書館（全18館まとめガイド）', place: '金沢図書館（金沢区泥亀）', lat: 35.3422, lng: 139.6227, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-kohoku', title: '港北図書館（全18館まとめガイド）', place: '港北図書館（港北区菊名）', lat: 35.5122, lng: 139.6305, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-midori', title: '緑図書館（全18館まとめガイド）', place: '緑図書館（緑区十日市場町）', lat: 35.5245, lng: 139.5177, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-tsuzuki', title: '都筑図書館（全18館まとめガイド）', place: '都筑図書館（都筑区茅ケ崎中央）', lat: 35.5450, lng: 139.5707, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-totsuka', title: '戸塚図書館（全18館まとめガイド）', place: '戸塚図書館（戸塚区戸塚町）', lat: 35.4004, lng: 139.5342, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-sakae', title: '栄図書館（全18館まとめガイド）', place: '栄図書館（栄区公田町）', lat: 35.3672, lng: 139.5553, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-izumi', title: '泉図書館（全18館まとめガイド）', place: '泉図書館（泉区和泉中央北）', lat: 35.4177, lng: 139.4900, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-seya', title: '瀬谷図書館（全18館まとめガイド）', place: '瀬谷図書館（瀬谷区本郷）', lat: 35.4718, lng: 139.4959, href: '/articles/move-life-5/', groups: ['library'] },
+  { id: 'lib-konan', title: '港南図書館（全18館まとめガイド）', place: '港南図書館（港南区野庭町）', lat: 35.3983, lng: 139.5888, href: '/articles/move-life-5/', groups: ['library'] },
+];
 
 const groups = [
   {
     key: 'areas',
     label: '住みやすさ',
-    desc: '横浜駅・みなとみらい・たまプラーザ・センター北/南・日吉・上大岡・戸塚・相鉄線沿線',
+    desc: '横浜駅・みなとみらい・新横浜・たまプラーザ・センター北/南・日吉・上大岡・戸塚・相鉄線沿線',
     tone: 'blue' as const,
     entries: entries.filter((e) => areaGuideIds.has(e.id)),
+    subSections: [
+      {
+        key: 'areas-major',
+        label: '横浜主要ハブ・人気エリア',
+        entries: entries.filter((e) => majorHubAreaIds.has(e.id)),
+      },
+      {
+        key: 'areas-sotetsu',
+        label: '相鉄線・旭区・周辺エリア',
+        entries: entries.filter((e) => sotetsuAsahiAreaIds.has(e.id)),
+      },
+    ],
   },
   {
     key: 'tips',
@@ -33,13 +67,32 @@ const groups = [
     desc: '直通線通勤・物件比較・内見チェック・引っ越し費用のコツ',
     tone: 'green' as const,
     entries: entries.filter(
-      (e) => !areaGuideIds.has(e.id) && !cultureLivingIds.has(e.id) && !childcareDisasterIds.has(e.id)
+      (e) => !areaGuideIds.has(e.id) && !cultureLivingIds.has(e.id) && !childcareDisasterIds.has(e.id) && !libraryIds.has(e.id)
     ),
   },
   {
+    key: 'library',
+    label: '図書館',
+    desc: '横浜市立図書館全18館マップ・中央図書館・神奈川県立図書館・山内図書館・旭図書館',
+    tone: 'indigo' as const,
+    entries: entries.filter((e) => libraryIds.has(e.id)),
+    subSections: [
+      {
+        key: 'library-all',
+        label: '全18館まとめ・利用ガイド',
+        entries: entries.filter((e) => e.id === 'move-life-5'),
+      },
+      {
+        key: 'library-spots',
+        label: '主要図書館ガイド',
+        entries: entries.filter((e) => libraryIds.has(e.id) && e.id !== 'move-life-5'),
+      },
+    ],
+  },
+  {
     key: 'childcare-disaster',
-    label: '子育て・防災・暮らし',
-    desc: 'クイックカード・夜間休日急患・#7119・#8000・ハザードマップ・小児医療費助成・市立図書館',
+    label: '子育て・防災・救急',
+    desc: 'クイックカード・夜間休日急患・#7119・#8000・ハザードマップ・小児医療費助成',
     tone: 'rose' as const,
     entries: entries.filter((e) => childcareDisasterIds.has(e.id)),
   },
@@ -79,5 +132,6 @@ const groups = [
   heroDescription="横浜の沿線別の住みやすさ・引っ越し準備から、子育て支援・防災・夜間急患ガイドまでまとめています。"
   entries={entries}
   groups={groups}
+  extraMapPins={extraLibraryMapPins}
   actionLink={{ href: '/emergency/', label: '救急・子育てクイックカード', tone: 'rose' }}
 />

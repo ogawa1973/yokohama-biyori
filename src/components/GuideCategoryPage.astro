@@ -41,6 +41,7 @@ interface Props {
   heroDescription: string;
   entries: CollectionEntry<'articles'>[];
   groups?: CategoryGroup[];
+  extraMapPins?: MapPin[];
   actionLink?: {
     href: string;
     label: string;
@@ -57,6 +58,7 @@ const {
   heroDescription,
   entries,
   groups,
+  extraMapPins = [],
   actionLink,
 } = Astro.props;
 
@@ -80,7 +82,8 @@ const mapPins: MapPin[] = entries
       groups: matchedGroups,
     };
   })
-  .filter((p): p is MapPin => Boolean(p));
+  .filter((p): p is MapPin => Boolean(p))
+  .concat(extraMapPins);
 
 const hasFinder = Astro.slots.has('finder');
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
