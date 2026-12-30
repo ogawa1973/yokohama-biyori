@@ -833,27 +833,17 @@ import Footer from '../../components/Footer.astro';
   const shareCopied = document.getElementById('share-copied')!;
 
   const STORAGE_KEY = 'yb_quiz_cleared_v1';
-  const BEST_KEY = 'yb_quiz_best_v1';
+  const BEST_KEY = 'yb_quiz_best_v2';
   let currentStageIdx = 0;
   let currentQIdx = 0;
   let stageScore = 0;
   let clearedStages = new Set<number>();
   let bestClearedCount = 0;
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) {
-        parsed.forEach((n) => {
-          if (typeof n === 'number') clearedStages.add(n);
-        });
-      }
-    }
     const savedBest = Number(localStorage.getItem(BEST_KEY) || '0');
     if (Number.isFinite(savedBest) && savedBest > 0) {
       bestClearedCount = Math.min(18, savedBest);
     }
-    bestClearedCount = Math.max(bestClearedCount, clearedStages.size);
   } catch {
     // ignore storage errors
   }
@@ -3002,7 +2992,7 @@ import Footer from '../../components/Footer.astro';
 
   .transfer-restore-details summary {
     display: inline-block;
-    font-size: 0.78rem;
+    font-size: 0.94rem;
     font-weight: 700;
     color: var(--color-ink-muted);
     cursor: pointer;
@@ -3024,10 +3014,10 @@ import Footer from '../../components/Footer.astro';
   .transfer-hint,
   .transfer-save-note {
     margin: 0 0 6px;
-    font-size: 0.76rem;
+    font-size: 0.94rem;
     font-weight: 500;
     color: #334155;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .transfer-save-note {
@@ -3065,9 +3055,9 @@ import Footer from '../../components/Footer.astro';
   }
 
   .transfer-save-box {
-    margin: 10px auto 0;
-    padding: 8px 12px;
-    max-width: 460px;
+    margin: 12px auto 0;
+    padding: 12px 16px;
+    max-width: 560px;
     border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.88);
     border: 1px dashed var(--color-border);
@@ -3075,17 +3065,17 @@ import Footer from '../../components/Footer.astro';
   }
 
   .transfer-save-label {
-    font-size: 0.78rem;
+    font-size: 0.94rem;
     font-weight: 700;
     color: var(--color-ink);
   }
 
   .transfer-code {
-    padding: 2px 8px;
+    padding: 2px 10px;
     border-radius: 4px;
     background: #f1f5f2;
     font-weight: 800;
-    font-size: 0.86rem;
+    font-size: 0.96rem;
     color: var(--color-primary-dark);
   }
 
