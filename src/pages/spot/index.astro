@@ -21,7 +21,7 @@ const parkIds = new Set([
   'art-1', 'art-3', 'yokohama-02', 'yokohama-10', 'yokohama-12',
   'yokohama-24', 'yokohama-25', 'yokohama-26', 'yokohama-29', 'yokohama-33', 'yokohama-34',
 ]);
-const amusementIds = new Set(['yokohama-03', 'yokohama-11', 'yokohama-05', 'yokohama-44', 'bowling-2', 'bowling-3']);
+const amusementIds = new Set(['yokohama-03', 'yokohama-11', 'yokohama-05', 'yokohama-44', 'yokohama-45', 'bowling-2', 'bowling-3']);
 const aquariumIds = new Set(['yokohama-03']);
 const zooIds = new Set(['art-5', 'yokohama-08', 'yokohama-09']);
 const museumIds = new Set([
@@ -45,7 +45,7 @@ const groups = [
   {
     key: 'amusement',
     label: '遊園地・アミューズメント',
-    desc: '八景島シーパラダイス・コスモワールド・アンパンマン・アソビルVR・ラウンドワン',
+    desc: '八景島シーパラダイス・コスモワールド・アンパンマン・アソビルVR・null²ⁿ・ラウンドワン',
     tone: 'rose' as const,
     entries: entries.filter((e) => amusementIds.has(e.id)),
   },

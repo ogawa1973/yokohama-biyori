@@ -144,7 +144,7 @@ function runCheckArticle() {
     seenBodyImages.add(img);
   }
   if (plain.length < 2001) errors.push(`Plain-text length ${plain.length} is under 2001 chars`);
-  if (/null|undefined|TODO|TBD/i.test(body)) errors.push('Article body contains null/undefined/TODO/TBD');
+  if (/\bnull\b(?!²)|undefined|TODO|TBD/i.test(body)) errors.push('Article body contains null/undefined/TODO/TBD');
 
   if (errors.length > 0) {
     console.error('CHECK_HOLD:', errors.join('; '));
