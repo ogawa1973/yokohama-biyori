@@ -1147,9 +1147,18 @@ import Footer from '../../components/Footer.astro';
   }
 
   function drawStageItems(stageIdx: number, count = 3): QuizItem[] {
+    const wardFull = STAGES[stageIdx].ward.replace(/（.*）/, '');
+    const hasWardChoice = (it: QuizItem) =>
+      [it.labelA, it.labelB, it.labelC, it.labelD].some((lbl) => lbl && lbl.includes(wardFull));
+
     let wardCandidates = ALL_POOL.map((it, idx) => ({ it, idx })).filter(
-      (x) => x.it.sourceStageIdx === stageIdx && !usedPoolIndices.has(x.idx)
+      (x) => x.it.sourceStageIdx === stageIdx && !usedPoolIndices.has(x.idx) && !hasWardChoice(x.it)
     );
+    if (wardCandidates.length === 0) {
+      wardCandidates = ALL_POOL.map((it, idx) => ({ it, idx })).filter(
+        (x) => x.it.sourceStageIdx === stageIdx && !hasWardChoice(x.it)
+      );
+    }
     if (wardCandidates.length === 0) {
       wardCandidates = ALL_POOL.map((it, idx) => ({ it, idx })).filter((x) => x.it.sourceStageIdx === stageIdx);
     }
@@ -1689,9 +1698,6 @@ import Footer from '../../components/Footer.astro';
 
   function startStage(stageIdx: number, clearedInfo?: { ward: string; score: number; total: number }) {
     clearTimers();
-    if (stageIdx > 0) {
-      randomizeMc();
-    }
     currentStageIdx = stageIdx;
     currentQIdx = 0;
     stageScore = 0;
