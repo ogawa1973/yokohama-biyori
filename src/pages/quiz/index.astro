@@ -1221,8 +1221,8 @@ import Footer from '../../components/Footer.astro';
   const resultBestRecord = document.getElementById('result-best-record');
 
   function updateRouteUI() {
-    wardProgressLabel.textContent = `${clearedStages.size}/${STAGES.length}区制覇`;
-    const bestText = bestClearedCount > 0 ? `🏆 最高記録：${bestClearedCount} / ${STAGES.length}区制覇` : '';
+    wardProgressLabel.textContent = `${STAGES.length}区中${clearedStages.size}区制覇`;
+    const bestText = bestClearedCount > 0 ? `🏆 最高記録：${STAGES.length}区中${bestClearedCount}区制覇` : '';
     if (introBestRecord) {
       introBestRecord.textContent = bestText;
       introBestRecord.hidden = !bestText;
@@ -1279,7 +1279,7 @@ import Footer from '../../components/Footer.astro';
     bestClearedCount = Math.max(bestClearedCount, restored.size);
     saveProgress();
     updateRouteUI();
-    transferMsg.textContent = `🏆 最高記録「${restored.size} / 18区制覇」を復元しました！`;
+    transferMsg.textContent = `🏆 最高記録「18区中${restored.size}区制覇」を復元しました！`;
     transferMsg.className = 'transfer-msg is-ok';
     transferMsg.hidden = false;
   });
