@@ -410,23 +410,49 @@ import Footer from '../../components/Footer.astro';
     '「むむっ、引っかかったか！次で取り返せ！」',
   ];
 
-  function speakMc(line: string) {
-    if (!soundEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  let readFallbackTimer = 0;
+
+  function speakMc(line: string, onDone?: () => void) {
+    if (!soundEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      if (onDone) onDone();
+      return;
+    }
     try {
       const synth = window.speechSynthesis;
       synth.cancel();
       const text = line.replace(/[「」]/g, '').trim();
-      if (!text) return;
+      if (!text) {
+        if (onDone) onDone();
+        return;
+      }
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'ja-JP';
       utter.rate = 1.12;
       utter.pitch = 0.88;
-      utter.volume = 0.85;
+      utter.volume = 0.88;
       const jaVoice = synth.getVoices().find((v) => v.lang.startsWith('ja'));
       if (jaVoice) utter.voice = jaVoice;
+
+      if (onDone) {
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          if (readFallbackTimer) {
+            clearTimeout(readFallbackTimer);
+            readFallbackTimer = 0;
+          }
+          onDone();
+        };
+        utter.onend = finish;
+        utter.onerror = finish;
+        const maxWait = Math.min(7000, Math.max(2200, text.length * 170));
+        readFallbackTimer = window.setTimeout(finish, maxWait);
+      }
+
       synth.speak(utter);
     } catch {
-      // ignore speech synthesis errors
+      if (onDone) onDone();
     }
   }
 
@@ -785,8 +811,10 @@ import Footer from '../../components/Footer.astro';
   function clearTimers() {
     if (rafId) cancelAnimationFrame(rafId);
     if (nextTimer) clearTimeout(nextTimer);
+    if (readFallbackTimer) clearTimeout(readFallbackTimer);
     rafId = 0;
     nextTimer = 0;
+    readFallbackTimer = 0;
   }
 
   function startStage(stageIdx: number) {
@@ -800,7 +828,8 @@ import Footer from '../../components/Footer.astro';
     const stage = STAGES[stageIdx];
     playModeLabel.textContent = `STAGE ${stageIdx + 1} / 18｜${stage.ward}`;
     questionSub.textContent = `${stage.ward}（${stage.areaLabel}）`;
-    setMc('normal', `「STAGE ${stageIdx + 1}『${stage.ward}』へようこそ！3秒以内に答えるんだ！」`);
+    mcLine.textContent = `「STAGE ${stageIdx + 1}『${stage.ward}』！問題をよく聞いて答えるんだ！」`;
+    mcAvatar.className = 'mc-avatar is-normal';
     playSound('start');
     showScreen('play');
     renderQuestion();
@@ -834,24 +863,34 @@ import Footer from '../../components/Footer.astro';
     feedbackBox.hidden = true;
     timerBarFill.style.width = '100%';
     timerBarFill.classList.remove('is-urgent');
-    timerSec.textContent = '3.0秒';
 
-    questionStart = performance.now();
-    const tick = (now: number) => {
+    const startCountdown = () => {
       if (locked) return;
-      const elapsed = now - questionStart;
-      const remain = Math.max(0, DURATION_MS - elapsed);
-      const pct = (remain / DURATION_MS) * 100;
-      timerBarFill.style.width = `${pct}%`;
-      timerSec.textContent = `${(remain / 1000).toFixed(1)}秒`;
-      if (remain <= 1000) timerBarFill.classList.add('is-urgent');
-      if (remain <= 0) {
-        submitAnswer('TIMEOUT');
-        return;
-      }
+      timerSec.textContent = '3.0秒';
+      questionStart = performance.now();
+      const tick = (now: number) => {
+        if (locked) return;
+        const elapsed = now - questionStart;
+        const remain = Math.max(0, DURATION_MS - elapsed);
+        const pct = (remain / DURATION_MS) * 100;
+        timerBarFill.style.width = `${pct}%`;
+        timerSec.textContent = `${(remain / 1000).toFixed(1)}秒`;
+        if (remain <= 1000) timerBarFill.classList.add('is-urgent');
+        if (remain <= 0) {
+          submitAnswer('TIMEOUT');
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      };
       rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
+
+    if (soundEnabled && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      timerSec.textContent = '出題中';
+      speakMc(item.q, startCountdown);
+    } else {
+      startCountdown();
+    }
   }
 
   function submitAnswer(chosen: ChoiceKey | 'TIMEOUT') {
