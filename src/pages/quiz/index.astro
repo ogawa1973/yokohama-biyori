@@ -189,7 +189,7 @@ import Footer from '../../components/Footer.astro';
               <button type="button" class="intro-start-btn" id="intro-start-btn">
                 ▶ スタート
               </button>
-              <p class="intro-rule-note">各区3問中2問正解でクリア！（制限時間7秒）</p>
+              <p class="intro-rule-note">各区3問中2問正解でクリア（制限時間7秒）</p>
 
               <p class="intro-best-record" id="intro-best-record" hidden></p>
 
@@ -2611,12 +2611,47 @@ import Footer from '../../components/Footer.astro';
 
   @media (max-width: 560px) {
     .intro-game-panel {
-      padding: 18px 14px;
-      gap: 16px;
+      padding: 10px 6px;
+      gap: 12px;
     }
 
     .intro-sound-choices {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .intro-sound-btn {
+      padding: 10px 6px;
+      gap: 2px;
+    }
+
+    .intro-sound-btn small {
+      font-size: 0.66rem;
+      line-height: 1.25;
+    }
+
+    .intro-start-btn {
+      padding: 12px 16px;
+      font-size: 1.04rem;
+    }
+
+    .intro-rule-note {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .intro-best-record {
+      margin-top: 2px;
+      font-size: 0.86rem;
+    }
+
+    .transfer-restore-details {
+      margin-top: 2px;
+    }
+
+    .transfer-restore-details summary {
+      font-size: 0.84rem;
     }
   }
 
