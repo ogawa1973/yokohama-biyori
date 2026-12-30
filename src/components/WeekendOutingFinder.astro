@@ -5,43 +5,143 @@ const allArticles = await getCollection('articles');
 const candidateEntries = allArticles.filter(
   (e) =>
     e.data.category === 'spot' ||
+    e.data.guideType === 'travel' ||
     e.id === 'expo-1' ||
     e.id === 'expo-7'
 );
 
 const finderItems = candidateEntries.map((e) => {
   const title = e.data.title || '';
+  const excerpt = e.data.excerpt || '';
   const tags = (e.data.tags || []).join(' ');
-  const text = `${title} ${e.data.excerpt} ${tags}`;
+  const text = `${title} ${excerpt} ${tags}`;
+  const isStayGuide = e.data.guideType === 'travel' || e.id.startsWith('stay-');
 
-  const who: string[] = [];
-  if (title.includes('デート') || tags.includes('#デート') || tags.includes('#夜景') || tags.includes('#クルーズ') || tags.includes('#レトロ')) {
-    who.push('couple', 'solo');
+  // 交通手段適性
+  const transit: string[] = ['train'];
+  if (
+    text.includes('駅直結') ||
+    text.includes('徒歩1分') ||
+    text.includes('徒歩約1分') ||
+    text.includes('徒歩約2分') ||
+    text.includes('徒歩約3分') ||
+    text.includes('横浜駅') ||
+    text.includes('みなとみらい') ||
+    text.includes('桜木町') ||
+    text.includes('中華街') ||
+    text.includes('上大岡') ||
+    text.includes('アソビル')
+  ) {
+    transit.push('walk');
   }
-  if (title.includes('家族') || tags.includes('#子連れ') || tags.includes('#公園') || tags.includes('#無料スポット') || title.includes('動物園')) {
-    who.push('family');
-  }
-  if (who.length === 0 || e.id.startsWith('expo-')) {
-    who.push('couple', 'family', 'solo');
-  }
-  if (!who.includes('solo') && (tags.includes('#美術館') || tags.includes('#カフェ') || tags.includes('#公園') || tags.includes('#温泉') || tags.includes('#ラーメン'))) {
-    who.push('solo');
+  if (
+    text.includes('駐車場') ||
+    text.includes('ズーラシア') ||
+    text.includes('こどもの国') ||
+    text.includes('竜泉寺') ||
+    text.includes('ららぽーと') ||
+    text.includes('八景島') ||
+    text.includes('海の公園') ||
+    text.includes('三溪園') ||
+    text.includes('四季の森') ||
+    text.includes('こども自然公園') ||
+    text.includes('里山ガーデン') ||
+    text.includes('鶴見') ||
+    text.includes('港北') ||
+    text.includes('温泉')
+  ) {
+    transit.push('car');
   }
 
-  const mood: string[] = [];
-  if (tags.includes('#公園') || tags.includes('#自然') || title.includes('動物園') || title.includes('海の公園') || title.includes('野島') || title.includes('こどもの国') || e.id.startsWith('expo-')) {
-    mood.push('nature');
+  // 条件フラグ
+  const flags: string[] = [];
+  if (
+    tags.includes('#雨の日OK') ||
+    text.includes('雨の日') ||
+    text.includes('屋内') ||
+    text.includes('ミュージアム') ||
+    text.includes('美術館') ||
+    text.includes('技術館') ||
+    text.includes('宇宙科学館') ||
+    text.includes('ラーメン博物館') ||
+    text.includes('ボウリング') ||
+    text.includes('VR') ||
+    text.includes('アソビル') ||
+    text.includes('温泉') ||
+    text.includes('映画')
+  ) {
+    flags.push('rain');
   }
-  if (tags.includes('#雨の日OK') || title.includes('雨の日') || title.includes('美術館') || title.includes('技術館') || title.includes('宇宙科学館') || title.includes('防災') || title.includes('ラーメン博物館') || title.includes('開港資料館')) {
-    mood.push('rain');
+  if (
+    tags.includes('#無料スポット') ||
+    text.includes('入園無料') ||
+    text.includes('入場無料') ||
+    text.includes('入館無料') ||
+    text.includes('無料') ||
+    text.includes('公園')
+  ) {
+    flags.push('free');
   }
-  if (tags.includes('#夜景') || tags.includes('#グルメ') || tags.includes('#デート') || title.includes('中華街') || title.includes('ハンマーヘッド') || title.includes('ラーメン') || title.includes('クルーズ') || title.includes('シーバス') || title.includes('六角橋')) {
-    mood.push('gourmet');
+  if (
+    tags.includes('#公園') ||
+    tags.includes('#自然') ||
+    text.includes('動物園') ||
+    text.includes('海の公園') ||
+    text.includes('野島') ||
+    text.includes('こどもの国') ||
+    text.includes('里山') ||
+    e.id.startsWith('expo-')
+  ) {
+    flags.push('nature');
   }
-  if (tags.includes('#温泉') || tags.includes('#バラ') || title.includes('三溪園') || title.includes('イングリッシュガーデン') || title.includes('里山ガーデン') || title.includes('温泉') || title.includes('森林公園')) {
-    mood.push('relax');
+  if (
+    tags.includes('#温泉') ||
+    text.includes('温泉') ||
+    text.includes('銭湯') ||
+    text.includes('三溪園') ||
+    text.includes('イングリッシュガーデン') ||
+    text.includes('バラ') ||
+    text.includes('のんびり')
+  ) {
+    flags.push('relax');
   }
-  if (mood.length === 0) mood.push('nature');
+  if (
+    tags.includes('#夜景') ||
+    tags.includes('#グルメ') ||
+    tags.includes('#デート') ||
+    text.includes('中華街') ||
+    text.includes('ハンマーヘッド') ||
+    text.includes('ラーメン') ||
+    text.includes('クルーズ') ||
+    text.includes('シーバス')
+  ) {
+    flags.push('gourmet');
+  }
+
+  const kidsOk = !text.includes('16歳以上限定') && !title.includes('SPA EAS');
+
+  // 1人あたり目安費用（円）
+  let adultCost = 1000;
+  let childCost = 500;
+  if (isStayGuide) {
+    adultCost = 9000;
+    childCost = 4500;
+  } else if (text.includes('入園無料') || text.includes('入場無料') || text.includes('入館料無料') || (tags.includes('#無料スポット') && !text.includes('円'))) {
+    adultCost = 0;
+    childCost = 0;
+  } else if (text.includes('シーパラ') || text.includes('IMMERSIVE JOURNEY')) {
+    adultCost = 4500;
+    childCost = 3000;
+  } else if (text.includes('温泉') || text.includes('銭湯') || text.includes('ボウリング') || text.includes('クルーズ')) {
+    adultCost = 1500;
+    childCost = 800;
+  } else if (text.includes('ズーラシア') || text.includes('三溪園') || text.includes('こどもの国') || text.includes('カップヌードル')) {
+    adultCost = 800;
+    childCost = 300;
+  } else if (text.includes('中華街') || text.includes('街歩き') || text.includes('みなとみらい')) {
+    adultCost = 2000;
+    childCost = 1000;
+  }
 
   return {
     id: e.id,
@@ -49,21 +149,25 @@ const finderItems = candidateEntries.map((e) => {
     area: e.data.area,
     image: e.data.image,
     href: `/articles/${e.id}/`,
-    who: Array.from(new Set(who)),
-    mood: Array.from(new Set(mood)),
+    isStayGuide,
+    kidsOk,
+    transit: Array.from(new Set(transit)),
+    flags: Array.from(new Set(flags)),
+    adultCost,
+    childCost,
   };
 });
 ---
 
-<section class="finder-section" aria-label="週末おでかけ診断">
+<section class="finder-section" aria-label="条件別おでかけ候補プランナー">
   <div class="container">
     <div class="finder-panel" id="weekend-outing-finder" data-items={JSON.stringify(finderItems)}>
       <div class="finder-head">
         <div>
-          <span class="finder-eyebrow">WEEKEND OUTING FINDER</span>
-          <h2 class="finder-title">2タップで決まる！今週末のおでかけ診断</h2>
+          <span class="finder-eyebrow">OUTING PLANNER</span>
+          <h2 class="finder-title">条件でさがす！横浜おでかけ候補</h2>
         </div>
-        <p class="finder-sub">「誰と行くか」と「今日の気分」を選ぶだけで、横浜の天気予報もふまえてぴったりの3記事をご提案します。</p>
+        <p class="finder-sub">日程・人数・交通手段・こだわり・費用目安からぴったりの候補と概算予算を表示します。</p>
       </div>
 
       <div class="finder-weather-bar" id="finder-weather-bar" hidden>
@@ -72,29 +176,82 @@ const finderItems = candidateEntries.map((e) => {
       </div>
 
       <div class="finder-controls">
-        <label class="finder-group" for="finder-who-select">
-          <span class="finder-step-label">1. 誰と行く？</span>
-          <select id="finder-who-select" class="finder-select" aria-label="同行者を選ぶ">
-            <option value="family" selected>子ども・家族</option>
-            <option value="couple">カップル・夫婦</option>
-            <option value="solo">ひとり・友人</option>
+        <!-- 1. 日程（日帰り・1泊） -->
+        <div class="finder-group finder-group-full">
+          <span class="finder-step-label">1. 日程</span>
+          <div class="finder-seg" role="group" aria-label="日程を選ぶ">
+            <button type="button" class="finder-seg-btn is-active" data-stay="day">日帰り</button>
+            <button type="button" class="finder-seg-btn" data-stay="overnight">1泊（宿泊あり）</button>
+          </div>
+        </div>
+
+        <!-- 2. 人数（大人・子ども） -->
+        <div class="finder-group finder-group-full">
+          <span class="finder-step-label">2. 人数</span>
+          <div class="finder-people-row">
+            <label class="finder-mini-field">
+              <span>大人</span>
+              <select id="finder-adults" class="finder-select" aria-label="大人の人数">
+                <option value="1">1人</option>
+                <option value="2" selected>2人</option>
+                <option value="3">3人</option>
+                <option value="4">4人</option>
+                <option value="5">5人</option>
+                <option value="6">6人</option>
+              </select>
+            </label>
+            <label class="finder-mini-field">
+              <span>子ども</span>
+              <select id="finder-children" class="finder-select" aria-label="子どもの人数">
+                <option value="0" selected>0人</option>
+                <option value="1">1人</option>
+                <option value="2">2人</option>
+                <option value="3">3人</option>
+                <option value="4">4人</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. 交通手段 -->
+        <label class="finder-group" for="finder-transit">
+          <span class="finder-step-label">3. 交通手段</span>
+          <select id="finder-transit" class="finder-select" aria-label="交通手段を選ぶ">
+            <option value="train" selected>電車・バス</option>
+            <option value="car">車・ドライブ</option>
+            <option value="walk">駅直結・駅近</option>
           </select>
         </label>
 
-        <label class="finder-group" for="finder-mood-select">
-          <span class="finder-step-label">2. 今日の気分は？</span>
-          <select id="finder-mood-select" class="finder-select" aria-label="気分を選ぶ">
-            <option value="nature" selected>公園・動物・自然</option>
+        <!-- 4. その他条件 -->
+        <label class="finder-group" for="finder-other">
+          <span class="finder-step-label">4. その他条件</span>
+          <select id="finder-other" class="finder-select" aria-label="その他条件を選ぶ">
+            <option value="all" selected>指定なし</option>
             <option value="rain">雨の日OK・屋内</option>
-            <option value="gourmet">街歩き・グルメ・夜景</option>
-            <option value="relax">温泉・花・のんびり</option>
+            <option value="free">無料〜コスパ重視</option>
+            <option value="nature">公園・動物・自然</option>
+            <option value="relax">温泉・のんびり</option>
+            <option value="gourmet">グルメ・夜景</option>
+          </select>
+        </label>
+
+        <!-- 5. 費用目安（全員合計） -->
+        <label class="finder-group finder-group-full" for="finder-budget">
+          <span class="finder-step-label">5. 費用目安（全員合計）</span>
+          <select id="finder-budget" class="finder-select" aria-label="費用目安を選ぶ">
+            <option value="all" selected>おまかせ（指定なし）</option>
+            <option value="3000">〜3,000円（プチプラ）</option>
+            <option value="10000">〜10,000円</option>
+            <option value="30000">〜30,000円</option>
+            <option value="over30000">30,000円〜（宿泊・レジャー満喫）</option>
           </select>
         </label>
       </div>
 
       <div class="finder-results-header">
-        <span class="finder-result-label" id="finder-result-summary">おすすめスポット（3件）</span>
-        <button type="button" class="finder-shuffle-btn" id="finder-shuffle-btn">別の候補を見る ↻</button>
+        <span class="finder-result-label" id="finder-result-summary">おすすめ候補（3件）</span>
+        <button type="button" class="finder-shuffle-btn" id="finder-shuffle-btn">別の候補 ↻</button>
       </div>
 
       <div class="finder-grid" id="finder-results-grid"></div>
@@ -109,13 +266,16 @@ const finderItems = candidateEntries.map((e) => {
     const grid = document.getElementById('finder-results-grid');
     const summaryEl = document.getElementById('finder-result-summary');
     const shuffleBtn = document.getElementById('finder-shuffle-btn');
-    const whoSelect = document.getElementById('finder-who-select') as HTMLSelectElement | null;
-    const moodSelect = document.getElementById('finder-mood-select') as HTMLSelectElement | null;
+    const stayBtns = Array.from(finderEl.querySelectorAll('[data-stay]')) as HTMLButtonElement[];
+    const adultsEl = document.getElementById('finder-adults') as HTMLSelectElement | null;
+    const childrenEl = document.getElementById('finder-children') as HTMLSelectElement | null;
+    const transitEl = document.getElementById('finder-transit') as HTMLSelectElement | null;
+    const otherEl = document.getElementById('finder-other') as HTMLSelectElement | null;
+    const budgetEl = document.getElementById('finder-budget') as HTMLSelectElement | null;
 
-    let currentWho = whoSelect?.value || 'family';
-    let currentMood = moodSelect?.value || 'nature';
+    let stayMode = 'day';
     let offset = 0;
-    let userPickedMood = false;
+    let userPickedOther = false;
 
     function weatherIconAndText(code: number) {
       if (code === 0) return { icon: '☀️', label: '快晴・晴れ', rainy: false };
@@ -143,7 +303,6 @@ const finderItems = candidateEntries.map((e) => {
         const daily = data?.daily;
         if (!daily?.time?.length) return;
 
-        // Find today (index 0) and next Sat/Sun
         const todayCode = daily.weather_code[0];
         const todayMax = Math.round(daily.temperature_max[0]);
         const todayPop = daily.precipitation_probability_max?.[0] ?? 0;
@@ -165,66 +324,118 @@ const finderItems = candidateEntries.map((e) => {
 
         const isRainy = todayInfo.rainy || wkInfo.rainy || todayPop >= 50 || wkPop >= 50;
 
-        pill.textContent = `横浜の天気｜今日 ${todayInfo.icon} ${todayMax}°C（降水${todayPop}%） ／ ${wkDayLabel} ${wkInfo.icon} ${wkMax}°C（降水${wkPop}%）`;
+        pill.textContent = `横浜の天気｜今日 ${todayInfo.icon} ${todayMax}°C（${todayPop}%） ／ ${wkDayLabel} ${wkInfo.icon} ${wkMax}°C（${wkPop}%）`;
         advice.textContent = isRainy
-          ? '☔ 雨予報があるため「雨の日OK・屋内」を優先表示しています'
-          : '🌿 おでかけ日和！公園・街歩きも楽しめます';
+          ? '☔ 雨予報あり：「雨の日OK・屋内」を自動選択しました'
+          : '🌿 おでかけ日和！屋外も屋内も選べます';
         bar.removeAttribute('hidden');
 
-        if (isRainy && !userPickedMood) {
-          currentMood = 'rain';
-          if (moodSelect) moodSelect.value = 'rain';
+        if (isRainy && !userPickedOther && otherEl) {
+          otherEl.value = 'rain';
           offset = 0;
           renderFinder();
         }
       } catch {
-        // Silent fallback if offline/blocked
+        // Silent fallback
       }
+    }
+
+    function calcPartyCost(item: any, adults: number, children: number, isOvernight: boolean) {
+      let total = item.adultCost * adults + item.childCost * children;
+      if (isOvernight && !item.isStayGuide) {
+        total += adults * 8500 + children * 4000;
+      }
+      return total;
     }
 
     function renderFinder() {
       if (!grid) return;
-      let matched = items.filter((item: any) => item.who.includes(currentWho) && item.mood.includes(currentMood));
-      if (matched.length < 3) {
-        const fallback = items.filter((item: any) => item.mood.includes(currentMood) && !matched.some((m: any) => m.id === item.id));
-        matched = [...matched, ...fallback];
-      }
-      if (matched.length === 0) matched = items;
+      const adults = Number(adultsEl?.value || 2);
+      const children = Number(childrenEl?.value || 0);
+      const transit = transitEl?.value || 'train';
+      const other = otherEl?.value || 'all';
+      const budget = budgetEl?.value || 'all';
+      const isOvernight = stayMode === 'overnight';
 
-      const picks: any[] = [];
-      for (let i = 0; i < Math.min(3, matched.length); i++) {
-        picks.push(matched[(offset + i) % matched.length]);
+      const spotPool = items.filter((item: any) => !item.isStayGuide);
+      const stayPool = items.filter((item: any) => item.isStayGuide);
+
+      const scoredSpots = spotPool
+        .filter((item: any) => (children > 0 ? item.kidsOk : true))
+        .map((item: any) => {
+          let score = 0;
+          const totalCost = calcPartyCost(item, adults, children, isOvernight);
+
+          if (item.transit.includes(transit)) score += 3;
+          if (other === 'all' || item.flags.includes(other)) score += 3;
+          if (other !== 'all' && !item.flags.includes(other)) score -= 4;
+
+          if (budget === '3000') score += totalCost <= 3000 ? 4 : -5;
+          else if (budget === '10000') score += totalCost <= 10000 ? 3 : -3;
+          else if (budget === '30000') score += totalCost <= 30000 ? 2 : -2;
+          else if (budget === 'over30000') score += totalCost >= 15000 ? 2 : 0;
+
+          return { item, score, totalCost };
+        })
+        .sort((a: any, b: any) => b.score - a.score);
+
+      const topSpots = scoredSpots.filter((s: any) => s.score > 0);
+      const pool = topSpots.length >= 3 ? topSpots : scoredSpots;
+
+      const picks: Array<{ item: any; totalCost: number }> = [];
+      const spotCount = isOvernight && stayPool.length > 0 ? 2 : 3;
+      for (let i = 0; i < Math.min(spotCount, pool.length); i++) {
+        picks.push(pool[(offset + i) % pool.length]);
+      }
+
+      if (isOvernight && stayPool.length > 0) {
+        const stayItem = stayPool[offset % stayPool.length];
+        picks.push({
+          item: stayItem,
+          totalCost: calcPartyCost(stayItem, adults, children, true),
+        });
       }
 
       if (summaryEl) {
-        summaryEl.textContent = `該当 ${matched.length}件（${picks.length}件表示）`;
+        const partyText = children > 0 ? `大人${adults}・子${children}` : `大人${adults}人`;
+        const stayText = isOvernight ? '1泊' : '日帰り';
+        summaryEl.textContent = `${stayText}／${partyText}のおすすめ（${picks.length}件）`;
       }
 
       grid.innerHTML = picks
-        .map(
-          (p) => `
+        .map(({ item, totalCost }) => {
+          const costBadge =
+            totalCost === 0
+              ? '入場無料クラス'
+              : `${isOvernight ? '宿泊込' : '体験'}目安 ¥${totalCost.toLocaleString()}`;
+          const stayBadge = item.isStayGuide ? '<span class="finder-stay-badge">🏨 宿泊ガイド</span>' : '';
+          return `
           <article class="finder-card">
-            <a href="${p.href}" class="finder-card-link">
+            <a href="${item.href}" class="finder-card-link">
               <div class="finder-body">
-                <span class="finder-area-inline">${p.area}</span>
-                <h3 class="finder-card-title">${p.title}</h3>
+                <div class="finder-badges-row">
+                  <span class="finder-area-inline">${item.area}</span>
+                  ${stayBadge}
+                  <span class="finder-cost-badge">${costBadge}</span>
+                </div>
+                <h3 class="finder-card-title">${item.title}</h3>
               </div>
             </a>
             <div class="finder-card-actions">
-              <a href="${p.href}" class="finder-read-link">記事を読む →</a>
+              <a href="${item.href}" class="finder-read-link">記事を読む →</a>
               <button
                 type="button"
                 class="wishlist-inline-btn"
-                data-wishlist-id="${p.id}"
-                data-wishlist-title="${p.title.replace(/"/g, '&quot;')}"
-                data-wishlist-area="${p.area.replace(/"/g, '&quot;')}"
-                data-wishlist-image="${p.image}"
-                data-wishlist-href="${p.href}"
+                data-wishlist-id="${item.id}"
+                data-wishlist-title="${item.title.replace(/"/g, '&quot;')}"
+                data-wishlist-area="${item.area.replace(/"/g, '&quot;')}"
+                data-wishlist-image="${item.image}"
+                data-wishlist-href="${item.href}"
               >♡ 行きたい</button>
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join('');
 
       if ((window as any).__ybSyncWishlistButtons) {
@@ -232,21 +443,30 @@ const finderItems = candidateEntries.map((e) => {
       }
     }
 
-    whoSelect?.addEventListener('change', () => {
-      currentWho = whoSelect.value || 'family';
-      offset = 0;
-      renderFinder();
+    stayBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stayMode = btn.dataset.stay || 'day';
+        stayBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        offset = 0;
+        renderFinder();
+      });
     });
 
-    moodSelect?.addEventListener('change', () => {
-      userPickedMood = true;
-      currentMood = moodSelect.value || 'nature';
+    [adultsEl, childrenEl, transitEl, budgetEl].forEach((el) => {
+      el?.addEventListener('change', () => {
+        offset = 0;
+        renderFinder();
+      });
+    });
+
+    otherEl?.addEventListener('change', () => {
+      userPickedOther = true;
       offset = 0;
       renderFinder();
     });
 
     shuffleBtn?.addEventListener('click', () => {
-      offset += 3;
+      offset += 2;
       renderFinder();
     });
 
@@ -264,7 +484,7 @@ const finderItems = candidateEntries.map((e) => {
     background: linear-gradient(135deg, #f4f8f3 0%, #fcfaf4 100%);
     border: 1px solid #d5e2d4;
     border-radius: var(--radius-lg);
-    padding: 26px 28px;
+    padding: 22px 24px;
     box-shadow: var(--shadow-card);
   }
 
@@ -273,30 +493,30 @@ const finderItems = candidateEntries.map((e) => {
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 10px 20px;
-    margin-bottom: 18px;
+    gap: 8px 16px;
+    margin-bottom: 14px;
   }
 
   .finder-eyebrow {
     display: block;
     font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     color: var(--color-primary);
   }
 
   .finder-title {
-    margin: 4px 0 0;
-    font-size: 0.95rem;
+    margin: 2px 0 0;
+    font-size: 1rem;
     line-height: 1.35;
-    white-space: nowrap;
     color: var(--text-main);
   }
 
   .finder-sub {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
     color: var(--text-muted);
   }
 
@@ -304,13 +524,13 @@ const finderItems = candidateEntries.map((e) => {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 14px;
-    padding: 10px 14px;
-    margin-bottom: 16px;
+    gap: 6px 12px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
     border-radius: var(--radius-md);
     background-color: #ffffff;
     border: 1px solid #d5e2d4;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
   }
 
   .finder-weather-bar[hidden] {
@@ -330,20 +550,79 @@ const finderItems = candidateEntries.map((e) => {
   .finder-controls {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 20px;
-    margin-bottom: 18px;
+    gap: 10px 12px;
+    margin-bottom: 14px;
   }
 
   .finder-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .finder-group-full {
+    grid-column: 1 / -1;
   }
 
   .finder-step-label {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--color-primary-dark);
+  }
+
+  .finder-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .finder-seg-btn {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid #c8d6ca;
+    background: #ffffff;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .finder-seg-btn.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .finder-people-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .finder-mini-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-surface);
+    border: 1px solid #c8d6ca;
+    border-radius: var(--radius-md);
+    padding: 0 8px;
+  }
+
+  .finder-mini-field span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .finder-mini-field .finder-select {
+    border: none;
+    padding: 7px 2px;
+    background: transparent;
   }
 
   .finder-select {
@@ -351,8 +630,8 @@ const finderItems = candidateEntries.map((e) => {
     background-color: var(--bg-surface);
     border: 1px solid #c8d6ca;
     border-radius: var(--radius-md);
-    padding: 9px 12px;
-    font-size: 0.86rem;
+    padding: 7px 10px;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-main);
     font-family: inherit;
@@ -369,12 +648,12 @@ const finderItems = candidateEntries.map((e) => {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 10px;
   }
 
   .finder-result-label {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--text-muted);
   }
@@ -384,8 +663,8 @@ const finderItems = candidateEntries.map((e) => {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-pill);
-    padding: 5px 12px;
-    font-size: 0.78rem;
+    padding: 4px 10px;
+    font-size: 0.74rem;
     font-weight: 600;
     color: var(--color-primary-dark);
     white-space: nowrap;
@@ -401,7 +680,7 @@ const finderItems = candidateEntries.map((e) => {
   .finder-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
   }
 
   :global(.finder-card) {
@@ -421,24 +700,51 @@ const finderItems = candidateEntries.map((e) => {
   }
 
   :global(.finder-body) {
-    padding: 12px 14px 10px;
+    padding: 11px 13px 9px;
+  }
+
+  :global(.finder-badges-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
   }
 
   :global(.finder-area-inline) {
     display: inline-block;
-    margin-bottom: 5px;
     padding: 1px 8px;
     border-radius: var(--radius-pill);
     background: var(--bg-accent-soft);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     color: var(--color-primary-dark);
   }
 
+  :global(.finder-stay-badge) {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    background: #fef3c7;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #92400e;
+  }
+
+  :global(.finder-cost-badge) {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    background: #eef4fa;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #2f5580;
+  }
+
   :global(.finder-card-title) {
     margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.5;
+    font-size: 0.9rem;
+    line-height: 1.48;
     color: var(--text-main);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -447,7 +753,7 @@ const finderItems = candidateEntries.map((e) => {
   }
 
   :global(.finder-card-actions) {
-    padding: 8px 14px 12px;
+    padding: 7px 13px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -457,7 +763,7 @@ const finderItems = candidateEntries.map((e) => {
   }
 
   :global(.finder-read-link) {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--color-primary);
   }
@@ -468,7 +774,7 @@ const finderItems = candidateEntries.map((e) => {
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-pill);
     padding: 4px 10px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     color: var(--text-main);
     cursor: pointer;
@@ -481,10 +787,6 @@ const finderItems = candidateEntries.map((e) => {
   }
 
   @media (max-width: 900px) {
-    .finder-controls {
-      grid-template-columns: 1fr;
-    }
-
     .finder-grid {
       grid-template-columns: 1fr;
     }
@@ -492,11 +794,11 @@ const finderItems = candidateEntries.map((e) => {
 
   @media (max-width: 680px) {
     .finder-panel {
-      padding: 18px 14px;
+      padding: 16px 14px;
     }
 
-    .finder-title {
-      font-size: 1.08rem;
+    .finder-controls {
+      grid-template-columns: 1fr;
     }
   }
 </style>
