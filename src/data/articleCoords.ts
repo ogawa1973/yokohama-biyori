@@ -76,6 +76,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'yokohama-45': { lat: 35.4546, lng: 139.6313, place: 'null²ⁿ（ヌルヌルネクサス）／ランドマークプラザ5F' },
   'yokohama-46': { lat: 35.4622, lng: 139.6258, place: 'コニカミノルタプラネタリアYOKOHAMA（横濱ゲートタワー2F）' },
   'yokohama-47': { lat: 35.3677, lng: 139.5535, place: 'あーすぷらざ（神奈川県立地球市民かながわプラザ／本郷台）' },
+  'yokohama-48': { lat: 35.4925, lng: 139.6710, place: 'キリンビール横浜工場（鶴見区生麦・横浜の工場見学）' },
 
   // 暮らし・人気ハブ駅
   'move-01': { lat: 35.4638, lng: 139.5324, place: '二俣川駅（旭区）' },

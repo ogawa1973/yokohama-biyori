@@ -29,6 +29,7 @@ const museumIds = new Set([
   'yokohama-19', 'yokohama-20', 'yokohama-23', 'yokohama-47',
 ]);
 const planetariumIds = new Set(['yokohama-14', 'yokohama-46']);
+const factoryIds = new Set(['yokohama-48', 'yokohama-04']);
 const bowlingIds = new Set([
   'yokohama-37', 'bowling-1', 'bowling-2', 'bowling-3', 'bowling-4', 'bowling-5', 'bowling-6',
 ]);
@@ -39,7 +40,7 @@ const onsenIds = new Set([
 
 const classifiedIds = new Set([
   ...parkIds, ...amusementIds, ...aquariumIds, ...zooIds, ...museumIds,
-  ...planetariumIds, ...bowlingIds, ...sportsIds, ...onsenIds,
+  ...planetariumIds, ...factoryIds, ...bowlingIds, ...sportsIds, ...onsenIds,
 ]);
 
 const groups = [
@@ -77,6 +78,13 @@ const groups = [
     desc: 'コニカミノルタプラネタリアYOKOHAMA・はまぎん こども宇宙科学館（宇宙劇場）',
     tone: 'indigo' as const,
     entries: entries.filter((e) => planetariumIds.has(e.id)),
+  },
+  {
+    key: 'factory',
+    label: '工場見学',
+    desc: 'キリンビール横浜工場・崎陽軒横浜工場・森永MORIUM・日産横浜工場・カップヌードル館',
+    tone: 'amber' as const,
+    entries: entries.filter((e) => factoryIds.has(e.id)),
   },
   {
     key: 'bowling',
