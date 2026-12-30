@@ -1745,12 +1745,11 @@ import Footer from '../../components/Footer.astro';
       playSound('start');
       startBgm();
     }
-    openingActive = true;
-    openingPageIdx = 0;
-    mcLine.textContent = '';
-    mcAvatar.className = 'mc-avatar is-normal';
-    showScreen('opening');
-    playOpeningPage(0);
+    openingActive = false;
+    runHistory = [];
+    clearedStages.clear();
+    for (let i = 0; i < STAGES.length - 1; i += 1) clearedStages.add(i);
+    startStage(STAGES.length - 1);
   });
 
   function showScreen(target: 'intro' | 'opening' | 'play' | 'result') {
