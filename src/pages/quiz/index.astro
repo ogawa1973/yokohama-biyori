@@ -255,82 +255,136 @@ import Footer from '../../components/Footer.astro';
 
           <!-- Stage Result / Clear / Goal Screen -->
           <div class="quiz-screen" id="quiz-result-screen" hidden>
-            <div class="goal-illustration" id="goal-illustration" hidden aria-label="みなとみらいを背景に王冠を掲げる祝福イラスト">
-              <svg viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="みなとみらいの夜景と王冠を掲げるイラスト">
+            <div class="goal-illustration" id="goal-illustration" hidden aria-label="明るいみなとみらいを背景にトロフィーを掲げる祝福イラスト">
+              <svg viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="明るいみなとみらいの景色とトロフィーを掲げるイラスト">
                 <defs>
-                  <linearGradient id="mmSky" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#0f172a" />
-                    <stop offset="55%" stop-color="#1e3a5f" />
-                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.72" />
+                  <linearGradient id="mmBrightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="60%" stop-color="#bae6fd" />
+                    <stop offset="100%" stop-color="#fef9c3" />
                   </linearGradient>
-                  <linearGradient id="mmSea" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#1e3a5f" />
-                    <stop offset="100%" stop-color="#0b1324" />
+                  <linearGradient id="mmBrightSea" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#0369a1" />
                   </linearGradient>
-                  <linearGradient id="crownGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <radialGradient id="trophyCupGrad" cx="35%" cy="30%" r="70%">
                     <stop offset="0%" stop-color="#fef08a" />
-                    <stop offset="50%" stop-color="#f59e0b" />
-                    <stop offset="100%" stop-color="#b45309" />
+                    <stop offset="45%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#d97706" />
+                  </radialGradient>
+                  <linearGradient id="trophyRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f59e0b" />
+                    <stop offset="50%" stop-color="#fef08a" />
+                    <stop offset="100%" stop-color="#d97706" />
                   </linearGradient>
+                  <linearGradient id="trophyBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#60a5fa" />
+                    <stop offset="50%" stop-color="#3b82f6" />
+                    <stop offset="100%" stop-color="#1d4ed8" />
+                  </linearGradient>
+                  <radialGradient id="handSkinGrad" cx="35%" cy="30%" r="75%">
+                    <stop offset="0%" stop-color="#ffedd5" />
+                    <stop offset="60%" stop-color="#fed7aa" />
+                    <stop offset="100%" stop-color="#ea580c" stop-opacity="0.55" />
+                  </radialGradient>
                 </defs>
-                <rect width="640" height="175" fill="url(#mmSky)" rx="12" />
-                <rect y="170" width="640" height="70" fill="url(#mmSea)" />
-                <!-- Fireworks & Stars -->
-                <circle cx="95" cy="48" r="2" fill="#fde68a" />
-                <circle cx="195" cy="34" r="2" fill="#fde68a" />
-                <circle cx="520" cy="42" r="2" fill="#fde68a" />
-                <g stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.85">
-                  <line x1="110" y1="36" x2="110" y2="54" /><line x1="101" y1="45" x2="119" y2="45" />
-                  <line x1="104" y1="39" x2="116" y2="51" /><line x1="116" y1="39" x2="104" y2="51" />
+
+                <!-- Bright Sunny Sky & Harbor -->
+                <rect width="640" height="192" fill="url(#mmBrightSky)" rx="12" />
+                <rect y="190" width="640" height="70" fill="url(#mmBrightSea)" />
+
+                <!-- Fluffy White Clouds -->
+                <g fill="#ffffff" opacity="0.88">
+                  <ellipse cx="95" cy="48" rx="34" ry="14" /><ellipse cx="118" cy="42" rx="24" ry="16" /><ellipse cx="74" cy="52" rx="20" ry="11" />
+                  <ellipse cx="528" cy="44" rx="38" ry="14" /><ellipse cx="554" cy="38" rx="24" ry="15" /><ellipse cx="500" cy="48" rx="22" ry="11" />
                 </g>
-                <g stroke="#f472b6" stroke-width="2" stroke-linecap="round" opacity="0.85">
-                  <line x1="536" y1="44" x2="536" y2="64" /><line x1="526" y1="54" x2="546" y2="54" />
-                  <line x1="529" y1="47" x2="543" y2="61" /><line x1="543" y1="47" x2="529" y2="61" />
+
+                <!-- Sunburst Rays Behind Trophy -->
+                <g fill="#ffffff" opacity="0.28">
+                  <polygon points="320,115 245,0 285,0" />
+                  <polygon points="320,115 355,0 395,0" />
+                  <polygon points="320,115 150,20 190,0" />
+                  <polygon points="320,115 450,0 490,20" />
                 </g>
-                <!-- Minato Mirai Skyline -->
+
+                <!-- Bright Daytime Minato Mirai Skyline -->
                 <!-- Yokohama Landmark Tower -->
-                <polygon points="74,170 84,38 112,38 122,170" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" />
-                <rect x="90" y="50" width="16" height="4" fill="#fde68a" opacity="0.8" />
-                <rect x="88" y="64" width="20" height="3" fill="#bae6fd" opacity="0.6" />
-                <rect x="86" y="78" width="24" height="3" fill="#bae6fd" opacity="0.6" />
-                <!-- Queen's Square 3 towers -->
-                <rect x="132" y="72" width="26" height="98" fill="#27364b" />
-                <rect x="164" y="88" width="24" height="82" fill="#1e293b" />
-                <rect x="194" y="102" width="22" height="68" fill="#334155" />
+                <polygon points="56,190 66,46 98,46 108,190" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+                <rect x="74" y="60" width="16" height="4" fill="#38bdf8" />
+                <rect x="72" y="76" width="20" height="3" fill="#64748b" opacity="0.45" />
+                <rect x="70" y="92" width="24" height="3" fill="#64748b" opacity="0.45" />
+                <rect x="68" y="108" width="28" height="3" fill="#64748b" opacity="0.45" />
+
+                <!-- Queen's Square Towers -->
+                <rect x="118" y="84" width="28" height="106" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="150" y="102" width="24" height="88" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="178" y="118" width="22" height="72" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+
                 <!-- Cosmo Clock 21 Ferris Wheel -->
-                <circle cx="448" cy="112" r="42" fill="none" stroke="#38bdf8" stroke-width="3" />
-                <circle cx="448" cy="112" r="34" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 5" />
-                <line x1="448" y1="112" x2="430" y2="170" stroke="#94a3b8" stroke-width="3" />
-                <line x1="448" y1="112" x2="466" y2="170" stroke="#94a3b8" stroke-width="3" />
-                <!-- InterContinental Yokohama Grand (Sail Shape) -->
-                <path d="M512 170 Q518 76 544 58 Q568 88 574 170 Z" fill="#334155" stroke="#cbd5e1" stroke-width="1.2" />
-                <rect x="536" y="86" width="14" height="3" fill="#fde68a" />
-                <!-- Sea Reflections -->
-                <g stroke="#fde68a" stroke-width="2" stroke-linecap="round" opacity="0.5">
-                  <line x1="88" y1="186" x2="114" y2="186" /><line x1="92" y1="196" x2="110" y2="196" />
-                  <line x1="432" y1="188" x2="464" y2="188" /><line x1="530" y1="190" x2="558" y2="190" />
+                <circle cx="468" cy="126" r="44" fill="none" stroke="#0ea5e9" stroke-width="3.5" />
+                <circle cx="468" cy="126" r="35" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 5" />
+                <line x1="468" y1="126" x2="450" y2="190" stroke="#64748b" stroke-width="3.5" />
+                <line x1="468" y1="126" x2="486" y2="190" stroke="#64748b" stroke-width="3.5" />
+
+                <!-- InterContinental Yokohama Grand (White Sail) -->
+                <path d="M526 190 Q534 86 562 66 Q588 98 594 190 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                <path d="M554 90 Q562 84 570 90" fill="none" stroke="#0284c7" stroke-width="2.5" />
+
+                <!-- Red Brick Warehouse Hint on Left -->
+                <rect x="14" y="164" width="36" height="26" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+                <rect x="20" y="170" width="6" height="8" fill="#fef3c7" />
+                <rect x="34" y="170" width="6" height="8" fill="#fef3c7" />
+
+                <!-- Sparkling Sea Waves -->
+                <g stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" opacity="0.75">
+                  <line x1="74" y1="208" x2="112" y2="208" /><line x1="142" y1="224" x2="188" y2="224" />
+                  <line x1="454" y1="210" x2="496" y2="210" /><line x1="538" y1="226" x2="582" y2="226" />
                 </g>
-                <!-- Celebratory Figure Raising Golden Crown -->
-                <!-- Glowing Aura behind Crown -->
-                <circle cx="320" cy="68" r="34" fill="#fde047" opacity="0.22" />
-                <circle cx="320" cy="68" r="22" fill="#fef08a" opacity="0.32" />
-                <!-- Character Silhouette / Winner Suit -->
-                <path d="M286 240 C288 182 298 156 320 156 C342 156 352 182 354 240 Z" fill="#111827" />
-                <circle cx="320" cy="138" r="17" fill="#fde68a" stroke="#b45309" stroke-width="1.5" />
-                <!-- Raised Arms -->
-                <path d="M298 164 Q282 126 296 86" fill="none" stroke="#111827" stroke-width="11" stroke-linecap="round" />
-                <path d="M342 164 Q358 126 344 86" fill="none" stroke="#111827" stroke-width="11" stroke-linecap="round" />
-                <!-- Golden Crown Held High -->
-                <path d="M292 84 L298 52 L311 68 L320 46 L329 68 L342 52 L348 84 Z" fill="url(#crownGold)" stroke="#78350f" stroke-width="2" stroke-linejoin="round" />
-                <rect x="291" y="82" width="58" height="8" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.6" />
-                <circle cx="320" cy="44" r="3.5" fill="#ef4444" />
-                <circle cx="298" cy="50" r="3" fill="#38bdf8" />
-                <circle cx="342" cy="50" r="3" fill="#38bdf8" />
-                <!-- Confetti -->
-                <rect x="246" y="64" width="6" height="6" rx="1" fill="#f43f5e" transform="rotate(20 246 64)" />
-                <rect x="388" y="60" width="6" height="6" rx="1" fill="#38bdf8" transform="rotate(-25 388 60)" />
-                <rect x="268" y="96" width="5" height="5" rx="1" fill="#fde047" transform="rotate(40 268 96)" />
-                <rect x="372" y="98" width="5" height="5" rx="1" fill="#4ade80" transform="rotate(15 372 98)" />
+
+                <!-- 3D-Shaded Hand Holding Golden Trophy (Tilted Celebration Pose) -->
+                <g transform="translate(320, 134) rotate(-18)">
+                  <!-- Trophy Handles -->
+                  <path d="M-38 -52 C-68 -52 -66 2 -32 4" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" />
+                  <path d="M-38 -52 C-64 -52 -62 -2 -32 4" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+                  <path d="M38 -52 C68 -52 66 2 32 4" fill="none" stroke="#d97706" stroke-width="10" stroke-linecap="round" />
+                  <path d="M38 -52 C64 -52 62 -2 32 4" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+
+                  <!-- Trophy Cup Body -->
+                  <path d="M-42 -66 L42 -66 C40 -8 24 14 0 18 C-24 14 -40 -8 -42 -66 Z" fill="url(#trophyCupGrad)" stroke="#b45309" stroke-width="1.5" />
+                  <!-- Cup Gloss Highlight -->
+                  <path d="M-26 -54 C-24 -22 -16 -2 -6 8" fill="none" stroke="#fef9c3" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+                  <!-- Trophy Top Rim -->
+                  <rect x="-46" y="-76" width="92" height="14" rx="7" fill="url(#trophyRimGrad)" stroke="#b45309" stroke-width="1.5" />
+
+                  <!-- Trophy Stem -->
+                  <path d="M-10 16 L10 16 L14 54 L-14 54 Z" fill="url(#trophyCupGrad)" stroke="#b45309" stroke-width="1.2" />
+
+                  <!-- Royal Blue Stepped Pedestal Base -->
+                  <rect x="-28" y="52" width="56" height="14" rx="6" fill="url(#trophyBaseGrad)" stroke="#1e40af" stroke-width="1.5" />
+                  <rect x="-38" y="64" width="76" height="16" rx="8" fill="url(#trophyBaseGrad)" stroke="#1e3a8a" stroke-width="1.8" />
+
+                  <!-- Cartoon Hand Gripping the Stem -->
+                  <!-- Palm & Thumb -->
+                  <path d="M12 18 C34 14 48 34 42 58 C38 72 20 74 8 62 L6 24 Z" fill="url(#handSkinGrad)" stroke="#c2410c" stroke-width="1.2" />
+                  <!-- Curled Fingers -->
+                  <rect x="-18" y="18" width="28" height="11" rx="5.5" fill="url(#handSkinGrad)" stroke="#c2410c" stroke-width="1.2" />
+                  <rect x="-20" y="29" width="30" height="11" rx="5.5" fill="url(#handSkinGrad)" stroke="#c2410c" stroke-width="1.2" />
+                  <rect x="-18" y="40" width="28" height="11" rx="5.5" fill="url(#handSkinGrad)" stroke="#c2410c" stroke-width="1.2" />
+                  <!-- Thumb Tip -->
+                  <ellipse cx="14" cy="24" rx="13" ry="7.5" fill="#fed7aa" stroke="#c2410c" stroke-width="1.2" />
+
+                  <!-- White Cuff & Navy Suit Sleeve -->
+                  <path d="M26 56 L50 42 L64 66 L40 80 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                  <path d="M44 52 L82 32 L104 72 L66 92 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" />
+                </g>
+
+                <!-- Bright Confetti & Sparkles -->
+                <rect x="218" y="42" width="8" height="8" rx="2" fill="#f43f5e" transform="rotate(20 218 42)" />
+                <rect x="412" y="38" width="8" height="8" rx="2" fill="#eab308" transform="rotate(-25 412 38)" />
+                <rect x="234" y="114" width="7" height="7" rx="2" fill="#22c55e" transform="rotate(35 234 114)" />
+                <rect x="404" y="108" width="7" height="7" rx="2" fill="#3b82f6" transform="rotate(15 404 108)" />
+                <circle cx="256" cy="76" r="3.5" fill="#ffffff" />
+                <circle cx="386" cy="70" r="3.5" fill="#ffffff" />
               </svg>
             </div>
             <span class="result-eyebrow" id="result-eyebrow">STAGE RESULT</span>
