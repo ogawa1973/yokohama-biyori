@@ -721,8 +721,8 @@ import Footer from '../../components/Footer.astro';
   }
   let results: { item: QuizItem; chosen: ChoiceKey | 'TIMEOUT'; isCorrect: boolean }[] = [];
   let currentStageItems: QuizItem[] = [];
-  const ALL_POOL: QuizItem[] = STAGES.flatMap((s) =>
-    s.items.map((it) => ({ ...it, sourceWard: s.ward, sourceArea: s.areaLabel }))
+  const ALL_POOL: (QuizItem & { sourceStageIdx: number })[] = STAGES.flatMap((s, sIdx) =>
+    s.items.map((it) => ({ ...it, sourceWard: s.ward, sourceArea: s.areaLabel, sourceStageIdx: sIdx }))
   );
   const usedPoolIndices = new Set<number>();
 
@@ -747,17 +747,34 @@ import Footer from '../../components/Footer.astro';
     };
   }
 
-  function drawStageItems(count = 3): QuizItem[] {
-    let available = ALL_POOL.map((_, idx) => idx).filter((idx) => !usedPoolIndices.has(idx));
-    if (available.length < count) {
+  function drawStageItems(stageIdx: number, count = 3): QuizItem[] {
+    let wardCandidates = ALL_POOL.map((it, idx) => ({ it, idx })).filter(
+      (x) => x.it.sourceStageIdx === stageIdx && !usedPoolIndices.has(x.idx)
+    );
+    if (wardCandidates.length === 0) {
+      wardCandidates = ALL_POOL.map((it, idx) => ({ it, idx })).filter((x) => x.it.sourceStageIdx === stageIdx);
+    }
+    const pickedWard = wardCandidates[Math.floor(Math.random() * wardCandidates.length)];
+    const pickedIndices = new Set<number>();
+    if (pickedWard) {
+      pickedIndices.add(pickedWard.idx);
+      usedPoolIndices.add(pickedWard.idx);
+    }
+
+    let others = ALL_POOL.map((_, idx) => idx).filter(
+      (idx) => !pickedIndices.has(idx) && !usedPoolIndices.has(idx)
+    );
+    if (others.length < count - pickedIndices.size) {
       usedPoolIndices.clear();
-      available = ALL_POOL.map((_, idx) => idx);
+      pickedIndices.forEach((idx) => usedPoolIndices.add(idx));
+      others = ALL_POOL.map((_, idx) => idx).filter((idx) => !pickedIndices.has(idx));
     }
-    for (let i = available.length - 1; i > 0; i -= 1) {
+    for (let i = others.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
-      [available[i], available[j]] = [available[j], available[i]];
+      [others[i], others[j]] = [others[j], others[i]];
     }
-    return available.slice(0, count).map((idx) => {
+    const finalIndices = [...pickedIndices, ...others.slice(0, count - pickedIndices.size)];
+    return finalIndices.map((idx) => {
       usedPoolIndices.add(idx);
       return shuffleItemChoices(ALL_POOL[idx]);
     });
@@ -1195,7 +1212,7 @@ import Footer from '../../components/Footer.astro';
     currentQIdx = 0;
     stageScore = 0;
     results = [];
-    currentStageItems = drawStageItems(3);
+    currentStageItems = drawStageItems(stageIdx, 3);
     applyWardBackground(stageIdx);
     updateRouteUI();
     const stage = STAGES[stageIdx];
