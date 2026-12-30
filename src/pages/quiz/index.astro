@@ -189,6 +189,7 @@ import Footer from '../../components/Footer.astro';
               <button type="button" class="intro-start-btn" id="intro-start-btn">
                 ▶ スタート
               </button>
+              <p class="intro-rule-note">各区3問中2問正解でクリア！（制限時間7秒）</p>
 
               <p class="intro-best-record" id="intro-best-record" hidden></p>
 
@@ -559,10 +560,10 @@ import Footer from '../../components/Footer.astro';
       rateScale: 1,
       opening: [
         '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。」',
-        '「スタートは、GREEN×EXPO 2027が開かれる瀬谷区。そこから横浜の各区をぐるっと回って、ゴールは市役所のある中区です。」',
+        '「スタートは、GREEN×EXPO 2027が開かれる瀬谷区。各区3問中2問正解で次の区へ進んで、ゴールは市役所のある中区です！」',
         '「地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」',
       ],
-      stageIntro: (idx, ward) => `「STAGE ${idx + 1}『${ward}』！問題をよく聞いて答えるんだ！」`,
+      stageIntro: (idx, ward) => `「STAGE ${idx + 1}『${ward}』！3問中2問正解でクリアだ！」`,
       ok: [
         '「見事だ！その決断力、まさにハマっ子の鑑だ！」',
         '「大正解！横浜の知識が冴えわたっているな！」',
@@ -580,10 +581,10 @@ import Footer from '../../components/Footer.astro';
       rateScale: 0.96,
       opening: [
         '「はーい、こんにちは！横浜の知られざる魅力、どこまで見抜けるかしら？楽しいクイズの始まりよ♪」',
-        '「スタートはGREEN×EXPO 2027の瀬谷区！全18区をめぐって、ゴールの市役所・中区を目指しましょ！」',
+        '「スタートは瀬谷区！各区3問中2問正解で次の区へ進んで、ゴールの市役所・中区を目指しましょ！」',
         '「迷ってる暇はないわよ〜。準備はいい？さあ、さっそく始めましょう！」',
       ],
-      stageIntro: (idx, ward) => `「STAGE ${idx + 1}は『${ward}』ね！スマートに決めちゃって♪」`,
+      stageIntro: (idx, ward) => `「STAGE ${idx + 1}は『${ward}』ね！3問中2問正解でクリアよ♪」`,
       ok: [
         '「あら素敵！あなた、かなりの横浜通ね♪」',
         '「ビンゴ！そのセンス、私も見習いたいくらい！」',
@@ -2986,6 +2987,14 @@ import Footer from '../../components/Footer.astro';
   .review-section h3 {
     margin: 0 0 12px;
     font-size: 1rem;
+  }
+
+  .intro-rule-note {
+    margin: 10px auto 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    text-align: center;
   }
 
   .intro-best-record,
