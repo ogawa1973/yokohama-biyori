@@ -1011,41 +1011,97 @@ import Footer from '../../components/Footer.astro';
   let bgmStep = 0;
   let bgmMode: 'map' | 'play' = 'map';
 
-  // 8-bar 3/4 European mystery-waltz loop (24 beats)
-  const WALTZ_STEPS: { mel?: number; bass?: number; chord?: [number, number] }[] = [
-    // Bar 1: Am
-    { mel: 659.25, bass: 110.0 },
-    { mel: 523.25, chord: [261.63, 329.63] },
-    { mel: 493.88, chord: [261.63, 329.63] },
-    // Bar 2: Am -> Dm
-    { mel: 440.0, bass: 110.0 },
-    { mel: 523.25, chord: [261.63, 329.63] },
-    { mel: 587.33, chord: [261.63, 329.63] },
-    // Bar 3: Dm
-    { mel: 659.25, bass: 146.83 },
-    { mel: 698.46, chord: [293.66, 349.23] },
-    { mel: 659.25, chord: [293.66, 349.23] },
-    // Bar 4: E7
-    { mel: 587.33, bass: 82.41 },
-    { mel: 493.88, chord: [207.65, 293.66] },
-    { mel: 329.63, chord: [207.65, 293.66] },
+  // Original 8-bar 4/4 uptempo J-Pop / anime-OP style groove (64 eighth-note steps, ~162 BPM)
+  // Progression: F -> G -> Em -> Am | F -> G -> C -> C
+  const POP_STEPS: { mel?: number; bass: number; arp?: number; kick?: boolean; hat?: boolean }[] = [
+    // Bar 1: F (F3=174.61 / F2=87.31)
+    { mel: 698.46, bass: 87.31, arp: 349.23, kick: true },
+    { bass: 174.61, arp: 440.0, hat: true },
+    { mel: 783.99, bass: 87.31, arp: 523.25 },
+    { mel: 880.0, bass: 174.61, arp: 440.0, hat: true },
+    { bass: 87.31, arp: 349.23, kick: true },
+    { mel: 783.99, bass: 174.61, arp: 523.25, hat: true },
+    { mel: 698.46, bass: 87.31, arp: 440.0 },
+    { mel: 659.25, bass: 174.61, arp: 523.25, hat: true },
+    // Bar 2: G (G3=196.00 / G2=98.00)
+    { mel: 587.33, bass: 98.0, arp: 392.0, kick: true },
+    { bass: 196.0, arp: 493.88, hat: true },
+    { mel: 659.25, bass: 98.0, arp: 587.33 },
+    { mel: 783.99, bass: 196.0, arp: 493.88, hat: true },
+    { bass: 98.0, arp: 392.0, kick: true },
+    { mel: 880.0, bass: 196.0, arp: 587.33, hat: true },
+    { mel: 783.99, bass: 98.0, arp: 493.88 },
+    { mel: 659.25, bass: 196.0, arp: 587.33, hat: true },
+    // Bar 3: Em (E3=164.81 / E2=82.41)
+    { mel: 659.25, bass: 82.41, arp: 329.63, kick: true },
+    { bass: 164.81, arp: 493.88, hat: true },
+    { mel: 783.99, bass: 82.41, arp: 659.25 },
+    { mel: 987.77, bass: 164.81, arp: 493.88, hat: true },
+    { bass: 82.41, arp: 329.63, kick: true },
+    { mel: 880.0, bass: 164.81, arp: 659.25, hat: true },
+    { mel: 783.99, bass: 82.41, arp: 493.88 },
+    { mel: 659.25, bass: 164.81, arp: 659.25, hat: true },
+    // Bar 4: Am (A3=220.00 / A2=110.00)
+    { mel: 587.33, bass: 110.0, arp: 440.0, kick: true },
+    { mel: 523.25, bass: 220.0, arp: 523.25, hat: true },
+    { mel: 587.33, bass: 110.0, arp: 659.25 },
+    { mel: 659.25, bass: 220.0, arp: 523.25, hat: true },
+    { bass: 110.0, arp: 440.0, kick: true },
+    { mel: 783.99, bass: 220.0, arp: 659.25, hat: true },
+    { mel: 880.0, bass: 110.0, arp: 523.25 },
+    { bass: 220.0, arp: 659.25, hat: true },
     // Bar 5: F
-    { mel: 440.0, bass: 87.31 },
-    { mel: 523.25, chord: [220.0, 261.63] },
-    { mel: 587.33, chord: [220.0, 261.63] },
-    // Bar 6: Dm
-    { mel: 659.25, bass: 146.83 },
-    { mel: 587.33, chord: [293.66, 349.23] },
-    { mel: 523.25, chord: [293.66, 349.23] },
-    // Bar 7: E7
-    { mel: 493.88, bass: 82.41 },
-    { mel: 440.0, chord: [207.65, 293.66] },
-    { mel: 415.3, chord: [207.65, 293.66] },
-    // Bar 8: Am
-    { mel: 440.0, bass: 110.0 },
-    { chord: [261.63, 329.63] },
-    { chord: [261.63, 329.63] },
+    { mel: 1046.5, bass: 87.31, arp: 349.23, kick: true },
+    { bass: 174.61, arp: 440.0, hat: true },
+    { mel: 987.77, bass: 87.31, arp: 523.25 },
+    { mel: 880.0, bass: 174.61, arp: 440.0, hat: true },
+    { bass: 87.31, arp: 349.23, kick: true },
+    { mel: 783.99, bass: 174.61, arp: 523.25, hat: true },
+    { mel: 880.0, bass: 87.31, arp: 440.0 },
+    { mel: 1046.5, bass: 174.61, arp: 523.25, hat: true },
+    // Bar 6: G
+    { mel: 987.77, bass: 98.0, arp: 392.0, kick: true },
+    { bass: 196.0, arp: 493.88, hat: true },
+    { mel: 880.0, bass: 98.0, arp: 587.33 },
+    { mel: 783.99, bass: 196.0, arp: 493.88, hat: true },
+    { bass: 98.0, arp: 392.0, kick: true },
+    { mel: 880.0, bass: 196.0, arp: 587.33, hat: true },
+    { mel: 987.77, bass: 98.0, arp: 493.88 },
+    { mel: 1174.66, bass: 196.0, arp: 587.33, hat: true },
+    // Bar 7: C (C3=130.81 / C4=261.63)
+    { mel: 1046.5, bass: 130.81, arp: 523.25, kick: true },
+    { bass: 261.63, arp: 659.25, hat: true },
+    { mel: 880.0, bass: 130.81, arp: 783.99 },
+    { mel: 783.99, bass: 261.63, arp: 659.25, hat: true },
+    { mel: 659.25, bass: 130.81, arp: 523.25, kick: true },
+    { mel: 783.99, bass: 261.63, arp: 783.99, hat: true },
+    { mel: 880.0, bass: 130.81, arp: 659.25 },
+    { mel: 1046.5, bass: 261.63, arp: 783.99, hat: true },
+    // Bar 8: G7 turnaround -> loop
+    { mel: 987.77, bass: 98.0, arp: 392.0, kick: true },
+    { bass: 196.0, arp: 493.88, hat: true },
+    { mel: 880.0, bass: 98.0, arp: 587.33 },
+    { mel: 783.99, bass: 196.0, arp: 698.46, hat: true },
+    { mel: 783.99, bass: 98.0, arp: 392.0, kick: true },
+    { bass: 196.0, arp: 587.33, hat: true },
+    { mel: 880.0, bass: 98.0, arp: 493.88 },
+    { mel: 987.77, bass: 196.0, arp: 698.46, hat: true },
   ];
+
+  function playKick(ctx: AudioContext) {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(135, now);
+    osc.frequency.exponentialRampToValueAtTime(42, now + 0.09);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.11);
+  }
 
   function stopBgm() {
     if (bgmTimer) {
@@ -1058,21 +1114,20 @@ import Footer from '../../components/Footer.astro';
     if (!soundEnabled || document.hidden) return;
     const ctx = ensureAudio();
     if (!ctx) return;
-    const s = WALTZ_STEPS[bgmStep % WALTZ_STEPS.length];
-    const beatDur = bgmMode === 'play' ? 0.31 : 0.44;
-    if (s.bass) tone(ctx, s.bass, 0, beatDur * 0.9, 'triangle', 0.045);
-    if (s.chord) {
-      tone(ctx, s.chord[0], 0, beatDur * 0.55, 'sine', 0.022);
-      tone(ctx, s.chord[1], 0, beatDur * 0.55, 'sine', 0.022);
-    }
-    if (s.mel) tone(ctx, s.mel, 0, beatDur * 0.85, 'triangle', 0.038);
-    bgmStep = (bgmStep + 1) % WALTZ_STEPS.length;
+    const s = POP_STEPS[bgmStep % POP_STEPS.length];
+    const stepDur = bgmMode === 'play' ? 0.155 : 0.18;
+    if (s.kick) playKick(ctx);
+    if (s.hat) tone(ctx, 4200, 0, 0.03, 'triangle', 0.009);
+    tone(ctx, s.bass, 0, stepDur * 0.85, 'triangle', 0.045);
+    if (s.arp) tone(ctx, s.arp, 0, stepDur * 0.75, 'sine', 0.02);
+    if (s.mel) tone(ctx, s.mel, 0, stepDur * 1.15, 'triangle', 0.036);
+    bgmStep = (bgmStep + 1) % POP_STEPS.length;
   }
 
   function startBgm() {
     stopBgm();
     if (!soundEnabled) return;
-    const stepMs = bgmMode === 'play' ? 340 : 480;
+    const stepMs = bgmMode === 'play' ? 165 : 190;
     stepBgm();
     bgmTimer = window.setInterval(stepBgm, stepMs);
   }
