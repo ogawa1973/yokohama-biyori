@@ -175,17 +175,19 @@ import Footer from '../../components/Footer.astro';
             </div>
 
             <div class="feedback-box" id="feedback-box" hidden>
-              <div class="feedback-head">
-                <strong class="feedback-verdict" id="feedback-verdict"></strong>
-                <span class="feedback-answer" id="feedback-answer"></span>
+              <div class="feedback-top-row">
+                <div class="feedback-head">
+                  <strong class="feedback-verdict" id="feedback-verdict"></strong>
+                  <span class="feedback-answer" id="feedback-answer"></span>
+                </div>
+                <div class="feedback-foot">
+                  <button type="button" class="feedback-article-link" id="feedback-article-btn" hidden>📖 関連記事を見る</button>
+                  <button type="button" class="feedback-next-btn" id="feedback-next-btn">次の問題へ →</button>
+                </div>
               </div>
               <div class="feedback-explain">
                 <span class="feedback-explain-badge">解説</span>
                 <p class="feedback-note" id="feedback-note"></p>
-              </div>
-              <div class="feedback-foot">
-                <button type="button" class="feedback-article-link" id="feedback-article-btn" hidden>📖 関連記事を見る</button>
-                <button type="button" class="feedback-next-btn" id="feedback-next-btn">次の問題へ →</button>
               </div>
             </div>
           </div>
@@ -2202,13 +2204,21 @@ import Footer from '../../components/Footer.astro';
     background: #fdf2f2;
   }
 
+  .feedback-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
   .feedback-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 10px;
-    margin-bottom: 6px;
   }
 
   .feedback-verdict {
@@ -2236,11 +2246,10 @@ import Footer from '../../components/Footer.astro';
     align-items: flex-start;
     gap: 8px;
     text-align: left;
-    padding: 10px 14px;
+    padding: 8px 12px;
     border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.88);
     border: 1px solid rgba(0, 0, 0, 0.08);
-    margin-bottom: 12px;
   }
 
   .feedback-explain-badge {
@@ -2258,9 +2267,8 @@ import Footer from '../../components/Footer.astro';
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 14px;
+    justify-content: flex-end;
+    gap: 8px;
   }
 
   .feedback-article-link {
