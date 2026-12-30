@@ -196,7 +196,7 @@ const categoryJsonLd = [
                     data-topic-group={group.key}
                   >
                     <div class="topic-group-head">
-                      <span class="topic-pill" data-tone={group.tone ?? 'green'}>{group.label}</span>
+                      <span class="topic-dot" data-tone={group.tone ?? 'green'} aria-hidden="true"></span>
                       <h2 class="topic-group-title">{group.label}</h2>
                       {group.period && <span class="topic-period-badge">{group.period}</span>}
                       {group.desc && <span class="topic-group-desc">{group.desc}</span>}
@@ -626,6 +626,30 @@ const categoryJsonLd = [
     padding-bottom: 8px;
     margin-bottom: 14px;
     border-bottom: 2px solid var(--border-subtle);
+  }
+
+  .topic-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    background-color: var(--color-primary);
+  }
+
+  .topic-dot[data-tone='blue'] {
+    background-color: #2563eb;
+  }
+
+  .topic-dot[data-tone='amber'] {
+    background-color: #d97706;
+  }
+
+  .topic-dot[data-tone='rose'] {
+    background-color: #e11d48;
+  }
+
+  .topic-dot[data-tone='indigo'] {
+    background-color: #4f46e5;
   }
 
   .topic-pill {

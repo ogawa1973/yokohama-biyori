@@ -279,7 +279,7 @@ const expoJsonLd = [
             topicGroups.map((group) => (
               <div class="expo-topic-group" data-topic-group={group.key}>
                 <div class="topic-group-head">
-                  <span class="topic-pill" data-topic={group.key}>{group.label}</span>
+                  <span class="topic-dot" data-topic={group.key} aria-hidden="true"></span>
                   <h2 class="topic-group-title">{group.label}</h2>
                   <span class="topic-group-desc">{group.desc}</span>
                   <span class="topic-group-count">{group.entries.length}記事</span>
@@ -858,6 +858,30 @@ const expoJsonLd = [
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+  }
+
+  .topic-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    background-color: var(--color-primary);
+  }
+
+  .topic-dot[data-topic='access'] {
+    background-color: #2563eb;
+  }
+
+  .topic-dot[data-topic='stay'] {
+    background-color: #d97706;
+  }
+
+  .topic-dot[data-topic='legacy'] {
+    background-color: #0d9488;
+  }
+
+  .topic-dot[data-topic='history'] {
+    background-color: #475569;
   }
 
   .topic-pill {
