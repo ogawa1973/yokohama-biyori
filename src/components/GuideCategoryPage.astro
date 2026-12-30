@@ -69,6 +69,7 @@ const mapPins: MapPin[] = entries
   })
   .filter((p): p is MapPin => Boolean(p));
 
+const hasFinder = Astro.slots.has('finder');
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
 const rawPath = Astro.url.pathname;
 const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
@@ -109,6 +110,20 @@ const categoryJsonLd = [
           <div class="hero-title-row">
             <h1>{heroTitle}</h1>
             <div class="hero-actions">
+              {hasFinder && (
+                <button
+                  type="button"
+                  class="category-map-btn"
+                  data-yb-finder-toggle
+                  aria-expanded="false"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                  <span data-finder-btn-label>条件で探す</span>
+                </button>
+              )}
               {hasCalendar && (
                 <button
                   type="button"
@@ -150,6 +165,11 @@ const categoryJsonLd = [
       <div class="container">
         <div class="single-col">
           <div class="category-main-col">
+            {hasFinder && (
+              <div class="category-finder-collapse" id="category-finder-panel" hidden>
+                <slot name="finder" />
+              </div>
+            )}
             <slot name="calendar" />
             {mapPins.length > 0 && (
               <YokohamaAreaMap title={`${heroTitle}・横浜エリアマップ`} pins={mapPins} />
@@ -270,6 +290,27 @@ const categoryJsonLd = [
 </BaseLayout>
 
 <script>
+  const finderToggleBtns = Array.from(document.querySelectorAll('[data-yb-finder-toggle]'));
+  const finderPanel = document.getElementById('category-finder-panel');
+  if (finderToggleBtns.length && finderPanel) {
+    finderToggleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const willOpen = finderPanel.hasAttribute('hidden');
+        if (willOpen) {
+          finderPanel.removeAttribute('hidden');
+        } else {
+          finderPanel.setAttribute('hidden', '');
+        }
+        finderToggleBtns.forEach((b) => {
+          b.classList.toggle('is-open', willOpen);
+          b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          const lbl = b.querySelector('[data-finder-btn-label]');
+          if (lbl) lbl.textContent = willOpen ? '条件検索を閉じる' : '条件で探す';
+        });
+      });
+    });
+  }
+
   const gridContainer = document.getElementById('category-article-grid');
   const filterBtns = Array.from(document.querySelectorAll('.category-filter-btn'));
   const topicDropdown = document.getElementById('category-topic-dropdown');
