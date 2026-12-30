@@ -809,4 +809,14 @@ export const EXTRA_QUIZ_ITEMS: ExtraQuizItem[] = [
     linkLabel: 'あぶない刑事ロケ地',
     sourceStageIdx: 17,
   },
+  {
+    q: '湊かなえ原作の小説・ドラマ『夜行観覧車』で、高級住宅街「ひばりヶ丘」がある設定の都市は？',
+    labelA: '神奈川県横浜市',
+    labelB: '東京都世田谷区',
+    answer: 'A',
+    note: '作中では横浜市内の架空の高級住宅街という設定（実際のドラマ撮影は湘南国際村等で行われました）。',
+    href: '/articles/living-yako-kanransha/',
+    linkLabel: '夜行観覧車と横浜',
+    sourceStageIdx: 16,
+  },
 ];
