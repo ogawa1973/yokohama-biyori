@@ -2,7 +2,10 @@
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
-const cultureLivingIds = new Set(['ent-2', 'ent-1', 'ppl-4', 'ppl-3', 'living-yokohama-songs', 'living-abunai-deka', 'living-yako-kanransha']);
+const cultureStageIds = new Set(['ent-2', 'ent-1', 'living-abunai-deka', 'living-yako-kanransha']);
+const culturePeopleIds = new Set(['ppl-4', 'ppl-3']);
+const cultureSongIds = new Set(['living-yokohama-songs']);
+const cultureLivingIds = new Set([...cultureStageIds, ...culturePeopleIds, ...cultureSongIds]);
 const childcareDisasterIds = new Set(['move-life-1', 'move-life-2', 'move-life-3', 'move-life-4']);
 
 const entries = (await getCollection('articles'))
@@ -42,9 +45,26 @@ const groups = [
   {
     key: 'yokohama-culture',
     label: 'カルチャー',
-    desc: '横浜が舞台の聖地巡礼・横浜出身ゆかりの有名人・横浜を題材にした歌まとめ',
+    desc: '横浜舞台のドラマ・映画・聖地巡礼・横浜出身ゆかりの有名人・横浜を題材にした歌まとめ',
     tone: 'amber' as const,
     entries: entries.filter((e) => cultureLivingIds.has(e.id)),
+    subSections: [
+      {
+        key: 'culture-stage',
+        label: '横浜舞台のドラマ・映画・聖地巡礼',
+        entries: entries.filter((e) => cultureStageIds.has(e.id)),
+      },
+      {
+        key: 'culture-people',
+        label: '横浜出身・ゆかりの有名人',
+        entries: entries.filter((e) => culturePeopleIds.has(e.id)),
+      },
+      {
+        key: 'culture-songs',
+        label: '横浜を題材にした歌・ご当地ソング',
+        entries: entries.filter((e) => cultureSongIds.has(e.id)),
+      },
+    ],
   },
 ];
 ---
