@@ -2669,7 +2669,7 @@ import Footer from '../../components/Footer.astro';
 
   .feedback-foot {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
@@ -2950,6 +2950,25 @@ import Footer from '../../components/Footer.astro';
     .choice-grid.is-four .choice-btn {
       font-size: 0.76rem;
       padding: 10px 2px;
+      white-space: nowrap;
+    }
+
+    .feedback-top-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .feedback-foot {
+      width: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .feedback-article-link,
+    .feedback-next-btn {
+      font-size: 0.78rem;
+      padding: 7px 11px;
       white-space: nowrap;
     }
   }
