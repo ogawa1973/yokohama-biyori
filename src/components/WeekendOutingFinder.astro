@@ -258,6 +258,7 @@ const finderItems = candidateEntries.map((e) => {
           </div>
 
           <ol class="finder-legend-list" id="finder-results-grid"></ol>
+          <p class="finder-cost-note">※目安費用は入園・入場・体験料（1泊時は宿泊目安：大人¥8,500・子¥4,000加算）の概算です。食事代・交通費は含みません。</p>
         </div>
       </div>
     </div>
@@ -691,6 +692,13 @@ const finderItems = candidateEntries.map((e) => {
   .finder-shuffle-btn:hover {
     border-color: var(--color-primary);
     background: var(--bg-accent-soft);
+  }
+
+  .finder-cost-note {
+    margin: 8px 2px 0;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--text-muted);
   }
 
   .finder-legend-list {
