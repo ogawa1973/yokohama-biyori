@@ -255,6 +255,7 @@ const finderItems = candidateEntries.map((e) => {
         <div class="finder-right">
           <div class="finder-results-header">
             <span class="finder-result-label" id="finder-result-summary">おすすめ候補</span>
+            <button type="button" class="finder-reset-btn" id="finder-reset-btn">リセット</button>
           </div>
 
           <ol class="finder-legend-list" id="finder-results-grid"></ol>
@@ -277,9 +278,52 @@ const finderItems = candidateEntries.map((e) => {
     const transitEl = document.getElementById('finder-transit') as HTMLSelectElement | null;
     const otherEl = document.getElementById('finder-other') as HTMLSelectElement | null;
     const budgetEl = document.getElementById('finder-budget') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('finder-reset-btn');
 
+    const STORAGE_KEY = 'yb_outing_finder_v1';
     let stayMode = 'day';
     let userPickedOther = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            stayMode,
+            adults: adultsEl?.value || '2',
+            children: childrenEl?.value || '0',
+            transit: transitEl?.value || 'train',
+            other: otherEl?.value || 'all',
+            budget: budgetEl?.value || 'all',
+            userPickedOther,
+          })
+        );
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.stayMode === 'day' || s.stayMode === 'overnight') {
+          stayMode = s.stayMode;
+          stayBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.stay === stayMode));
+        }
+        if (adultsEl && s.adults) adultsEl.value = String(s.adults);
+        if (childrenEl && s.children !== undefined) childrenEl.value = String(s.children);
+        if (transitEl && s.transit) transitEl.value = String(s.transit);
+        if (otherEl && s.other) otherEl.value = String(s.other);
+        if (budgetEl && s.budget) budgetEl.value = String(s.budget);
+        if (s.userPickedOther) userPickedOther = true;
+      } catch {
+        // Ignore parse errors
+      }
+    }
+
+    loadSavedState();
 
     function weatherIconAndText(code: number) {
       if (code === 0) return { icon: '☀️', label: '快晴・晴れ', rainy: false };
@@ -433,18 +477,36 @@ const finderItems = candidateEntries.map((e) => {
       btn.addEventListener('click', () => {
         stayMode = btn.dataset.stay || 'day';
         stayBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        saveState();
         renderFinder();
       });
     });
 
     [adultsEl, childrenEl, transitEl, budgetEl].forEach((el) => {
       el?.addEventListener('change', () => {
+        saveState();
         renderFinder();
       });
     });
 
     otherEl?.addEventListener('change', () => {
       userPickedOther = true;
+      saveState();
+      renderFinder();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      stayMode = 'day';
+      userPickedOther = false;
+      stayBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.stay === 'day'));
+      if (adultsEl) adultsEl.value = '2';
+      if (childrenEl) childrenEl.value = '0';
+      if (transitEl) transitEl.value = 'train';
+      if (otherEl) otherEl.value = 'all';
+      if (budgetEl) budgetEl.value = 'all';
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
       renderFinder();
     });
 
@@ -691,6 +753,25 @@ const finderItems = candidateEntries.map((e) => {
   .finder-shuffle-btn:hover {
     border-color: var(--color-primary);
     background: var(--bg-accent-soft);
+  }
+
+  .finder-reset-btn {
+    appearance: none;
+    background: #ffffff;
+    border: 1px solid #c8d6ca;
+    border-radius: var(--radius-pill);
+    padding: 3px 10px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .finder-reset-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
   }
 
   .finder-cost-note {
