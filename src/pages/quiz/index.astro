@@ -5,8 +5,8 @@ import Footer from '../../components/Footer.astro';
 ---
 
 <BaseLayout
-  title="3秒で答える！横浜18区めぐりクイズ（市役所ゴール） | 横浜日和"
-  description="制限時間3秒！全18区を1区ずつめぐり、それぞれの区の写真背景とともにクイズを突破して横浜市役所のある「中区」を目指す横浜18区制覇クイズです。"
+  title="横浜市民クイズ！〜全18区めぐり3秒チャレンジ〜 | 横浜日和"
+  description="制限時間3秒！司会者Mr.ハマと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜市民クイズ！です。"
 >
   <Header />
 
@@ -15,12 +15,12 @@ import Footer from '../../components/Footer.astro';
       <nav class="breadcrumb" aria-label="パンくずリスト">
         <a href="/">ホーム</a>
         <span aria-hidden="true">/</span>
-        <span class="current">ゲーム（横浜18区3秒クイズ）</span>
+        <span class="current">横浜市民クイズ！</span>
       </nav>
 
       <section class="quiz-hero">
-        <span class="quiz-eyebrow">YOKOHAMA 18-WARD QUEST</span>
-        <h1>横浜18区めぐり 3秒クイズ 〜市役所（中区）を目指せ〜</h1>
+        <span class="quiz-eyebrow">YOKOHAMA CITIZEN QUIZ</span>
+        <h1>横浜市民クイズ！〜18区めぐり市役所（中区）を目指せ〜</h1>
         <p class="quiz-lead">
           1問<strong>3秒</strong>・各区<strong>3問</strong>（2問以上正解で次の区へ！）。全18区を背景写真とともにめぐり、横浜市役所のある<strong>中区</strong>を目指しましょう。
         </p>
@@ -68,7 +68,7 @@ import Footer from '../../components/Footer.astro';
             </div>
             <div class="mc-bubble">
               <span class="mc-name">司会｜Mr.ハマ</span>
-              <p class="mc-line" id="mc-line">「さあ諸君！横浜18区制覇への挑戦だ！迷わず3秒で答えろ！」</p>
+              <p class="mc-line" id="mc-line">「さあ諸君！『横浜市民クイズ！』開幕だ！3秒以内に答えて全18区を制覇せよ！」</p>
             </div>
           </div>
 
@@ -987,7 +987,7 @@ import Footer from '../../components/Footer.astro';
 
   document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
     const stage = STAGES[currentStageIdx];
-    const text = `【横浜18区めぐり3秒クイズ】${clearedStages.size}/18区制覇（最新：${stage.ward} ${stageScore}/3問）\nhttps://yokohama-biyori.com/quiz/`;
+    const text = `【横浜市民クイズ！】${clearedStages.size}/18区制覇（最新：${stage.ward} ${stageScore}/3問）\nhttps://yokohama-biyori.com/quiz/`;
     try {
       await navigator.clipboard.writeText(text);
       shareCopied.hidden = false;

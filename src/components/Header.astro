@@ -1024,12 +1024,12 @@ import { NAV_ITEMS } from '../data/asahiData';
         if (isMaster) {
           el.textContent = '👑';
           el.classList.add('is-master');
-          el.setAttribute('title', '横浜18区めぐりクイズ 制覇！');
+          el.setAttribute('title', '横浜市民クイズ！ 18区制覇！');
           el.removeAttribute('hidden');
         } else if (count > 0) {
           el.textContent = `${count}/18`;
           el.classList.remove('is-master');
-          el.setAttribute('title', `横浜18区めぐりクイズ ${count}/18区制覇中`);
+          el.setAttribute('title', `横浜市民クイズ！ ${count}/18区制覇中`);
           el.removeAttribute('hidden');
         } else {
           el.setAttribute('hidden', '');
