@@ -405,7 +405,7 @@ import Footer from '../../components/Footer.astro';
                 <code class="transfer-code" id="transfer-code-display">RINGO</code>
                 <button type="button" class="transfer-btn" id="transfer-copy-btn">コピー</button>
               </div>
-              <p class="transfer-save-note">※記録はこの端末のブラウザに自動保存されますが、キャッシュ削除や別端末への引き継ぎ用に控えておけます。</p>
+              <p class="transfer-save-note">※記録はこの端末のブラウザに自動保存されますが、<br />キャッシュ削除や別端末への引き継ぎ用に控えておけます。</p>
             </div>
 
             <div class="review-section" id="review-section" hidden>
@@ -2007,9 +2007,11 @@ import Footer from '../../components/Footer.astro';
     const answeredCount = currentQIdx + 1;
     const wrongCount = answeredCount - stageScore;
     const maxWrongAllowed = currentStageItems.length - stagePass;
-    const hasMoreQuestions = answeredCount < currentStageItems.length;
-    const oneWrongToLose = wrongCount === maxWrongAllowed && stageScore < stagePass;
-    const oneRightToWin = stageScore === stagePass - 1;
+    const stageCleared = stageScore >= stagePass;
+    const stageFailed = wrongCount > maxWrongAllowed;
+    const hasMoreQuestions = answeredCount < currentStageItems.length && !stageCleared && !stageFailed;
+    const oneWrongToLose = wrongCount === maxWrongAllowed && !stageCleared;
+    const oneRightToWin = stageScore === stagePass - 1 && !stageFailed;
     if (hasMoreQuestions) {
       if (oneWrongToLose && oneRightToWin) {
         reaction = mcProfile.decider[Math.floor(Math.random() * mcProfile.decider.length)];
@@ -2049,10 +2051,10 @@ import Footer from '../../components/Footer.astro';
       currentArticleHref = '';
       feedbackArticleBtn.hidden = true;
     }
-    const isLastQ = currentQIdx + 1 >= currentStageItems.length;
-    if (!isLastQ) {
+    const isStageDone = currentQIdx + 1 >= currentStageItems.length || stageCleared || stageFailed;
+    if (!isStageDone) {
       feedbackNextBtn.textContent = '次の問題へ →';
-    } else if (stageScore >= stagePass && currentStageIdx + 1 < STAGES.length) {
+    } else if (stageCleared && currentStageIdx + 1 < STAGES.length) {
       feedbackNextBtn.textContent = `次の「${getStage(currentStageIdx + 1).ward}」へ →`;
     } else {
       feedbackNextBtn.textContent = '結果を見る →';
@@ -2063,15 +2065,22 @@ import Footer from '../../components/Footer.astro';
     clearTimers();
     stopSpeech();
     const { pass: stagePass } = getStageConfig(currentStageIdx);
-    if (currentQIdx + 1 < currentStageItems.length) {
+    const answeredCount = currentQIdx + 1;
+    const wrongCount = answeredCount - stageScore;
+    const maxWrongAllowed = currentStageItems.length - stagePass;
+    const stageCleared = stageScore >= stagePass;
+    const stageFailed = wrongCount > maxWrongAllowed;
+    const isStageDone = answeredCount >= currentStageItems.length || stageCleared || stageFailed;
+
+    if (!isStageDone) {
       currentQIdx += 1;
       renderQuestion();
-    } else if (stageScore >= stagePass && currentStageIdx + 1 < STAGES.length) {
+    } else if (stageCleared && currentStageIdx + 1 < STAGES.length) {
       const stage = getStage(currentStageIdx);
       const clearedInfo = {
         ward: stage.ward.replace(/（.*）/, ''),
         score: stageScore,
-        total: currentStageItems.length,
+        total: answeredCount,
       };
       runHistory.push({
         stageIdx: currentStageIdx,
@@ -2111,7 +2120,7 @@ import Footer from '../../components/Footer.astro';
         : 'WARD CLEAR!'
       : 'TRY AGAIN';
     resultScore.hidden = passed && isFinal;
-    resultScore.textContent = `${stage.ward}：${currentStageItems.length}問中 ${stageScore}問正解！`;
+    resultScore.textContent = passed && isFinal ? '' : `${stage.ward}：${results.length}問中 ${stageScore}問正解！`;
 
     if (passed && isFinal) {
       resultRank.textContent = '横浜全区を制覇！あなたこそ横浜クイズ王（女王）です！';

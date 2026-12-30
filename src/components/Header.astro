@@ -1032,10 +1032,9 @@ import { NAV_ITEMS } from '../data/asahiData';
     try {
       const best = Number(localStorage.getItem('yb_quiz_best_v2') || '0');
       const isMaster = best >= 18;
-      const count = Array.isArray(cleared) ? cleared.length : 0;
       document.querySelectorAll('[data-game-badge]').forEach((el) => {
         if (isMaster) {
-          el.textContent = '👑';
+          el.textContent = '🏆';
           el.classList.add('is-master');
           el.setAttribute('title', '横浜クイズ 18区制覇！');
           el.removeAttribute('hidden');
