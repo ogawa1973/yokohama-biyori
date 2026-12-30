@@ -333,6 +333,12 @@ import Footer from '../../components/Footer.astro';
       items: [
         { q: 'GREEN×EXPO 2027 の会場「旧上瀬谷通信施設」があるのは瀬谷区と何区？', labelA: '旭区', labelB: '緑区', answer: 'A', note: '瀬谷区と旭区にまたがる旧上瀬谷通信施設で開催されます。', href: '/articles/expo-1/', linkLabel: 'EXPO 2027ガイド' },
         { q: '相鉄線「瀬谷駅」は、GREEN×EXPO 2027 のシャトルバス発着駅？', labelA: '発着駅である', labelB: '発着駅ではない', answer: 'A', note: '発着4駅（瀬谷・三ツ境・十日市場・南町田GP）の1つです。', href: '/articles/expo-2/', linkLabel: 'シャトルバス解説' },
+        { q: 'GREEN×EXPO 2027 の公式アンバサダーを務める女優は？', labelA: '芦田愛菜', labelB: '広瀬すず', answer: 'A', note: '芦田愛菜さんが公式アンバサダー、ゆずが公式応援ソングを担当しています。', href: '/articles/expo-8/', linkLabel: 'アンバサダーまとめ' },
+        { q: 'GREEN×EXPO 2027 の早割一日券（大人）の価格は？', labelA: '4,900円', labelB: '7,500円', answer: 'A', note: '通常一日券5,500円よりお得な早割4,900円などが用意されています。', href: '/articles/expo-3/', linkLabel: 'チケット比較' },
+        { q: 'GREEN×EXPO 2027 特別仕様ナンバープレートの交付窓口がある横浜のエリアは？', labelA: '横浜・都筑・関内等', labelB: '瀬谷駅構内のみ', answer: 'A', note: '図柄入り特別仕様ナンバープレートは事前申込・手数料納付で取得できます。', href: '/articles/expo-9/', linkLabel: '特別ナンバー解説' },
+        { q: '旧上瀬谷通信施設跡地に2030年代前半開業予定の大型テーマパーク等計画名は？', labelA: 'KAMISEYA PARK', labelB: 'YOKOHAMA LAND', answer: 'A', note: '観光・賑わいゾーンなど4つのゾーンで「KAMISEYA PARK」計画が進んでいます。', href: '/articles/expo-5/', linkLabel: '跡地利用まとめ' },
+        { q: '相鉄線「三ツ境駅」から行ける2027年博覧会の最寄り玄関口エリアは？', labelA: '旧上瀬谷通信施設', labelB: '山下ふ頭', answer: 'A', note: '三ツ境駅は瀬谷駅と並ぶGREEN×EXPO 2027・ズーラシアの玄関口です。', href: '/articles/move-05/', linkLabel: '三ツ境駅ガイド' },
+        { q: 'GREEN×EXPO 2027 の政府出展施設として会場に整備されるパビリオンは？', labelA: '日本政府苑', labelB: '赤レンガ館', answer: 'A', note: '日本の花き園芸文化や最先端技術を発信する「日本政府苑」などが予定されています。', href: '/articles/expo-4/', linkLabel: 'パビリオン解説' },
         { q: '瀬谷区が戸塚区から分区して誕生したのは？', labelA: '1969年（旭区と同時）', labelB: '1994年（都筑区と同時）', answer: 'A', note: '1969年（昭和44年）10月1日に旭区と同時に誕生しました。' },
       ],
     },
@@ -1154,19 +1160,25 @@ import Footer from '../../components/Footer.astro';
       usedPoolIndices.add(pickedWard.idx);
     }
 
-    let others = ALL_POOL.map((_, idx) => idx).filter(
-      (idx) => !pickedIndices.has(idx) && !usedPoolIndices.has(idx)
-    );
+    let others = ALL_POOL.map((it, idx) => ({ it, idx }))
+      .filter((x) => x.it.sourceStageIdx !== stageIdx && !pickedIndices.has(x.idx) && !usedPoolIndices.has(x.idx))
+      .map((x) => x.idx);
     if (others.length < count - pickedIndices.size) {
       usedPoolIndices.clear();
       pickedIndices.forEach((idx) => usedPoolIndices.add(idx));
-      others = ALL_POOL.map((_, idx) => idx).filter((idx) => !pickedIndices.has(idx));
+      others = ALL_POOL.map((it, idx) => ({ it, idx }))
+        .filter((x) => x.it.sourceStageIdx !== stageIdx && !pickedIndices.has(x.idx))
+        .map((x) => x.idx);
     }
     for (let i = others.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
       [others[i], others[j]] = [others[j], others[i]];
     }
     const finalIndices = [...pickedIndices, ...others.slice(0, count - pickedIndices.size)];
+    for (let i = finalIndices.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [finalIndices[i], finalIndices[j]] = [finalIndices[j], finalIndices[i]];
+    }
     return finalIndices.map((idx) => {
       usedPoolIndices.add(idx);
       return shuffleItemChoices(ALL_POOL[idx]);
