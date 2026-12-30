@@ -383,10 +383,33 @@ import Footer from '../../components/Footer.astro';
   const reviewList = document.getElementById('review-list')!;
   const shareCopied = document.getElementById('share-copied')!;
 
+  const STORAGE_KEY = 'yb_quiz_cleared_v1';
   let currentStageIdx = 0;
   let currentQIdx = 0;
   let stageScore = 0;
   let clearedStages = new Set<number>();
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        parsed.forEach((n) => {
+          if (typeof n === 'number') clearedStages.add(n);
+        });
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(clearedStages)));
+      window.dispatchEvent(new CustomEvent('yb:quiz-progress'));
+    } catch {
+      // ignore storage errors
+    }
+  }
   let results: { item: QuizItem; chosen: ChoiceKey | 'TIMEOUT'; isCorrect: boolean }[] = [];
   let rafId = 0;
   let nextTimer = 0;
@@ -629,6 +652,7 @@ import Footer from '../../components/Footer.astro';
 
     if (passed) {
       clearedStages.add(currentStageIdx);
+      saveProgress();
       playSound('clear');
     } else {
       playSound('fail');

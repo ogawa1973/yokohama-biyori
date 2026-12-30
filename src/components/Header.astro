@@ -30,6 +30,7 @@ import { NAV_ITEMS } from '../data/asahiData';
                   data-nav-filter={item.filter}
                 >
                   {item.label}
+                  {item.href === '/quiz/' && <span class="game-crown-badge" data-game-badge hidden></span>}
                 </a>
               </li>
             ))
@@ -159,6 +160,7 @@ import { NAV_ITEMS } from '../data/asahiData';
               data-nav-filter={item.filter}
             >
               {item.label}
+              {item.href === '/quiz/' && <span class="game-crown-badge" data-game-badge hidden></span>}
             </a>
           </li>
         ))
@@ -332,6 +334,32 @@ import { NAV_ITEMS } from '../data/asahiData';
 
   .nav-link.is-game::after {
     background-color: #c23b4e;
+  }
+
+  .game-crown-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 1.3;
+    background: #fdecef;
+    color: #b53446;
+    border: 1px solid #f0c2ca;
+    vertical-align: middle;
+  }
+
+  .game-crown-badge.is-master {
+    background: #fff5cc;
+    color: #8a6200;
+    border-color: #e6c656;
+  }
+
+  .game-crown-badge[hidden] {
+    display: none;
   }
 
   .header-actions {
@@ -985,4 +1013,33 @@ import { NAV_ITEMS } from '../data/asahiData';
       mobileToggle?.setAttribute('aria-expanded', 'false');
     });
   });
+
+  function syncGameHeaderBadge() {
+    try {
+      const raw = localStorage.getItem('yb_quiz_cleared_v1');
+      const cleared: number[] = raw ? JSON.parse(raw) : [];
+      const isMaster = Array.isArray(cleared) && (cleared.length >= 18 || cleared.includes(17));
+      const count = Array.isArray(cleared) ? cleared.length : 0;
+      document.querySelectorAll('[data-game-badge]').forEach((el) => {
+        if (isMaster) {
+          el.textContent = '👑';
+          el.classList.add('is-master');
+          el.setAttribute('title', '横浜18区めぐりクイズ 制覇！');
+          el.removeAttribute('hidden');
+        } else if (count > 0) {
+          el.textContent = `${count}/18`;
+          el.classList.remove('is-master');
+          el.setAttribute('title', `横浜18区めぐりクイズ ${count}/18区制覇中`);
+          el.removeAttribute('hidden');
+        } else {
+          el.setAttribute('hidden', '');
+        }
+      });
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  syncGameHeaderBadge();
+  window.addEventListener('yb:quiz-progress', syncGameHeaderBadge);
 </script>
