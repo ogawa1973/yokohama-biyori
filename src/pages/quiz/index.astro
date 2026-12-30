@@ -1552,7 +1552,70 @@ import Footer from '../../components/Footer.astro';
     osc.stop(now + dur + 0.02);
   }
 
-  function playSound(kind: 'start' | 'correct' | 'wrong' | 'clear' | 'fail' | 'beep') {
+  function playHornBlast(ctx: AudioContext, delay: number, dur: number, peakGain: number) {
+    const start = ctx.currentTime + delay;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(520, start);
+    filter.Q.setValueAtTime(1.2, start);
+
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.001, start);
+    master.gain.linearRampToValueAtTime(peakGain, start + 0.09);
+    master.gain.setValueAtTime(peakGain * 0.9, start + dur - 0.12);
+    master.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+    filter.connect(master);
+    master.connect(ctx.destination);
+
+    // Deep Yokohama ship horn chord (C3 + E3 + G3 + subtle octave C2)
+    [65.41, 130.81, 164.81, 196.0].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      osc.type = idx === 0 ? 'triangle' : 'sawtooth';
+      osc.frequency.setValueAtTime(freq * 0.985, start);
+      osc.frequency.linearRampToValueAtTime(freq, start + 0.08);
+      subGain.gain.setValueAtTime(idx === 0 ? 0.45 : 0.28, start);
+      osc.connect(subGain);
+      subGain.connect(filter);
+      osc.start(start);
+      osc.stop(start + dur + 0.03);
+    });
+  }
+
+  function playBrassNote(ctx: AudioContext, freq: number, delay: number, dur: number, peakGain: number) {
+    const start = ctx.currentTime + delay;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(2200, start);
+    filter.frequency.exponentialRampToValueAtTime(1400, start + dur);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, start);
+    gain.gain.linearRampToValueAtTime(peakGain, start + 0.02);
+    gain.gain.setValueAtTime(peakGain * 0.85, start + Math.max(0.03, dur - 0.06));
+    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+    const osc1 = ctx.createOscillator();
+    osc1.type = 'sawtooth';
+    osc1.frequency.setValueAtTime(freq, start);
+
+    const osc2 = ctx.createOscillator();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(freq * 1.002, start);
+
+    osc1.connect(filter);
+    osc2.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc1.start(start);
+    osc2.start(start);
+    osc1.stop(start + dur + 0.03);
+    osc2.stop(start + dur + 0.03);
+  }
+
+  function playSound(kind: 'start' | 'correct' | 'wrong' | 'clear' | 'goal' | 'fail' | 'beep') {
     const ctx = ensureAudio();
     if (!ctx) return;
     if (kind === 'start') {
@@ -1568,6 +1631,19 @@ import Footer from '../../components/Footer.astro';
     } else if (kind === 'clear') {
       [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
         tone(ctx, f, idx * 0.08, 0.18, 'sine', 0.14);
+      });
+    } else if (kind === 'goal') {
+      // 横浜港を思わせる汽笛（短1回＋長1回）に続いて勝利のファンファーレ
+      playHornBlast(ctx, 0.0, 0.42, 0.22);
+      playHornBlast(ctx, 0.52, 0.88, 0.26);
+      // Brass fanfare: G4 -> C5 -> E5 -> G5 -> E5 -> C6 chord
+      playBrassNote(ctx, 392.0, 1.38, 0.13, 0.12);
+      playBrassNote(ctx, 523.25, 1.52, 0.13, 0.13);
+      playBrassNote(ctx, 659.25, 1.66, 0.13, 0.14);
+      playBrassNote(ctx, 783.99, 1.80, 0.28, 0.15);
+      playBrassNote(ctx, 659.25, 2.10, 0.14, 0.14);
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        playBrassNote(ctx, f, 2.26, 0.95, idx === 3 ? 0.14 : 0.08);
       });
     } else if (kind === 'fail') {
       tone(ctx, 293.66, 0, 0.14, 'triangle', 0.13);
@@ -2132,7 +2208,7 @@ import Footer from '../../components/Footer.astro';
     if (passed) {
       clearedStages.add(currentStageIdx);
       saveProgress();
-      playSound('clear');
+      playSound(isFinal ? 'goal' : 'clear');
     } else {
       playSound('fail');
     }
