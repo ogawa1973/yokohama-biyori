@@ -5,9 +5,9 @@
   --bg-warm: #f3efe9;
   --bg-accent-soft: #eef5f0;
 
-  --text-main: #2b2b2b;
-  --text-muted: #6e6a64;
-  --text-light: #9b958e;
+  --text-main: #1f2224;
+  --text-muted: #4b4f54;
+  --text-light: #646970;
 
   /* Yokohama Asahi-ku accents: Satoyama Green & Warm Terracotta */
   --color-primary: #3b7a57;
@@ -56,7 +56,6 @@ body {
   color: var(--text-main);
   background-color: var(--bg-body);
   line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
@@ -173,6 +172,10 @@ button {
 }
 
 @media (max-width: 768px) {
+  html {
+    font-size: 17px;
+  }
+
   .container {
     padding-inline: 16px;
   }
