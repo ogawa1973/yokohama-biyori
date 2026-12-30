@@ -193,9 +193,9 @@ import Footer from '../../components/Footer.astro';
               <details class="transfer-restore-details">
                 <summary>🔑 合言葉からつづきを復元</summary>
                 <div class="transfer-restore-body">
-                  <p class="transfer-hint">前回の「合言葉（YB-...）」を入力すると制覇状況を復元できます。</p>
+                  <p class="transfer-hint">前回の「合言葉（英字5文字）」を入力すると制覇状況を復元できます。</p>
                   <div class="transfer-input-row">
-                    <input type="text" id="transfer-input" class="transfer-input" placeholder="例：YB-0000A" aria-label="引き継ぎ合言葉" />
+                    <input type="text" id="transfer-input" class="transfer-input" placeholder="例：RINGO" aria-label="引き継ぎ合言葉" />
                     <button type="button" id="transfer-restore-btn" class="transfer-btn">復元</button>
                   </div>
                   <p class="transfer-msg" id="transfer-msg" hidden></p>
@@ -263,10 +263,10 @@ import Footer from '../../components/Footer.astro';
             </div>
             <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
 
-            <div class="transfer-save-box">
+            <div class="transfer-save-box" id="transfer-save-box" hidden>
               <div class="transfer-save-row">
                 <span class="transfer-save-label">🔑 引き継ぎ用合言葉：</span>
-                <code class="transfer-code" id="transfer-code-display">YB-0000A</code>
+                <code class="transfer-code" id="transfer-code-display">RINGO</code>
                 <button type="button" class="transfer-btn" id="transfer-copy-btn">コピー</button>
               </div>
               <p class="transfer-save-note">※記録はこの端末のブラウザに自動保存されますが、キャッシュ削除や別端末への引き継ぎ用に控えておけます。</p>
@@ -1159,20 +1159,45 @@ import Footer from '../../components/Footer.astro';
     quizCard.style.setProperty('--ward-tint', stage.tint);
   }
 
+  const STAGE_KEYWORDS = [
+    'RINGO', // 1区クリア
+    'MIKAN', // 2区クリア
+    'ASAHI', // 3区クリア
+    'IZUMI', // 4区クリア
+    'SAKAE', // 5区クリア
+    'TSURU', // 6区クリア
+    'KAEDE', // 7区クリア
+    'BOTAN', // 8区クリア
+    'AYAME', // 9区クリア
+    'HOSHI', // 10区クリア
+    'TSUKI', // 11区クリア
+    'NATSU', // 12区クリア
+    'MOCHI', // 13区クリア
+    'GREEN', // 14区クリア
+    'OCEAN', // 15区クリア
+    'PORTO', // 16区クリア
+    'PEARL', // 17区クリア
+    'CROWN', // 18区全制覇
+  ];
+
   function encodeTransferCode(stagesSet: Set<number>): string {
-    let mask = 0;
-    stagesSet.forEach((idx) => {
-      if (idx >= 0 && idx < 18) mask |= 1 << idx;
-    });
-    const cs = (mask ^ (mask >> 6) ^ (mask >> 12) ^ 0xA) & 0xF;
-    const combined = (mask << 4) | cs;
-    return `YB-${combined.toString(36).toUpperCase().padStart(5, '0')}`;
+    const count = Math.min(STAGE_KEYWORDS.length, Math.max(0, stagesSet.size));
+    if (count === 0) return '';
+    return STAGE_KEYWORDS[count - 1];
   }
 
   function decodeTransferCode(raw: string): Set<number> | null {
-    const cleaned = raw.trim().toUpperCase().replace(/^YB-?/, '');
-    if (!/^[0-9A-Z]{1,6}$/.test(cleaned)) return null;
-    const combined = parseInt(cleaned, 36);
+    const cleaned = raw.trim().toUpperCase();
+    const wordIdx = STAGE_KEYWORDS.indexOf(cleaned);
+    if (wordIdx !== -1) {
+      const out = new Set<number>();
+      for (let i = 0; i <= wordIdx; i += 1) out.add(i);
+      return out;
+    }
+    // Backward compatibility with legacy YB-XXXXX codes
+    const legacy = cleaned.replace(/^YB-?/, '');
+    if (!/^[0-9A-Z]{1,6}$/.test(legacy)) return null;
+    const combined = parseInt(legacy, 36);
     if (!Number.isFinite(combined) || combined < 0) return null;
     const mask = combined >> 4;
     const cs = combined & 0xF;
@@ -1186,14 +1211,19 @@ import Footer from '../../components/Footer.astro';
     return out;
   }
 
+  const transferSaveBox = document.getElementById('transfer-save-box');
   const transferCodeDisplay = document.getElementById('transfer-code-display');
   const transferInput = document.getElementById('transfer-input') as HTMLInputElement | null;
   const transferMsg = document.getElementById('transfer-msg');
 
   function updateRouteUI() {
     wardProgressLabel.textContent = `${clearedStages.size}/${STAGES.length}区制覇`;
-    if (transferCodeDisplay) {
-      transferCodeDisplay.textContent = encodeTransferCode(clearedStages);
+    const code = encodeTransferCode(clearedStages);
+    if (transferSaveBox) {
+      transferSaveBox.hidden = !code;
+    }
+    if (transferCodeDisplay && code) {
+      transferCodeDisplay.textContent = code;
     }
     wardStrip.querySelectorAll('[data-ward-pip]').forEach((el, idx) => {
       el.classList.toggle('is-done', clearedStages.has(idx));
@@ -1203,15 +1233,18 @@ import Footer from '../../components/Footer.astro';
 
   document.getElementById('transfer-copy-btn')?.addEventListener('click', async () => {
     const code = encodeTransferCode(clearedStages);
+    if (!code) return;
     try {
       await navigator.clipboard.writeText(code);
     } catch {
       // ignore clipboard errors
     }
-    if (transferMsg) {
-      transferMsg.textContent = `合言葉「${code}」をコピーしました。`;
-      transferMsg.className = 'transfer-msg is-ok';
-      transferMsg.hidden = false;
+    const copyBtn = document.getElementById('transfer-copy-btn');
+    if (copyBtn) {
+      copyBtn.textContent = 'コピー済み';
+      window.setTimeout(() => {
+        copyBtn.textContent = 'コピー';
+      }, 1500);
     }
   });
 
@@ -1221,7 +1254,7 @@ import Footer from '../../components/Footer.astro';
     if (!transferInput || !transferMsg) return;
     const restored = decodeTransferCode(transferInput.value);
     if (!restored) {
-      transferMsg.textContent = '合言葉が正しくありません（例：YB-00000）。';
+      transferMsg.textContent = '合言葉が見つかりません（半角英字5文字 例：RINGO）。';
       transferMsg.className = 'transfer-msg is-ng';
       transferMsg.hidden = false;
       return;
