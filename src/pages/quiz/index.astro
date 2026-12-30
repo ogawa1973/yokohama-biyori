@@ -580,6 +580,7 @@ const quizJsonLd = [
 
 <script>
   import { EXTRA_QUIZ_ITEMS } from '../../data/quizPool';
+  import { normalizeYokohamaSpeech } from '../../data/yokohamaTtsDict';
 
   type ChoiceKey = 'A' | 'B' | 'C' | 'D';
 
@@ -1031,31 +1032,7 @@ const quizJsonLd = [
         const phraseEnd = Math.min(line.length, charCursor + phrase.length);
         charCursor = phraseEnd;
 
-        const spokenPhrase = phrase
-          .replace(/そうでない方も/g, 'そうでないかたも')
-          .replace(/GREEN×EXPO 2027/g, 'グリーンエキスポ2027')
-          .replace(/上大岡/g, 'かみおおおか')
-          .replace(/野毛山/g, 'のげやま')
-          .replace(/三溪園/g, 'さんけいえん')
-          .replace(/緑園都市/g, 'りょくえんとし')
-          .replace(/南万騎が原/g, 'みなみまきがはら')
-          .replace(/ゆめが丘/g, 'ゆめがおか')
-          .replace(/帷子川/g, 'かたびらがわ')
-          .replace(/弘明寺/g, 'ぐみょうじ')
-          .replace(/二俣川/g, 'ふたまたがわ')
-          .replace(/三ツ境/g, 'みつきょう')
-          .replace(/保土ケ谷/g, 'ほどがや')
-          .replace(/小机/g, 'こづくえ')
-          .replace(/反町/g, 'たんまち')
-          .replace(/生麦/g, 'なまむぎ')
-          .replace(/六浦/g, 'むつら')
-          .replace(/畠山重忠/g, 'はたけやましげただ')
-          .replace(/森鷗外/g, 'もりおうがい')
-          .replace(/成仏寺/g, 'じょうぶつじ')
-          .replace(/称名寺/g, 'しょうみょうじ')
-          .replace(/北条実時/g, 'ほうじょうさねとき')
-          .replace(/横浜BUNTAI/g, 'よこはまぶんたい')
-          .replace(/TOHOシネマズ/g, 'とうほうシネマズ');
+        const spokenPhrase = normalizeYokohamaSpeech(phrase);
         const utter = new SpeechSynthesisUtterance(spokenPhrase);
         utter.lang = 'ja-JP';
         if (jaVoice) utter.voice = jaVoice;
