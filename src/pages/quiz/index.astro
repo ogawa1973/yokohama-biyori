@@ -255,6 +255,84 @@ import Footer from '../../components/Footer.astro';
 
           <!-- Stage Result / Clear / Goal Screen -->
           <div class="quiz-screen" id="quiz-result-screen" hidden>
+            <div class="goal-illustration" id="goal-illustration" hidden aria-label="みなとみらいを背景に王冠を掲げる祝福イラスト">
+              <svg viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="みなとみらいの夜景と王冠を掲げるイラスト">
+                <defs>
+                  <linearGradient id="mmSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0f172a" />
+                    <stop offset="55%" stop-color="#1e3a5f" />
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.72" />
+                  </linearGradient>
+                  <linearGradient id="mmSea" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1e3a5f" />
+                    <stop offset="100%" stop-color="#0b1324" />
+                  </linearGradient>
+                  <linearGradient id="crownGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a" />
+                    <stop offset="50%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#b45309" />
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="175" fill="url(#mmSky)" rx="12" />
+                <rect y="170" width="640" height="70" fill="url(#mmSea)" />
+                <!-- Fireworks & Stars -->
+                <circle cx="95" cy="48" r="2" fill="#fde68a" />
+                <circle cx="195" cy="34" r="2" fill="#fde68a" />
+                <circle cx="520" cy="42" r="2" fill="#fde68a" />
+                <g stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.85">
+                  <line x1="110" y1="36" x2="110" y2="54" /><line x1="101" y1="45" x2="119" y2="45" />
+                  <line x1="104" y1="39" x2="116" y2="51" /><line x1="116" y1="39" x2="104" y2="51" />
+                </g>
+                <g stroke="#f472b6" stroke-width="2" stroke-linecap="round" opacity="0.85">
+                  <line x1="536" y1="44" x2="536" y2="64" /><line x1="526" y1="54" x2="546" y2="54" />
+                  <line x1="529" y1="47" x2="543" y2="61" /><line x1="543" y1="47" x2="529" y2="61" />
+                </g>
+                <!-- Minato Mirai Skyline -->
+                <!-- Yokohama Landmark Tower -->
+                <polygon points="74,170 84,38 112,38 122,170" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" />
+                <rect x="90" y="50" width="16" height="4" fill="#fde68a" opacity="0.8" />
+                <rect x="88" y="64" width="20" height="3" fill="#bae6fd" opacity="0.6" />
+                <rect x="86" y="78" width="24" height="3" fill="#bae6fd" opacity="0.6" />
+                <!-- Queen's Square 3 towers -->
+                <rect x="132" y="72" width="26" height="98" fill="#27364b" />
+                <rect x="164" y="88" width="24" height="82" fill="#1e293b" />
+                <rect x="194" y="102" width="22" height="68" fill="#334155" />
+                <!-- Cosmo Clock 21 Ferris Wheel -->
+                <circle cx="448" cy="112" r="42" fill="none" stroke="#38bdf8" stroke-width="3" />
+                <circle cx="448" cy="112" r="34" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 5" />
+                <line x1="448" y1="112" x2="430" y2="170" stroke="#94a3b8" stroke-width="3" />
+                <line x1="448" y1="112" x2="466" y2="170" stroke="#94a3b8" stroke-width="3" />
+                <!-- InterContinental Yokohama Grand (Sail Shape) -->
+                <path d="M512 170 Q518 76 544 58 Q568 88 574 170 Z" fill="#334155" stroke="#cbd5e1" stroke-width="1.2" />
+                <rect x="536" y="86" width="14" height="3" fill="#fde68a" />
+                <!-- Sea Reflections -->
+                <g stroke="#fde68a" stroke-width="2" stroke-linecap="round" opacity="0.5">
+                  <line x1="88" y1="186" x2="114" y2="186" /><line x1="92" y1="196" x2="110" y2="196" />
+                  <line x1="432" y1="188" x2="464" y2="188" /><line x1="530" y1="190" x2="558" y2="190" />
+                </g>
+                <!-- Celebratory Figure Raising Golden Crown -->
+                <!-- Glowing Aura behind Crown -->
+                <circle cx="320" cy="68" r="34" fill="#fde047" opacity="0.22" />
+                <circle cx="320" cy="68" r="22" fill="#fef08a" opacity="0.32" />
+                <!-- Character Silhouette / Winner Suit -->
+                <path d="M286 240 C288 182 298 156 320 156 C342 156 352 182 354 240 Z" fill="#111827" />
+                <circle cx="320" cy="138" r="17" fill="#fde68a" stroke="#b45309" stroke-width="1.5" />
+                <!-- Raised Arms -->
+                <path d="M298 164 Q282 126 296 86" fill="none" stroke="#111827" stroke-width="11" stroke-linecap="round" />
+                <path d="M342 164 Q358 126 344 86" fill="none" stroke="#111827" stroke-width="11" stroke-linecap="round" />
+                <!-- Golden Crown Held High -->
+                <path d="M292 84 L298 52 L311 68 L320 46 L329 68 L342 52 L348 84 Z" fill="url(#crownGold)" stroke="#78350f" stroke-width="2" stroke-linejoin="round" />
+                <rect x="291" y="82" width="58" height="8" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.6" />
+                <circle cx="320" cy="44" r="3.5" fill="#ef4444" />
+                <circle cx="298" cy="50" r="3" fill="#38bdf8" />
+                <circle cx="342" cy="50" r="3" fill="#38bdf8" />
+                <!-- Confetti -->
+                <rect x="246" y="64" width="6" height="6" rx="1" fill="#f43f5e" transform="rotate(20 246 64)" />
+                <rect x="388" y="60" width="6" height="6" rx="1" fill="#38bdf8" transform="rotate(-25 388 60)" />
+                <rect x="268" y="96" width="5" height="5" rx="1" fill="#fde047" transform="rotate(40 268 96)" />
+                <rect x="372" y="98" width="5" height="5" rx="1" fill="#4ade80" transform="rotate(15 372 98)" />
+              </svg>
+            </div>
             <span class="result-eyebrow" id="result-eyebrow">STAGE RESULT</span>
             <h2 class="result-score" id="result-score"></h2>
             <p class="result-rank" id="result-rank"></p>
@@ -863,6 +941,7 @@ import Footer from '../../components/Footer.astro';
   let currentArticleHref = '';
 
   const resultEyebrow = document.getElementById('result-eyebrow')!;
+  const goalIllustration = document.getElementById('goal-illustration')!;
   const resultScore = document.getElementById('result-score')!;
   const resultRank = document.getElementById('result-rank')!;
   const nextStageBtn = document.getElementById('next-stage-btn') as HTMLButtonElement;
@@ -1696,14 +1775,24 @@ import Footer from '../../components/Footer.astro';
     readFallbackTimer = 0;
   }
 
+  function getStageConfig(stepIdx: number) {
+    const isFinal = stepIdx === STAGES.length - 1;
+    return {
+      isFinal,
+      total: isFinal ? 7 : 3,
+      pass: isFinal ? 4 : 2,
+    };
+  }
+
   function startStage(stageIdx: number, clearedInfo?: { ward: string; score: number; total: number }) {
     clearTimers();
     currentStageIdx = stageIdx;
     currentQIdx = 0;
     stageScore = 0;
     results = [];
+    const { isFinal, total, pass } = getStageConfig(stageIdx);
     const wardIdx = stageOrder[stageIdx] ?? 0;
-    currentStageItems = drawStageItems(wardIdx, 3);
+    currentStageItems = drawStageItems(wardIdx, total);
     applyWardBackground(stageIdx);
     updateRouteUI();
     const stage = getStage(stageIdx);
@@ -1711,7 +1800,9 @@ import Footer from '../../components/Footer.astro';
     playSound('start');
     showScreen('play');
     if (clearedInfo) {
-      const msg = `「${clearedInfo.total}問中${clearedInfo.score}問正解で${clearedInfo.ward}をクリアしました。次は${nextWardName}にチャレンジです。」`;
+      const msg = isFinal
+        ? `「${clearedInfo.total}問中${clearedInfo.score}問正解で${clearedInfo.ward}をクリアしました。いよいよ最終ゴールの中区！${total}問中${pass}問正解で18区制覇です。」`
+        : `「${clearedInfo.total}問中${clearedInfo.score}問正解で${clearedInfo.ward}をクリアしました。次は${nextWardName}にチャレンジです。」`;
       setMc('happy', msg, () => {
         if (currentStageIdx === stageIdx && currentQIdx === 0) {
           renderQuestion();
@@ -1844,11 +1935,13 @@ import Footer from '../../components/Footer.astro';
     } else {
       reaction = mcProfile.ng[Math.floor(Math.random() * mcProfile.ng.length)];
     }
+    const { pass: stagePass } = getStageConfig(currentStageIdx);
     const answeredCount = currentQIdx + 1;
     const wrongCount = answeredCount - stageScore;
+    const maxWrongAllowed = currentStageItems.length - stagePass;
     const hasMoreQuestions = answeredCount < currentStageItems.length;
-    const oneWrongToLose = wrongCount === 1 && stageScore < PASS_SCORE;
-    const oneRightToWin = stageScore === PASS_SCORE - 1;
+    const oneWrongToLose = wrongCount === maxWrongAllowed && stageScore < stagePass;
+    const oneRightToWin = stageScore === stagePass - 1;
     if (hasMoreQuestions) {
       if (oneWrongToLose && oneRightToWin) {
         reaction = mcProfile.decider[Math.floor(Math.random() * mcProfile.decider.length)];
@@ -1891,7 +1984,7 @@ import Footer from '../../components/Footer.astro';
     const isLastQ = currentQIdx + 1 >= currentStageItems.length;
     if (!isLastQ) {
       feedbackNextBtn.textContent = '次の問題へ →';
-    } else if (stageScore >= PASS_SCORE && currentStageIdx + 1 < STAGES.length) {
+    } else if (stageScore >= stagePass && currentStageIdx + 1 < STAGES.length) {
       feedbackNextBtn.textContent = `次の「${getStage(currentStageIdx + 1).ward}」へ →`;
     } else {
       feedbackNextBtn.textContent = '結果を見る →';
@@ -1901,10 +1994,11 @@ import Footer from '../../components/Footer.astro';
   function advanceQuestion() {
     clearTimers();
     stopSpeech();
+    const { pass: stagePass } = getStageConfig(currentStageIdx);
     if (currentQIdx + 1 < currentStageItems.length) {
       currentQIdx += 1;
       renderQuestion();
-    } else if (stageScore >= PASS_SCORE && currentStageIdx + 1 < STAGES.length) {
+    } else if (stageScore >= stagePass && currentStageIdx + 1 < STAGES.length) {
       const stage = getStage(currentStageIdx);
       const clearedInfo = {
         ward: stage.ward.replace(/（.*）/, ''),
@@ -1930,8 +2024,9 @@ import Footer from '../../components/Footer.astro';
     clearTimers();
     showScreen('result');
     const stage = getStage(currentStageIdx);
-    const passed = stageScore >= PASS_SCORE;
-    const isFinal = currentStageIdx === STAGES.length - 1;
+    const { isFinal, pass: stagePass } = getStageConfig(currentStageIdx);
+    const passed = stageScore >= stagePass;
+    goalIllustration.hidden = !(passed && isFinal);
 
     if (passed) {
       clearedStages.add(currentStageIdx);
@@ -1956,13 +2051,13 @@ import Footer from '../../components/Footer.astro';
       retryBtn.hidden = true;
     } else if (passed) {
       const nextStage = getStage(currentStageIdx + 1);
-      resultRank.textContent = `✨ ${stage.ward}突破！（${PASS_SCORE}問以上でクリア）次は「${nextStage.ward}」へ`;
+      resultRank.textContent = `✨ ${stage.ward}突破！（${stagePass}問以上でクリア）次は「${nextStage.ward}」へ`;
       setMc('happy', `「${stage.ward}突破おめでとう！さあ、次の『${nextStage.ward}』が待っているぞ！」`);
       nextStageBtn.hidden = false;
       nextStageBtn.textContent = `次の「${nextStage.ward}」へ →`;
       retryBtn.hidden = true;
     } else {
-      resultRank.textContent = `あと ${PASS_SCORE - stageScore}問でクリア！また最初から挑戦しよう`;
+      resultRank.textContent = `あと ${stagePass - stageScore}問でクリア！また最初から挑戦しよう`;
       setMc('shock', `「くっ、ここでゲームオーバーか…！また最初から這い上がるんだ！」`);
       nextStageBtn.hidden = true;
       retryBtn.hidden = false;
@@ -3017,6 +3112,20 @@ import Footer from '../../components/Footer.astro';
     font-weight: 700;
     color: #1e293b;
     line-height: 1.6;
+  }
+
+  .goal-illustration {
+    margin: 0 auto 12px;
+    max-width: 520px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  }
+
+  .goal-illustration svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .result-eyebrow {
