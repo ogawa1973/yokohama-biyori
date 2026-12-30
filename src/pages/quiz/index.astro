@@ -410,9 +410,40 @@ import Footer from '../../components/Footer.astro';
     '「むむっ、引っかかったか！次で取り返せ！」',
   ];
 
+  function speakMc(line: string) {
+    if (!soundEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      const text = line.replace(/[「」]/g, '').trim();
+      if (!text) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = 1.12;
+      utter.pitch = 0.88;
+      utter.volume = 0.85;
+      const jaVoice = synth.getVoices().find((v) => v.lang.startsWith('ja'));
+      if (jaVoice) utter.voice = jaVoice;
+      synth.speak(utter);
+    } catch {
+      // ignore speech synthesis errors
+    }
+  }
+
+  function stopSpeech() {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+  }
+
   function setMc(mood: 'normal' | 'happy' | 'shock', line: string) {
     mcLine.textContent = line;
     mcAvatar.className = `mc-avatar is-${mood}`;
+    speakMc(line);
   }
 
   const startScreen = document.getElementById('quiz-start-screen')!;
@@ -727,15 +758,21 @@ import Footer from '../../components/Footer.astro';
       if (soundEnabled) {
         playSound('start');
         startBgm();
+        speakMc(mcLine.textContent || '');
       } else {
         stopBgm();
+        stopSpeech();
       }
     });
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopBgm();
-    else if (soundEnabled) startBgm();
+    if (document.hidden) {
+      stopBgm();
+      stopSpeech();
+    } else if (soundEnabled) {
+      startBgm();
+    }
   });
 
   function showScreen(target: 'start' | 'play' | 'result') {
