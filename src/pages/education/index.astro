@@ -10,7 +10,8 @@ const cramIds = new Set(['edu-01', 'edu-24', 'edu-26', 'edu-27', 'edu-28', 'edu-
 const cramGuideIds = new Set(['edu-26', 'edu-01', 'edu-24']);
 const univIds = new Set(['univ-0', 'univ-1', 'univ-2', 'univ-3', 'univ-4', 'univ-5', 'univ-6', 'univ-7']);
 const univGuideIds = new Set(['univ-0']);
-const vocationalIds = new Set(['edu-vocational-1']);
+const vocationalIds = new Set(['edu-vocational-1', 'edu-vocational-2', 'edu-vocational-3', 'edu-vocational-4']);
+const vocationalGuideIds = new Set(['edu-vocational-1']);
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'education')
@@ -19,6 +20,7 @@ const entries = (await getCollection('articles'))
 const juniorEntries = entries.filter((e) => juniorExamIds.has(e.id));
 const cramEntries = entries.filter((e) => cramIds.has(e.id));
 const univEntries = entries.filter((e) => univIds.has(e.id));
+const vocationalEntries = entries.filter((e) => vocationalIds.has(e.id));
 
 const groups = [
   {
@@ -88,9 +90,21 @@ const groups = [
   {
     key: 'vocational',
     label: '専門学校',
-    desc: 'IT・デザイン・医療・福祉・公務員・ビジネス・美容・観光など横浜の専門学校ガイド',
+    desc: 'IT・デザイン・医療・公務員など横浜の専門学校まとめ＆代表校ガイド',
     tone: 'amber' as const,
-    entries: entries.filter((e) => vocationalIds.has(e.id)),
+    entries: vocationalEntries,
+    subSections: [
+      {
+        key: 'vocational-guide',
+        label: '比較・学校選びガイド',
+        entries: vocationalEntries.filter((e) => vocationalGuideIds.has(e.id)),
+      },
+      {
+        key: 'vocational-school',
+        label: '学校別ガイド',
+        entries: vocationalEntries.filter((e) => !vocationalGuideIds.has(e.id)),
+      },
+    ],
   },
 ];
 ---

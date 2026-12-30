@@ -109,6 +109,9 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'univ-6': { lat: 35.4426, lng: 139.6371, place: '関東学院大学 横浜・関内キャンパス' },
   'univ-7': { lat: 35.3892, lng: 139.5522, place: '明治学院大学 横浜キャンパス（戸塚区）' },
   'edu-vocational-1': { lat: 35.4660, lng: 139.6227, place: '横浜駅周辺（専門学校集積エリア）' },
+  'edu-vocational-2': { lat: 35.4682, lng: 139.6224, place: '情報科学専門学校（横浜駅きた西口・鶴屋町）' },
+  'edu-vocational-3': { lat: 35.5117, lng: 139.6194, place: '横浜デジタルアーツ専門学校（新横浜）' },
+  'edu-vocational-4': { lat: 35.4737, lng: 139.6251, place: '資格の大原 横浜校（反町・横浜駅きた東口）' },
 
   // 歴史・エンタメ鑑賞
   'ent-live-1': { lat: 35.4646, lng: 139.6305, place: 'Kアリーナ横浜（みなとみらい）' },
