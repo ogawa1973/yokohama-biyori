@@ -14,34 +14,87 @@ const entries = (await getCollection('articles'))
   .filter((entry) => entIds.has(entry.id))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
+const liveEntries = entries.filter((e) => e.id.startsWith('ent-live-'));
+const theaterEntries = entries.filter((e) => e.id.startsWith('ent-theater-'));
+const classicEntries = entries.filter((e) => e.id.startsWith('ent-classic-'));
+const cinemaEntries = entries.filter((e) => e.id === 'yokohama-40' || e.id.startsWith('cinema-'));
+
 const groups = [
   {
     key: 'live',
     label: 'ライブ',
     desc: 'Kアリーナ横浜・ぴあアリーナMM・横浜アリーナ',
     tone: 'rose' as const,
-    entries: entries.filter((e) => e.id.startsWith('ent-live-')),
+    entries: liveEntries,
+    subSections: [
+      {
+        key: 'live-guide',
+        label: '比較・まとめガイド',
+        entries: liveEntries.filter((e) => e.id === 'ent-live-1'),
+      },
+      {
+        key: 'live-venue',
+        label: '施設別ガイド',
+        entries: liveEntries.filter((e) => e.id !== 'ent-live-1'),
+      },
+    ],
   },
   {
     key: 'theater',
     label: '演劇',
     desc: 'KAAT神奈川芸術劇場・横浜にぎわい座（演劇・ミュージカル・落語）',
     tone: 'amber' as const,
-    entries: entries.filter((e) => e.id.startsWith('ent-theater-')),
+    entries: theaterEntries,
+    subSections: [
+      {
+        key: 'theater-guide',
+        label: '比較・まとめガイド',
+        entries: theaterEntries.filter((e) => e.id === 'ent-theater-1'),
+      },
+      {
+        key: 'theater-venue',
+        label: '施設別ガイド',
+        entries: theaterEntries.filter((e) => e.id !== 'ent-theater-1'),
+      },
+    ],
   },
   {
     key: 'classic',
     label: 'クラシック',
     desc: '横浜みなとみらいホール・KT Zepp Yokohama',
     tone: 'blue' as const,
-    entries: entries.filter((e) => e.id.startsWith('ent-classic-')),
+    entries: classicEntries,
+    subSections: [
+      {
+        key: 'classic-guide',
+        label: '比較・まとめガイド',
+        entries: classicEntries.filter((e) => e.id === 'ent-classic-1'),
+      },
+      {
+        key: 'classic-venue',
+        label: '施設別ガイド',
+        entries: classicEntries.filter((e) => e.id !== 'ent-classic-1'),
+      },
+    ],
   },
   {
     key: 'cinema',
     label: '映画館',
     desc: 'T・ジョイ横浜・横浜ブルク13・109シネマズゆめが丘・STYLE-S・イオンシネマ・TOHOシネマズほか',
     tone: 'indigo' as const,
-    entries: entries.filter((e) => e.id === 'yokohama-40' || e.id.startsWith('cinema-')),
+    entries: cinemaEntries,
+    subSections: [
+      {
+        key: 'cinema-guide',
+        label: '比較・まとめガイド',
+        entries: cinemaEntries.filter((e) => e.id === 'yokohama-40'),
+      },
+      {
+        key: 'cinema-venue',
+        label: '施設別ガイド',
+        entries: cinemaEntries.filter((e) => e.id !== 'yokohama-40'),
+      },
+    ],
   },
 ];
 ---
