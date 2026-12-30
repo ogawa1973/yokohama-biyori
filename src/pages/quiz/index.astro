@@ -1618,7 +1618,7 @@ import Footer from '../../components/Footer.astro';
     readFallbackTimer = 0;
   }
 
-  function startStage(stageIdx: number) {
+  function startStage(stageIdx: number, clearedInfo?: { ward: string; score: number; total: number }) {
     clearTimers();
     if (stageIdx > 0) {
       randomizeMc();
@@ -1631,10 +1631,20 @@ import Footer from '../../components/Footer.astro';
     applyWardBackground(stageIdx);
     updateRouteUI();
     const stage = STAGES[stageIdx];
+    const nextWardName = stage.ward.replace(/（.*）/, '');
     playSound('start');
     showScreen('play');
-    setMc('normal', MC_PROFILES[activeMcKey].stageIntro(stageIdx, stage.ward));
-    renderQuestion();
+    if (clearedInfo) {
+      const msg = `「${clearedInfo.total}問中${clearedInfo.score}問正解で${clearedInfo.ward}をクリアしました。次は${nextWardName}にチャレンジです。」`;
+      setMc('happy', msg, () => {
+        if (currentStageIdx === stageIdx && currentQIdx === 0) {
+          renderQuestion();
+        }
+      });
+    } else {
+      setMc('normal', MC_PROFILES[activeMcKey].stageIntro(stageIdx, stage.ward));
+      renderQuestion();
+    }
   }
 
   function getChoiceLabel(item: QuizItem, key: ChoiceKey): string {
@@ -1806,6 +1816,11 @@ import Footer from '../../components/Footer.astro';
       renderQuestion();
     } else if (stageScore >= PASS_SCORE && currentStageIdx + 1 < STAGES.length) {
       const stage = STAGES[currentStageIdx];
+      const clearedInfo = {
+        ward: stage.ward.replace(/（.*）/, ''),
+        score: stageScore,
+        total: currentStageItems.length,
+      };
       runHistory.push({
         stageIdx: currentStageIdx,
         ward: stage.ward,
@@ -1815,7 +1830,7 @@ import Footer from '../../components/Footer.astro';
       clearedStages.add(currentStageIdx);
       saveProgress();
       playSound('clear');
-      startStage(currentStageIdx + 1);
+      startStage(currentStageIdx + 1, clearedInfo);
     } else {
       showResult();
     }
