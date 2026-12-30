@@ -600,12 +600,13 @@ import Footer from '../../components/Footer.astro';
 
   let openingActive = false;
 
-  function setMc(mood: 'normal' | 'happy' | 'shock', line: string, onFinish?: () => void) {
+  function setMc(mood: 'normal' | 'happy' | 'shock', line: string, onFinish?: () => void, spokenOverride?: string) {
     if (mcTypeTimer) {
       clearInterval(mcTypeTimer);
       mcTypeTimer = 0;
     }
-    mcFullLine = line;
+    const speechText = spokenOverride || line;
+    mcFullLine = speechText;
     mcAvatar.className = `mc-avatar is-${mood} is-talking`;
     mcBubble.hidden = false;
     mcLine.classList.remove('is-fade');
@@ -625,7 +626,7 @@ import Footer from '../../components/Footer.astro';
     };
 
     if (soundEnabled) {
-      speakMc(line, done, undefined, mood);
+      speakMc(speechText, done, undefined, mood);
     } else {
       const readMs = Math.min(3400, Math.max(1600, line.length * 48));
       mcTypeTimer = window.setTimeout(done, readMs);
@@ -1245,15 +1246,18 @@ import Footer from '../../components/Footer.astro';
     const stage = STAGES[currentStageIdx];
     const item = stage.items[currentQIdx];
     const isCorrect = chosen === item.answer;
+    const ansLabel = getChoiceLabel(item, item.answer);
+    let reaction = '';
     if (isCorrect) {
       stageScore += 1;
       playScoreStatus.textContent = `${stage.items.length}問中${stageScore}問正解`;
-      setMc('happy', MC_OK_LINES[Math.floor(Math.random() * MC_OK_LINES.length)]);
+      reaction = MC_OK_LINES[Math.floor(Math.random() * MC_OK_LINES.length)];
     } else if (chosen === 'TIMEOUT') {
-      setMc('shock', '「時間切れだっ！3秒の壁は容赦ないぞ！」');
+      reaction = '「時間切れだっ！3秒の壁は容赦ないぞ！」';
     } else {
-      setMc('shock', MC_NG_LINES[Math.floor(Math.random() * MC_NG_LINES.length)]);
+      reaction = MC_NG_LINES[Math.floor(Math.random() * MC_NG_LINES.length)];
     }
+    setMc(isCorrect ? 'happy' : 'shock', reaction, undefined, `${reaction} 正解は${ansLabel}。${item.note}`);
     results.push({ item, chosen, isCorrect });
     playSound(isCorrect ? 'correct' : 'wrong');
 
@@ -1265,7 +1269,6 @@ import Footer from '../../components/Footer.astro';
       choiceBtns[chosen].classList.add('is-wrong');
     }
 
-    const ansLabel = getChoiceLabel(item, item.answer);
     feedbackBox.hidden = false;
     feedbackBox.className = `feedback-box ${isCorrect ? 'is-ok' : 'is-ng'}`;
     feedbackVerdict.textContent =
@@ -1288,6 +1291,7 @@ import Footer from '../../components/Footer.astro';
 
   function advanceQuestion() {
     clearTimers();
+    stopSpeech();
     const stage = STAGES[currentStageIdx];
     if (currentQIdx + 1 < stage.items.length) {
       currentQIdx += 1;
