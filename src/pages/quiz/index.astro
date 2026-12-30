@@ -551,6 +551,9 @@ import Footer from '../../components/Footer.astro';
       stageIntro: (stageIdx: number, ward: string) => string;
       ok: string[];
       ng: string[];
+      pinchOneWrong: string[];
+      reachOneWin: string[];
+      decider: string[];
       timeout: string;
     }
   > = {
@@ -573,6 +576,21 @@ import Footer from '../../components/Footer.astro';
         '「惜しいっ！だが勝負はまだここからだ！」',
         '「むむっ、引っかかったか！次で取り返せ！」',
       ],
+      pinchOneWrong: [
+        '「いきなり崖っぷちだ！あと1問間違えたらゲームオーバーだぞ！」',
+        '「もう1問も落とせない背水の陣だ！気合を入れろ！」',
+        '「あと1ミスで終了だぞ！ここからは全問正解あるのみ！」',
+      ],
+      reachOneWin: [
+        '「よし、リーチだ！あと1問正解でこの区をクリアできるぞ！」',
+        '「王手だっ！あと1問正解すれば次の区へ進めるぞ！」',
+        '「いい流れだ！あと1問正解で一気に突破だ！」',
+      ],
+      decider: [
+        '「運命の最終問題！あと1問正解でクリア、間違えればゲームオーバーだ！」',
+        '「泣いても笑ってもラスト1問！決めれば突破、落とせば終了だ！」',
+        '「1勝1敗のクライマックス！あと1問でクリアかゲームオーバーか決まるぞ！」',
+      ],
       timeout: '「時間切れだっ！7秒の壁は容赦ないぞ！」',
     },
     minato: {
@@ -593,6 +611,21 @@ import Footer from '../../components/Footer.astro';
       ng: [
         '「あらら〜、そっちを選んじゃう？次は挽回しましょ♪」',
         '「ふふっ、ひっかけにハマったわね？ドンマイよ！」',
+      ],
+      pinchOneWrong: [
+        '「あらら、いきなりピンチ！あと1問間違えたらゲームオーバーよ？」',
+        '「もう後がないわよ〜！あと1ミスで終了だから慎重にね♪」',
+        '「崖っぷちスタートね！ここからは1問も落とせないわよ！」',
+      ],
+      reachOneWin: [
+        '「いい感じ♪ あと1問正解でクリアよ、サクッと決めちゃいましょ！」',
+        '「リーチね！あと1問正解で次の区へ進めるわよ♪」',
+        '「あと1問正解でクリア！このまま一気に突破しちゃいましょ！」',
+      ],
+      decider: [
+        '「運命のラスト問題！あと1問正解でクリア、外せばゲームオーバーよ！」',
+        '「ドキドキの最終問題ね！決めれば突破、落とせば終了よ〜♪」',
+        '「1勝1敗でクライマックス！あと1問でクリアか終了か決まるわよ！」',
       ],
       timeout: '「あ〜あ、時間切れ！7秒って意外とあっという間でしょ？」',
     },
@@ -1768,6 +1801,20 @@ import Footer from '../../components/Footer.astro';
       reaction = mcProfile.timeout;
     } else {
       reaction = mcProfile.ng[Math.floor(Math.random() * mcProfile.ng.length)];
+    }
+    const answeredCount = currentQIdx + 1;
+    const wrongCount = answeredCount - stageScore;
+    const hasMoreQuestions = answeredCount < currentStageItems.length;
+    const oneWrongToLose = wrongCount === 1 && stageScore < PASS_SCORE;
+    const oneRightToWin = stageScore === PASS_SCORE - 1;
+    if (hasMoreQuestions) {
+      if (oneWrongToLose && oneRightToWin) {
+        reaction = mcProfile.decider[Math.floor(Math.random() * mcProfile.decider.length)];
+      } else if (oneWrongToLose) {
+        reaction = mcProfile.pinchOneWrong[Math.floor(Math.random() * mcProfile.pinchOneWrong.length)];
+      } else if (oneRightToWin) {
+        reaction = mcProfile.reachOneWin[Math.floor(Math.random() * mcProfile.reachOneWin.length)];
+      }
     }
     setMc(isCorrect ? 'happy' : 'shock', reaction, undefined, `${reaction} 正解は${ansLabel}。${item.note}`);
     results.push({ item, chosen, isCorrect });
