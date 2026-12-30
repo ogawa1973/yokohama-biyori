@@ -2209,8 +2209,9 @@ import Footer from '../../components/Footer.astro';
     resultScore.hidden = passed && isFinal;
     resultScore.textContent = passed && isFinal ? '' : `${stage.ward}：${results.length}問中 ${stageScore}問正解！`;
 
+    resultScreen.classList.toggle('is-goal', passed && isFinal);
     if (passed && isFinal) {
-      resultRank.textContent = '横浜全区を制覇！あなたこそ横浜クイズ王（女王）です！';
+      resultRank.innerHTML = '横浜全区を制覇！<br />あなたこそ横浜クイズ王（女王）です！';
       setMc('happy', '「ついに横浜市役所へ到達したか！君こそ真の『横浜クイズ王』だ！！」');
       nextStageBtn.hidden = true;
       retryBtn.hidden = true;
@@ -3354,6 +3355,16 @@ import Footer from '../../components/Footer.astro';
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 12px;
+  }
+
+  .quiz-screen.is-goal .result-eyebrow,
+  .quiz-screen.is-goal .result-rank {
+    display: block;
+    text-align: center;
+  }
+
+  .quiz-screen.is-goal .result-actions {
+    justify-content: center;
   }
 
   .result-btn {
