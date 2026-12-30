@@ -344,6 +344,18 @@ const homeJsonLd = [
       </div>
     </section>
 
+    <section class="section home-quiz-promo-section" aria-label="横浜クイズへの案内">
+      <div class="container">
+        <div class="home-quiz-promo">
+          <div class="home-quiz-promo-text">
+            <strong>🎯 横浜クイズ 〜全18区めぐり5秒チャレンジ〜</strong>
+            <span>全18区の名所・歴史・人口データに挑戦して市役所ゴール（中区）を目指そう！</span>
+          </div>
+          <a href="/quiz/" class="home-quiz-promo-btn">横浜クイズに挑戦 →</a>
+        </div>
+      </div>
+    </section>
+
     <ShareBar label="このサイトをシェア" />
   </main>
 
@@ -1141,6 +1153,55 @@ const homeJsonLd = [
     #search-results-list :global(.cat-date) {
       grid-column: 1 / -1;
     }
+  }
+
+  .home-quiz-promo-section {
+    padding-block: 10px 4px;
+  }
+
+  .home-quiz-promo {
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: 1px solid #f0c2ca;
+    background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .home-quiz-promo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .home-quiz-promo-text strong {
+    font-size: 0.96rem;
+    color: #b81d38;
+  }
+
+  .home-quiz-promo-text span {
+    font-size: 0.82rem;
+    color: #475569;
+  }
+
+  .home-quiz-promo-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #b81d38;
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .home-quiz-promo-btn:hover {
+    background: #96142b;
   }
 </style>
 

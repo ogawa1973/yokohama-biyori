@@ -511,6 +511,14 @@ const quickSpecs = isSpotLike
             </div>
           </div>
 
+          <aside class="article-quiz-promo" aria-label="横浜クイズへの案内">
+            <div class="article-quiz-promo-text">
+              <strong>🎯 横浜18区めぐり5秒クイズで腕試し！</strong>
+              <span>記事で読んだスポットや横浜の知識を試してみませんか？</span>
+            </div>
+            <a href="/quiz/" class="article-quiz-promo-btn">横浜クイズに挑戦 →</a>
+          </aside>
+
           <aside class="source-trust-box" aria-label="参照元と情報の正確性について">
             <div class="source-trust-head">
               <span class="source-trust-label">参照公式ページ（確認日：{article.sourceInfo?.lastChecked ?? article.date}）</span>
@@ -1813,5 +1821,51 @@ const quickSpecs = isSpotLike
     background-color: var(--color-primary);
     border-color: var(--color-primary);
     color: #ffffff;
+  }
+
+  .article-quiz-promo {
+    margin: 18px 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #f0c2ca;
+    background: linear-gradient(135deg, #fff5f7 0%, #ffffff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .article-quiz-promo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .article-quiz-promo-text strong {
+    font-size: 0.92rem;
+    color: #b81d38;
+  }
+
+  .article-quiz-promo-text span {
+    font-size: 0.8rem;
+    color: #475569;
+  }
+
+  .article-quiz-promo-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #b81d38;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .article-quiz-promo-btn:hover {
+    background: #96142b;
   }
 </style>

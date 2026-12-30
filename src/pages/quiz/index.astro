@@ -451,7 +451,25 @@ const quizJsonLd = [
             <div class="result-actions">
               <button type="button" class="result-btn is-primary" id="next-stage-btn" hidden>次の区へ進む →</button>
               <button type="button" class="result-btn is-primary" id="retry-btn" hidden>最初からやり直す</button>
-              <button type="button" class="result-btn" id="share-copy-btn">結果をコピーしてシェア</button>
+              <a
+                class="result-btn is-x"
+                id="share-x-btn"
+                href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fyokohama-biyori.com%2Fquiz%2F&text=%E6%A8%AA%E6%B5%9C%E3%82%AF%E3%82%A4%E3%82%BA%E3%81%AB%E6%8C%91%E6%88%A6%EF%BC%81"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Xでシェア
+              </a>
+              <a
+                class="result-btn is-line"
+                id="share-line-btn"
+                href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fyokohama-biyori.com%2Fquiz%2F"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LINEで送る
+              </a>
+              <button type="button" class="result-btn" id="share-copy-btn">結果をコピー</button>
             </div>
             <p class="share-copied" id="share-copied" hidden>結果をクリップボードにコピーしました！</p>
             <p class="result-best-record" id="result-best-record" hidden></p>
@@ -2336,6 +2354,19 @@ const quizJsonLd = [
     }
 
     shareCopied.hidden = true;
+    const shareText =
+      passed && isFinal
+        ? `【横浜クイズ】全18区完全制覇！横浜クイズ王になりました🏆`
+        : `【横浜クイズ】18区中${clearedStages.size}区制覇！（${stage.ward}：${results.length}問中${stageScore}問正解）`;
+    const shareUrl = 'https://yokohama-biyori.com/quiz/';
+    const shareXBtn = document.getElementById('share-x-btn') as HTMLAnchorElement | null;
+    const shareLineBtn = document.getElementById('share-line-btn') as HTMLAnchorElement | null;
+    if (shareXBtn) {
+      shareXBtn.href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+    }
+    if (shareLineBtn) {
+      shareLineBtn.href = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}`;
+    }
     runHistory.push({
       stageIdx: currentStageIdx,
       ward: stage.ward,
@@ -2416,7 +2447,7 @@ const quizJsonLd = [
 
   document.getElementById('share-copy-btn')?.addEventListener('click', async () => {
     const stage = getStage(currentStageIdx);
-    const text = `【横浜クイズ】${clearedStages.size}/18区制覇（最新：${stage.ward} ${stageScore}/3問）\nhttps://yokohama-biyori.com/quiz/`;
+    const text = `【横浜クイズ】18区中${clearedStages.size}区制覇（最新：${stage.ward} ${stageScore}/${results.length}問）\nhttps://yokohama-biyori.com/quiz/`;
     try {
       await navigator.clipboard.writeText(text);
       shareCopied.hidden = false;
@@ -3481,6 +3512,20 @@ const quizJsonLd = [
     background: var(--color-primary);
     border-color: var(--color-primary);
     color: #ffffff;
+  }
+
+  .result-btn.is-x {
+    background: #1f2937;
+    border-color: #1f2937;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .result-btn.is-line {
+    background: #06c755;
+    border-color: #06c755;
+    color: #ffffff;
+    text-decoration: none;
   }
 
   .share-copied {
