@@ -1778,7 +1778,7 @@ import Footer from '../../components/Footer.astro';
         : isCorrect
           ? '⭕ 正解！'
           : '❌ ざんねん！';
-    feedbackAnswer.textContent = `正解：${ansLabel}`;
+    feedbackAnswer.textContent = isCorrect ? ansLabel : `正解：${ansLabel}`;
     feedbackNote.textContent = item.note;
     if (item.href) {
       currentArticleHref = item.href;
