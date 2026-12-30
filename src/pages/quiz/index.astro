@@ -179,12 +179,8 @@ import Footer from '../../components/Footer.astro';
 
           <!-- Play Screen -->
           <div class="quiz-screen" id="quiz-play-screen" hidden>
-            <div class="play-top">
-              <span class="play-mode-label" id="play-mode-label"></span>
-              <span class="play-progress" id="play-progress">1 / 3</span>
-            </div>
-
             <div class="timer-wrap" aria-live="off">
+              <span class="play-score-status" id="play-score-status">3問中0問正解</span>
               <div class="timer-bar-bg">
                 <div class="timer-bar-fill" id="timer-bar-fill"></div>
               </div>
@@ -709,8 +705,7 @@ import Footer from '../../components/Footer.astro';
   const playScreen = document.getElementById('quiz-play-screen')!;
   const resultScreen = document.getElementById('quiz-result-screen')!;
 
-  const playModeLabel = document.getElementById('play-mode-label')!;
-  const playProgress = document.getElementById('play-progress')!;
+  const playScoreStatus = document.getElementById('play-score-status')!;
   const timerBarFill = document.getElementById('timer-bar-fill') as HTMLElement;
   const timerSec = document.getElementById('timer-sec')!;
   const questionSub = document.getElementById('question-sub')!;
@@ -1209,7 +1204,6 @@ import Footer from '../../components/Footer.astro';
     applyWardBackground(stageIdx);
     updateRouteUI();
     const stage = STAGES[stageIdx];
-    playModeLabel.textContent = `STAGE ${stageIdx + 1} / 18｜${stage.ward}`;
     questionSub.textContent = `${stage.ward}（${stage.areaLabel}）`;
     playSound('start');
     showScreen('play');
@@ -1234,7 +1228,7 @@ import Footer from '../../components/Footer.astro';
     choiceCBtn.hidden = !hasFour;
     choiceDBtn.hidden = !hasFour;
 
-    playProgress.textContent = `${currentQIdx + 1} / ${stage.items.length}`;
+    playScoreStatus.textContent = `${stage.items.length}問中${stageScore}問正解`;
     questionText.innerHTML = '';
     const charSpans: HTMLSpanElement[] = [];
     for (const ch of Array.from(item.q)) {
@@ -1321,6 +1315,7 @@ import Footer from '../../components/Footer.astro';
     const isCorrect = chosen === item.answer;
     if (isCorrect) {
       stageScore += 1;
+      playScoreStatus.textContent = `${stage.items.length}問中${stageScore}問正解`;
       setMc('happy', MC_OK_LINES[Math.floor(Math.random() * MC_OK_LINES.length)]);
     } else if (chosen === 'TIMEOUT') {
       setMc('shock', '「時間切れだっ！3秒の壁は容赦ないぞ！」');
@@ -2068,24 +2063,11 @@ import Footer from '../../components/Footer.astro';
     color: #a12626;
   }
 
-  .play-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .play-mode-label {
-    font-size: 0.9rem;
-    font-weight: 800;
-    color: var(--color-primary-dark);
-  }
-
-  .play-progress {
+  .play-score-status {
     font-size: 0.9rem;
     font-weight: 800;
     color: var(--color-ink);
+    white-space: nowrap;
   }
 
   .timer-wrap {
