@@ -212,6 +212,7 @@ import Footer from '../../components/Footer.astro';
                 <p class="feedback-note" id="feedback-note"></p>
               </div>
               <div class="feedback-foot">
+                <a class="feedback-article-link" id="feedback-article-link" href="#" target="_blank" rel="noopener" hidden>📖 関連記事を読む →</a>
                 <button type="button" class="feedback-next-btn" id="feedback-next-btn">次の問題へ →</button>
               </div>
             </div>
@@ -691,6 +692,7 @@ import Footer from '../../components/Footer.astro';
   const feedbackVerdict = document.getElementById('feedback-verdict')!;
   const feedbackAnswer = document.getElementById('feedback-answer')!;
   const feedbackNote = document.getElementById('feedback-note')!;
+  const feedbackArticleLink = document.getElementById('feedback-article-link') as HTMLAnchorElement;
   const feedbackNextBtn = document.getElementById('feedback-next-btn') as HTMLButtonElement;
 
   const resultEyebrow = document.getElementById('result-eyebrow')!;
@@ -1321,8 +1323,13 @@ import Footer from '../../components/Footer.astro';
           : '❌ ざんねん！';
     feedbackAnswer.textContent = `正解：${ansLabel}`;
     feedbackNote.textContent = item.note;
-
-    nextTimer = window.setTimeout(advanceQuestion, AUTO_NEXT_MS);
+    if (item.link) {
+      feedbackArticleLink.href = item.link;
+      feedbackArticleLink.hidden = false;
+    } else {
+      feedbackArticleLink.hidden = true;
+    }
+    feedbackNextBtn.textContent = currentQIdx + 1 < stage.items.length ? '次の問題へ →' : '結果を見る →';
   }
 
   function advanceQuestion() {
@@ -2250,18 +2257,44 @@ import Footer from '../../components/Footer.astro';
 
   .feedback-foot {
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .feedback-article-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    color: var(--color-primary-dark);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .feedback-article-link:hover {
+    border-color: var(--color-primary);
+    background: #f3faf5;
   }
 
   .feedback-next-btn {
-    padding: 7px 16px;
+    padding: 9px 20px;
     border-radius: 999px;
     border: 1px solid var(--color-primary);
     background: var(--color-primary);
     color: #ffffff;
-    font-size: 0.84rem;
-    font-weight: 700;
+    font-size: 0.92rem;
+    font-weight: 800;
     cursor: pointer;
+  }
+
+  .feedback-next-btn:hover {
+    background: var(--color-primary-dark);
   }
 
   .feedback-note {
