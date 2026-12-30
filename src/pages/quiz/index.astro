@@ -129,11 +129,15 @@ import Footer from '../../components/Footer.astro';
             </div>
 
             <div class="feedback-box" id="feedback-box" hidden>
-              <div class="feedback-head">
-                <strong class="feedback-verdict" id="feedback-verdict"></strong>
-                <button type="button" class="feedback-next-btn" id="feedback-next-btn">次へ →</button>
+              <strong class="feedback-verdict" id="feedback-verdict"></strong>
+              <p class="feedback-answer" id="feedback-answer"></p>
+              <div class="feedback-explain">
+                <span class="feedback-explain-badge">解説</span>
+                <p class="feedback-note" id="feedback-note"></p>
               </div>
-              <p class="feedback-note" id="feedback-note"></p>
+              <div class="feedback-foot">
+                <button type="button" class="feedback-next-btn" id="feedback-next-btn">次の問題へ →</button>
+              </div>
             </div>
           </div>
 
@@ -390,7 +394,7 @@ import Footer from '../../components/Footer.astro';
 
   const PASS_SCORE = 2;
   const DURATION_MS = 3000;
-  const AUTO_NEXT_MS = 1150;
+  const AUTO_NEXT_MS = 3400;
 
   const quizCard = document.getElementById('yokohama-quiz')!;
   const quizWardBg = document.getElementById('quiz-ward-bg') as HTMLElement;
@@ -495,6 +499,7 @@ import Footer from '../../components/Footer.astro';
   };
   const feedbackBox = document.getElementById('feedback-box')!;
   const feedbackVerdict = document.getElementById('feedback-verdict')!;
+  const feedbackAnswer = document.getElementById('feedback-answer')!;
   const feedbackNote = document.getElementById('feedback-note')!;
   const feedbackNextBtn = document.getElementById('feedback-next-btn') as HTMLButtonElement;
 
@@ -965,10 +970,11 @@ import Footer from '../../components/Footer.astro';
     feedbackBox.className = `feedback-box ${isCorrect ? 'is-ok' : 'is-ng'}`;
     feedbackVerdict.textContent =
       chosen === 'TIMEOUT'
-        ? `⏱️ 時間切れ！ 正解は「${ansLabel}」`
+        ? '⏱️ 時間切れ！'
         : isCorrect
           ? '⭕ 正解！'
-          : `❌ ざんねん！ 正解は「${ansLabel}」`;
+          : '❌ ざんねん！';
+    feedbackAnswer.textContent = `正解：${ansLabel}`;
     feedbackNote.textContent = item.note;
 
     nextTimer = window.setTimeout(advanceQuestion, AUTO_NEXT_MS);
@@ -1585,50 +1591,91 @@ import Footer from '../../components/Footer.astro';
   }
 
   .feedback-box {
-    margin-top: 16px;
-    padding: 14px 16px;
+    margin-top: 18px;
+    padding: 20px 18px;
     border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid var(--color-border);
+    background: rgba(255, 255, 255, 0.97);
+    text-align: center;
   }
 
   .feedback-box.is-ok {
-    border-color: #a9d5b8;
-    background: #f2faf4;
+    border-color: #2f7d4b;
+    background: #effaf2;
   }
 
   .feedback-box.is-ng {
-    border-color: #ebc2c2;
-    background: #fdf5f5;
-  }
-
-  .feedback-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 6px;
+    border-color: #c94a4a;
+    background: #fdf2f2;
   }
 
   .feedback-verdict {
-    font-size: 0.96rem;
+    display: block;
+    font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .feedback-box.is-ok .feedback-verdict {
+    color: #1f5c35;
+  }
+
+  .feedback-box.is-ng .feedback-verdict {
+    color: #a12626;
+  }
+
+  .feedback-answer {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .feedback-explain {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    margin-bottom: 12px;
+  }
+
+  .feedback-explain-badge {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+
+  .feedback-foot {
+    display: flex;
+    justify-content: flex-end;
   }
 
   .feedback-next-btn {
-    padding: 5px 12px;
+    padding: 7px 16px;
     border-radius: 999px;
-    border: 1px solid var(--color-border);
-    background: #ffffff;
-    font-size: 0.8rem;
+    border: 1px solid var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.84rem;
     font-weight: 700;
     cursor: pointer;
   }
 
   .feedback-note {
     margin: 0;
-    font-size: 0.86rem;
-    color: var(--color-ink-muted);
-    line-height: 1.55;
+    font-size: 0.94rem;
+    color: var(--color-ink);
+    line-height: 1.6;
   }
 
   .result-eyebrow {
