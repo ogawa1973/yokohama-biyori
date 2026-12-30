@@ -180,6 +180,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'move-life-4': { lat: 35.4694, lng: 139.6194, place: 'DVMsどうぶつ医療センター横浜（神奈川区沢渡）' },
   'news-20261229-hatsuuri': { lat: 35.4654, lng: 139.6251, place: '横浜駅東口・西口商業施設エリア' },
   'local-20261226-1': { lat: 35.4748, lng: 139.5447, place: '旭区役所（鶴ヶ峰）' },
+  'news-20261231-population': { lat: 35.4508, lng: 139.6342, place: '横浜市役所（中区本町）' },
 };
 
 /**

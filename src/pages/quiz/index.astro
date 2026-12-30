@@ -5,8 +5,8 @@ import Footer from '../../components/Footer.astro';
 ---
 
 <BaseLayout
-  title="横浜クイズ 〜全18区めぐり3秒チャレンジ〜 | 横浜日和"
-  description="制限時間3秒！司会者Mr.ハマと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズです。"
+  title="横浜クイズ 〜全18区めぐり7秒チャレンジ〜 | 横浜日和"
+  description="制限時間7秒！司会者Mr.ハマ＆Ms.ミナトと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズです。"
 >
   <Header />
 
@@ -29,7 +29,7 @@ import Footer from '../../components/Footer.astro';
           <div class="ward-progress-wrap" id="ward-progress-wrap" hidden>
             <div class="ward-progress-head">
               <span class="ward-progress-label" id="ward-progress-label">制覇状況：0 / 18区</span>
-              <span class="ward-progress-title">横浜クイズ！</span>
+              <span class="ward-progress-title">横浜クイズ</span>
               <button type="button" class="sound-toggle-btn" data-sound-toggle aria-pressed="false">🔇 サウンド OFF</button>
             </div>
             <ol class="ward-strip" id="ward-strip" aria-label="横浜18区進行状況"></ol>
@@ -39,7 +39,7 @@ import Footer from '../../components/Footer.astro';
           <div class="mc-stage-bar" id="mc-stage-bar" hidden>
             <div class="mc-avatar-col">
               <div class="mc-avatar" id="mc-avatar" aria-hidden="true">
-              <svg viewBox="0 0 160 160" width="196" height="196">
+              <svg id="mc-svg-hama" viewBox="0 0 160 160" width="196" height="196">
                 <defs>
                   <linearGradient id="mcMicHead" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#2a3441" />
@@ -112,8 +112,55 @@ import Footer from '../../components/Footer.astro';
                   横浜
                 </text>
               </svg>
+              <svg id="mc-svg-minato" viewBox="0 0 160 160" width="196" height="196" hidden>
+                <defs>
+                  <linearGradient id="minatoMicHead" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#334155" />
+                    <stop offset="100%" stop-color="#0f172a" />
+                  </linearGradient>
+                  <linearGradient id="minatoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="50%" stop-color="#eab308" />
+                    <stop offset="100%" stop-color="#b45309" />
+                  </linearGradient>
+                </defs>
+                <!-- Stylish Navy & Crimson Stage Blazer -->
+                <path d="M18 160 C22 126 44 114 80 114 C116 114 138 126 142 160 Z" fill="#1e293b" />
+                <path d="M24 158 C28 130 46 118 64 116 L58 160 Z" fill="#be123c" stroke="url(#minatoGold)" stroke-width="1.8" />
+                <path d="M136 158 C132 130 114 118 96 116 L102 160 Z" fill="#be123c" stroke="url(#minatoGold)" stroke-width="1.8" />
+                <!-- Pearl Collar & Gold Brooch -->
+                <path d="M56 116 Q80 134 104 116 L98 138 Q80 144 62 138 Z" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5" />
+                <circle cx="80" cy="127" r="4.2" fill="url(#minatoGold)" />
+                <!-- Sleek Seagull Head -->
+                <path d="M42 114 C36 94 36 66 44 44 C52 24 66 18 80 18 C94 18 108 24 116 44 C124 66 124 94 118 114 Z" fill="#ffffff" stroke="#fda4af" stroke-width="1.6" />
+                <!-- Chic Red Beret -->
+                <path d="M36 44 C34 22 58 8 88 12 C112 15 124 28 118 42 C96 34 62 34 36 44 Z" fill="#e11d48" stroke="#881337" stroke-width="2" />
+                <path d="M84 12 L88 5" stroke="#881337" stroke-width="3" stroke-linecap="round" />
+                <circle cx="102" cy="27" r="3" fill="url(#minatoGold)" />
+                <!-- Expressive Eyelashes & Sparkling Eyes -->
+                <path d="M50 53 Q62 47 71 53" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M110 53 Q98 47 89 53" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="62" cy="63" rx="8.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <circle cx="63" cy="63" r="4.2" fill="#1e3a8a" />
+                <circle cx="64.5" cy="61" r="1.6" fill="#ffffff" />
+                <path d="M52 59 L48 56" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+                <ellipse cx="98" cy="63" rx="8.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <circle cx="97" cy="63" r="4.2" fill="#1e3a8a" />
+                <circle cx="98.5" cy="61" r="1.6" fill="#ffffff" />
+                <path d="M108 59 L112 56" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+                <!-- Rosy Cheeks -->
+                <ellipse cx="50" cy="76" rx="5.5" ry="3" fill="#fda4af" opacity="0.6" />
+                <ellipse cx="110" cy="76" rx="5.5" ry="3" fill="#fda4af" opacity="0.6" />
+                <!-- Smiling Seagull Beak -->
+                <path d="M64 78 Q80 69 96 78 Q92 92 80 94 Q68 92 64 78 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" />
+                <path class="mc-beak-mouth" d="M69 83 Q80 92 91 83 Q80 86 69 83 Z" fill="#be123c" />
+                <!-- Studio Mic -->
+                <ellipse cx="80" cy="113" rx="18" ry="22" fill="url(#minatoMicHead)" stroke="#475569" stroke-width="1.8" />
+                <rect x="58" y="131" width="44" height="21" rx="4" fill="#881337" stroke="url(#minatoGold)" stroke-width="2" />
+                <text x="80" y="146" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="800" letter-spacing="2" font-family="'Zen Kaku Gothic New', sans-serif">横浜</text>
+              </svg>
               </div>
-              <span class="mc-name">Mr.ハマ</span>
+              <span class="mc-name" id="mc-name">Mr.ハマ</span>
             </div>
             <div class="mc-bubble" id="mc-bubble">
               <p class="mc-line" id="mc-line"></p>
@@ -124,7 +171,7 @@ import Footer from '../../components/Footer.astro';
           <div class="quiz-screen quiz-intro-screen" id="quiz-intro-screen">
             <div class="intro-game-panel">
               <div class="intro-sound-select" role="group" aria-label="サウンド設定">
-                <p class="intro-sound-label">横浜クイズ！</p>
+                <p class="intro-sound-label">横浜クイズ</p>
                 <div class="intro-sound-choices">
                   <button type="button" class="intro-sound-btn" id="intro-sound-on" aria-pressed="false">
                     <span class="intro-sound-icon">🔊</span>
@@ -140,7 +187,7 @@ import Footer from '../../components/Footer.astro';
               </div>
 
               <button type="button" class="intro-start-btn" id="intro-start-btn">
-                ▶ 横浜クイズ　スタート！
+                ▶ スタート
               </button>
             </div>
           </div>
@@ -159,11 +206,10 @@ import Footer from '../../components/Footer.astro';
               <div class="timer-bar-bg">
                 <div class="timer-bar-fill" id="timer-bar-fill"></div>
               </div>
-              <span class="timer-sec" id="timer-sec">3.0秒</span>
+              <span class="timer-sec" id="timer-sec">7.0秒</span>
             </div>
 
             <div class="question-box">
-              <p class="question-sub" id="question-sub"></p>
               <h2 class="question-text" id="question-text"></h2>
             </div>
 
@@ -455,7 +501,7 @@ import Footer from '../../components/Footer.astro';
   ];
 
   const PASS_SCORE = 2;
-  const DURATION_MS = 3000;
+  const DURATION_MS = 7000;
   const AUTO_NEXT_MS = 3400;
 
   const quizCard = document.getElementById('yokohama-quiz')!;
@@ -463,18 +509,83 @@ import Footer from '../../components/Footer.astro';
   const wardStrip = document.getElementById('ward-strip')!;
   const wardProgressLabel = document.getElementById('ward-progress-label')!;
   const mcAvatar = document.getElementById('mc-avatar')!;
+  const mcSvgHama = document.getElementById('mc-svg-hama')!;
+  const mcSvgMinato = document.getElementById('mc-svg-minato')!;
+  const mcNameEl = document.getElementById('mc-name')!;
   const mcBubble = document.getElementById('mc-bubble')!;
   const mcLine = document.getElementById('mc-line')!;
 
-  const MC_OK_LINES = [
-    '「見事だ！その決断力、まさにハマっ子の鑑だ！」',
-    '「大正解！横浜の知識が冴えわたっているな！」',
-    '「よしっ！迷いのない一撃、素晴らしい！」',
-  ];
-  const MC_NG_LINES = [
-    '「惜しいっ！だが勝負はまだここからだ！」',
-    '「むむっ、引っかかったか！次で取り返せ！」',
-  ];
+  type McKey = 'hama' | 'minato';
+  const MC_PROFILES: Record<
+    McKey,
+    {
+      name: string;
+      basePitch: number;
+      rateScale: number;
+      opening: string[];
+      stageIntro: (stageIdx: number, ward: string) => string;
+      ok: string[];
+      ng: string[];
+      timeout: string;
+    }
+  > = {
+    hama: {
+      name: 'Mr.ハマ',
+      basePitch: 0,
+      rateScale: 1,
+      opening: [
+        '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。」',
+        '「スタートは、GREEN×EXPO 2027が開かれる瀬谷区。そこから横浜の各区をぐるっと回って、ゴールは市役所のある中区です。」',
+        '「地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」',
+      ],
+      stageIntro: (idx, ward) => `「STAGE ${idx + 1}『${ward}』！問題をよく聞いて答えるんだ！」`,
+      ok: [
+        '「見事だ！その決断力、まさにハマっ子の鑑だ！」',
+        '「大正解！横浜の知識が冴えわたっているな！」',
+        '「よしっ！迷いのない一撃、素晴らしい！」',
+      ],
+      ng: [
+        '「惜しいっ！だが勝負はまだここからだ！」',
+        '「むむっ、引っかかったか！次で取り返せ！」',
+      ],
+      timeout: '「時間切れだっ！7秒の壁は容赦ないぞ！」',
+    },
+    minato: {
+      name: 'Ms.ミナト',
+      basePitch: 0.36,
+      rateScale: 0.96,
+      opening: [
+        '「はーい、こんにちは！横浜の知られざる魅力、どこまで見抜けるかしら？楽しいクイズの始まりよ♪」',
+        '「スタートはGREEN×EXPO 2027の瀬谷区！全18区をめぐって、ゴールの市役所・中区を目指しましょ！」',
+        '「迷ってる暇はないわよ〜。準備はいい？さあ、さっそく始めましょう！」',
+      ],
+      stageIntro: (idx, ward) => `「STAGE ${idx + 1}は『${ward}』ね！スマートに決めちゃって♪」`,
+      ok: [
+        '「あら素敵！あなた、かなりの横浜通ね♪」',
+        '「ビンゴ！そのセンス、私も見習いたいくらい！」',
+        '「さすがねっ！迷いゼロのパーフェクト回答よ！」',
+      ],
+      ng: [
+        '「あらら〜、そっちを選んじゃう？次は挽回しましょ♪」',
+        '「ふふっ、ひっかけにハマったわね？ドンマイよ！」',
+      ],
+      timeout: '「あ〜あ、時間切れ！7秒って意外とあっという間でしょ？」',
+    },
+  };
+
+  let activeMcKey: McKey = 'hama';
+
+  function setActiveMc(key: McKey) {
+    activeMcKey = key;
+    const isHama = key === 'hama';
+    mcSvgHama.toggleAttribute('hidden', !isHama);
+    mcSvgMinato.toggleAttribute('hidden', isHama);
+    mcNameEl.textContent = MC_PROFILES[key].name;
+  }
+
+  function randomizeMc() {
+    setActiveMc(Math.random() < 0.5 ? 'hama' : 'minato');
+  }
 
   let readFallbackTimer = 0;
   let mcTypeTimer = 0;
@@ -555,19 +666,23 @@ import Footer from '../../components/Footer.astro';
         if (jaVoice) utter.voice = jaVoice;
         utter.volume = 0.92;
 
-        // Apply lower, brisk TV-MC voice with punctuation-based intonation
+        const mcProfile = MC_PROFILES[activeMcKey];
+        const pitchOffset = mcProfile.basePitch + moodPitch;
+        const rateMul = mcProfile.rateScale;
+
+        // Apply TV-MC voice with personality pitch & punctuation-based intonation
         if (phrase.endsWith('！') || phrase.endsWith('!')) {
-          utter.pitch = Math.min(1.2, Math.max(0.6, 0.96 + moodPitch));
-          utter.rate = 1.48;
+          utter.pitch = Math.min(1.45, Math.max(0.6, 0.96 + pitchOffset));
+          utter.rate = 1.48 * rateMul;
         } else if (phrase.endsWith('？') || phrase.endsWith('?')) {
-          utter.pitch = Math.min(1.2, Math.max(0.6, 0.95 + moodPitch));
-          utter.rate = 1.38;
+          utter.pitch = Math.min(1.45, Math.max(0.6, 0.95 + pitchOffset));
+          utter.rate = 1.38 * rateMul;
         } else if (phrase.endsWith('…')) {
-          utter.pitch = Math.min(1.2, Math.max(0.6, 0.72 + moodPitch));
-          utter.rate = 1.25;
+          utter.pitch = Math.min(1.45, Math.max(0.6, 0.72 + pitchOffset));
+          utter.rate = 1.25 * rateMul;
         } else {
-          utter.pitch = Math.min(1.2, Math.max(0.6, 0.8 + moodPitch));
-          utter.rate = 1.39;
+          utter.pitch = Math.min(1.45, Math.max(0.6, 0.8 + pitchOffset));
+          utter.rate = 1.39 * rateMul;
         }
 
         utter.onstart = () => {
@@ -659,7 +774,6 @@ import Footer from '../../components/Footer.astro';
   const playScoreStatus = document.getElementById('play-score-status')!;
   const timerBarFill = document.getElementById('timer-bar-fill') as HTMLElement;
   const timerSec = document.getElementById('timer-sec')!;
-  const questionSub = document.getElementById('question-sub')!;
   const questionText = document.getElementById('question-text')!;
   const choiceGrid = document.getElementById('choice-grid')!;
   const choiceABtn = document.getElementById('choice-a') as HTMLButtonElement;
@@ -724,6 +838,7 @@ import Footer from '../../components/Footer.astro';
   const OWNERSHIP_FACILITIES: { ward: string; name: string; answer: ChoiceKey; note: string; href?: string; linkLabel?: string }[] = [
     { ward: '瀬谷区', name: '相模鉄道「瀬谷駅」', answer: 'D', note: '民間鉄道会社の相模鉄道（相鉄）が運営する駅です。', href: '/articles/move-06/', linkLabel: '瀬谷駅ガイド' },
     { ward: '瀬谷区', name: '旧上瀬谷通信施設跡地（KAMISEYA PARK予定地）', answer: 'C', note: '国からの返還を経て横浜市が観光・賑わいゾーン等として整備を進めています。', href: '/articles/expo-5/', linkLabel: '跡地利用まとめ' },
+    { ward: '港北区', name: '横浜市18区で総人口が最も多い区（約36.5万人）', answer: 'C', note: '港北区は365,813人で18区最多です。', href: '/articles/news-20261231-population/', linkLabel: '18区人口・年齢比較' },
     { ward: '旭区', name: 'よこはま動物園ズーラシア', answer: 'C', note: '横浜市が設置する市立動物園です。', href: '/articles/art-5/', linkLabel: 'ズーラシアガイド' },
     { ward: '旭区', name: 'こども自然公園（大池公園）', answer: 'C', note: '旭区大池町にある横浜市立の風致公園です。', href: '/articles/art-3/', linkLabel: 'こども自然公園' },
     { ward: '旭区', name: '神奈川県立希望ケ丘高校', answer: 'B', note: '神奈川県が設置する県立高校です。', href: '/articles/edu-28/', linkLabel: '希望ケ丘高校' },
@@ -790,6 +905,129 @@ import Footer from '../../components/Footer.astro';
 
   const STAGE_INDEX_BY_WARD = new Map(STAGES.map((s, idx) => [s.ward, idx]));
 
+  const POPULATION_QUIZ_ITEMS: (QuizItem & { sourceStageIdx: number })[] = [
+    {
+      q: '横浜市18区で総人口が最も多い区（約36.5万人）は？',
+      labelA: '港北区',
+      labelB: '青葉区',
+      answer: 'A',
+      note: '港北区が365,813人で市内1位、青葉区が306,953人で2位です（2026年12月推計）。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '港北区',
+      sourceArea: '新横浜・日吉・綱島',
+      sourceStageIdx: 5,
+    },
+    {
+      q: '横浜市18区で平均年齢が最も若い区（44.6歳）は？',
+      labelA: '港北区',
+      labelB: '栄区',
+      answer: 'A',
+      note: '港北区が44.6歳で最も若く、2位は西区（44.8歳）です（2026年1月推計）。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '港北区',
+      sourceArea: '新横浜・日吉・綱島',
+      sourceStageIdx: 5,
+    },
+    {
+      q: '横浜市18区で15歳未満（年少人口）の割合が最も高い（13.1%）区は？',
+      labelA: '都筑区',
+      labelB: '中区',
+      answer: 'A',
+      note: '港北ニュータウンの都筑区が13.1%で1位、1世帯あたり人員も2.38人で最多です。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '都筑区',
+      sourceArea: '港北ニュータウン',
+      sourceStageIdx: 4,
+    },
+    {
+      q: '横浜市18区のうち、男性の人数が女性より多い（性比106.6で1位）区は？',
+      labelA: '鶴見区',
+      labelB: '青葉区',
+      answer: 'A',
+      note: '男性が多いのは鶴見・中・神奈川・西の臨海都心4区のみ。青葉区は女性比率が最高です。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '鶴見区',
+      sourceArea: '三ツ池・生麦・總持寺',
+      sourceStageIdx: 6,
+    },
+    {
+      q: '横浜市18区で人口密度が最も高い（約15,709人/km²）区は？',
+      labelA: '南区',
+      labelB: '金沢区',
+      answer: 'A',
+      note: '南区が15,709人/km²で1位、西区が15,458人/km²で2位です。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '南区',
+      sourceArea: '弘明寺・大岡川',
+      sourceStageIdx: 13,
+    },
+    {
+      q: '横浜市18区で高齢化率（65歳以上）が最も低い（19.1%）区は？',
+      labelA: '西区',
+      labelB: '瀬谷区',
+      answer: 'A',
+      note: '西区は生産年齢人口が70.7%に達し、高齢化率は18区で唯一20%未満です。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '西区',
+      sourceArea: '横浜駅・みなとみらい',
+      sourceStageIdx: 16,
+    },
+    {
+      q: '横浜市18区で平均年齢が最も高い（50.4歳）区は？',
+      labelA: '栄区',
+      labelB: '都筑区',
+      answer: 'A',
+      note: '栄区が50.4歳で1位、次いで金沢区（50.3歳）となっています。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '栄区',
+      sourceArea: '本郷台・柏陽・大船境界',
+      sourceStageIdx: 11,
+    },
+    {
+      q: '横浜市18区で65歳以上の高齢化率が最も高い（31.7%）区は？',
+      labelA: '金沢区',
+      labelB: '西区',
+      answer: 'A',
+      note: '金沢区が31.7%で1位、栄区（31.5%）・旭区（30.5%）と続きます。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '金沢区',
+      sourceArea: '八景島・金沢文庫',
+      sourceStageIdx: 14,
+    },
+    {
+      q: '横浜市18区で2番目に人口が多く（約30.6万人）、女性比率が最も高い区は？',
+      labelA: '青葉区',
+      labelB: '鶴見区',
+      answer: 'A',
+      note: '青葉区は306,953人で2位、性比92.7（女性51.9%）で女性比率が市内最高です。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '青葉区',
+      sourceArea: 'たまプラーザ・田園都市',
+      sourceStageIdx: 3,
+    },
+    {
+      q: '横浜市18区で1世帯あたり人員が最も少ない（1.70人）都心区は？',
+      labelA: '中区',
+      labelB: '泉区',
+      answer: 'A',
+      note: '単身世帯が多い中区は1.70人で最小、泉区は2.32人でファミリーが多い区です。',
+      href: '/articles/news-20261231-population/',
+      linkLabel: '18区人口・年齢比較',
+      sourceWard: '中区（市役所ゴール🏁）',
+      sourceArea: 'FINAL｜本町・関内・日本大通り',
+      sourceStageIdx: 17,
+    },
+  ];
+
   const ALL_POOL: (QuizItem & { sourceStageIdx: number })[] = [
     ...STAGES.flatMap((s, sIdx) =>
       s.items.map((it) => ({ ...it, sourceWard: s.ward, sourceArea: s.areaLabel, sourceStageIdx: sIdx }))
@@ -812,6 +1050,7 @@ import Footer from '../../components/Footer.astro';
         sourceStageIdx: sIdx,
       };
     }),
+    ...POPULATION_QUIZ_ITEMS,
   ].filter((it) => Boolean(it.href));
   const usedPoolIndices = new Set<number>();
 
@@ -923,7 +1162,7 @@ import Footer from '../../components/Footer.astro';
   const transferMsg = document.getElementById('transfer-msg');
 
   function updateRouteUI() {
-    wardProgressLabel.textContent = `制覇状況：${clearedStages.size} / ${STAGES.length}区`;
+    wardProgressLabel.textContent = `${clearedStages.size}/${STAGES.length}区制覇`;
     if (transferCodeDisplay) {
       transferCodeDisplay.textContent = encodeTransferCode(clearedStages);
     }
@@ -991,11 +1230,13 @@ import Footer from '../../components/Footer.astro';
     osc.stop(now + dur + 0.02);
   }
 
-  function playSound(kind: 'start' | 'correct' | 'wrong' | 'clear' | 'fail') {
+  function playSound(kind: 'start' | 'correct' | 'wrong' | 'clear' | 'fail' | 'beep') {
     const ctx = ensureAudio();
     if (!ctx) return;
     if (kind === 'start') {
       tone(ctx, 523.25, 0, 0.08, 'sine', 0.12);
+    } else if (kind === 'beep') {
+      tone(ctx, 1046.5, 0, 0.06, 'sine', 0.14);
     } else if (kind === 'correct') {
       tone(ctx, 659.25, 0, 0.11, 'sine', 0.16);
       tone(ctx, 880.0, 0.08, 0.16, 'sine', 0.16);
@@ -1016,7 +1257,7 @@ import Footer from '../../components/Footer.astro';
     document.querySelectorAll('[data-sound-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
       btn.classList.toggle('is-on', soundEnabled);
-      btn.textContent = soundEnabled ? '🔊 サウンド ON' : '🔇 サウンド OFF';
+      btn.textContent = soundEnabled ? '🔊 ON' : '🔇 OFF';
     });
     introSoundOnBtn.classList.toggle('is-selected', soundEnabled);
     introSoundOnBtn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
@@ -1227,25 +1468,22 @@ import Footer from '../../components/Footer.astro';
     stopSpeech();
   });
 
-  const OPENING_PAGES = [
-    '「はい、みなさん！　横浜市民のみなさんも、そうでない方も、もっと横浜のことを知ってほしい。そんな思いで始めるのが、このクイズです。」',
-    '「スタートは、GREEN×EXPO 2027が開かれる瀬谷区。そこから横浜の各区をぐるっと回って、ゴールは市役所のある中区です。」',
-    '「地元・横浜のこと、どれくらい知ってるか試してみましょう。じゃあ、さっそく始めますよ！」',
-  ];
   let openingPageIdx = 0;
 
   function playOpeningPage(idx: number) {
-    if (!openingActive || idx >= OPENING_PAGES.length) return;
+    const pages = MC_PROFILES[activeMcKey].opening;
+    if (!openingActive || idx >= pages.length) return;
     openingPageIdx = idx;
-    setMc('normal', OPENING_PAGES[idx], () => {
-      if (openingActive && openingPageIdx === idx && idx + 1 < OPENING_PAGES.length) {
+    setMc('normal', pages[idx], () => {
+      if (openingActive && openingPageIdx === idx && idx + 1 < pages.length) {
         playOpeningPage(idx + 1);
       }
     });
   }
 
   mcBubble.addEventListener('click', () => {
-    if (openingActive && openingPageIdx + 1 < OPENING_PAGES.length) {
+    const pages = MC_PROFILES[activeMcKey].opening;
+    if (openingActive && openingPageIdx + 1 < pages.length) {
       stopSpeech();
       playOpeningPage(openingPageIdx + 1);
     }
@@ -1258,6 +1496,7 @@ import Footer from '../../components/Footer.astro';
   });
 
   document.getElementById('intro-start-btn')?.addEventListener('click', () => {
+    randomizeMc();
     if (soundEnabled) {
       playSound('start');
       startBgm();
@@ -1297,6 +1536,9 @@ import Footer from '../../components/Footer.astro';
 
   function startStage(stageIdx: number) {
     clearTimers();
+    if (stageIdx > 0) {
+      randomizeMc();
+    }
     currentStageIdx = stageIdx;
     currentQIdx = 0;
     stageScore = 0;
@@ -1307,7 +1549,7 @@ import Footer from '../../components/Footer.astro';
     const stage = STAGES[stageIdx];
     playSound('start');
     showScreen('play');
-    setMc('normal', `「STAGE ${stageIdx + 1}『${stage.ward}』！問題をよく聞いて答えるんだ！」`);
+    setMc('normal', MC_PROFILES[activeMcKey].stageIntro(stageIdx, stage.ward));
     renderQuestion();
   }
 
@@ -1328,7 +1570,6 @@ import Footer from '../../components/Footer.astro';
     choiceCBtn.hidden = !hasFour;
     choiceDBtn.hidden = !hasFour;
 
-    questionSub.textContent = `${stage.ward}ステージ｜${item.sourceWard || stage.ward}（${item.sourceArea || stage.areaLabel}）`;
     playScoreStatus.textContent = `${currentStageItems.length}問中${stageScore}問正解`;
     questionText.innerHTML = '';
     const charSpans: HTMLSpanElement[] = [];
@@ -1364,8 +1605,9 @@ import Footer from '../../components/Footer.astro';
         readRafId = 0;
       }
       markSungUpTo(charSpans.length);
-      timerSec.textContent = '3.0秒';
+      timerSec.textContent = '7.0秒';
       questionStart = performance.now();
+      let lastBeepSec = 4;
       const tick = (now: number) => {
         if (locked) return;
         const elapsed = now - questionStart;
@@ -1373,7 +1615,14 @@ import Footer from '../../components/Footer.astro';
         const pct = (remain / DURATION_MS) * 100;
         timerBarFill.style.width = `${pct}%`;
         timerSec.textContent = `${(remain / 1000).toFixed(1)}秒`;
-        if (remain <= 1000) timerBarFill.classList.add('is-urgent');
+        if (remain <= 3000) {
+          timerBarFill.classList.add('is-urgent');
+          const secCeil = Math.ceil(remain / 1000);
+          if (secCeil >= 1 && secCeil <= 3 && secCeil < lastBeepSec) {
+            lastBeepSec = secCeil;
+            playSound('beep');
+          }
+        }
         if (remain <= 0) {
           submitAnswer('TIMEOUT');
           return;
@@ -1414,15 +1663,16 @@ import Footer from '../../components/Footer.astro';
     const item = currentStageItems[currentQIdx];
     const isCorrect = chosen === item.answer;
     const ansLabel = getChoiceLabel(item, item.answer);
+    const mcProfile = MC_PROFILES[activeMcKey];
     let reaction = '';
     if (isCorrect) {
       stageScore += 1;
       playScoreStatus.textContent = `${currentStageItems.length}問中${stageScore}問正解`;
-      reaction = MC_OK_LINES[Math.floor(Math.random() * MC_OK_LINES.length)];
+      reaction = mcProfile.ok[Math.floor(Math.random() * mcProfile.ok.length)];
     } else if (chosen === 'TIMEOUT') {
-      reaction = '「時間切れだっ！3秒の壁は容赦ないぞ！」';
+      reaction = mcProfile.timeout;
     } else {
-      reaction = MC_NG_LINES[Math.floor(Math.random() * MC_NG_LINES.length)];
+      reaction = mcProfile.ng[Math.floor(Math.random() * mcProfile.ng.length)];
     }
     setMc(isCorrect ? 'happy' : 'shock', reaction, undefined, `${reaction} 正解は${ansLabel}。${item.note}`);
     results.push({ item, chosen, isCorrect });
@@ -1700,6 +1950,7 @@ import Footer from '../../components/Footer.astro';
 
   .ward-progress-head .sound-toggle-btn {
     justify-self: end;
+    white-space: nowrap;
   }
 
   .ward-strip {
@@ -2303,6 +2554,10 @@ import Footer from '../../components/Footer.astro';
     gap: 8px;
   }
 
+  .choice-grid.is-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .choice-btn {
     padding: 10px 12px;
     border-radius: var(--radius-md);
@@ -2649,22 +2904,53 @@ import Footer from '../../components/Footer.astro';
 
   @media (max-width: 520px) {
     .quiz-card-inner {
-      padding: 16px 14px 20px;
+      padding: 12px 10px 16px;
     }
 
-    .ward-grid,
-    .choice-grid {
+    .ward-progress-head {
+      gap: 6px;
+    }
+
+    .ward-progress-label,
+    .ward-progress-title {
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .ward-progress-head .sound-toggle-btn {
+      font-size: 0.74rem;
+      padding: 4px 8px;
+    }
+
+    .ward-grid {
       grid-template-columns: 1fr;
     }
 
+    .choice-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .choice-grid.is-four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
     .question-text {
-      font-size: 0.88rem;
-      line-height: 1.5;
+      font-size: 0.86rem;
+      line-height: 1.45;
     }
 
     .choice-btn {
-      font-size: 0.88rem;
-      padding: 12px 10px;
+      font-size: 0.8rem;
+      padding: 10px 6px;
+      line-height: 1.2;
+    }
+
+    .choice-grid.is-four .choice-btn {
+      font-size: 0.76rem;
+      padding: 10px 2px;
+      white-space: nowrap;
     }
   }
 </style>
