@@ -185,6 +185,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'move-life-2': { lat: 35.4701, lng: 139.6188, place: '横浜市民防災センター（神奈川区沢渡）' },
   'move-life-3': { lat: 35.4505, lng: 139.6342, place: '横浜市役所（中区本町・全18区手続き案内）' },
   'move-life-4': { lat: 35.4694, lng: 139.6194, place: 'DVMsどうぶつ医療センター横浜（神奈川区沢渡）' },
+  'move-life-5': { lat: 35.4472, lng: 139.6225, place: '横浜市中央図書館（西区老松町）' },
   'news-20261229-hatsuuri': { lat: 35.4654, lng: 139.6251, place: '横浜駅東口・西口商業施設エリア' },
   'local-20261226-1': { lat: 35.4748, lng: 139.5447, place: '旭区役所（鶴ヶ峰）' },
   'news-20261231-population': { lat: 35.4508, lng: 139.6342, place: '横浜市役所（中区本町）' },

@@ -6,7 +6,7 @@ const cultureStageIds = new Set(['ent-2', 'ent-1', 'living-abunai-deka', 'living
 const culturePeopleIds = new Set(['ppl-4', 'ppl-3']);
 const cultureSongIds = new Set(['living-yokohama-songs']);
 const cultureLivingIds = new Set([...cultureStageIds, ...culturePeopleIds, ...cultureSongIds]);
-const childcareDisasterIds = new Set(['move-life-1', 'move-life-2', 'move-life-3', 'move-life-4']);
+const childcareDisasterIds = new Set(['move-life-1', 'move-life-2', 'move-life-3', 'move-life-4', 'move-life-5']);
 
 const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.guideType === 'realestate' || cultureLivingIds.has(entry.id))
@@ -37,8 +37,8 @@ const groups = [
   },
   {
     key: 'childcare-disaster',
-    label: '子育て・防災・救急',
-    desc: 'クイックカード・夜間休日急患・#7119・#8000・ハザードマップ・小児医療費助成',
+    label: '子育て・防災・暮らし',
+    desc: 'クイックカード・夜間休日急患・#7119・#8000・ハザードマップ・小児医療費助成・市立図書館',
     tone: 'rose' as const,
     entries: entries.filter((e) => childcareDisasterIds.has(e.id)),
   },
