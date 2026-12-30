@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
 
-const cultureLivingIds = new Set(['ent-2', 'ent-1', 'ppl-4', 'ppl-3']);
+const cultureLivingIds = new Set(['ent-2', 'ent-1', 'ppl-4', 'ppl-3', 'living-yokohama-songs']);
 const childcareDisasterIds = new Set(['move-life-1', 'move-life-2', 'move-life-3', 'move-life-4']);
 
 const entries = (await getCollection('articles'))
@@ -42,7 +42,7 @@ const groups = [
   {
     key: 'yokohama-culture',
     label: 'カルチャー',
-    desc: '横浜が舞台の聖地巡礼・横浜出身ゆかりの有名人まとめ',
+    desc: '横浜が舞台の聖地巡礼・横浜出身ゆかりの有名人・横浜を題材にした歌まとめ',
     tone: 'amber' as const,
     entries: entries.filter((e) => cultureLivingIds.has(e.id)),
   },
