@@ -26,5 +26,11 @@ export const MONETIZE_CONFIG = {
       label: 'ネット松陰塾の無料体験・資料請求をチェックする',
       isPr: true,
     },
+    audible: {
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ32F+95U5WY+5TB0+5YRHE', // Amazon Audible（A8.net）
+      pixelUrl: 'https://www13.a8.net/0.gif?a8mat=4BJ32F+95U5WY+5TB0+5YRHE',
+      label: 'AmazonのオーディオブックAudibleを試してみる',
+      isPr: true,
+    },
   },
 } as const;

@@ -18,7 +18,7 @@ const articles = defineCollection({
     expoTopic: z.enum(['overview', 'access', 'legacy', 'local', 'history']).optional(),
     expoTopicLabel: z.string().optional(),
     guideType: z.enum(['travel', 'realestate', 'education']).optional(),
-    ctaType: z.enum(['hotel', 'moving', 'education']).optional(),
+    ctaType: z.enum(['hotel', 'moving', 'education', 'audible']).optional(),
     order: z.number().optional(),
     spotInfo: z
       .object({

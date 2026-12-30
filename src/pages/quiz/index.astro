@@ -489,20 +489,42 @@ const quizJsonLd = [
             </div>
 
             {
-              MONETIZE_CONFIG.ctaLinks.hotel.url && (
-                <aside class="quiz-result-pr" aria-label="横浜エリアの宿泊案内">
+              (MONETIZE_CONFIG.ctaLinks.hotel.url || MONETIZE_CONFIG.ctaLinks.audible.url) && (
+                <aside class="quiz-result-pr" aria-label="関連サービス案内">
                   <div class="quiz-pr-meta">
                     <span class="quiz-pr-badge">PR</span>
-                    <span class="quiz-pr-title">横浜18区めぐり・観光の宿泊予約</span>
+                    <span class="quiz-pr-title">横浜めぐり・街歩きの関連案内</span>
                   </div>
-                  <a
-                    href={MONETIZE_CONFIG.ctaLinks.hotel.url}
-                    class="quiz-pr-link"
-                    target="_blank"
-                    rel="sponsored noopener noreferrer"
-                  >
-                    {MONETIZE_CONFIG.ctaLinks.hotel.label} ↗
-                  </a>
+                  {MONETIZE_CONFIG.ctaLinks.hotel.url && (
+                    <a
+                      href={MONETIZE_CONFIG.ctaLinks.hotel.url}
+                      class="quiz-pr-link"
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                    >
+                      {MONETIZE_CONFIG.ctaLinks.hotel.label} ↗
+                    </a>
+                  )}
+                  {MONETIZE_CONFIG.ctaLinks.audible.url && (
+                    <>
+                      <a
+                        href={MONETIZE_CONFIG.ctaLinks.audible.url}
+                        class="quiz-pr-link"
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                      >
+                        {MONETIZE_CONFIG.ctaLinks.audible.label} ↗
+                      </a>
+                      <img
+                        src={MONETIZE_CONFIG.ctaLinks.audible.pixelUrl}
+                        width="1"
+                        height="1"
+                        alt=""
+                        loading="lazy"
+                        style="border:0;position:absolute;width:1px;height:1px;opacity:0;"
+                      />
+                    </>
+                  )}
                 </aside>
               )
             }

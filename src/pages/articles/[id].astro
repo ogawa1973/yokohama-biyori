@@ -101,9 +101,24 @@ const CTA_MAP = {
     isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.education.url),
     isPr: Boolean(MONETIZE_CONFIG.ctaLinks.education.url && MONETIZE_CONFIG.ctaLinks.education.isPr),
   },
+  audible: {
+    eyebrow: 'AUDIOBOOK & WALKING',
+    title: '街歩きや通勤・通学のお供に「聴く読書」',
+    desc: '歴史小説やビジネス書・教養作品を耳で楽しみながら、横浜の街散歩や移動時間をもっと充実させませんか。',
+    btnText: MONETIZE_CONFIG.ctaLinks.audible.url
+      ? MONETIZE_CONFIG.ctaLinks.audible.label
+      : `${MONETIZE_CONFIG.ctaLinks.audible.label}（準備中）`,
+    href: MONETIZE_CONFIG.ctaLinks.audible.url || '/contact/',
+    pixelUrl: MONETIZE_CONFIG.ctaLinks.audible.pixelUrl,
+    isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.audible.url),
+    isPr: Boolean(MONETIZE_CONFIG.ctaLinks.audible.url && MONETIZE_CONFIG.ctaLinks.audible.isPr),
+  },
 } as const;
 
-const ctaInfo = article.ctaType ? CTA_MAP[article.ctaType] : null;
+const effectiveCtaType =
+  article.ctaType ??
+  (article.category === 'people' || article.category === 'culture' ? 'audible' : undefined);
+const ctaInfo = effectiveCtaType ? CTA_MAP[effectiveCtaType] : null;
 
 const EDUCATION_EXAM_IDS = new Set([
   'edu-16', 'edu-17', 'edu-18', 'edu-19', 'edu-20', 'edu-21', 'edu-22', 'edu-23', 'edu-09', 'edu-01', 'edu-24', 'edu-25', 'edu-26', 'edu-27', 'edu-28', 'edu-29', 'edu-30',
@@ -452,7 +467,7 @@ const quickSpecs = isSpotLike
 
           {
             ctaInfo && (
-              <aside class="cta-inline-box" data-cta={article.ctaType} aria-label="関連サービス案内">
+              <aside class="cta-inline-box" data-cta={effectiveCtaType} aria-label="関連サービス案内">
                 <div class="cta-inline-meta">
                   {ctaInfo.isPr && <span class="cta-pr-badge">PR</span>}
                   <span class="cta-inline-title">{ctaInfo.title}</span>
@@ -465,6 +480,9 @@ const quickSpecs = isSpotLike
                 >
                   {ctaInfo.btnText} {ctaInfo.isExternal ? '↗' : '→'}
                 </a>
+                {'pixelUrl' in ctaInfo && ctaInfo.pixelUrl && (
+                  <img src={ctaInfo.pixelUrl} width="1" height="1" alt="" loading="lazy" style="border:0;position:absolute;width:1px;height:1px;opacity:0;" />
+                )}
               </aside>
             )
           }
