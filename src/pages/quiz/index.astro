@@ -1876,7 +1876,9 @@ import Footer from '../../components/Footer.astro';
     reviewList.innerHTML = '';
 
     if (showReview) {
-      reviewSectionTitle.textContent = 'ふりかえり';
+      const totalQ = runHistory.reduce((sum, e) => sum + e.items.length, 0);
+      const totalOk = runHistory.reduce((sum, e) => sum + e.score, 0);
+      reviewSectionTitle.textContent = `ふりかえり（${totalOk}／${totalQ}正解）`;
 
       runHistory.forEach((entry) => {
         const headLi = document.createElement('li');
