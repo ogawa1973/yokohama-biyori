@@ -322,18 +322,29 @@ import { NAV_ITEMS } from '../data/asahiData';
     font-weight: 700;
   }
 
-  .nav-link.is-game,
+  .nav-link.is-game {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: #fff0f2;
+    border: 1px solid #f3bac3;
+    color: #b81d38;
+    font-weight: 800;
+  }
+
   .mobile-nav-link.is-game {
-    color: #c23b4e;
-    font-weight: 700;
+    color: #b81d38;
+    font-weight: 800;
   }
 
   .nav-link.is-game:hover {
-    color: #9e2a3b;
+    background: #ffe3e7;
+    color: #96142b;
   }
 
   .nav-link.is-game::after {
-    background-color: #c23b4e;
+    display: none;
   }
 
   .game-crown-badge {
