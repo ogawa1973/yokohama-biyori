@@ -75,3 +75,12 @@ sourceInfo:
 ## まとめ：足で確かめた物件選びが後悔を防ぐ
 
 図面や家賃の安さだけで決めず、「実際の坂道・夜道・買い物動線」を自分の足で確かめることが、旭区で満足度の高い住まいを見つける一番の近道です。チェックリストを片手に、ぜひ納得のいく内見をしてくださいね。少し手間をかけて歩いた分だけ、引っ越し後の「住んでよかった」という安心感につながります。ぜひ昼と夜の両方の表情を確かめて、ご家族にぴったりの住まいを選んでくださいね。
+
+<div class="pr-box" style="margin-top:24px;padding:16px 18px;border:1px solid #d9e0d9;border-radius:12px;background:#fafbf9;">
+  <p style="margin:0 0 6px;font-size:0.75rem;font-weight:700;color:#6b7280;letter-spacing:0.08em;">PR</p>
+  <p style="margin:0 0 8px;font-size:0.94rem;font-weight:700;">新生活・引っ越し前に掃除家電や生活家電をまず試してみる</p>
+  <p style="margin:0;font-size:0.9rem;">
+    <a href="https://px.a8.net/svt/ejp?a8mat=4BJ32F+6HDXWY+5212+5Z6WY" rel="sponsored noopener noreferrer" target="_blank">家電を手軽にレンタル！ゲオあれこれレンタル</a>
+    <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BJ32F+6HDXWY+5212+5Z6WY" alt="" />
+  </p>
+</div>
