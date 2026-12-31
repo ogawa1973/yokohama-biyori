@@ -2585,42 +2585,16 @@ const quizJsonLd = [
     opacity: 0;
   }
 
-  .mc-avatar.is-talking .mc-photo-host {
+  .mc-avatar.is-talking .mc-photo-host img {
     animation: mcTalkBounce 0.32s ease-in-out infinite alternate;
   }
 
-  .mc-avatar.is-talking .mc-photo-host .mc-img-open {
-    animation: mcLipSyncOpen 0.26s steps(1, end) infinite;
+  .mc-avatar.is-happy .mc-photo-host img {
+    transform: translateY(-2px) scale(1.05);
   }
 
-  .mc-avatar.is-talking .mc-photo-host .mc-img-closed {
-    animation: mcLipSyncClosed 0.26s steps(1, end) infinite;
-  }
-
-  @keyframes mcLipSyncOpen {
-    0%, 58% {
-      opacity: 1;
-    }
-    59%, 100% {
-      opacity: 0;
-    }
-  }
-
-  @keyframes mcLipSyncClosed {
-    0%, 58% {
-      opacity: 0;
-    }
-    59%, 100% {
-      opacity: 1;
-    }
-  }
-
-  .mc-avatar.is-happy {
-    transform: translateY(-3px) scale(1.06);
-  }
-
-  .mc-avatar.is-shock {
-    transform: rotate(-5deg);
+  .mc-avatar.is-shock .mc-photo-host img {
+    transform: rotate(-4deg);
   }
 
   .mc-avatar.is-talking svg {
