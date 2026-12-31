@@ -7,7 +7,23 @@ const entries = (await getCollection('articles'))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
 const baseballBasicIds = new Set(['sports-baseball-1']);
+const soccerBasicIds = new Set(['sports-soccer-1', 'sports-soccer-2']);
+const basketballBasicIds = new Set(['sports-basketball-1', 'sports-basketball-2']);
+const rugbyBasicIds = new Set(['sports-rugby-1']);
+const icehockeyBasicIds = new Set(['sports-icehockey-1']);
+const futsalBasicIds = new Set(['sports-futsal-1']);
+
 const baseballEntries = entries.filter((e) => e.id.startsWith('sports-baseball-'));
+const soccerEntries = entries.filter((e) => e.id.startsWith('sports-soccer-'));
+const basketballEntries = entries.filter((e) => e.id.startsWith('sports-basketball-'));
+const rugbyEntries = entries.filter((e) => e.id.startsWith('sports-rugby-'));
+const icehockeyEntries = entries.filter((e) => e.id.startsWith('sports-icehockey-'));
+const futsalEntries = entries.filter((e) => e.id.startsWith('sports-futsal-'));
+
+const hasTeamKeyword = (entry: (typeof entries)[number], keywords: string[]) => {
+  const hay = `${entry.id} ${entry.data.title} ${(entry.data.tags || []).join(' ')}`.toLowerCase();
+  return keywords.some((kw) => hay.includes(kw.toLowerCase()));
+};
 
 const groups = [
   {
@@ -36,7 +52,28 @@ const groups = [
     period: '観戦シーズン：8月〜翌5月頃（秋春制）',
     desc: '横浜F・マリノス（日産スタジアム）・横浜FC（ニッパツ三ツ沢球技場）',
     tone: 'green' as const,
-    entries: entries.filter((e) => e.id.startsWith('sports-soccer-')),
+    entries: soccerEntries,
+    subSections: [
+      {
+        key: 'soccer-basics',
+        label: '基本・観戦ガイド',
+        entries: soccerEntries.filter((e) => soccerBasicIds.has(e.id)),
+      },
+      {
+        key: 'soccer-marinos-topics',
+        label: '横浜F・マリノス｜選手・最新トピック',
+        entries: soccerEntries.filter(
+          (e) => !soccerBasicIds.has(e.id) && hasTeamKeyword(e, ['マリノス', 'marinos'])
+        ),
+      },
+      {
+        key: 'soccer-yokohamafc-topics',
+        label: '横浜FC｜選手・最新トピック',
+        entries: soccerEntries.filter(
+          (e) => !soccerBasicIds.has(e.id) && hasTeamKeyword(e, ['横浜fc', 'yokohamafc'])
+        ),
+      },
+    ].filter((s) => s.entries.length > 0),
   },
   {
     key: 'basketball',
@@ -44,7 +81,28 @@ const groups = [
     period: '観戦シーズン：10月〜翌5月頃',
     desc: '横浜ビー・コルセアーズ（横浜BUNTAI）・横浜エクセレンス（横浜武道館）',
     tone: 'amber' as const,
-    entries: entries.filter((e) => e.id.startsWith('sports-basketball-')),
+    entries: basketballEntries,
+    subSections: [
+      {
+        key: 'basketball-basics',
+        label: '基本・観戦ガイド',
+        entries: basketballEntries.filter((e) => basketballBasicIds.has(e.id)),
+      },
+      {
+        key: 'basketball-bcorsairs-topics',
+        label: '横浜ビー・コルセアーズ｜選手・最新トピック',
+        entries: basketballEntries.filter(
+          (e) => !basketballBasicIds.has(e.id) && hasTeamKeyword(e, ['ビー・コルセアーズ', 'ビーコル', 'bcorsairs'])
+        ),
+      },
+      {
+        key: 'basketball-excellence-topics',
+        label: '横浜エクセレンス｜選手・最新トピック',
+        entries: basketballEntries.filter(
+          (e) => !basketballBasicIds.has(e.id) && hasTeamKeyword(e, ['エクセレンス', 'excellence'])
+        ),
+      },
+    ].filter((s) => s.entries.length > 0),
   },
   {
     key: 'rugby',
@@ -52,7 +110,19 @@ const groups = [
     period: '観戦シーズン：12月〜翌5月頃',
     desc: '横浜キヤノンイーグルス（日産スタジアム・ニッパツ三ツ沢球技場）',
     tone: 'rose' as const,
-    entries: entries.filter((e) => e.id.startsWith('sports-rugby-')),
+    entries: rugbyEntries,
+    subSections: [
+      {
+        key: 'rugby-basics',
+        label: '基本・観戦ガイド',
+        entries: rugbyEntries.filter((e) => rugbyBasicIds.has(e.id)),
+      },
+      {
+        key: 'rugby-topics',
+        label: '選手・最新トピック',
+        entries: rugbyEntries.filter((e) => !rugbyBasicIds.has(e.id)),
+      },
+    ].filter((s) => s.entries.length > 0),
   },
   {
     key: 'icehockey',
@@ -60,7 +130,19 @@ const groups = [
     period: '観戦シーズン：9月〜翌3月頃',
     desc: '横浜GRITS（KOSÉ新横浜スケートセンター）',
     tone: 'indigo' as const,
-    entries: entries.filter((e) => e.id.startsWith('sports-icehockey-')),
+    entries: icehockeyEntries,
+    subSections: [
+      {
+        key: 'icehockey-basics',
+        label: '基本・観戦ガイド',
+        entries: icehockeyEntries.filter((e) => icehockeyBasicIds.has(e.id)),
+      },
+      {
+        key: 'icehockey-topics',
+        label: '選手・最新トピック',
+        entries: icehockeyEntries.filter((e) => !icehockeyBasicIds.has(e.id)),
+      },
+    ].filter((s) => s.entries.length > 0),
   },
   {
     key: 'futsal',
@@ -68,7 +150,19 @@ const groups = [
     period: '観戦シーズン：5月〜翌1月頃',
     desc: 'Y.S.C.C.横浜フットサル（横浜武道館・平沼記念体育館）',
     tone: 'green' as const,
-    entries: entries.filter((e) => e.id.startsWith('sports-futsal-')),
+    entries: futsalEntries,
+    subSections: [
+      {
+        key: 'futsal-basics',
+        label: '基本・観戦ガイド',
+        entries: futsalEntries.filter((e) => futsalBasicIds.has(e.id)),
+      },
+      {
+        key: 'futsal-topics',
+        label: '選手・最新トピック',
+        entries: futsalEntries.filter((e) => !futsalBasicIds.has(e.id)),
+      },
+    ].filter((s) => s.entries.length > 0),
   },
 ];
 ---
