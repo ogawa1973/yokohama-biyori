@@ -22,9 +22,10 @@ const rootDir = process.cwd();
 const articlesDir = path.join(rootDir, 'src', 'content', 'articles');
 
 const OFFICIAL_TARGETS = [
-  { label: '横浜市旭区 公式ホームページ', url: 'https://www.city.yokohama.lg.jp/asahi/' },
+  { label: '横浜市 公式ウェブサイト', url: 'https://www.city.yokohama.lg.jp/' },
+  { label: '横浜市 記者発表・最新ニュース', url: 'https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/' },
+  { label: '横浜観光情報（横浜市観光協会）', url: 'https://www.welcome.city.yokohama.jp/' },
   { label: 'GREEN×EXPO 2027 公式ウェブサイト', url: 'https://expo2027yokohama.or.jp/' },
-  { label: 'よこはま動物園ズーラシア 公式サイト', url: 'https://www.hama-midorinokyokai.or.jp/zoo/zoorasia/' },
 ];
 
 const EXISTING_PHOTOS = [
@@ -306,61 +307,65 @@ ${JSON.stringify(extracted, null, 2)}`;
 }
 
 async function runDemandCreation(fetchedAt, holds, changedFiles) {
-  const runDir = path.join(rootDir, 'pipeline-runs', 'auto-demand');
+  const maxDemand = Math.min(2, Math.max(1, Number(process.env.MAX_DEMAND_ARTICLES || 2)));
   const existingFiles = fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md')).sort();
-  const existingSummary = existingFiles.map((f) => {
+  const summaryLines = existingFiles.map((f) => {
     const raw = fs.readFileSync(path.join(articlesDir, f), 'utf8');
     const t = raw.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] || f;
     return `- ${f}: ${t}`;
-  }).join('\n');
-
+  });
   const dateSlug = todayJst('');
-  const candidateSlug = `local-${dateSlug}-1`;
-  if (existingFiles.includes(`${candidateSlug}.md`)) {
-    console.log(`DEMAND_CREATE: Today's article (${candidateSlug}.md) already exists; skipping.`);
-    return;
-  }
 
-  // Step 1: Select 1 distinct non-duplicate topic + verifiable official URLs
-  const topicPrompt = `あなたは「横浜日和・旭便り」の編集長です。
-以下の「既存記事一覧」とテーマが重複（カニバリ）しない、横浜市旭区・相鉄線沿線・横浜のおでかけ・GREEN×EXPO 2027 に関する「検索需要の高い地域お役立ちテーマ」を1つだけ提案してください。
+  for (let slot = 1; slot <= maxDemand; slot++) {
+    const runDir = path.join(rootDir, 'pipeline-runs', `auto-demand-${slot}`);
+    const candidateSlug = `local-${dateSlug}-${slot}`;
+    if (existingFiles.includes(`${candidateSlug}.md`)) {
+      console.log(`DEMAND_CREATE: Today's article (${candidateSlug}.md) already exists; skipping.`);
+      continue;
+    }
+
+    const existingSummary = summaryLines.join('\n');
+
+    // Step 1: Select 1 distinct non-duplicate topic + verifiable official URLs
+    const topicPrompt = `あなたは「横浜日和」の編集長です。
+以下の「既存記事一覧」とテーマが重複（カニバリ）しない、横浜市全体（みなとみらい・横浜駅・関内・旭区・相鉄線沿線等）のおでかけ・暮らし・イベント・GREEN×EXPO 2027 に関する「検索需要の高い地域お役立ちテーマ」を1つだけ提案してください。
 
 注意:
 - すでに十分な既存記事があるため、無理に重複テーマを作らず、明確に未カバーの実用テーマがある場合のみ shouldCreate: true にすること。
-- 情報源として必ず日本の公的・公式ページURL（city.yokohama.lg.jp, pref.kanagawa.jp, expo2027yokohama.or.jp, hama-midorinokyokai.or.jp, sotetsu.co.jp 等、トップページや確実に存在する一覧ページ）を1〜3個指定すること。
+- 情報源として必ず日本の公的・公式ページURL（city.yokohama.lg.jp, welcome.city.yokohama.jp, pref.kanagawa.jp, expo2027yokohama.or.jp, hama-midorinokyokai.or.jp, sotetsu.co.jp 等、トップページや確実に存在する一覧ページ）を1〜3個指定すること。
 - writerId は sakura / kenta / miwa / takumi から選ぶこと。
-- category は news / spot / living / people から、categoryLabel は「最新ニュース」「おでかけ・横浜」「暮らし・行政」「文化・エンタメ」等から選ぶこと。
+- category は news / spot / moving / events / education / history / entertainment / sports から、categoryLabel は「最新ニュース」「おでかけ」「暮らし」「イベント」「教育」「歴史」「エンタメ鑑賞」「スポーツ観戦」から選ぶこと。
 
 出力JSONスキーマ:
 {
   "shouldCreate": boolean,
   "topicTitle": string | null,
   "area": string | null,
-  "category": "news" | "spot" | "living" | "people" | null,
+  "category": "news" | "spot" | "moving" | "events" | "education" | "history" | "entertainment" | "sports" | null,
   "categoryLabel": string | null,
   "writerId": "sakura" | "kenta" | "miwa" | "takumi" | null,
   "officialUrls": string[]
 }
 
-【既存記事一覧（全${existingFiles.length}本）】
+【既存記事一覧（全${summaryLines.length}本）】
 ${existingSummary}`;
 
-  const plan = await callGemini(topicPrompt, true);
-  if (!plan.shouldCreate || !plan.topicTitle || !Array.isArray(plan.officialUrls) || plan.officialUrls.length === 0) {
-    console.log('DEMAND_CREATE: No distinct non-duplicate topic needed today.');
-    return;
-  }
+    const plan = await callGemini(topicPrompt, true);
+    if (!plan.shouldCreate || !plan.topicTitle || !Array.isArray(plan.officialUrls) || plan.officialUrls.length === 0) {
+      console.log(`DEMAND_CREATE (slot ${slot}): No distinct non-duplicate topic needed today.`);
+      break;
+    }
 
-  // Step 2: Grounding (fetch official URLs)
-  const targets = plan.officialUrls.slice(0, 3).map((u) => ({ url: u }));
-  const { sourceText, fetchedSources } = await fetchPages(targets, runDir);
-  if (fetchedSources.length === 0) {
-    recordHold(holds, '需要記事作成', `指定された公式URLの取得に失敗しました (${plan.officialUrls.join(', ')})`);
-    return;
-  }
+    // Step 2: Grounding (fetch official URLs)
+    const targets = plan.officialUrls.slice(0, 3).map((u) => ({ url: u }));
+    const { sourceText, fetchedSources } = await fetchPages(targets, runDir);
+    if (fetchedSources.length === 0) {
+      recordHold(holds, '需要記事作成', `指定された公式URLの取得に失敗しました (${plan.officialUrls.join(', ')})`);
+      continue;
+    }
 
-  // Step 3: Extract facts strictly into JSON (null for missing)
-  const extractPrompt = `あなたは厳格なデータ抽出係です。
+    // Step 3: Extract facts strictly into JSON (null for missing)
+    const extractPrompt = `あなたは厳格なデータ抽出係です。
 テーマ「${plan.topicTitle}」について、以下の「公式ページ原文」に書かれている事実だけをJSONへ抽出してください。
 
 厳格ルール:
@@ -385,19 +390,19 @@ ${existingSummary}`;
 【公式ページ原文】
 ${sourceText}`;
 
-  const extracted = await callGemini(extractPrompt, true);
-  fs.writeFileSync(path.join(runDir, 'facts.json'), JSON.stringify(extracted, null, 2), 'utf8');
+    const extracted = await callGemini(extractPrompt, true);
+    fs.writeFileSync(path.join(runDir, 'facts.json'), JSON.stringify(extracted, null, 2), 'utf8');
 
-  if (!Array.isArray(extracted.facts) || extracted.facts.length === 0) {
-    recordHold(holds, '需要記事作成', `公式原文から「${plan.topicTitle}」の十分な事実を抽出できませんでした。`);
-    return;
-  }
+    if (!Array.isArray(extracted.facts) || extracted.facts.length === 0) {
+      recordHold(holds, '需要記事作成', `公式原文から「${plan.topicTitle}」の十分な事実を抽出できませんでした。`);
+      continue;
+    }
 
-  // Pick a relevant existing image
-  const photo = plan.category === 'spot' ? '/images/photo-park.jpg' : plan.category === 'living' ? '/images/photo-study-desk.jpg' : '/images/photo-hall.jpg';
+    // Pick a relevant existing image
+    const photo = plan.category === 'spot' ? '/images/photo-park.jpg' : plan.category === 'moving' ? '/images/photo-study-desk.jpg' : '/images/photo-hall.jpg';
 
-  // Step 4: Write full 2,100+ char article strictly from facts.json
-  const writePrompt = `あなたは「横浜日和・旭便り」のライター（writerId: "${plan.writerId || 'kenta'}"）です。
+    // Step 4: Write full 2,100+ char article strictly from facts.json
+    const writePrompt = `あなたは「横浜日和」のライター（writerId: "${plan.writerId || 'kenta'}"）です。
 以下の「抽出済みJSON（facts.json）」の事実だけをもとに、読了5分以上（本文プレーンテキスト 2,150〜2,600文字）の新規記事Markdownを1本執筆してください。
 
 厳格ルール:
@@ -411,12 +416,12 @@ ${sourceText}`;
 ---
 title: "..."
 excerpt: "..."
-category: "${plan.category || 'living'}"
-categoryLabel: "${plan.categoryLabel || '暮らし・行政'}"
-area: "${plan.area || '旭区全域'}"
+category: "${plan.category || 'moving'}"
+categoryLabel: "${plan.categoryLabel || '暮らし'}"
+area: "${plan.area || '横浜全域'}"
 date: "${fetchedAt}"
 image: "${photo}"
-tags: ["#旭区", "#横浜"]
+tags: ["#横浜", "#おでかけ"]
 isNew: true
 writerId: "${plan.writerId || 'kenta'}"
 sourceInfo:
@@ -428,26 +433,29 @@ ${fetchedSources.map((s) => `    - label: "${s.label.replace(/"/g, '')}"\n      
 【抽出済みJSON (facts.json)】
 ${JSON.stringify(extracted, null, 2)}`;
 
-  let newMd = (await callGemini(writePrompt, false)).trim();
-  newMd = newMd.replace(/^```(?:markdown|md)?\r?\n/i, '').replace(/\r?\n```$/i, '').trim() + '\n';
+    let newMd = (await callGemini(writePrompt, false)).trim();
+    newMd = newMd.replace(/^```(?:markdown|md)?\r?\n/i, '').replace(/\r?\n```$/i, '').trim() + '\n';
 
-  // Step 5: Mechanical check + Separate AI Fact-Check
-  const mech = mechanicalCheck(newMd);
-  if (!mech.ok) {
-    recordHold(holds, `需要記事作成(${candidateSlug})`, `機械チェック不合格: ${mech.errors.join(', ')}`);
-    return;
+    // Step 5: Mechanical check + Separate AI Fact-Check
+    const mech = mechanicalCheck(newMd);
+    if (!mech.ok) {
+      recordHold(holds, `需要記事作成(${candidateSlug})`, `機械チェック不合格: ${mech.errors.join(', ')}`);
+      continue;
+    }
+
+    const checkResult = await aiFactCheck(sourceText, newMd);
+    if (!checkResult.pass) {
+      recordHold(holds, `需要記事作成(${candidateSlug})`, `別AIファクトチェック不合格: ${(checkResult.issues || []).join(' / ')}`);
+      continue;
+    }
+
+    const targetRel = `src/content/articles/${candidateSlug}.md`;
+    fs.writeFileSync(path.join(rootDir, targetRel), newMd, 'utf8');
+    changedFiles.push(targetRel);
+    existingFiles.push(`${candidateSlug}.md`);
+    summaryLines.push(`- ${candidateSlug}.md: ${plan.topicTitle}`);
+    console.log(`DEMAND_CREATED: ${targetRel} (${mech.chars} chars)`);
   }
-
-  const checkResult = await aiFactCheck(sourceText, newMd);
-  if (!checkResult.pass) {
-    recordHold(holds, `需要記事作成(${candidateSlug})`, `別AIファクトチェック不合格: ${(checkResult.issues || []).join(' / ')}`);
-    return;
-  }
-
-  const targetRel = `src/content/articles/${candidateSlug}.md`;
-  fs.writeFileSync(path.join(rootDir, targetRel), newMd, 'utf8');
-  changedFiles.push(targetRel);
-  console.log(`DEMAND_CREATED: ${targetRel} (${mech.chars} chars)`);
 }
 
 function getEventEndDate(rawMd, fileName) {

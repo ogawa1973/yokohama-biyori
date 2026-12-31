@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Weekly SEO Analysis Runner (Sunday 09:00 JST)
+ * Weekly SEO Analysis & Auto-Apply Runner (Sunday 09:00 JST)
  * - Checks article health (chars, sourceInfo, lastChecked freshness, SVG diagrams)
  * - If GSC_SERVICE_ACCOUNT_JSON is set, fetches last 28 days Search Console data
  *   (queries, pages, and high-impression / low-CTR title-improvement candidates)
- * - Picks timely articles to share on X/SNS (upcoming events, deadlines, seasonal/municipal news)
- * - Calls Gemini for top 5 actionable SEO improvements, title rewrites, and ready-to-post X copy
+ * - Calls Gemini for top 5 actionable SEO improvements, title rewrites, and safe auto-edits
+ * - Validates each edit against site rules (2,001+ chars, sourceInfo, no placeholders) before writing
+ * - Outputs GITHUB_OUTPUT (has_changes, files) for automatic commit & push
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -15,8 +16,15 @@ const API_KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const GSC_JSON = process.env.GSC_SERVICE_ACCOUNT_JSON;
 const GSC_SITE = process.env.GSC_SITE_URL || 'sc-domain:yokohama-biyori.com';
+const GITHUB_OUTPUT = process.env.GITHUB_OUTPUT;
 const rootDir = process.cwd();
 const articlesDir = path.join(rootDir, 'src', 'content', 'articles');
+
+function setOutput(key, value) {
+  if (GITHUB_OUTPUT) {
+    fs.appendFileSync(GITHUB_OUTPUT, `${key}=${value}\n`, 'utf8');
+  }
+}
 
 function todayJst(offsetDays = 0) {
   const jst = new Date(Date.now() + (9 * 60 + offsetDays * 24 * 60) * 60 * 1000);
@@ -112,7 +120,10 @@ async function resolveCandidateModels() {
   return [...new Set(models)];
 }
 
-async function callGemini(prompt) {
+async function callGemini(prompt, expectJson = false) {
+  const generationConfig = expectJson
+    ? { temperature: 0.25, responseMimeType: 'application/json' }
+    : { temperature: 0.3 };
   const attempt = async (modelName) => {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${API_KEY}`;
     return await fetch(endpoint, {
@@ -120,7 +131,7 @@ async function callGemini(prompt) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.3 },
+        generationConfig,
       }),
       signal: AbortSignal.timeout(60000),
     });
@@ -142,6 +153,73 @@ async function callGemini(prompt) {
   if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const data = await res.json();
   return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+}
+
+function validateArticleText(raw) {
+  const normalized = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  const parts = normalized.split(/^---\s*$/m);
+  if (parts.length < 3) return { ok: false, reason: 'frontmatter形式が不正です' };
+  const fm = parts[1];
+  const body = parts.slice(2).join('---');
+  const plain = body.replace(/[#>*`\-|\[\]()]/g, '').replace(/\s+/g, '');
+  if (plain.length < 2001) return { ok: false, reason: `文字数不足 (${plain.length}字 < 2001字)` };
+  if (!/sourceInfo:/m.test(fm) || !/lastChecked:/m.test(fm)) {
+    return { ok: false, reason: 'sourceInfo / lastChecked が不足しています' };
+  }
+  const forbidden = /(要確認|TODO|FIXME|TBD|〇〇|\[未定\])/i;
+  if (forbidden.test(normalized)) {
+    return { ok: false, reason: '未確定プレースホルダーを検出しました' };
+  }
+  return { ok: true, chars: plain.length };
+}
+
+function applySafeEdit(fileName, edit) {
+  const safeName = path.basename(String(fileName || ''));
+  if (!safeName.endsWith('.md')) return { applied: false, reason: '不正なファイル名' };
+  const absPath = path.join(articlesDir, safeName);
+  if (!fs.existsSync(absPath)) return { applied: false, reason: `ファイル不在: ${safeName}` };
+
+  const original = fs.readFileSync(absPath, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  const parts = original.split(/^---\s*$/m);
+  if (parts.length < 3) return { applied: false, reason: 'frontmatter解析不可' };
+
+  let fm = parts[1];
+  let body = parts.slice(2).join('---');
+  let changed = false;
+
+  if (typeof edit.newTitle === 'string') {
+    const cleanTitle = edit.newTitle.replace(/[①②③④⑤⑥⑦⑧⑨⑩\r\n]/g, '').replace(/"/g, '').trim();
+    if (cleanTitle.length >= 18 && cleanTitle.length <= 52 && /^title:\s*/m.test(fm)) {
+      fm = fm.replace(/^title:\s*.*$/m, `title: "${cleanTitle}"`);
+      changed = true;
+    }
+  }
+
+  if (typeof edit.newExcerpt === 'string') {
+    const cleanExcerpt = edit.newExcerpt.replace(/[\r\n]/g, ' ').replace(/"/g, '').trim();
+    if (cleanExcerpt.length >= 40 && cleanExcerpt.length <= 160 && /^excerpt:\s*/m.test(fm)) {
+      fm = fm.replace(/^excerpt:\s*.*$/m, `excerpt: "${cleanExcerpt}"`);
+      changed = true;
+    }
+  }
+
+  if (typeof edit.appendSectionTitle === 'string' && typeof edit.appendSectionBody === 'string') {
+    const secTitle = edit.appendSectionTitle.replace(/[\r\n#]/g, '').trim();
+    const secBody = edit.appendSectionBody.trim();
+    if (secTitle && secBody.length >= 80 && !body.includes(secTitle)) {
+      body = `${body.trimEnd()}\n\n## ${secTitle}\n\n${secBody}\n`;
+      changed = true;
+    }
+  }
+
+  if (!changed) return { applied: false, reason: '適用できる有効な変更なし' };
+
+  const updated = `---${fm}---${body.endsWith('\n') ? body : `${body}\n`}`;
+  const check = validateArticleText(updated);
+  if (!check.ok) return { applied: false, reason: check.reason };
+
+  fs.writeFileSync(absPath, updated, 'utf8');
+  return { applied: true, relPath: `src/content/articles/${safeName}`, chars: check.chars };
 }
 
 async function main() {
@@ -212,18 +290,6 @@ async function main() {
     ? freshnessLines.join('\n')
     : `（\`lastChecked\` 未設定および ${staleThresholdDays}日以上経過した記事はありません）`;
 
-  // Pick timely articles for X/SNS sharing (deadlines, upcoming events, municipal/seasonal news)
-  const shareCandidates = stats
-    .filter(
-      (s) =>
-        s.id.startsWith('event-') ||
-        s.id === 'expo-7' ||
-        s.id === 'news-latest-1' ||
-        s.category === 'news' ||
-        s.isNew
-    )
-    .slice(0, 12);
-
   let gscSection = '※ `GSC_SERVICE_ACCOUNT_JSON` 未設定のため Search Console データは未取得です。';
   let lowCtrSection = '※ Search Console API 連携後に自動で「高表示・低CTRページ」を抽出します。';
   let gscPromptData = '';
@@ -260,24 +326,38 @@ async function main() {
   }
 
   let aiAdvice = '（`GEMINI_API_KEY` 未設定のため機械集計のみ出力）';
+  const appliedEdits = [];
+  const skippedEdits = [];
+  const changedFiles = [];
+
   if (API_KEY) {
     const summaryText = stats
       .map((s) => `- ${s.file}: ${s.chars}字 | source=${s.hasSource} | svg=${s.svgCount} | ${s.title}`)
       .join('\n');
-    const shareText = shareCandidates.map((s) => `- ${s.file} (${s.url}): ${s.title}`).join('\n');
     try {
-      aiAdvice = await callGemini(
-      `あなたは地域メディア「横浜日和・旭便り」のSEO・SNS運用アナリストです。
-本日（${todayJst()}）時点で、以下の全${stats.length}記事のステータス・Search Console データ・タイムリー記事候補をもとに、以下の3セクションをMarkdown形式で簡潔かつ実践的に提案してください。
+      const rawJson = await callGemini(
+      `あなたは地域メディア「横浜日和」のSEO運用アナリスト兼編集者です。
+本日（${todayJst()}）時点で、以下の全${stats.length}記事のステータス・Search Console データをもとに、以下の出力JSONスキーマに従って「改善提案」と「そのまま安全に自動適用できる改善案（最大3記事）」を作成してください。
 
-### 1. 今週の改善優先 TOP5
-- 具体的な記事ID・理由・改善アクションを5つ提案する。
+厳格ルール:
+- 事実・数値・料金・営業時間・日程を新たに捏造しないこと（既存の事実・構造の整理、タイトル前半への駅名・年号・重要語配置、読みやすい要約・FAQ整理のみ行う）。
+- newTitle は丸数字（①②…）を使わず32〜42文字前後に収めること。
+- 記事本文の合計文字数は2,001文字以上を維持すること。
 
-### 2. タイトル前半改善案（駅名・数字・最新年号の挿入）
-- Search Console の「表示回数が多いのにクリック率（CTR）が低い記事」（データ未連携・蓄積中の場合は検索需要が高い記事から3本選定）について、**タイトル前半に「駅名・数字・最新年号（2027等）」を入れたクリック率改善タイトル案**（Before → After）を提案する。
-
-### 3. 今週の外部シェア（X / SNS 拡散）おすすめ＆コピペ投稿案
-- 「テストラン締切」「開催直前のイベント」「年末年始・区役所・ごみ収集」「季節のおでかけ」などタイムリーな記事から2〜3本選び、指名検索・被リンク獲得につながる **そのまま X にコピペできる投稿文（120字前後＋ハッシュタグ＋記事URL）** を作成する。
+出力JSONスキーマ:
+{
+  "reportMarkdown": "### 1. 今週の改善優先 TOP5\\n...\\n### 2. タイトル前半改善案（駅名・数字・最新年号の挿入）\\n...",
+  "autoEdits": [
+    {
+      "file": "example.md",
+      "reason": "改善理由",
+      "newTitle": "32〜42文字前後の改善後タイトル（変更しない場合はnull）",
+      "newExcerpt": "抜粋改善案（変更しない場合はnull）",
+      "appendSectionTitle": "追記する見出し（不要ならnull）",
+      "appendSectionBody": "追記する本文（不要ならnull、既存事実の整理のみ）"
+    }
+  ]
+}
 
 - 5分未満（2,001字未満）: ${under5.length}件
 - 一次ソース未明記: ${noSource.length}件
@@ -288,12 +368,24 @@ ${gscPromptData}
 【鮮度アラート（確認日未設定・90日以上経過の更新候補）】
 ${freshnessSection}
 
-【今週のSNSシェア候補記事】
-${shareText}
-
 【全記事一覧】
-${summaryText}`
+${summaryText}`,
+        true
       );
+      const parsed = JSON.parse(rawJson);
+      aiAdvice = parsed.reportMarkdown || '（レポート生成なし）';
+
+      if (Array.isArray(parsed.autoEdits)) {
+        for (const edit of parsed.autoEdits.slice(0, 3)) {
+          const res = applySafeEdit(edit.file, edit);
+          if (res.applied) {
+            changedFiles.push(res.relPath);
+            appliedEdits.push(`- ✅ \`${res.relPath}\` (${res.chars}字): ${edit.reason || 'SEO改善適用'}`);
+          } else {
+            skippedEdits.push(`- ⏭️ \`${edit.file || 'unknown'}\`: ${res.reason}`);
+          }
+        }
+      }
     } catch (err) {
       // Gemini障害（503等）でレポート全体を落とさない。GSCデータのみで発行し、次回実行でAI提案を再取得する。
       aiAdvice = `（Gemini API エラーのためAI提案は次回に持ち越し：${err.message}）`;
@@ -301,7 +393,12 @@ ${summaryText}`
     }
   }
 
-  const report = `# 週次SEO分析＆SNS運用レポート（${todayJst()}）
+  const executionSection = [
+    ...(appliedEdits.length ? ['### 自動適用済み（コミット＆プッシュ対象）', ...appliedEdits] : ['### 自動適用済み', '- （今回の自動適用はありません）']),
+    ...(skippedEdits.length ? ['', '### スキップ（安全チェック等）', ...skippedEdits] : []),
+  ].join('\n');
+
+  const report = `# 週次SEO分析＆自動改善レポート（${todayJst()}）
 
 ## サイト全体ヘルスチェック
 * **総記事数**: ${stats.length} 記事
@@ -320,14 +417,24 @@ ${gscSection}
 ### 高表示・低CTRページ（タイトル改善候補）
 ${lowCtrSection}
 
-## 今週のAI改善提案・タイトル改善案・Xシェア文案
+## 今週のAI改善提案（TOP5・タイトル改善）
 ${aiAdvice}
+
+## 自動改善の実施結果
+${executionSection}
 `;
 
   const outPath = path.join(rootDir, 'pipeline-runs', 'weekly-seo-report.md');
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, report, 'utf8');
   console.log('Generated:', outPath);
+
+  if (changedFiles.length > 0) {
+    setOutput('has_changes', 'true');
+    setOutput('files', changedFiles.join(' '));
+  } else {
+    setOutput('has_changes', 'false');
+  }
 }
 
 main().catch((err) => {

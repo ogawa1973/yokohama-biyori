@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: write
   issues: write
 
 jobs:
@@ -21,16 +22,26 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Run Weekly SEO Analysis
+      - name: Run Weekly SEO Analysis & Auto-Apply
+        id: seo
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: node scripts/weekly-seo-report.mjs
+
+      - name: Commit and Push SEO Improvements
+        if: steps.seo.outputs.has_changes == 'true'
+        run: |
+          git config user.name "yokohama-biyori-bot"
+          git config user.email "bot@yokohama-biyori.com"
+          git add ${{ steps.seo.outputs.files }}
+          git commit -m "seo: apply weekly AI improvements (${{ steps.seo.outputs.files }})"
+          git push
 
       - name: Post Report to GitHub Issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh issue create \
-            --title "【週次SEO分析】今週の改善提案TOP5" \
+            --title "【週次SEO分析・自動改善】今週のレポートと実施結果" \
             --body-file pipeline-runs/weekly-seo-report.md
