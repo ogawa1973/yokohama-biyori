@@ -63,9 +63,9 @@ export const MONETIZE_CONFIG = {
       isPr: true,
     },
     medicalBook: {
-      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UD+1SBLE+33C2+IEIB6', // メディカルマイスター（A8.net）
-      pixelUrl: 'https://www14.a8.net/0.gif?a8mat=4BJ3UD+1SBLE+33C2+IEIB6',
-      label: '医学書・医学専門書 専門買取「メディカルマイスター」を見る',
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UD+1SBLE+33C2+IEALE', // メディカルマイスター（A8.net）
+      pixelUrl: 'https://www11.a8.net/0.gif?a8mat=4BJ3UD+1SBLE+33C2+IEALE',
+      label: '医学書・医学専門書の専門買取サイト「メディカルマイスター」',
       isPr: true,
     },
   },

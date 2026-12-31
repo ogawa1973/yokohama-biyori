@@ -693,6 +693,16 @@ const quickSpecs = isSpotLike
                     {MONETIZE_CONFIG.ctaLinks.studysapuri.label} ↗
                   </a>
                 )}
+                {effectiveCtaType === 'textbook' && MONETIZE_CONFIG.ctaLinks.medicalBook.url && (
+                  <a
+                    href={MONETIZE_CONFIG.ctaLinks.medicalBook.url}
+                    class="cta-btn"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                  >
+                    {MONETIZE_CONFIG.ctaLinks.medicalBook.label} ↗
+                  </a>
+                )}
               </aside>
             )
           }
