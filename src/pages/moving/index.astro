@@ -95,6 +95,23 @@ const groups = [
     desc: 'クイックカード・夜間休日急患・#7119・#8000・ハザードマップ・小児医療費助成',
     tone: 'rose' as const,
     entries: entries.filter((e) => childcareDisasterIds.has(e.id)),
+    subSections: [
+      {
+        key: 'childcare-support',
+        label: '子育て支援・医療費助成',
+        entries: entries.filter((e) => e.id === 'move-life-3'),
+      },
+      {
+        key: 'disaster-prep',
+        label: '防災・ハザードマップ・備蓄',
+        entries: entries.filter((e) => e.id === 'move-life-2'),
+      },
+      {
+        key: 'emergency-care',
+        label: '救急・夜間休日診療（人・ペット）',
+        entries: entries.filter((e) => e.id === 'move-life-1' || e.id === 'move-life-4'),
+      },
+    ],
   },
   {
     key: 'yokohama-culture',
