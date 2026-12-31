@@ -6,7 +6,8 @@ import { NAV_ITEMS } from '../data/asahiData';
   <div class="container footer-grid">
     <div class="footer-brand">
       <a href="/" class="footer-logo">
-        <img src="/images/logo-full-dark.svg" alt="横浜日和" class="footer-full-logo" width="176" height="48" />
+        <img src="/images/logo-icon.webp" alt="" class="footer-icon-img" width="44" height="44" />
+        <img src="/images/logo-text-dark.svg" alt="横浜日和" class="footer-full-logo" width="124" height="44" />
       </a>
       <p class="footer-desc">
         海と緑が交わる街・横浜の「今日行きたい」「ずっと暮らしたい」を届ける地域WEBマガジン。おでかけ・スポーツ観戦・エンタメ鑑賞から、住まい・教育・GREEN×EXPO 2027まで幅広く発信しています。
@@ -68,8 +69,19 @@ import { NAV_ITEMS } from '../data/asahiData';
   .footer-logo {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
+    gap: 9px;
     margin-bottom: 14px;
+  }
+
+  .footer-icon-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    border: 1.5px solid #e5ddd0;
+    background: #ffffff;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
   }
 
   .footer-emblem {
