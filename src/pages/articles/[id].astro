@@ -667,47 +667,6 @@ const quickSpecs = isSpotLike
           </aside>
 
           {
-            ctaInfo && (
-              <aside class="cta-box" data-cta={article.ctaType}>
-                <div class="cta-top-row">
-                  <span class="cta-eyebrow">{ctaInfo.eyebrow}</span>
-                  {ctaInfo.isPr && <span class="cta-pr-badge">PR・広告</span>}
-                </div>
-                <h3 class="cta-title">{ctaInfo.title}</h3>
-                <p class="cta-desc">{ctaInfo.desc}</p>
-                <a
-                  href={ctaInfo.href}
-                  class="cta-btn"
-                  target={ctaInfo.isExternal ? '_blank' : undefined}
-                  rel={ctaInfo.isExternal ? 'sponsored noopener noreferrer' : undefined}
-                >
-                  {ctaInfo.btnText} {ctaInfo.isExternal ? '↗' : '→'}
-                </a>
-                {effectiveCtaType === 'education' && MONETIZE_CONFIG.ctaLinks.studysapuri.url && (
-                  <a
-                    href={MONETIZE_CONFIG.ctaLinks.studysapuri.url}
-                    class="cta-btn"
-                    target="_blank"
-                    rel="sponsored noopener noreferrer"
-                  >
-                    {MONETIZE_CONFIG.ctaLinks.studysapuri.label} ↗
-                  </a>
-                )}
-                {effectiveCtaType === 'textbook' && MONETIZE_CONFIG.ctaLinks.medicalBook.url && (
-                  <a
-                    href={MONETIZE_CONFIG.ctaLinks.medicalBook.url}
-                    class="cta-btn"
-                    target="_blank"
-                    rel="sponsored noopener noreferrer"
-                  >
-                    {MONETIZE_CONFIG.ctaLinks.medicalBook.label} ↗
-                  </a>
-                )}
-              </aside>
-            )
-          }
-
-          {
             article.spotInfo && (
               <aside class="spot-info-box">
                 <div class="spot-info-head">
