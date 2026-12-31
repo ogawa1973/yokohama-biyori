@@ -541,7 +541,7 @@ import { NAV_ITEMS } from '../data/asahiData';
   .mobile-drawer {
     border-top: 1px solid var(--border-subtle);
     background-color: var(--bg-surface);
-    padding: 12px 24px 20px;
+    padding: 6px 20px 12px;
   }
 
   .mobile-nav-list {
@@ -549,14 +549,20 @@ import { NAV_ITEMS } from '../data/asahiData';
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 8px;
+    gap: 0;
   }
 
   .mobile-nav-link {
     display: block;
-    padding: 10px 8px;
+    padding: 7px 6px;
     border-bottom: 1px dashed var(--border-subtle);
+    font-size: 0.92rem;
+    line-height: 1.35;
     font-weight: 500;
+  }
+
+  .mobile-nav-list li:last-child .mobile-nav-link {
+    border-bottom: none;
   }
 
   @media (max-width: 1024px) {
@@ -595,7 +601,7 @@ import { NAV_ITEMS } from '../data/asahiData';
     }
 
     .mobile-nav-link {
-      padding: 12px 8px;
+      padding: 7px 6px;
     }
   }
 
