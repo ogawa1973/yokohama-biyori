@@ -6,6 +6,9 @@ const entries = (await getCollection('articles'))
   .filter((entry) => entry.id.startsWith('sports-'))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
+const baseballBasicIds = new Set(['sports-baseball-1']);
+const baseballEntries = entries.filter((e) => e.id.startsWith('sports-baseball-'));
+
 const groups = [
   {
     key: 'baseball',
@@ -13,7 +16,19 @@ const groups = [
     period: '観戦シーズン：3月〜10月頃',
     desc: '横浜DeNAベイスターズ（横浜スタジアム・ハマスタ）',
     tone: 'blue' as const,
-    entries: entries.filter((e) => e.id.startsWith('sports-baseball-')),
+    entries: baseballEntries,
+    subSections: [
+      {
+        key: 'baseball-basics',
+        label: '基本・観戦ガイド',
+        entries: baseballEntries.filter((e) => baseballBasicIds.has(e.id)),
+      },
+      {
+        key: 'baseball-topics',
+        label: '選手・最新トピック',
+        entries: baseballEntries.filter((e) => !baseballBasicIds.has(e.id)),
+      },
+    ].filter((s) => s.entries.length > 0),
   },
   {
     key: 'soccer',
