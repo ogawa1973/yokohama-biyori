@@ -125,22 +125,23 @@ const expoJsonLd = [
             )}
           </div>
           <div class="hero-text">
-            <span class="hero-eyebrow">SPECIAL FEATURE SERIES（全{expoEntries.length}記事）</span>
-            <h1>2027年国際園芸博覧会<br />GREEN×EXPO 2027 特集</h1>
+            <div class="hero-header-top">
+              <div class="hero-title-group">
+                <span class="hero-eyebrow">SPECIAL FEATURE SERIES（全{expoEntries.length}記事）</span>
+                <h1>2027年国際園芸博覧会<br />GREEN×EXPO 2027 特集</h1>
+              </div>
+              <div class="expo-countdown-box" id="expo-countdown">
+                <span class="cd-caption">開幕まで</span>
+                <div class="cd-value">
+                  <span class="cd-prefix">あと</span>
+                  <strong class="cd-days" data-cd-days>--</strong>
+                  <span class="cd-unit">日</span>
+                </div>
+              </div>
+            </div>
             <p>
               2027年3月19日開幕「GREEN×EXPO 2027」（グリーンエキスポ2027／横浜万博・横浜花博）の見どころ・4駅シャトルバス・チケット・宿泊・跡地利用まで徹底ガイド。
             </p>
-            <div class="expo-countdown-box" id="expo-countdown">
-              <div class="cd-info">
-                <span class="cd-eyebrow">COUNTDOWN TO OPENING</span>
-                <span class="cd-caption">2027年3月19日 開幕まで</span>
-              </div>
-              <div class="cd-value">
-                <span class="cd-prefix">あと</span>
-                <strong class="cd-days" data-cd-days>--</strong>
-                <span class="cd-unit">日</span>
-              </div>
-            </div>
             <div class="hero-meta-pills">
               <span>📅 2027.3.19〜9.26（192日間）</span>
               <span>📍 旧上瀬谷通信施設（旭区・瀬谷区）</span>
@@ -740,65 +741,84 @@ const expoJsonLd = [
     }
   }
 
+  .hero-header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .hero-title-group {
+    min-width: 0;
+  }
+
   .expo-countdown-box {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 12px 18px;
-    margin: 14px 0 12px;
+    justify-content: center;
+    gap: 3px;
+    padding: 10px 16px;
     border-radius: var(--radius-md);
     background: #ffffff;
     border: 1.5px solid #c8dccf;
     color: var(--text-main);
     box-shadow: 0 4px 12px rgba(44, 94, 66, 0.08);
-  }
-
-  .cd-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .cd-eyebrow {
-    font-family: var(--font-display);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--color-primary);
+    flex-shrink: 0;
+    text-align: center;
   }
 
   .cd-caption {
-    font-size: 0.88rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--text-main);
+    letter-spacing: 0.06em;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
   }
 
   .cd-value {
     display: inline-flex;
     align-items: baseline;
-    gap: 4px;
-    background-color: #f4f9f5;
-    border: 1px solid #d5e5da;
-    border-radius: var(--radius-sm);
-    padding: 4px 14px;
-    flex-shrink: 0;
+    gap: 3px;
+    white-space: nowrap;
   }
 
   .cd-prefix,
   .cd-unit {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--text-muted);
   }
 
   .cd-days {
     font-family: var(--font-display);
-    font-size: 1.95rem;
+    font-size: 2rem;
     font-weight: 800;
     line-height: 1;
     color: var(--color-primary-dark);
     letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 520px) {
+    .hero-header-top {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .expo-countdown-box {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 8px 14px;
+    }
+
+    .cd-caption {
+      font-size: 0.8rem;
+    }
+
+    .cd-days {
+      font-size: 1.6rem;
+    }
   }
 
   .expo-articles-grid {
@@ -1228,65 +1248,84 @@ const expoJsonLd = [
     }
   }
 
+  .hero-header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .hero-title-group {
+    min-width: 0;
+  }
+
   .expo-countdown-box {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 12px 18px;
-    margin: 14px 0 12px;
+    justify-content: center;
+    gap: 3px;
+    padding: 10px 16px;
     border-radius: var(--radius-md);
     background: #ffffff;
     border: 1.5px solid #c8dccf;
     color: var(--text-main);
     box-shadow: 0 4px 12px rgba(44, 94, 66, 0.08);
-  }
-
-  .cd-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .cd-eyebrow {
-    font-family: var(--font-display);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--color-primary);
+    flex-shrink: 0;
+    text-align: center;
   }
 
   .cd-caption {
-    font-size: 0.88rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--text-main);
+    letter-spacing: 0.06em;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
   }
 
   .cd-value {
     display: inline-flex;
     align-items: baseline;
-    gap: 4px;
-    background-color: #f4f9f5;
-    border: 1px solid #d5e5da;
-    border-radius: var(--radius-sm);
-    padding: 4px 14px;
-    flex-shrink: 0;
+    gap: 3px;
+    white-space: nowrap;
   }
 
   .cd-prefix,
   .cd-unit {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--text-muted);
   }
 
   .cd-days {
     font-family: var(--font-display);
-    font-size: 1.95rem;
+    font-size: 2rem;
     font-weight: 800;
     line-height: 1;
     color: var(--color-primary-dark);
     letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 520px) {
+    .hero-header-top {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .expo-countdown-box {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 8px 14px;
+    }
+
+    .cd-caption {
+      font-size: 0.8rem;
+    }
+
+    .cd-days {
+      font-size: 1.6rem;
+    }
   }
 
   .expo-articles-grid {
