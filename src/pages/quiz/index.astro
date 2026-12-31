@@ -786,8 +786,8 @@ const quizJsonLd = [
     },
     minato: {
       name: 'MCヨーコ',
-      basePitch: 0.36,
-      rateScale: 0.96,
+      basePitch: 0.72,
+      rateScale: 1.06,
       opening: [
         '「はーい、こんにちは！横浜の知られざる魅力、どこまで見抜けるかしら？楽しいクイズの始まりよ♪」',
         '「スタートは毎回ランダム！各区3問中2問正解で進んで、ゴールの市役所・中区を目指しましょ！」',
@@ -854,10 +854,16 @@ const quizJsonLd = [
   let mcFullLine = '';
   let speechRunId = 0;
 
-  function pickJaVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | undefined {
+  function pickJaVoice(synth: SpeechSynthesis, mcKey: McKey): SpeechSynthesisVoice | undefined {
     const voices = synth.getVoices().filter((v) => v.lang.startsWith('ja'));
+    if (mcKey === 'minato') {
+      return (
+        voices.find((v) => /Nanami|Haruka|Ayumi|Kyoko|O-Ren|Google/i.test(v.name)) ||
+        voices[0]
+      );
+    }
     return (
-      voices.find((v) => /Google|Nanami|Keita|Kyoko|Otoya/i.test(v.name)) ||
+      voices.find((v) => /Google|Keita|Otoya|Nanami|Kyoko/i.test(v.name)) ||
       voices[0]
     );
   }
@@ -889,7 +895,7 @@ const quizJsonLd = [
         return;
       }
       const phrases = splitExpressivePhrases(text);
-      const jaVoice = pickJaVoice(synth);
+      const jaVoice = pickJaVoice(synth, activeMcKey);
       const moodPitch = mood === 'happy' ? 0.06 : mood === 'shock' ? -0.08 : 0;
 
       let finished = false;
@@ -931,17 +937,18 @@ const quizJsonLd = [
         const rateMul = mcProfile.rateScale;
 
         // Apply TV-MC voice with personality pitch & punctuation-based intonation
+        const maxPitch = activeMcKey === 'minato' ? 1.82 : 1.45;
         if (phrase.endsWith('！') || phrase.endsWith('!')) {
-          utter.pitch = Math.min(1.45, Math.max(0.6, 0.96 + pitchOffset));
+          utter.pitch = Math.min(maxPitch, Math.max(0.6, 0.96 + pitchOffset));
           utter.rate = 1.48 * rateMul;
         } else if (phrase.endsWith('？') || phrase.endsWith('?')) {
-          utter.pitch = Math.min(1.45, Math.max(0.6, 0.95 + pitchOffset));
+          utter.pitch = Math.min(maxPitch, Math.max(0.6, 0.95 + pitchOffset));
           utter.rate = 1.38 * rateMul;
         } else if (phrase.endsWith('…')) {
-          utter.pitch = Math.min(1.45, Math.max(0.6, 0.72 + pitchOffset));
+          utter.pitch = Math.min(maxPitch, Math.max(0.6, 0.72 + pitchOffset));
           utter.rate = 1.25 * rateMul;
         } else {
-          utter.pitch = Math.min(1.45, Math.max(0.6, 0.8 + pitchOffset));
+          utter.pitch = Math.min(maxPitch, Math.max(0.6, 0.8 + pitchOffset));
           utter.rate = 1.39 * rateMul;
         }
 
