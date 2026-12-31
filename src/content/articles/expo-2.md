@@ -1,12 +1,12 @@
 ---
 title: "【GREEN×EXPO 2027】直結4駅シャトルバス｜瀬谷・三ツ境等行き方"
-excerpt: "会場には直結の鉄道駅がないため、周辺4駅からのシャトルバスがアクセスの中核に。各駅の所要時間・運賃・全便予約制の仕組み、乗り換えルートまで徹底比較します。"
+excerpt: "GREEN×EXPO 2027（横浜花博・グリーンエキスポ）の会場には直結の鉄道駅がないため、周辺4駅からのシャトルバスがアクセスの中核に。各駅の所要時間・運賃・全便予約制の仕組み、乗り換えルートまで徹底比較します。"
 category: "living"
 categoryLabel: "EXPO 2027 交通"
 area: "瀬谷・三ツ境・十日市場"
 date: "2026.12.24"
 image: "/images/expo-shuttle-bus.jpg"
-tags: ["#GREEN×EXPO2027", "#相鉄線", "#アクセス"]
+tags: ["#GREEN×EXPO2027", "#横浜花博", "#花博", "#グリーンエキスポ", "#相鉄線", "#アクセス"]
 isNew: true
 writerId: "kenta"
 isExpo: true
@@ -20,6 +20,11 @@ spotInfo:
   hours: "運行予定：8:30〜22:30（大人200円・小児100円 / 全便事前予約・事前決済制）"
   officialUrl: "https://expo2027yokohama.or.jp/"
   officialLabel: "公式ウェブサイト（アクセス情報）"
+sourceInfo:
+  lastChecked: "2026.12.24"
+  sources:
+    - label: "GREEN×EXPO 2027 公式ウェブサイト（アクセス情報）"
+      url: "https://expo2027yokohama.or.jp/"
 ctaType: "hotel"
 ---
 

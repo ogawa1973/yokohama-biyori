@@ -6,7 +6,7 @@ categoryLabel: "EXPO宿泊ガイド"
 area: "横浜駅周辺"
 date: "2026.12.27"
 image: "/images/stay-yokohama-hotel.jpg"
-tags: ["#GREEN×EXPO2027", "#宿泊予約", "#横浜駅"]
+tags: ["#GREEN×EXPO2027", "#横浜花博", "#宿泊予約", "#横浜駅"]
 writerId: "kenta"
 guideType: "travel"
 ctaType: "hotel"

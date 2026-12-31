@@ -6,7 +6,7 @@ categoryLabel: "EXPO 2027"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.24"
 image: "/images/expo-kamiseya-real.jpg"
-tags: ["#GREEN×EXPO2027", "#国際園芸博覧会"]
+tags: ["#GREEN×EXPO2027", "#横浜花博", "#花博", "#国際園芸博覧会"]
 isNew: true
 writerId: "kenta"
 isExpo: true
@@ -20,6 +20,11 @@ spotInfo:
   hours: "開催期間：2027年3月19日（金）～ 9月26日（日）【192日間】"
   officialUrl: "https://expo2027yokohama.or.jp/"
   officialLabel: "2027年国際園芸博覧会 公式ウェブサイト"
+sourceInfo:
+  lastChecked: "2026.12.24"
+  sources:
+    - label: "2027年国際園芸博覧会 公式ウェブサイト"
+      url: "https://expo2027yokohama.or.jp/"
 ctaType: "hotel"
 ---
 

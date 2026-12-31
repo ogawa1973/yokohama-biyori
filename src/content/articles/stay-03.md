@@ -6,7 +6,7 @@ categoryLabel: "EXPO宿泊ガイド"
 area: "町田・南町田・横浜北部"
 date: "2026.12.27"
 image: "/images/stay-machida.jpg"
-tags: ["#GREEN×EXPO2027", "#宿泊予約", "#南町田", "#町田"]
+tags: ["#GREEN×EXPO2027", "#横浜花博", "#宿泊予約", "#南町田", "#町田"]
 writerId: "kenta"
 guideType: "travel"
 ctaType: "hotel"

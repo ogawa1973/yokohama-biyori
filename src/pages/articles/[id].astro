@@ -186,11 +186,16 @@ const parentCrumb = article.isExpo
     ? { name: guideBack.label, href: `${siteOrigin}${guideBack.href}` }
     : { name: article.categoryLabel, href: `${siteOrigin}${categoryHref}` };
 
+const articleKeywords = (article.tags || [])
+  .map((t) => t.replace(/^#/, '').trim())
+  .filter((t) => t.length > 0)
+  .join(', ');
 const articleJsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: article.title,
   description: article.excerpt,
+  ...(articleKeywords ? { keywords: articleKeywords } : {}),
   datePublished: article.date.replaceAll('.', '-'),
   dateModified: (article.sourceInfo?.lastChecked || article.date).replaceAll('.', '-'),
   image: [new URL(article.image, siteOrigin).toString()],

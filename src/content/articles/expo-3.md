@@ -1,12 +1,12 @@
 ---
 title: "【GREEN×EXPO 2027】早割4,900円・通期パス・夜間券の料金比較"
-excerpt: "GREEN×EXPO 2027の公式チケット全券種（早割・通常・通期パス・夏パス・夜間券・特別割引）の料金比較と、一番お得な選び方、入場に必要な「来場日時予約」「交通予約」の手順をまとめました。"
+excerpt: "GREEN×EXPO 2027（横浜花博）の公式チケット全券種（早割・通常・通期パス・夏パス・夜間券・特別割引）の料金比較と、一番お得な選び方、入場に必要な「来場日時予約」「交通予約」の手順をまとめました。"
 category: "living"
 categoryLabel: "EXPO 2027 チケット"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.24"
 image: "/images/photo-expo-ticket.jpg"
-tags: ["#GREEN×EXPO2027", "#チケット", "#早割", "#アクセス"]
+tags: ["#GREEN×EXPO2027", "#横浜花博", "#花博", "#チケット", "#早割", "#アクセス"]
 isNew: true
 writerId: "sakura"
 isExpo: true
@@ -20,6 +20,11 @@ spotInfo:
   hours: "早割1日券の販売は 2027年3月18日（開幕前日）まで"
   officialUrl: "https://expo2027yokohama.or.jp/"
   officialLabel: "公式ウェブサイト（チケット・来場予約）"
+sourceInfo:
+  lastChecked: "2026.12.24"
+  sources:
+    - label: "公式ウェブサイト（チケット・来場予約）"
+      url: "https://expo2027yokohama.or.jp/"
 ---
 
 こんにちは、二俣川の主婦ライター・咲良（さくら）です。「GREEN×EXPO 2027（グリーンエキスポ2027／横浜万博・横浜花博）、家族で行ってみたいけれどチケットの種類が多くてどれがお得？」「予約の仕組みがちょっと複雑そう…」と感じている方も多いのではないでしょうか？

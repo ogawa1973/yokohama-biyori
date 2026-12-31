@@ -1,12 +1,12 @@
 ---
 title: "【GREEN×EXPO 2027】パビリオン・日本政府苑・テーマ館見どころ"
-excerpt: "約100haの会場に広がる5つのビレッジと、日本政府苑・テーマ館「ねっこ」・相鉄や東急などの企業パビリオン、75か国以上の国際出展まで公式発表をもとに分かりやすく整理しました。"
+excerpt: "GREEN×EXPO 2027（横浜花博）の約100haの会場に広がる5つのビレッジと、日本政府苑・テーマ館「ねっこ」・相鉄や東急などの企業パビリオン、75か国以上の国際出展まで公式発表をもとに分かりやすく整理しました。"
 category: "spot"
 categoryLabel: "EXPO 2027 見どころ"
 area: "上瀬谷（旭区・瀬谷区）"
 date: "2026.12.24"
 image: "/images/photo-flower-walk.jpg"
-tags: ["#GREEN×EXPO2027", "#パビリオン", "#国際園芸博覧会"]
+tags: ["#GREEN×EXPO2027", "#横浜花博", "#花博", "#パビリオン", "#国際園芸博覧会"]
 isNew: true
 writerId: "miwa"
 isExpo: true
@@ -20,6 +20,11 @@ spotInfo:
   hours: "2027年3月19日（金）〜9月26日（日）"
   officialUrl: "https://expo2027yokohama.or.jp/"
   officialLabel: "GREEN×EXPO 2027 公式ウェブサイト"
+sourceInfo:
+  lastChecked: "2026.12.24"
+  sources:
+    - label: "GREEN×EXPO 2027 公式ウェブサイト"
+      url: "https://expo2027yokohama.or.jp/"
 ctaType: "hotel"
 ---
 こんにちは、希望が丘のライター・美和（みわ）です。約100ヘクタールという広大な会場で開かれる **GREEN×EXPO 2027（2027年国際園芸博覧会／通称：横浜万博・横浜花博・グリーンエキスポ2027）**。花や庭園を眺めるだけでなく、企業や団体のパビリオン、食の体験、未来の暮らしに触れる展示が多数予定されています。

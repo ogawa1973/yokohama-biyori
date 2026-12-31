@@ -6,7 +6,7 @@ categoryLabel: "エンタメ鑑賞"
 area: "みなとみらい・新横浜（Kアリーナ・ぴあMM・横アリ）"
 date: "2026.12.28"
 image: "/images/ent-k-arena.jpg"
-tags: ["#横浜", "#エンタメ鑑賞", "#ライブ", "#Kアリーナ横浜", "#ぴあアリーナMM", "#横浜アリーナ"]
+tags: ["#横浜", "#エンタメ鑑賞", "#ライブ", "#Kアリーナ横浜", "#ぴあアリーナMM", "#横浜アリーナ", "#横アリ"]
 isNew: true
 writerId: "kenta"
 order: 96
