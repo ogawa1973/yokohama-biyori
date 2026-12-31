@@ -683,6 +683,16 @@ const quickSpecs = isSpotLike
                 >
                   {ctaInfo.btnText} {ctaInfo.isExternal ? '↗' : '→'}
                 </a>
+                {effectiveCtaType === 'education' && MONETIZE_CONFIG.ctaLinks.studysapuri.url && (
+                  <a
+                    href={MONETIZE_CONFIG.ctaLinks.studysapuri.url}
+                    class="cta-btn"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                  >
+                    {MONETIZE_CONFIG.ctaLinks.studysapuri.label} ↗
+                  </a>
+                )}
               </aside>
             )
           }
