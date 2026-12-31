@@ -97,10 +97,12 @@ const quizJsonLd = [
             <div class="mc-avatar-col">
               <div class="mc-avatar" id="mc-avatar" aria-hidden="true">
               <div class="mc-photo-host" id="mc-svg-hama">
-                <img src="/images/mc-hammer.png" alt="MCハマー" />
+                <img src="/images/mc-hammer.png" alt="MCハマー" class="mc-img-still" />
+                <img src="/images/mc-hammer.gif" alt="MCハマー" class="mc-img-gif" />
               </div>
               <div class="mc-photo-host" id="mc-svg-minato" hidden>
-                <img src="/images/mc-yoko.png" alt="MCヨーコ" />
+                <img src="/images/mc-yoko.png" alt="MCヨーコ" class="mc-img-still" />
+                <img src="/images/mc-yoko.gif" alt="MCヨーコ" class="mc-img-gif" />
               </div>
               </div>
               <span class="mc-name" id="mc-name">MCハマー</span>
@@ -2585,8 +2587,16 @@ const quizJsonLd = [
     opacity: 0;
   }
 
-  .mc-avatar.is-talking .mc-photo-host img {
-    animation: mcTalkBounce 0.32s ease-in-out infinite alternate;
+  .mc-photo-host .mc-img-gif {
+    opacity: 0;
+  }
+
+  .mc-avatar.is-talking .mc-photo-host .mc-img-still {
+    opacity: 0;
+  }
+
+  .mc-avatar.is-talking .mc-photo-host .mc-img-gif {
+    opacity: 1;
   }
 
   .mc-avatar.is-happy .mc-photo-host img {
