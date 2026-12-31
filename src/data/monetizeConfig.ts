@@ -26,6 +26,12 @@ export const MONETIZE_CONFIG = {
       label: 'ネット松陰塾の無料体験・資料請求をチェックする',
       isPr: true,
     },
+    studysapuri: {
+      url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UF+G5OISY+36T2+TWTFM', // スタディサプリ（A8.net）
+      pixelUrl: 'https://www16.a8.net/0.gif?a8mat=4BJ3UF+G5OISY+36T2+TWTFM',
+      label: '【スタディサプリ（スタサプ）】小・中・高・大学受験の映像授業をチェックする',
+      isPr: true,
+    },
     audible: {
       url: 'https://px.a8.net/svt/ejp?a8mat=4BJ32F+95U5WY+5TB0+5YRHE', // Amazon Audible（A8.net）
       pixelUrl: 'https://www13.a8.net/0.gif?a8mat=4BJ32F+95U5WY+5TB0+5YRHE',
