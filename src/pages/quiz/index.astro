@@ -42,7 +42,7 @@ const quizJsonLd = [
     operatingSystem: 'All',
     inLanguage: 'ja',
     description:
-      '制限時間5秒！司会者Mr.ハマ＆Ms.ミナトと全18区をめぐり、横浜市役所のある中区を目指す横浜日和の地域クイズゲーム。',
+      '制限時間5秒！司会者MCハマー＆Ms.ミナトと全18区をめぐり、横浜市役所のある中区を目指す横浜日和の地域クイズゲーム。',
   },
   {
     '@context': 'https://schema.org',
@@ -61,7 +61,7 @@ const quizJsonLd = [
 
 <BaseLayout
   title="横浜クイズ 〜全18区めぐり5秒チャレンジ〜 | 横浜日和"
-  description="制限時間5秒！司会者Mr.ハマ＆Ms.ミナトと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズ（よこはまくいず）です。"
+  description="制限時間5秒！司会者MCハマー＆Ms.ミナトと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズ（よこはまくいず）です。"
   ogImage="/images/yokohama-city-hall.jpg"
   jsonLd={quizJsonLd}
 >
@@ -96,79 +96,10 @@ const quizJsonLd = [
           <div class="mc-stage-bar" id="mc-stage-bar" hidden>
             <div class="mc-avatar-col">
               <div class="mc-avatar" id="mc-avatar" aria-hidden="true">
-              <svg id="mc-svg-hama" viewBox="0 0 160 160" width="196" height="196">
-                <defs>
-                  <linearGradient id="mcMicHead" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#2a3441" />
-                    <stop offset="100%" stop-color="#0b1017" />
-                  </linearGradient>
-                  <linearGradient id="mcGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fae08c" />
-                    <stop offset="50%" stop-color="#d4a02c" />
-                    <stop offset="100%" stop-color="#9e7012" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Ornate Gold-Trimmed Stage Jacket -->
-                <path d="M16 160 C20 124 44 112 80 112 C116 112 140 124 144 160 Z" fill="#131c29" />
-                <path d="M22 158 C26 130 44 118 62 115 L54 160 Z" fill="#1d2b3e" stroke="url(#mcGoldTrim)" stroke-width="2" />
-                <path d="M138 158 C134 130 116 118 98 115 L106 160 Z" fill="#1d2b3e" stroke="url(#mcGoldTrim)" stroke-width="2" />
-                <!-- Gold Shoulder Epaulet Dots -->
-                <circle cx="34" cy="136" r="2.2" fill="#f5d56e" />
-                <circle cx="42" cy="131" r="2.2" fill="#f5d56e" />
-                <circle cx="126" cy="136" r="2.2" fill="#f5d56e" />
-                <circle cx="118" cy="131" r="2.2" fill="#f5d56e" />
-
-                <!-- Ruffled White Jabot Collar -->
-                <path d="M52 114 Q62 126 70 116 Q80 128 90 116 Q98 126 108 114 L102 138 Q80 146 58 138 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-
-                <!-- Intense Seagull MC Head (Close-up Dramatic Framing) -->
-                <path d="M40 114 C34 94 34 64 42 42 C50 22 66 16 80 16 C94 16 110 22 118 42 C126 64 126 94 120 114 Z" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5" />
-                <!-- Dramatic Side Rim Shadow -->
-                <path d="M108 32 C120 50 122 84 114 112 L120 114 C126 94 126 64 118 42 Z" fill="#cbd5e1" opacity="0.55" />
-
-                <!-- Stylized Swept Crest / Forehead Feather Curl -->
-                <path d="M46 32 Q62 10 86 14 Q108 16 116 32 Q98 22 82 26 Q86 38 74 44 Q78 34 72 28 Q58 26 46 32 Z" fill="#1e293b" stroke="#7dd3fc" stroke-width="1" />
-
-                <!-- Furrowed Passionate Eyebrows -->
-                <path d="M48 48 L72 56" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
-                <path d="M112 48 L88 56" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
-                <!-- Furrow lines between brows -->
-                <line x1="77" y1="53" x2="77" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
-                <line x1="83" y1="53" x2="83" y2="60" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
-
-                <!-- Sharp Intense Eyes -->
-                <ellipse cx="62" cy="63" rx="9" ry="6" fill="#ffffff" stroke="#111827" stroke-width="2" />
-                <circle cx="63" cy="63" r="4" fill="#1e293b" />
-                <circle cx="64.5" cy="61.5" r="1.4" fill="#ffffff" />
-                <ellipse cx="98" cy="63" rx="9" ry="6" fill="#ffffff" stroke="#111827" stroke-width="2" />
-                <circle cx="97" cy="63" r="4" fill="#1e293b" />
-                <circle cx="98.5" cy="61.5" r="1.4" fill="#ffffff" />
-
-                <!-- Passionate Shouting Seagull Beak -->
-                <path d="M62 78 Q80 68 98 78 Q94 94 80 96 Q66 94 62 78 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.6" />
-                <path class="mc-beak-mouth" d="M68 83 Q80 95 92 83 Q80 86 68 83 Z" fill="#7f1d1d" />
-
-                <!-- Big Front-Center Studio Microphone -->
-                <ellipse cx="80" cy="112" rx="20" ry="24" fill="url(#mcMicHead)" stroke="#475569" stroke-width="1.8" />
-                <ellipse cx="75" cy="105" rx="6" ry="9" fill="#475569" opacity="0.35" />
-
-                <!-- Gold Ring & "横浜" Mic Badge -->
-                <circle cx="80" cy="142" r="16" fill="none" stroke="url(#mcGoldTrim)" stroke-width="4.5" />
-                <rect x="57" y="130" width="46" height="22" rx="4" fill="#111827" stroke="url(#mcGoldTrim)" stroke-width="2" />
-                <text
-                  x="80"
-                  y="146"
-                  text-anchor="middle"
-                  fill="#fae08c"
-                  font-size="14"
-                  font-weight="800"
-                  letter-spacing="2"
-                  font-family="'Zen Kaku Gothic New', sans-serif"
-                >
-                  横浜
-                </text>
-              </svg>
+              <div class="mc-photo-host" id="mc-svg-hama">
+                <img src="/images/mc-hammer-closed.jpg" alt="MCハマー" class="mc-img-closed" />
+                <img src="/images/mc-hammer-open.jpg" alt="MCハマー" class="mc-img-open" />
+              </div>
               <svg id="mc-svg-minato" viewBox="0 0 160 160" width="196" height="196" hidden>
                 <defs>
                   <linearGradient id="minatoMicHead" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -217,7 +148,7 @@ const quizJsonLd = [
                 <text x="80" y="146" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="800" letter-spacing="2" font-family="'Zen Kaku Gothic New', sans-serif">横浜</text>
               </svg>
               </div>
-              <span class="mc-name" id="mc-name">Mr.ハマ</span>
+              <span class="mc-name" id="mc-name">MCハマー</span>
             </div>
             <div class="mc-bubble" id="mc-bubble">
               <p class="mc-line" id="mc-line"></p>
@@ -848,7 +779,7 @@ const quizJsonLd = [
     }
   > = {
     hama: {
-      name: 'Mr.ハマ',
+      name: 'MCハマー',
       basePitch: 0,
       rateScale: 1,
       opening: [
@@ -2669,6 +2600,64 @@ const quizJsonLd = [
     width: 100%;
     height: 100%;
     display: block;
+  }
+
+  .mc-photo-host {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1.5px solid #d7e5dc;
+  }
+
+  .mc-photo-host[hidden] {
+    display: none;
+  }
+
+  .mc-photo-host img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+
+  .mc-photo-host .mc-img-open {
+    opacity: 0;
+  }
+
+  .mc-avatar.is-talking .mc-photo-host {
+    animation: mcTalkBounce 0.34s ease-in-out infinite alternate;
+  }
+
+  .mc-avatar.is-talking .mc-photo-host .mc-img-open {
+    animation: mcLipSyncOpen 0.28s steps(1, end) infinite;
+  }
+
+  .mc-avatar.is-talking .mc-photo-host .mc-img-closed {
+    animation: mcLipSyncClosed 0.28s steps(1, end) infinite;
+  }
+
+  @keyframes mcLipSyncOpen {
+    0%, 49% {
+      opacity: 1;
+    }
+    50%, 100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mcLipSyncClosed {
+    0%, 49% {
+      opacity: 0;
+    }
+    50%, 100% {
+      opacity: 1;
+    }
   }
 
   .mc-avatar.is-happy {
