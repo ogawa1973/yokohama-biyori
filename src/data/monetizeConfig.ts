@@ -22,14 +22,9 @@ export const MONETIZE_CONFIG = {
       isPr: true,
     },
     education: {
-      url: 'https://px.a8.net/svt/ejp?a8mat=4BIYD1+99ERJM+3WGO+BWVTE', // ネット松陰塾（A8.net）
-      label: 'ネット松陰塾の無料体験・資料請求をチェックする',
-      isPr: true,
-    },
-    studysapuri: {
       url: 'https://px.a8.net/svt/ejp?a8mat=4BJ3UF+G5OISY+36T2+TWTFM', // スタディサプリ（A8.net）
       pixelUrl: 'https://www16.a8.net/0.gif?a8mat=4BJ3UF+G5OISY+36T2+TWTFM',
-      label: '【スタディサプリ（スタサプ）】小・中・高・大学受験の映像授業をチェックする',
+      label: 'スタディサプリ（スタサプ）をチェックする',
       isPr: true,
     },
     audible: {

@@ -98,6 +98,7 @@ const CTA_MAP = {
       ? MONETIZE_CONFIG.ctaLinks.education.label
       : `${MONETIZE_CONFIG.ctaLinks.education.label}（準備中）`,
     href: MONETIZE_CONFIG.ctaLinks.education.url || '/contact/',
+    pixelUrl: MONETIZE_CONFIG.ctaLinks.education.pixelUrl,
     isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.education.url),
     isPr: Boolean(MONETIZE_CONFIG.ctaLinks.education.url && MONETIZE_CONFIG.ctaLinks.education.isPr),
   },
@@ -537,26 +538,6 @@ const quickSpecs = isSpotLike
                     </a>
                     <img
                       src={MONETIZE_CONFIG.ctaLinks.medicalBook.pixelUrl}
-                      width="1"
-                      height="1"
-                      alt=""
-                      loading="lazy"
-                      style="border:0;position:absolute;width:1px;height:1px;opacity:0;"
-                    />
-                  </>
-                )}
-                {effectiveCtaType === 'education' && MONETIZE_CONFIG.ctaLinks.studysapuri.url && (
-                  <>
-                    <a
-                      href={MONETIZE_CONFIG.ctaLinks.studysapuri.url}
-                      class="cta-inline-link"
-                      target="_blank"
-                      rel="sponsored noopener noreferrer"
-                    >
-                      {MONETIZE_CONFIG.ctaLinks.studysapuri.label} ↗
-                    </a>
-                    <img
-                      src={MONETIZE_CONFIG.ctaLinks.studysapuri.pixelUrl}
                       width="1"
                       height="1"
                       alt=""
