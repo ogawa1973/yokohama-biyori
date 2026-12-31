@@ -42,7 +42,7 @@ const quizJsonLd = [
     operatingSystem: 'All',
     inLanguage: 'ja',
     description:
-      '制限時間5秒！司会者MCハマー＆Ms.ミナトと全18区をめぐり、横浜市役所のある中区を目指す横浜日和の地域クイズゲーム。',
+      '制限時間5秒！司会者MCハマー＆MCヨーコと全18区をめぐり、横浜市役所のある中区を目指す横浜日和の地域クイズゲーム。',
   },
   {
     '@context': 'https://schema.org',
@@ -61,7 +61,7 @@ const quizJsonLd = [
 
 <BaseLayout
   title="横浜クイズ 〜全18区めぐり5秒チャレンジ〜 | 横浜日和"
-  description="制限時間5秒！司会者MCハマー＆Ms.ミナトと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズ（よこはまくいず）です。"
+  description="制限時間5秒！司会者MCハマー＆MCヨーコと全18区を背景写真とともにめぐり、横浜市役所のある「中区」を目指す横浜クイズ（よこはまくいず）です。"
   ogImage="/images/yokohama-city-hall.jpg"
   jsonLd={quizJsonLd}
 >
@@ -97,56 +97,11 @@ const quizJsonLd = [
             <div class="mc-avatar-col">
               <div class="mc-avatar" id="mc-avatar" aria-hidden="true">
               <div class="mc-photo-host" id="mc-svg-hama">
-                <img src="/images/mc-hammer-closed.jpg" alt="MCハマー" class="mc-img-closed" />
-                <img src="/images/mc-hammer-open.jpg" alt="MCハマー" class="mc-img-open" />
+                <img src="/images/mc-hammer.png" alt="MCハマー" />
               </div>
-              <svg id="mc-svg-minato" viewBox="0 0 160 160" width="196" height="196" hidden>
-                <defs>
-                  <linearGradient id="minatoMicHead" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#334155" />
-                    <stop offset="100%" stop-color="#0f172a" />
-                  </linearGradient>
-                  <linearGradient id="minatoGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fde68a" />
-                    <stop offset="50%" stop-color="#eab308" />
-                    <stop offset="100%" stop-color="#b45309" />
-                  </linearGradient>
-                </defs>
-                <!-- Stylish Navy & Crimson Stage Blazer -->
-                <path d="M18 160 C22 126 44 114 80 114 C116 114 138 126 142 160 Z" fill="#1e293b" />
-                <path d="M24 158 C28 130 46 118 64 116 L58 160 Z" fill="#be123c" stroke="url(#minatoGold)" stroke-width="1.8" />
-                <path d="M136 158 C132 130 114 118 96 116 L102 160 Z" fill="#be123c" stroke="url(#minatoGold)" stroke-width="1.8" />
-                <!-- Pearl Collar & Gold Brooch -->
-                <path d="M56 116 Q80 134 104 116 L98 138 Q80 144 62 138 Z" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5" />
-                <circle cx="80" cy="127" r="4.2" fill="url(#minatoGold)" />
-                <!-- Sleek Seagull Head -->
-                <path d="M42 114 C36 94 36 66 44 44 C52 24 66 18 80 18 C94 18 108 24 116 44 C124 66 124 94 118 114 Z" fill="#ffffff" stroke="#fda4af" stroke-width="1.6" />
-                <!-- Chic Red Beret -->
-                <path d="M36 44 C34 22 58 8 88 12 C112 15 124 28 118 42 C96 34 62 34 36 44 Z" fill="#e11d48" stroke="#881337" stroke-width="2" />
-                <path d="M84 12 L88 5" stroke="#881337" stroke-width="3" stroke-linecap="round" />
-                <circle cx="102" cy="27" r="3" fill="url(#minatoGold)" />
-                <!-- Expressive Eyelashes & Sparkling Eyes -->
-                <path d="M50 53 Q62 47 71 53" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M110 53 Q98 47 89 53" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
-                <ellipse cx="62" cy="63" rx="8.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <circle cx="63" cy="63" r="4.2" fill="#1e3a8a" />
-                <circle cx="64.5" cy="61" r="1.6" fill="#ffffff" />
-                <path d="M52 59 L48 56" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
-                <ellipse cx="98" cy="63" rx="8.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <circle cx="97" cy="63" r="4.2" fill="#1e3a8a" />
-                <circle cx="98.5" cy="61" r="1.6" fill="#ffffff" />
-                <path d="M108 59 L112 56" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
-                <!-- Rosy Cheeks -->
-                <ellipse cx="50" cy="76" rx="5.5" ry="3" fill="#fda4af" opacity="0.6" />
-                <ellipse cx="110" cy="76" rx="5.5" ry="3" fill="#fda4af" opacity="0.6" />
-                <!-- Smiling Seagull Beak -->
-                <path d="M64 78 Q80 69 96 78 Q92 92 80 94 Q68 92 64 78 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" />
-                <path class="mc-beak-mouth" d="M69 83 Q80 92 91 83 Q80 86 69 83 Z" fill="#be123c" />
-                <!-- Studio Mic -->
-                <ellipse cx="80" cy="113" rx="18" ry="22" fill="url(#minatoMicHead)" stroke="#475569" stroke-width="1.8" />
-                <rect x="58" y="131" width="44" height="21" rx="4" fill="#881337" stroke="url(#minatoGold)" stroke-width="2" />
-                <text x="80" y="146" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="800" letter-spacing="2" font-family="'Zen Kaku Gothic New', sans-serif">横浜</text>
-              </svg>
+              <div class="mc-photo-host" id="mc-svg-minato" hidden>
+                <img src="/images/mc-yoko.png" alt="MCヨーコ" />
+              </div>
               </div>
               <span class="mc-name" id="mc-name">MCハマー</span>
             </div>
@@ -828,7 +783,7 @@ const quizJsonLd = [
       timeout: '「時間切れだっ！5秒の壁は容赦ないぞ！」',
     },
     minato: {
-      name: 'Ms.ミナト',
+      name: 'MCヨーコ',
       basePitch: 0.36,
       rateScale: 0.96,
       opening: [
