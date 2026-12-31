@@ -2621,8 +2621,8 @@ const quizJsonLd = [
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center 22%;
+    object-fit: contain;
+    object-position: center;
     display: block;
   }
 
@@ -2631,31 +2631,31 @@ const quizJsonLd = [
   }
 
   .mc-avatar.is-talking .mc-photo-host {
-    animation: mcTalkBounce 0.34s ease-in-out infinite alternate;
+    animation: mcTalkBounce 0.32s ease-in-out infinite alternate;
   }
 
   .mc-avatar.is-talking .mc-photo-host .mc-img-open {
-    animation: mcLipSyncOpen 0.28s steps(1, end) infinite;
+    animation: mcLipSyncOpen 0.26s steps(1, end) infinite;
   }
 
   .mc-avatar.is-talking .mc-photo-host .mc-img-closed {
-    animation: mcLipSyncClosed 0.28s steps(1, end) infinite;
+    animation: mcLipSyncClosed 0.26s steps(1, end) infinite;
   }
 
   @keyframes mcLipSyncOpen {
-    0%, 49% {
+    0%, 58% {
       opacity: 1;
     }
-    50%, 100% {
+    59%, 100% {
       opacity: 0;
     }
   }
 
   @keyframes mcLipSyncClosed {
-    0%, 49% {
+    0%, 58% {
       opacity: 0;
     }
-    50%, 100% {
+    59%, 100% {
       opacity: 1;
     }
   }
