@@ -1,0 +1,513 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const totalArticles = (await getCollection('articles')).length;
+
+const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
+const adsJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: '広告掲載・地域パートナー募集（Media Kit） | 横浜日和',
+  description:
+    '横浜全域・相鉄線沿線の地域WEBマガジン「横浜日和（よこはまびより）」の広告掲載・タイアップ記事・地域スポンサーのご案内ページです。',
+  url: `${siteOrigin}/ads/`,
+};
+---
+
+<BaseLayout
+  title="広告掲載・地域パートナー募集（Media Kit） | 横浜日和"
+  description="横浜全域・相鉄線沿線の地域WEBマガジン「横浜日和（よこはまびより）」の広告掲載・タイアップPR記事・地域スポンサーのご案内。おでかけ・イベント・教育・EXPO 2027関心層へ届けます。"
+  jsonLd={adsJsonLd}
+>
+  <Header />
+
+  <main class="ads-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">広告掲載・地域パートナー募集</span>
+      </nav>
+
+      <section class="ads-hero">
+        <span class="ads-eyebrow">MEDIA KIT &amp; REGIONAL PARTNER</span>
+        <h1>広告掲載・地域パートナー募集のご案内</h1>
+        <p class="ads-lead">
+          「横浜日和（よこはまびより）」は、横浜全域のおでかけ・イベント・スポーツ・エンタメ・教育・暮らし・歴史、そして GREEN×EXPO 2027 情報を発信する地域WEBマガジンです。
+          検索から「今すぐ行きたい・調べたい」と訪れる地域の読者へ、貴社・貴店の魅力をわかりやすく届けます。
+        </p>
+        <div class="ads-hero-actions">
+          <a href="/contact/?type=ad" class="ads-btn-primary">広告掲載・タイアップを相談する（無料） →</a>
+          <a href="/writers/" class="ads-btn-outline">編集部・執筆方針を見る</a>
+        </div>
+      </section>
+
+      <section class="ads-stats" aria-label="メディアの特徴">
+        <div class="stat-card">
+          <span class="stat-lbl">公開オリジナル記事</span>
+          <strong class="stat-val">{totalArticles}本+</strong>
+          <span class="stat-sub">全記事2,001文字以上の丁寧な解説</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-lbl">カバー領域</span>
+          <strong class="stat-val">横浜全域 × 9分野</strong>
+          <span class="stat-sub">おでかけ・イベント・教育・EXPO等</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-lbl">読者属性の中心</span>
+          <strong class="stat-val">ファミリー・地域住民</strong>
+          <span class="stat-sub">週末の予定・習い事・施設を検索</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-lbl">コンプライアンス</span>
+          <strong class="stat-val">PR表記・一次情報</strong>
+          <span class="stat-sub">景品表示法（ステマ規制）に完全準拠</span>
+        </div>
+      </section>
+
+      <section class="ads-section">
+        <h2>1. こんな事業者・施設・団体さまにおすすめです</h2>
+        <div class="target-grid">
+          <article class="target-card">
+            <h3>商業施設・レジャー・イベント主催者</h3>
+            <p>
+              週末のおでかけ先・駐車場・料金・開催日程を調べているファミリー層やカップルへ、イベント告知や施設の楽しみ方をわかりやすく訴求できます。
+            </p>
+          </article>
+          <article class="target-card">
+            <h3>学習塾・習い事・教育スクール</h3>
+            <p>
+              横浜・相鉄線沿線の中学・高校受験やプログラミング・スポーツ・幼児教室を比較検討している保護者層へ、体験授業や説明会への導線を作れます。
+            </p>
+          </article>
+          <article class="target-card">
+            <h3>温浴・飲食・地域密着ショップ</h3>
+            <p>
+              駅周辺や住宅街で「今日行けるお店」「子連れで行きやすいお店」「地域の最新スポット」を探している生活者へ継続的にアプローチできます。
+            </p>
+          </article>
+          <article class="target-card">
+            <h3>不動産・工務店・地域企業・医療</h3>
+            <p>
+              各エリアの住みやすさや暮らし情報を読む定住志向の読者に向けて、モデルハウス見学・内覧予約・地域採用などの認知拡大にご活用いただけます。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ads-section">
+        <h2>2. 掲載・タイアップメニュー（ご相談ベース）</h2>
+        <p class="section-note">
+          ご予算や目的に合わせて柔軟にご提案いたします。少額のお試し掲載や単発のイベント告知もお気軽にご相談ください。
+        </p>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <span class="plan-badge">PLAN A</span>
+            <h3>タイアップPR記事制作・掲載</h3>
+            <p>
+              編集部が施設・サービスの魅力を取材・整理し、2,000文字以上のオリジナル記事として制作・公開します。施設マップへのピン登録やRSS配信にも対応します。
+            </p>
+            <ul>
+              <li>公式情報に基づく丁寧な構成・比較表・FAQ作成</li>
+              <li>公式サイト・予約ページへのPRリンク設置</li>
+              <li>公開後の内容修正・情報アップデート対応</li>
+            </ul>
+          </article>
+
+          <article class="plan-card">
+            <span class="plan-badge">PLAN B</span>
+            <h3>関連既存記事・カテゴリ内 PR枠掲載</h3>
+            <p>
+              すでに検索で読まれている関連記事（例：エリア別・ジャンル別まとめ記事）の案内枠に、貴社・貴店のPRリンクや紹介ボックスを掲載します。
+            </p>
+            <ul>
+              <li>記事制作費を抑えてスピーディに掲載開始</li>
+              <li>関連テーマの読者へピンポイントに訴求</li>
+              <li>期間単位・複数記事まとめてのご相談も可能</li>
+            </ul>
+          </article>
+
+          <article class="plan-card">
+            <span class="plan-badge">PLAN C</span>
+            <h3>季節イベント・新店オープン告知</h3>
+            <p>
+              期間限定の催事・キャンペーン・新規開校・オープン情報などを、イベント／ニュース記事やカレンダー枠でタイムリーにお知らせします。
+            </p>
+            <ul>
+              <li>開催日程・アクセス・予約方法の整理</li>
+              <li>GREEN×EXPO 2027関連企画・周辺施策にも対応</li>
+              <li>WEBサイト制作・LP改善とあわせたご相談も可</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="ads-section">
+        <h2>3. 掲載ポリシーと公開までの流れ</h2>
+        <div class="flow-grid">
+          <div class="flow-steps">
+            <ol>
+              <li>
+                <strong>お問い合わせ・ヒアリング（無料）</strong>
+                <span>対象エリア・ターゲット・ご希望の時期やご予算感をフォームよりお知らせください。</span>
+              </li>
+              <li>
+                <strong>掲載プランのご提案</strong>
+                <span>相性の良いカテゴリ・記事構成案とお見積りをご案内します。</span>
+              </li>
+              <li>
+                <strong>原稿作成・ご確認・公開</strong>
+                <span>公開前に必ず原稿をご確認いただき、修正反映のうえ公開いたします。</span>
+              </li>
+            </ol>
+          </div>
+          <div class="policy-box">
+            <h3>編集部の掲載ポリシー（ステマ規制対応）</h3>
+            <p>
+              読者の信頼を守るため、横浜日和では景品表示法および検索エンジンのガイドラインに基づき、以下のルールを徹底しています。
+            </p>
+            <ul>
+              <li>有償掲載・タイアップ記事には必ず <strong>「PR」</strong> 表記を明記します</li>
+              <li>広告リンクには <code>rel="sponsored noopener noreferrer"</code> を付与します</li>
+              <li>公序良俗に反する内容や根拠のない誇大表現はお受けできません</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="ads-cta-banner">
+        <h2>まずはお気軽にご相談ください</h2>
+        <p>
+          「まだ予算が決まっていない」「どんな記事が合うか相談したい」という段階でも大歓迎です。通常1〜2営業日以内にご返信いたします。
+        </p>
+        <a href="/contact/?type=ad" class="ads-btn-primary">広告掲載・取材のお問い合わせフォームへ →</a>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .ads-page {
+    padding-block: 24px 64px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+
+  .breadcrumb .current {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  .ads-hero {
+    background: linear-gradient(135deg, #f3f8f4 0%, #ffffff 100%);
+    border: 1px solid #d5e5da;
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    margin-bottom: 22px;
+  }
+
+  .ads-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary-dark);
+    margin-bottom: 8px;
+  }
+
+  .ads-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    color: var(--color-ink);
+    line-height: 1.35;
+  }
+
+  .ads-lead {
+    margin: 0 0 20px;
+    max-width: 780px;
+    color: var(--color-ink-muted);
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  .ads-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ads-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .ads-btn-primary:hover {
+    background: var(--color-primary-dark);
+  }
+
+  .ads-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .ads-btn-outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+  }
+
+  .ads-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .stat-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-lbl {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+
+  .stat-val {
+    font-size: 1.25rem;
+    color: var(--color-primary-dark);
+    line-height: 1.3;
+  }
+
+  .stat-sub {
+    font-size: 0.76rem;
+    color: var(--color-ink-muted);
+  }
+
+  .ads-section {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    margin-bottom: 22px;
+  }
+
+  .ads-section h2 {
+    margin: 0 0 14px;
+    font-size: 1.22rem;
+    color: var(--color-ink);
+  }
+
+  .section-note {
+    margin: -6px 0 16px;
+    font-size: 0.9rem;
+    color: var(--color-ink-muted);
+  }
+
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .target-card {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--bg-warm);
+    border: 1px solid var(--color-border);
+  }
+
+  .target-card h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--color-primary-dark);
+  }
+
+  .target-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+  }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .plan-card {
+    padding: 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .plan-badge {
+    align-self: flex-start;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .plan-card h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    color: var(--color-ink);
+  }
+
+  .plan-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+  }
+
+  .plan-card ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 0.83rem;
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  .flow-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 18px;
+  }
+
+  .flow-steps ol {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .flow-steps li strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--color-ink);
+    margin-bottom: 2px;
+  }
+
+  .flow-steps li span {
+    font-size: 0.86rem;
+    color: var(--color-ink-muted);
+  }
+
+  .policy-box {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: #f5f9f6;
+    border: 1px solid #d5e5da;
+  }
+
+  .policy-box h3 {
+    margin: 0 0 8px;
+    font-size: 0.96rem;
+    color: var(--color-primary-dark);
+  }
+
+  .policy-box p {
+    margin: 0 0 8px;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+  }
+
+  .policy-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.83rem;
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  .ads-cta-banner {
+    text-align: center;
+    padding: 28px 22px;
+    background: #f3f8f4;
+    border: 1px solid #d5e5da;
+    border-radius: var(--radius-lg);
+  }
+
+  .ads-cta-banner h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    color: var(--color-ink);
+  }
+
+  .ads-cta-banner p {
+    margin: 0 0 18px;
+    font-size: 0.92rem;
+    color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 900px) {
+    .ads-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .plan-grid,
+    .target-grid,
+    .flow-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ads-hero {
+      padding: 24px 18px;
+    }
+
+    .ads-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
