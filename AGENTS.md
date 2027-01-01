@@ -65,7 +65,6 @@ node scripts/safe-ai-pipeline.mjs check-article <slug> src/content/articles/<slu
 $env:ASTRO_TELEMETRY_DISABLED="1"; npm run build
 node scripts/update-local-docs.mjs
 ```
-- **GSC手動取得（ローカル用）**: `.env`（Git管理外）に `GSC_KEY_FILE=<JSONパス>` を設定しておけば、`npm run gsc`（過去7日分）または `npm run gsc -- 28`（過去28日分）で [pipeline-runs/gsc-latest.md](./pipeline-runs/gsc-latest.md) へ出力できる。
 - **IndexNow 自動送信**：`src/content/articles/**` または `src/pages/**` を変更して `main` へプッシュすると、[indexnow.yml](./.github/workflows/indexnow.yml) が [indexnow-submit.mjs](./scripts/indexnow-submit.mjs) を実行し、更新URLを IndexNow API（`public/cf1ffe242631daf4e7c0c0e59904d291.txt` 認証）へ自動通知する。全体一括通知が必要な場合のみ `node scripts/indexnow-submit.mjs --all` を実行する。
 
 ---
