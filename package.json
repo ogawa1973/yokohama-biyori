@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "thumbs": "node scripts/generate-thumbs.mjs"
+    "thumbs": "node scripts/generate-thumbs.mjs",
+    "gsc": "node scripts/gsc-fetch.mjs"
   },
   "dependencies": {
     "astro": "^5.1.0"
