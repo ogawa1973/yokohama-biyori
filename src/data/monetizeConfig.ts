@@ -63,5 +63,19 @@ export const MONETIZE_CONFIG = {
       label: '医学書・医学専門書の専門買取サイト「メディカルマイスター」',
       isPr: true,
     },
+    // 日帰りおでかけ・体験チケット（アソビュー！ / じゃらん遊び・体験等のURLを設定すると有効化）
+    activity: {
+      url: '',
+      pixelUrl: '',
+      label: '横浜周辺のお得な前売りチケット・体験プランを探す',
+      isPr: true,
+    },
+    // 事前予約駐車場（akippa / 特P / タイムズのB等のURLを設定すると有効化）
+    parking: {
+      url: '',
+      pixelUrl: '',
+      label: '目的地周辺の事前予約できる格安駐車場を探す',
+      isPr: true,
+    },
   },
 } as const;

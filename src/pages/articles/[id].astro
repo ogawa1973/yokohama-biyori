@@ -126,6 +126,30 @@ const CTA_MAP = {
     isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.textbook.url),
     isPr: Boolean(MONETIZE_CONFIG.ctaLinks.textbook.url && MONETIZE_CONFIG.ctaLinks.textbook.isPr),
   },
+  activity: {
+    eyebrow: 'TICKET & ACTIVITY',
+    title: '横浜のおでかけ・体験チケットを事前予約でスムーズに',
+    desc: '水族館・クルーズ・温浴施設・レジャー体験の前売りチケットや割引プランを事前にチェックできます。',
+    btnText: MONETIZE_CONFIG.ctaLinks.activity.url
+      ? MONETIZE_CONFIG.ctaLinks.activity.label
+      : `${MONETIZE_CONFIG.ctaLinks.activity.label}（準備中）`,
+    href: MONETIZE_CONFIG.ctaLinks.activity.url || '/contact/',
+    pixelUrl: MONETIZE_CONFIG.ctaLinks.activity.pixelUrl,
+    isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.activity.url),
+    isPr: Boolean(MONETIZE_CONFIG.ctaLinks.activity.url && MONETIZE_CONFIG.ctaLinks.activity.isPr),
+  },
+  parking: {
+    eyebrow: 'PARKING RESERVATION',
+    title: '週末の混雑対策に！周辺の事前予約できる駐車場を探す',
+    desc: 'イベント開催日や連休の満車リスクを避けるため、スマホで事前予約できる格安駐車場をチェックしておくと安心です。',
+    btnText: MONETIZE_CONFIG.ctaLinks.parking.url
+      ? MONETIZE_CONFIG.ctaLinks.parking.label
+      : `${MONETIZE_CONFIG.ctaLinks.parking.label}（準備中）`,
+    href: MONETIZE_CONFIG.ctaLinks.parking.url || '/contact/',
+    pixelUrl: MONETIZE_CONFIG.ctaLinks.parking.pixelUrl,
+    isExternal: Boolean(MONETIZE_CONFIG.ctaLinks.parking.url),
+    isPr: Boolean(MONETIZE_CONFIG.ctaLinks.parking.url && MONETIZE_CONFIG.ctaLinks.parking.isPr),
+  },
 } as const;
 
 const effectiveCtaType =
@@ -144,6 +168,15 @@ const entryHash = Array.from(entry.id).reduce((sum, ch) => sum + ch.charCodeAt(0
 const movingSecondaryCta =
   effectiveCtaType === 'moving' && FIBER_OPTIONS.length > 0
     ? FIBER_OPTIONS[entryHash % FIBER_OPTIONS.length]
+    : null;
+
+const OUTING_OPTIONS = [
+  MONETIZE_CONFIG.ctaLinks.activity,
+  MONETIZE_CONFIG.ctaLinks.parking,
+].filter((item) => Boolean(item.url));
+const outingSecondaryCta =
+  effectiveCtaType === 'hotel' && OUTING_OPTIONS.length > 0
+    ? OUTING_OPTIONS[entryHash % OUTING_OPTIONS.length]
     : null;
 
 const EDUCATION_EXAM_IDS = new Set([
@@ -511,7 +544,7 @@ const quickSpecs = isSpotLike
                 >
                   {ctaInfo.btnText} {ctaInfo.isExternal ? '↗' : '→'}
                 </a>
-                {movingSecondaryCta && (
+                  {movingSecondaryCta && (
                   <>
                     <a
                       href={movingSecondaryCta.url}
@@ -529,6 +562,28 @@ const quickSpecs = isSpotLike
                       loading="lazy"
                       style="border:0;position:absolute;width:1px;height:1px;opacity:0;"
                     />
+                  </>
+                )}
+                {outingSecondaryCta && (
+                  <>
+                    <a
+                      href={outingSecondaryCta.url}
+                      class="cta-inline-link"
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                    >
+                      {outingSecondaryCta.label} ↗
+                    </a>
+                    {outingSecondaryCta.pixelUrl && (
+                      <img
+                        src={outingSecondaryCta.pixelUrl}
+                        width="1"
+                        height="1"
+                        alt=""
+                        loading="lazy"
+                        style="border:0;position:absolute;width:1px;height:1px;opacity:0;"
+                      />
+                    )}
                   </>
                 )}
                 {effectiveCtaType === 'textbook' && MONETIZE_CONFIG.ctaLinks.medicalBook.url && (
