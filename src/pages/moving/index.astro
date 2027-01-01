@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import GuideCategoryPage from '../../components/GuideCategoryPage.astro';
-import MovingTools from '../../components/MovingTools.astro';
 
 const cultureStageIds = new Set(['ent-2', 'ent-1', 'living-abunai-deka', 'living-yako-kanransha']);
 const culturePeopleIds = new Set(['ppl-4', 'ppl-3']);
@@ -152,6 +151,4 @@ const groups = [
   groups={groups}
   extraMapPins={extraLibraryMapPins}
   actionLink={{ href: '/emergency/', label: '救急・子育てクイックカード', tone: 'rose' }}
->
-  <MovingTools slot="tools" />
-</GuideCategoryPage>
+/>
