@@ -1,4 +1,7 @@
 ---
+import { MONETIZE_CONFIG } from '../data/monetizeConfig';
+
+const hotelCta = MONETIZE_CONFIG.ctaLinks.hotel;
 ---
 
 <section class="expo-tools-section" id="expo-tools" aria-label="GREEN×EXPO 2027 実用ツール">
@@ -202,6 +205,67 @@
       </div>
       </div>
     </details>
+
+    <!-- 3. 宿泊・遠征 ホテル最適エリア診断 -->
+    <details class="tool-card tool-card-wide">
+      <summary class="tool-summary">
+        <div class="summary-main">
+          <div class="summary-top">
+            <span class="tool-badge">宿泊診断</span>
+            <span class="summary-meta">遠征・前後泊向け</span>
+          </div>
+          <h3 class="summary-title">どこに泊まる？ EXPO 2027 ホテル最適エリア診断</h3>
+          <p class="summary-desc">交通手段と旅のスタイルを選ぶだけで、会場へ行きやすくコスパの良い宿泊拠点と攻略記事を提案します</p>
+        </div>
+        <span class="summary-toggle" aria-hidden="true">開く ▾</span>
+      </summary>
+
+      <div class="tool-body">
+        <div class="stay-grid">
+          <div class="stay-form">
+            <div class="calc-field">
+              <label for="stay-origin">主な交通手段・方面</label>
+              <select id="stay-origin">
+                <option value="shinkansen" selected>新幹線（名古屋・関西・東北など）</option>
+                <option value="haneda">飛行機（羽田空港利用）</option>
+                <option value="car">車・東名高速（静岡・関東近郊）</option>
+                <option value="tokyo">電車（都内・埼玉・千葉から前後泊）</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="stay-style">優先したいポイント</label>
+              <select id="stay-style">
+                <option value="access" selected>会場へのアクセス・シャトル乗換の楽さ</option>
+                <option value="sightseeing">みなとみらい・中華街観光も楽しみたい</option>
+                <option value="cospa">宿泊費コスパ・家族で広めの部屋</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stay-result" id="stay-result" aria-live="polite">
+            <div class="stay-res-head">
+              <span class="result-label">おすすめ宿泊拠点</span>
+              <strong id="stay-area-name">新横浜駅エリア</strong>
+            </div>
+            <p class="stay-res-desc" id="stay-area-desc"></p>
+            <div class="stay-res-links">
+              <a id="stay-article-link" href="/articles/stay-01/" class="route-detail-link">このエリアのホテル比較ガイドを見る →</a>
+            </div>
+            <div class="stay-pr-box">
+              <span class="stay-pr-tag">PR</span>
+              <a
+                href={hotelCta.url}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                class="stay-pr-btn"
+              >
+                {hotelCta.label} →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -396,6 +460,102 @@
     if (bu) bu.textContent = data.bus;
     if (ti) ti.textContent = data.tip;
   });
+
+  // 3. 宿泊・遠征 ホテル最適エリア診断ロジック
+  const stayOriginEl = document.getElementById('stay-origin') as HTMLSelectElement | null;
+  const stayStyleEl = document.getElementById('stay-style') as HTMLSelectElement | null;
+  const stayAreaEl = document.getElementById('stay-area-name');
+  const stayDescEl = document.getElementById('stay-area-desc');
+  const stayArticleEl = document.getElementById('stay-article-link') as HTMLAnchorElement | null;
+
+  const STAY_MAP: Record<string, { area: string; desc: string; href: string; label: string }> = {
+    'shinkansen-access': {
+      area: '新横浜駅周辺エリア',
+      desc: '新幹線降車後すぐ荷物を預けられ、相鉄新横浜線でシャトル拠点の二俣川・三ツ境方面へスムーズに移動できます。',
+      href: '/articles/stay-01/',
+      label: '新横浜駅周辺のホテル比較ガイドを見る →',
+    },
+    'shinkansen-sightseeing': {
+      area: 'みなとみらい・桜木町エリア',
+      desc: '新横浜から市営地下鉄やJRで移動しやすく、夜の夜景・グルメとEXPO会場へのアクセスを両立できます。',
+      href: '/articles/stay-06/',
+      label: 'みなとみらい・桜木町のホテルガイドを見る →',
+    },
+    'shinkansen-cospa': {
+      area: '横浜駅周辺・相鉄沿線エリア',
+      desc: 'ビジネスホテルの選択肢が豊富で、早期予約なら新横浜やみなとみらいより宿泊費を抑えやすいのが魅力です。',
+      href: '/articles/stay-02/',
+      label: '横浜駅周辺ホテル比較ガイドを見る →',
+    },
+    'haneda-access': {
+      area: '横浜駅周辺エリア',
+      desc: '羽田空港から京急線で約20〜25分。翌朝は相鉄線1本で三ツ境・瀬谷駅へ向かえるため移動ストレスが最小です。',
+      href: '/articles/stay-02/',
+      label: '横浜駅周辺ホテル比較ガイドを見る →',
+    },
+    'haneda-sightseeing': {
+      area: 'みなとみらい・桜木町エリア',
+      desc: '空港リムジンバスでホテル近くまで直行でき、観光とEXPO 2027をどちらも満喫したい旅行に最適です。',
+      href: '/articles/stay-06/',
+      label: 'みなとみらい・桜木町のホテルガイドを見る →',
+    },
+    'haneda-cospa': {
+      area: '相鉄沿線（二俣川・大和周辺）',
+      desc: '横浜駅経由で相鉄線沿線に泊まると、会場最寄りシャトル拠点まで数駅で朝の時間を有効に使えます。',
+      href: '/articles/stay-09/',
+      label: '相鉄沿線・横浜全域の宿泊ガイドを見る →',
+    },
+    'car-access': {
+      area: '海老名・大和周辺エリア',
+      desc: '東名・圏央道からのアクセスが良く、駐車場付きホテルや郊外型ホテルを選びやすい車遠征の定番拠点です。',
+      href: '/articles/stay-04/',
+      label: '海老名・大和・旭区周辺の宿泊ガイドを見る →',
+    },
+    'car-sightseeing': {
+      area: '町田・南町田・十日市場エリア',
+      desc: '東名・横浜町田IC至近で、グランベリーパークや横浜線・田園都市線のシャトル拠点もすぐ近くです。',
+      href: '/articles/stay-03/',
+      label: '町田・南町田・十日市場の宿泊ガイドを見る →',
+    },
+    'car-cospa': {
+      area: '海老名・大和・町田エリア',
+      desc: '都心部より駐車料金や宿泊単価を抑えやすく、家族での連泊やグループ旅行でも予算を組みやすいエリアです。',
+      href: '/articles/stay-04/',
+      label: '海老名・大和周辺のコスパ宿ガイドを見る →',
+    },
+    'tokyo-access': {
+      area: '横浜駅・相鉄沿線エリア',
+      desc: '閉園後の混雑を避けてそのまま横浜・相鉄沿線に泊まると、2日目の開園直後の入場もぐっと楽になります。',
+      href: '/articles/stay-09/',
+      label: '相鉄沿線・横浜全域の宿泊ガイドを見る →',
+    },
+    'tokyo-sightseeing': {
+      area: 'みなとみらい・桜木町エリア',
+      desc: 'EXPO帰りにみなとみらいでディナーや観覧車を楽しむなら、桜木町・馬車道周辺の滞在が定番です。',
+      href: '/articles/stay-06/',
+      label: 'みなとみらい・桜木町のホテルガイドを見る →',
+    },
+    'tokyo-cospa': {
+      area: '町田・南町田・十日市場エリア',
+      desc: 'シャトル拠点（南町田GP・十日市場）のすぐそばに泊まれるため、朝の満員電車を避けつつ宿泊費も抑えられます。',
+      href: '/articles/stay-03/',
+      label: '町田・南町田・十日市場の宿泊ガイドを見る →',
+    },
+  };
+
+  function updateStay() {
+    if (!stayOriginEl || !stayStyleEl || !stayAreaEl || !stayDescEl || !stayArticleEl) return;
+    const key = `${stayOriginEl.value}-${stayStyleEl.value}`;
+    const data = STAY_MAP[key] || STAY_MAP['shinkansen-access'];
+    stayAreaEl.textContent = data.area;
+    stayDescEl.textContent = data.desc;
+    stayArticleEl.href = data.href;
+    stayArticleEl.textContent = data.label;
+  }
+
+  stayOriginEl?.addEventListener('change', updateStay);
+  stayStyleEl?.addEventListener('change', updateStay);
+  updateStay();
 </script>
 
 <style>
@@ -797,8 +957,92 @@
     text-decoration: underline;
   }
 
+  .tool-card-wide {
+    grid-column: 1 / -1;
+  }
+
+  .stay-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .stay-form {
+    display: grid;
+    gap: 10px;
+  }
+
+  .stay-result {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f5f9f6;
+    border: 1px solid #d5e5da;
+  }
+
+  .stay-res-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .stay-res-head strong {
+    font-size: 1rem;
+    color: var(--color-primary-dark);
+  }
+
+  .stay-res-desc {
+    margin: 0 0 8px;
+    font-size: 0.84rem;
+    color: var(--text-main);
+    line-height: 1.55;
+  }
+
+  .stay-res-links {
+    margin-bottom: 10px;
+  }
+
+  .stay-pr-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed #d5e5da;
+  }
+
+  .stay-pr-tag {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #e8e4dc;
+    color: #55514b;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .stay-pr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    flex: 1;
+    text-align: center;
+  }
+
+  .stay-pr-btn:hover {
+    background: var(--color-primary-dark);
+  }
+
   @media (max-width: 900px) {
-    .tools-grid {
+    .tools-grid,
+    .stay-grid {
       grid-template-columns: 1fr;
     }
 
