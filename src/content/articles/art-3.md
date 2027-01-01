@@ -17,8 +17,12 @@ spotInfo:
   officialUrl: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/koen/koen/daihyoteki/ko-sizen.html"
   officialLabel: "横浜市 こども自然公園ページ"
 ctaType: "hotel"
+sourceInfo:
+  lastChecked: "2027.01.01"
+  sources:
+    - label: "公式ホームページ"
+      url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/midori-koen/koen/koen/daihyoteki/ko-sizen.html"
 ---
-
 こんにちは、二俣川在住の主婦ライター・咲良（さくら）です。「週末、お金をかけずに子どもが思いっきり遊べる場所に行きたい！」というとき、旭区ファミリーの定番といえばやっぱり **「こども自然公園（大池公園）」** ですよね。
 
 ## 1. 住宅街のすぐそばに守られた「横浜最大級の緑のオアシス」
