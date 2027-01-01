@@ -1,0 +1,448 @@
+---
+import { MONETIZE_CONFIG } from '../data/monetizeConfig';
+
+const movingCta = MONETIZE_CONFIG.ctaLinks.moving;
+const softbankCta = MONETIZE_CONFIG.ctaLinks.softbankHikari;
+const auCta = MONETIZE_CONFIG.ctaLinks.auHikari;
+const fletsCta = MONETIZE_CONFIG.ctaLinks.internet;
+---
+
+<section class="moving-tools-section" id="moving-tools" aria-label="横浜・相鉄沿線 住まい＆新生活診断ツール">
+  <div class="mtools-head">
+    <span class="mtools-eyebrow">INTERACTIVE PLANNER</span>
+    <h2 class="mtools-title">横浜・相鉄沿線「住まい＆引っ越し・光回線」10秒診断</h2>
+    <p class="mtools-sub">通勤スタイル・世帯・スマホキャリアを選ぶだけで、ぴったりの街ガイドとお得な新生活準備がわかります。</p>
+  </div>
+
+  <div class="mtools-card">
+    <div class="mtools-form">
+      <div class="mtools-field">
+        <label for="mt-priority">1. 暮らし・通勤の優先ポイント</label>
+        <select id="mt-priority">
+          <option value="shibuya" selected>渋谷・新宿方面へ直通アクセス重視</option>
+          <option value="yokohama">横浜駅・みなとみらい・都心利便性重視</option>
+          <option value="family">公園・子育て・落ち着いた住環境重視</option>
+          <option value="cospa">家賃コスパ・商業施設バランス重視</option>
+        </select>
+      </div>
+      <div class="mtools-field">
+        <label for="mt-household">2. ご家族・世帯タイプ</label>
+        <select id="mt-household">
+          <option value="single">単身・一人暮らし</option>
+          <option value="couple">夫婦・カップル</option>
+          <option value="family" selected>ファミリー（子育て世帯）</option>
+        </select>
+      </div>
+      <div class="mtools-field">
+        <label for="mt-carrier">3. スマホのキャリア（光回線診断）</label>
+        <select id="mt-carrier">
+          <option value="softbank" selected>ソフトバンク / ワイモバイル</option>
+          <option value="au">au / UQモバイル</option>
+          <option value="docomo">ドコモ</option>
+          <option value="other">格安SIM・その他</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mtools-result" id="mt-result" aria-live="polite">
+      <div class="mt-res-col">
+        <div class="mt-res-head">
+          <span class="mt-badge">おすすめエリア</span>
+          <strong id="mt-area-title">直通線×子育てバランス重視の注目エリア</strong>
+        </div>
+        <ul class="mt-area-list" id="mt-area-list"></ul>
+      </div>
+
+      <div class="mt-res-col mt-res-pr">
+        <div class="mt-res-head">
+          <span class="mt-pr-tag">PR</span>
+          <strong>新生活・引っ越し＆ネット回線のおすすめ</strong>
+        </div>
+        <p class="mt-pr-note" id="mt-pr-note"></p>
+        <div class="mt-pr-actions">
+          <a
+            href={movingCta.url}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="mt-btn mt-btn-outline"
+          >
+            {movingCta.label} →
+          </a>
+          <a
+            id="mt-net-link"
+            href={softbankCta.url}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="mt-btn mt-btn-primary"
+          >
+            {softbankCta.label} →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script
+  is:inline
+  define:vars={{
+    netLinks: {
+      softbank: { url: softbankCta.url, label: softbankCta.label, desc: 'ソフトバンク・ワイモバイル利用ならセット割＆キャッシュバック対象で通信費を抑えやすいです。' },
+      au: { url: auCta.url, label: auCta.label, desc: 'au・UQモバイル利用ならスマートバリュー等のセット割が使える光回線が有利です。' },
+      docomo: { url: fletsCta.url, label: fletsCta.label, desc: '引っ越し先エリアでのフレッツ光・ひかり電話の提供状況や初期工事費を事前に確認できます。' },
+      other: { url: fletsCta.url, label: fletsCta.label, desc: '格安SIM利用の場合も、新居の対応回線・提供エリアを早めにチェックしておくと入居直後から快適です。' },
+    },
+  }}
+>
+  (function initMovingTools() {
+    const priorityEl = document.getElementById('mt-priority');
+    const householdEl = document.getElementById('mt-household');
+    const carrierEl = document.getElementById('mt-carrier');
+    const titleEl = document.getElementById('mt-area-title');
+    const listEl = document.getElementById('mt-area-list');
+    const noteEl = document.getElementById('mt-pr-note');
+    const netLinkEl = document.getElementById('mt-net-link');
+
+    if (!priorityEl || !householdEl || !carrierEl || !titleEl || !listEl || !noteEl || !netLinkEl) return;
+
+    const RECOMMENDATIONS = {
+      shibuya: {
+        single: {
+          title: '渋谷・新宿・新横浜へ直通！都心アクセス最強エリア',
+          areas: [
+            { name: '日吉・綱島（港北区）', desc: '東横線・新横浜線直通で渋谷・都心へ快適アクセス', href: '/articles/move-22/' },
+            { name: '新横浜駅周辺（港北区）', desc: '新幹線＋相鉄・東急直通で出張・都心勤務に便利', href: '/articles/move-26/' },
+            { name: '羽沢横浜国大駅（神奈川区）', desc: 'JR・東急直通の玄関口！新しい商業施設も誕生', href: '/articles/move-28/' },
+          ],
+        },
+        couple: {
+          title: '共働きに人気！直通通勤＆暮らしやすさ両立エリア',
+          areas: [
+            { name: '二俣川駅（旭区）', desc: '相鉄いずみ野線・本線分岐の拠点で直通特急も停車', href: '/articles/move-01/' },
+            { name: '日吉・綱島（港北区）', desc: '駅前の買い物利便性と渋谷直通のスピードが魅力', href: '/articles/move-22/' },
+            { name: '羽沢横浜国大駅（神奈川区）', desc: '渋谷・新宿・新横浜へ1本で落ち着いた街並み', href: '/articles/move-28/' },
+          ],
+        },
+        family: {
+          title: '直通通勤と子育て・商業施設のバランスが良いエリア',
+          areas: [
+            { name: '二俣川駅（旭区）', desc: '駅直結ジョイナステラス完備＆相鉄・東急直通で便利', href: '/articles/move-01/' },
+            { name: 'たまプラーザ（青葉区）', desc: '田園都市線で渋谷直通！洗練された子育て人気街', href: '/articles/move-20/' },
+            { name: 'ゆめが丘・ソラトス（泉区）', desc: '大型商業施設開業＆相鉄いずみ野線で新宿・渋谷方面へ', href: '/articles/move-25/' },
+          ],
+        },
+      },
+      yokohama: {
+        single: {
+          title: '横浜駅・みなとみらいへすぐ！利便性重視エリア',
+          areas: [
+            { name: '横浜駅・みなとみらい', desc: '複数路線が交差する横浜の中心で買い物・外食が充実', href: '/articles/move-19/' },
+            { name: '上大岡駅（港南区）', desc: '京急・ブルーラインで横浜駅へ約10分・駅ビルも充実', href: '/articles/move-23/' },
+            { name: '鶴ヶ峰駅（旭区）', desc: '相鉄線で横浜駅へ約11分・商店街とコスパが魅力', href: '/articles/move-02/' },
+          ],
+        },
+        couple: {
+          title: '横浜・関内へ好アクセス＆休日も楽しめるエリア',
+          areas: [
+            { name: '横浜駅・みなとみらい', desc: '海辺の散歩も都心通勤も叶う人気エリア', href: '/articles/move-19/' },
+            { name: '上大岡駅（港南区）', desc: '横浜南部のビッグターミナルで生活施設が集積', href: '/articles/move-23/' },
+            { name: '二俣川駅（旭区）', desc: '横浜駅まで相鉄線急行で約11分・駅周辺が便利', href: '/articles/move-01/' },
+          ],
+        },
+        family: {
+          title: '横浜中心部への近さと教育・買い物環境を両立',
+          areas: [
+            { name: '上大岡駅（港南区）', desc: '大型商業施設と図書館・公園が揃う南部の拠点', href: '/articles/move-23/' },
+            { name: '二俣川駅（旭区）', desc: '横浜駅11分圏内で公園・医療・買物がバランス抜群', href: '/articles/move-01/' },
+            { name: '横浜駅・みなとみらい', desc: '高島屋・そごう・公園が徒歩圏の都市型ライフ', href: '/articles/move-19/' },
+          ],
+        },
+      },
+      family: {
+        single: {
+          title: '緑が多くて静か！落ち着いて暮らせる人気エリア',
+          areas: [
+            { name: '南万騎が原駅（旭区）', desc: 'こども自然公園の緑に囲まれた静かな住宅街', href: '/articles/move-04/' },
+            { name: 'センター北・南（都筑区）', desc: '遊歩道と大型モールが整った美しい街並み', href: '/articles/move-21/' },
+            { name: 'たまプラーザ（青葉区）', desc: '街路樹とカフェが心地よい上質な住宅エリア', href: '/articles/move-20/' },
+          ],
+        },
+        couple: {
+          title: '将来の家族計画にもぴったりな住環境重視エリア',
+          areas: [
+            { name: 'センター北・南（都筑区）', desc: '歩車分離の緑道と大型ショッピングモールが充実', href: '/articles/move-21/' },
+            { name: 'たまプラーザ（青葉区）', desc: '教育熱心な世帯に人気で治安・街並みも良好', href: '/articles/move-20/' },
+            { name: 'ゆめが丘（泉区）', desc: 'ゆめが丘ソラトス誕生で注目の新興ファミリー街', href: '/articles/move-25/' },
+          ],
+        },
+        family: {
+          title: '公園・図書館・子育て支援が手厚いファミリー定番街',
+          areas: [
+            { name: 'センター北・南（都筑区）', desc: '広い歩道・大型商業施設・公園が揃う子育て天国', href: '/articles/move-21/' },
+            { name: '南万騎が原・二俣川（旭区）', desc: 'こども自然公園（大池公園）や旭図書館が身近', href: '/articles/move-04/' },
+            { name: 'たまプラーザ（青葉区）', desc: '山内図書館・公園・教育環境が揃う定番人気エリア', href: '/articles/move-20/' },
+          ],
+        },
+      },
+      cospa: {
+        single: {
+          title: '家賃を抑えつつ横浜・都心へ出やすい穴場エリア',
+          areas: [
+            { name: '鶴ヶ峰駅（旭区）', desc: '相鉄線各駅・快速で横浜近く、商店街の物価も魅力', href: '/articles/move-02/' },
+            { name: '希望ヶ丘駅（旭区）', desc: '落ち着いた住宅街で家賃相場が比較的リーズナブル', href: '/articles/move-03/' },
+            { name: '湘南台駅（藤沢市境）', desc: '相鉄・小田急・ブルーラインの3路線始発で座れる', href: '/articles/move-27/' },
+          ],
+        },
+        couple: {
+          title: '広めの間取りも狙いやすいコスパ良好エリア',
+          areas: [
+            { name: '三ツ境駅（瀬谷区）', desc: '駅ビル直結で買い物便利＆EXPO 2027拠点で注目', href: '/articles/move-05/' },
+            { name: '戸塚駅（戸塚区）', desc: '東海道線・横須賀線・ブルーラインが使える生活拠点', href: '/articles/move-24/' },
+            { name: '鶴ヶ峰駅（旭区）', desc: '横浜駅へ近く、日常の買い物コストを抑えやすい', href: '/articles/move-02/' },
+          ],
+        },
+        family: {
+          title: 'ファミリー向け物件の広さと家賃バランスが優秀な街',
+          areas: [
+            { name: '戸塚駅（戸塚区）', desc: 'JR直通で通勤快適＆駅周辺に大型商業施設が集中', href: '/articles/move-24/' },
+            { name: '三ツ境・瀬谷（瀬谷区）', desc: '公園や自然が身近でゆとりある住環境を確保しやすい', href: '/articles/move-05/' },
+            { name: '希望ヶ丘駅（旭区）', desc: '通学にも便利で落ち着いた戸建て・マンション街', href: '/articles/move-03/' },
+          ],
+        },
+      },
+    };
+
+    function update() {
+      const p = priorityEl.value;
+      const h = householdEl.value;
+      const c = carrierEl.value;
+
+      const rec = (RECOMMENDATIONS[p] && RECOMMENDATIONS[p][h]) || RECOMMENDATIONS.shibuya.family;
+      titleEl.textContent = rec.title;
+      listEl.innerHTML = rec.areas
+        .map(
+          (a) =>
+            `<li><a href="${a.href}"><strong>${a.name}</strong><span>${a.desc}</span></a></li>`
+        )
+        .join('');
+
+      const net = netLinks[c] || netLinks.other;
+      noteEl.textContent = net.desc;
+      netLinkEl.href = net.url;
+      netLinkEl.textContent = `${net.label} →`;
+    }
+
+    priorityEl.addEventListener('change', update);
+    householdEl.addEventListener('change', update);
+    carrierEl.addEventListener('change', update);
+    update();
+  })();
+</script>
+
+<style>
+  .moving-tools-section {
+    margin-bottom: 24px;
+    padding: 20px;
+    background: #f5f9f6;
+    border: 1px solid #d7e6dc;
+    border-radius: var(--radius-lg);
+  }
+
+  .mtools-head {
+    margin-bottom: 14px;
+  }
+
+  .mtools-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-primary-dark);
+    margin-bottom: 4px;
+  }
+
+  .mtools-title {
+    margin: 0 0 4px;
+    font-size: 1.18rem;
+    color: var(--color-ink);
+  }
+
+  .mtools-sub {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--color-ink-muted);
+  }
+
+  .mtools-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .mtools-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .mtools-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 5px;
+  }
+
+  .mtools-field select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: #faf9f6;
+    color: var(--color-ink);
+    font-size: 0.88rem;
+    font-family: inherit;
+  }
+
+  .mtools-result {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .mt-res-col {
+    min-width: 0;
+  }
+
+  .mt-res-pr {
+    background: #faf9f6;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mt-res-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mt-res-head strong {
+    font-size: 0.92rem;
+    color: var(--color-ink);
+  }
+
+  .mt-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .mt-pr-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #e8e4dc;
+    color: #55514b;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .mt-area-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .mt-area-list li a {
+    display: flex;
+    flex-direction: column;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: #ffffff;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .mt-area-list li a:hover {
+    border-color: var(--color-primary);
+    background: #f5f9f6;
+  }
+
+  .mt-area-list li strong {
+    font-size: 0.88rem;
+    color: var(--color-primary-dark);
+  }
+
+  .mt-area-list li span {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+    margin-top: 2px;
+  }
+
+  .mt-pr-note {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+  }
+
+  .mt-pr-actions {
+    display: grid;
+    gap: 8px;
+  }
+
+  .mt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .mt-btn-primary {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .mt-btn-primary:hover {
+    background: var(--color-primary-dark);
+  }
+
+  .mt-btn-outline {
+    background: #ffffff;
+    color: var(--color-primary-dark);
+    border: 1px solid var(--color-primary);
+  }
+
+  .mt-btn-outline:hover {
+    background: var(--color-primary-soft);
+  }
+
+  @media (max-width: 820px) {
+    .mtools-form,
+    .mtools-result {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
