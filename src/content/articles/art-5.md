@@ -18,6 +18,11 @@ spotInfo:
   closed: "毎週火曜日（祝日の場合は開園し翌日休園）、12月29日〜1月1日"
   officialUrl: "https://www.hama-midorinokyokai.or.jp/zoo/zoorasia/"
   officialLabel: "よこはま動物園ズーラシア公式サイト（公式園内マップ）"
+sourceInfo:
+  lastChecked: "2027.01.01"
+  sources:
+    - label: "よこはま動物園ズーラシア 公式ホームページ（横浜市緑の協会）"
+      url: "https://www.hama-midorinokyokai.or.jp/zoo/zoorasia/"
 ctaType: "hotel"
 ---
 

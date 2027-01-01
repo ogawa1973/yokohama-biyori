@@ -15,6 +15,11 @@ spotInfo:
   access: "相鉄線「鶴ヶ峰駅」下車すぐ（史跡めぐりの起点に便利）"
   officialUrl: "https://www.city.yokohama.lg.jp/asahi/"
   officialLabel: "横浜市旭区 公式サイト"
+sourceInfo:
+  lastChecked: "2027.01.01"
+  sources:
+    - label: "横浜市旭区 公式サイト（旭区の歴史・史跡案内）"
+      url: "https://www.city.yokohama.lg.jp/asahi/"
 ---
 南万騎が原で長く暮らしてきた地域ウォッチャーの拓海（たくみ）です。私たちが普段何気なく歩いている旭区の街並みには、鎌倉時代の合戦から昭和の高度経済成長期、そして現代へと続く長い歴史が刻まれています。
 

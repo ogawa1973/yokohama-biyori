@@ -17,6 +17,13 @@ spotInfo:
   closed: "フェスタ開催期間外は大花壇エリア立入不可"
   officialUrl: "https://www.satoyama-garden.jp/"
   officialLabel: "里山ガーデンフェスタ公式サイト"
+sourceInfo:
+  lastChecked: "2027.01.01"
+  sources:
+    - label: "里山ガーデンフェスタ 公式サイト"
+      url: "https://www.satoyama-garden.jp/"
+    - label: "横浜市 環境創造局（里山ガーデン案内）"
+      url: "https://www.city.yokohama.lg.jp/"
 ctaType: "hotel"
 ---
 

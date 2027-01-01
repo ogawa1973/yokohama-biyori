@@ -18,6 +18,11 @@ spotInfo:
   access: "相鉄線 瀬谷駅・三ツ境駅周辺エリア"
   officialUrl: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/toshiseibi/toshiseibi/kamiseya/"
   officialLabel: "横浜市 旧上瀬谷通信施設地区ページ"
+sourceInfo:
+  lastChecked: "2027.01.01"
+  sources:
+    - label: "横浜市 都市整備局（旧上瀬谷通信施設地区 まちづくり）"
+      url: "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/toshiseibi/toshiseibi/kamiseya/"
 ---
 
 南万騎が原で長く暮らしてきた地域ウォッチャーの拓海（たくみ）です。GREEN×EXPO 2027 がこれほどまでに注目を集める背景には、2027年の半年間の博覧会だけでなく、その後に控える**2030年代に向けた壮大な「跡地利用計画」**があります。広大な旧上瀬谷通信施設がこれからどう生まれ変わっていくのか、横浜市の基本計画をもとに分かりやすくひもときます。
