@@ -6,7 +6,7 @@ const entries = (await getCollection('articles'))
   .filter((entry) => entry.data.category === 'people' && entry.id.startsWith('hist-'))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
-const heiseiIds = new Set(['hist-2', 'hist-6', 'hist-12', 'hist-14']);
+const heiseiIds = new Set(['hist-2', 'hist-6', 'hist-12', 'hist-14', 'hist-15']);
 const showaIds = new Set(['hist-5', 'hist-10', 'hist-1']);
 const modernIds = new Set(['hist-3', 'hist-13', 'hist-7', 'hist-8', 'hist-9']);
 const edoKamakuraIds = new Set(['hist-4', 'hist-11', 'hist-1']);
@@ -14,10 +14,17 @@ const edoKamakuraIds = new Set(['hist-4', 'hist-11', 'hist-1']);
 const groups = [
   {
     key: 'heisei',
-    label: '平成',
+    label: '平成レトロ・消えた名所',
     period: '1989〜2019年',
-    desc: '横浜博覧会1989（YES\'89）・ワイルドブルーヨコハマなど平成レトロ特集',
+    desc: 'ワイルドブルーヨコハマ・マイカル本牧・横浜博覧会1989（YES\'89）・1998年ベイスターズ日本一など平成の記憶',
     tone: 'rose' as const,
+    callout: {
+      href: '/articles/hist-6/',
+      badge: 'POPULAR ARCHIVE',
+      title: '【定番特集】ワイルドブルーヨコハマ跡地は今どうなっている？',
+      desc: '1992〜2001年に鶴見にあった巨大屋内プールの記憶と現在の姿を写真・年表で振り返ります。',
+      cta: '特集を読む',
+    },
     entries: entries.filter((e) => heiseiIds.has(e.id)),
   },
   {
@@ -48,12 +55,12 @@ const groups = [
 ---
 
 <GuideCategoryPage
-  pageTitle="歴史 | 横浜日和"
-  pageDescription="平成の横浜博覧会YES'89・ワイルドブルーヨコハマ、昭和の横浜ドリームランド、1859年の横浜開港、旧東海道3大宿場町まで時代別にたどる横浜の歴史特集。"
+  pageTitle="歴史・昭和平成レトロ今昔アーカイブ | 横浜日和"
+  pageDescription="ワイルドブルーヨコハマ・マイカル本牧・横浜博覧会YES'89・横浜ドリームランドなど昭和・平成レトロの消えた名所から、1859年の横浜開港、旧東海道3大宿場町まで時代別にたどる横浜の歴史＆今昔アーカイブ。"
   breadcrumbLabel="歴史"
-  eyebrow="YOKOHAMA HISTORY"
-  heroTitle="歴史"
-  heroDescription="平成・昭和の懐かしい名所から、1859年の横浜開港、旧東海道の宿場町まで横浜の歩みを時代別に紹介。"
+  eyebrow="YOKOHAMA HISTORY &amp; RETRO ARCHIVE"
+  heroTitle="歴史・昭和平成レトロ"
+  heroDescription="ワイルドブルーヨコハマや横浜ドリームランド、マイカル本牧など昭和・平成の懐かしい名所から、1859年の横浜開港、旧東海道の宿場町まで横浜の今昔を時代別に紹介。"
   entries={entries}
   groups={groups}
 />
