@@ -208,6 +208,13 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'yokohama-51': { lat: 35.5244, lng: 139.6272, place: '大倉山公園梅林ほか横浜の梅・早咲き桜スポット' },
   'yokohama-52': { lat: 35.3775, lng: 139.6458, place: '三井アウトレットパーク 横浜ベイサイド（金沢区白帆）' },
   'yokohama-53': { lat: 35.4539, lng: 139.6766, place: '横浜ベイブリッジ スカイウォーク（鶴見区大黒ふ頭）' },
+  'stat-stations-top10': { lat: 35.4658, lng: 139.6223, place: '横浜駅（市内主要鉄道駅 乗降人員ランキング）' },
+  'stat-parks-top10': { lat: 35.4258, lng: 139.6358, place: '根岸森林公園（横浜市18区 緑の多さランキング）' },
+  'stat-landprice-top10': { lat: 35.4570, lng: 139.6330, place: 'みなとみらい・横浜駅周辺（18区 地価ランキング）' },
+  'stat-visitors-top10': { lat: 35.4458, lng: 139.6500, place: '山下公園・中華街周辺（観光スポット来場者数）' },
+  'stat-safety-top10': { lat: 35.5531, lng: 139.5790, place: 'センター北駅周辺（横浜市18区 治安ランキング）' },
+  'stat-growth-top10': { lat: 35.5450, lng: 139.5707, place: '都筑区・西区周辺（18区 人口増加率ランキング）' },
+  'stat-gourmet-top10': { lat: 35.4368, lng: 139.6263, place: '横浜橋通商店街（18区 商店街・飲食店ランキング）' },
   'move-29': { lat: 35.4638, lng: 139.5324, place: '二俣川・旭区ほか相鉄線沿線エリア' },
 };
 
