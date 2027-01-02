@@ -405,7 +405,7 @@ ${sourceText}`;
 
     // Step 4: Write full 2,100+ char article strictly from facts.json
     const writePrompt = `あなたは「横浜日和」のライター（writerId: "${plan.writerId || 'kenta'}"）です。
-以下の「抽出済みJSON（facts.json）」の事実だけをもとに、読了5分以上（本文プレーンテキスト 2,150〜2,600文字）の新規記事Markdownを1本執筆してください。
+以下の「抽出済みJSON（facts.json）」の事実だけをもとに、読みごたえのある構成（本文プレーンテキスト 3,000〜4,500文字）の新規記事Markdownを1本執筆してください。
 
 厳格ルール:
 1. facts.json に記載がない数値・日程・料金・時間・住所・ルールは絶対に書かない（null の項目は推測で埋めない）。
@@ -817,7 +817,7 @@ ${sourceText}`;
   const availablePhoto = EXISTING_PHOTOS.find((p) => !usedImages.has(p)) || EXISTING_PHOTOS[0];
 
   const writePrompt = `あなたは「横浜日和」のライター（writerId: "kenta"）です。
-以下の「公式ページ原文」と抽出リストだけをもとに、月次まとめ記事「${fileName}」（${yearStr}年${monthNum}月号）のMarkdown全文（本文プレーンテキスト 2,100〜2,800文字）を作成${exists ? '・追記更新' : ''}してください。
+以下の「公式ページ原文」と抽出リストだけをもとに、月次まとめ記事「${fileName}」（${yearStr}年${monthNum}月号）のMarkdown全文（本文プレーンテキスト 3,000〜4,500文字）を作成${exists ? '・追記更新' : ''}してください。
 
 厳格ルール:
 1. 原文に記載のない店舗・日時・料金は絶対に書かない。
