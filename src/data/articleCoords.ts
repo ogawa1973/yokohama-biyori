@@ -18,7 +18,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'sports-icehockey-1': { lat: 35.5094, lng: 139.6203, place: 'KOSÉ新横浜スケートセンター' },
   'sports-futsal-1': { lat: 35.4418, lng: 139.6341, place: '横浜武道館（関内）' },
   'sports-baseball-2': { lat: 35.4437, lng: 139.6401, place: '横浜スタジアム（関内）' },
-  'sports-baseball-3': { lat: 35.4437, lng: 139.6401, place: '横浜スタジアム（関内）' },
+  'sports-baseball-3': { lat: 35.4439, lng: 139.6378, place: 'BASEGATE横浜関内（関内駅南口）' },
   'sports-soccer-3': { lat: 35.5100, lng: 139.6064, place: '日産スタジアム（新横浜）' },
   'sports-soccer-4': { lat: 35.5100, lng: 139.6064, place: '日産スタジアム（新横浜）' },
   'sports-soccer-5': { lat: 35.4694, lng: 139.6038, place: 'ニッパツ三ツ沢球技場' },
