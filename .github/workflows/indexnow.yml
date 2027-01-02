@@ -25,5 +25,14 @@ jobs:
       - name: Wait for Cloudflare Pages deployment
         run: sleep 75
 
-      - name: Submit updated URLs to IndexNow
-        run: node scripts/indexnow-submit.mjs
+      - name: Submit updated URLs to IndexNow (with Retry)
+        run: |
+          for i in 1 2 3; do
+            if node scripts/indexnow-submit.mjs; then
+              exit 0
+            fi
+            echo "IndexNow attempt $i failed; retrying in 15s..."
+            sleep 15
+          done
+          echo "IndexNow failed after 3 attempts."
+          exit 1

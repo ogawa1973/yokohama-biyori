@@ -34,8 +34,27 @@ jobs:
           PIPELINE_MODE: ${{ github.event.inputs.mode || 'both' }}
         run: node scripts/auto-update-gemini.mjs
 
-      - name: Commit and Push Verified Articles
+      - name: Verify Astro Build (Auto-Repair on Failure)
+        id: build_check
         if: steps.pipeline.outputs.status == 'PASS_CHANGED'
+        continue-on-error: true
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+      - name: Rollback Broken Changes and Notify Issue
+        if: steps.pipeline.outputs.status == 'PASS_CHANGED' && steps.build_check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git checkout -- .
+          git clean -fd src/content/articles
+          gh issue create \
+            --title "【自動修復】Safe AI Auto Update のビルド検証エラーにより変更をロールバックしました" \
+            --body "Safe AI Auto Update による変更（${{ steps.pipeline.outputs.files }}）で \`npm run build\` が失敗したため、本番保護のため自動変更をロールバックしました。Actions ログを確認してください。"
+
+      - name: Commit and Push Verified Articles
+        if: steps.pipeline.outputs.status == 'PASS_CHANGED' && steps.build_check.outcome == 'success'
         run: |
           git config user.name "yokohama-biyori-bot"
           git config user.email "bot@yokohama-biyori.com"

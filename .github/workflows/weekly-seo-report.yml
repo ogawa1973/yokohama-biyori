@@ -29,8 +29,22 @@ jobs:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: node scripts/weekly-seo-report.mjs
 
-      - name: Commit and Push SEO Improvements
+      - name: Verify Astro Build (Auto-Repair on Failure)
+        id: build_check
         if: steps.seo.outputs.has_changes == 'true'
+        continue-on-error: true
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+      - name: Rollback Broken SEO Changes
+        if: steps.seo.outputs.has_changes == 'true' && steps.build_check.outcome == 'failure'
+        run: |
+          git checkout -- .
+          echo "Build failed; reverted SEO edits to keep main branch healthy." >> pipeline-runs/weekly-seo-report.md
+
+      - name: Commit and Push SEO Improvements
+        if: steps.seo.outputs.has_changes == 'true' && steps.build_check.outcome == 'success'
         run: |
           git config user.name "yokohama-biyori-bot"
           git config user.email "bot@yokohama-biyori.com"
