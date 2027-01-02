@@ -331,6 +331,7 @@ async function runDemandCreation(fetchedAt, holds, changedFiles) {
 以下の「既存記事一覧」とテーマが重複（カニバリ）しない、横浜市全体（みなとみらい・横浜駅・関内・旭区・相鉄線沿線等）のおでかけ・暮らし・イベント・GREEN×EXPO 2027 に関する「検索需要の高い地域お役立ちテーマ」を1つだけ提案してください。
 
 注意:
+- 横浜市内（横浜駅・みなとみらい・関内・新横浜・相鉄線沿線・旭区等）の**「新規オープン・新施設開業・閉店・閉館」**に関する公式発表や未カバーの実用テーマがある場合は優先的に取り上げること（その場合は category: "news", categoryLabel: "ニュース", タグに "#新規オープン" または "#閉店" を付与すること。`/news/` ページの「新規オープン・閉店」コーナーに自動集約されます）。
 - すでに十分な既存記事があるため、無理に重複テーマを作らず、明確に未カバーの実用テーマがある場合のみ shouldCreate: true にすること。
 - 情報源として必ず日本の公的・公式ページURL（city.yokohama.lg.jp, welcome.city.yokohama.jp, pref.kanagawa.jp, expo2027yokohama.or.jp, hama-midorinokyokai.or.jp, sotetsu.co.jp 等、トップページや確実に存在する一覧ページ）を1〜3個指定すること。
 - writerId は sakura / kenta / miwa / takumi から選ぶこと。

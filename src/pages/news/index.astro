@@ -9,7 +9,19 @@ const entries = (await getCollection('articles'))
 const isStatRanking = (e: (typeof entries)[number]) =>
   e.id.startsWith('stat-') || e.id === 'news-20261231-population';
 
+const isOpenClose = (e: (typeof entries)[number]) =>
+  e.id.startsWith('news-openings-') ||
+  e.id.startsWith('news-closings-') ||
+  (e.data.tags || []).some((t) => ['#新規オープン', '#閉店', '#閉館', '#開店'].includes(t));
+
 const groups = [
+  {
+    key: 'open-close',
+    label: '新規オープン・閉店',
+    desc: '横浜市内・相鉄線沿線の新規開業スポット・商業施設の閉店・閉館まとめ',
+    tone: 'green' as const,
+    entries: entries.filter((e) => isOpenClose(e)),
+  },
   {
     key: 'stats-ranking',
     label: '統計データ・ランキング',
@@ -22,14 +34,16 @@ const groups = [
     label: '暮らし・交通・医療',
     desc: '区役所・ごみ収集・救急医療・交通・商業施設の最新トピック',
     tone: 'amber' as const,
-    entries: entries.filter((e) => !e.data.isExpo && e.data.expoTopic !== 'legacy' && !isStatRanking(e)),
+    entries: entries.filter(
+      (e) => !e.data.isExpo && e.data.expoTopic !== 'legacy' && !isStatRanking(e) && !isOpenClose(e)
+    ),
   },
   {
     key: 'expo-news',
     label: 'GREEN×EXPO 2027・開発',
     desc: '国際園芸博覧会・テストラン・上瀬谷跡地利用の注目ニュース',
     tone: 'green' as const,
-    entries: entries.filter((e) => e.data.isExpo || e.data.expoTopic === 'legacy'),
+    entries: entries.filter((e) => (e.data.isExpo || e.data.expoTopic === 'legacy') && !isOpenClose(e)),
   },
 ];
 ---
