@@ -33,8 +33,7 @@ export const ARTICLE_COORDS: Record<string, PinMeta> = {
   'sports-icehockey-3': { lat: 35.5094, lng: 139.6203, place: 'KOSÉ新横浜スケートセンター' },
   'sports-futsal-2': { lat: 35.4418, lng: 139.6341, place: '横浜武道館／平沼記念体育館' },
   'sports-futsal-3': { lat: 35.4418, lng: 139.6341, place: '横浜武道館／平沼記念体育館' },
-  'news-openings-2027': { lat: 35.4498, lng: 139.6368, place: '馬車道・北仲・関内（横浜都心）' },
-  'news-closings-2027': { lat: 35.5094, lng: 139.6188, place: '新横浜・横浜駅エリア' },
+  'news-openclose-202701': { lat: 35.4498, lng: 139.6368, place: '関内・横浜駅・新横浜（横浜全域）' },
 
   // おでかけ（主要公園・遊園地・水族館・動物園・博物館・映画館・ボウリング等）
   'art-1': { lat: 35.4972, lng: 139.5276, place: '里山ガーデン（旭区）' },
