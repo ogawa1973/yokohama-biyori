@@ -20,7 +20,7 @@
   * 人間はエラー通知が出た時だけ確認します。
 
 ### 4. 「逃げ道」と「一次ソース」をテンプレートに組み込む
-* 記事テンプレート（[src/pages/articles/[id].astro](file:///g:/マイドライブ/Antigravity/yokohama-biyori/src/pages/articles/[id].astro)）が全記事ページに以下を自動表示します：
+* 記事テンプレート（`src/pages/articles/[id].astro`）が全記事ページに以下を自動表示します：
   * **最終取得・確認日**（`sourceInfo.lastChecked` または `date`）
   * **参照した公式ページへの直接リンク**（`sourceInfo.sources` または `spotInfo.officialUrl`）
   * **注意書き・逃げ道**（「最新情報は必ず自治体・公式サイトへご確認ください」）
