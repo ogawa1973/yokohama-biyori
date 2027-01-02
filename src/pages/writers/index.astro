@@ -2,14 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { WRITERS } from '../../data/writers';
-
-const writerList = Object.values(WRITERS);
 ---
 
 <BaseLayout
   title="編集部・執筆方針 | 横浜日和"
-  description="横浜日和編集部の運営体制、取材・一次情報確認ポリシー、および記事を担当する4名の編集部ライターの担当領域をご紹介します。"
+  description="横浜日和編集部の運営体制、取材・一次情報確認ポリシー、および著作権・広告表記に関する編集方針をご紹介します。"
 >
   <Header />
 
@@ -25,7 +22,7 @@ const writerList = Object.values(WRITERS);
         <span class="eyebrow">EDITORIAL TEAM &amp; POLICY</span>
         <h1>編集部・執筆方針</h1>
         <p>
-          「横浜日和」は、横浜全域のおでかけ・イベント・住まい・教育・歴史に関する実用的で信頼できる情報を届ける地域WEBマガジンです。編集部の取材・一次情報検証体制と、各分野を担当する4つの編集部視点（ライターキャラクター）をご紹介します。
+          「横浜日和」は、横浜全域のおでかけ・イベント・住まい・教育・歴史に関する実用的で信頼できる情報を届ける地域WEBマガジンです。横浜日和編集部の取材・一次情報検証体制と編集方針をご紹介します。
         </p>
       </header>
 
@@ -47,29 +44,27 @@ const writerList = Object.values(WRITERS);
         </ul>
       </section>
 
-      <section class="writers-section" aria-label="編集部ライター一覧">
-        <h2>2. 担当ライター紹介（横浜日和編集部）</h2>
+      <section class="writers-section" aria-label="編集体制について">
+        <h2>2. 編集体制・記事制作プロセス（横浜日和編集部）</h2>
         <p class="writers-lead">
-          横浜日和の記事は編集部が一次情報をもとに構成・執筆し、読者の目的に寄り添いやすくするため、以下の4つの担当視点に分かれてご案内しています。
+          横浜日和の記事は、すべて「横浜日和編集部」が一次情報（自治体・鉄道会社・各施設・主催者公式発表）をもとに構成・執筆・事実確認を行っています。読者の皆さまが迷わず行動できるよう、アクセス・料金・混雑回避・周辺ルートまで実用性を重視して編集しています。
         </p>
         <div class="writers-grid">
-          {
-            writerList.map((w) => (
-              <article class="writer-card" id={w.id}>
-                <div class="writer-card-head">
-                  <span class="writer-avatar" style={`background-color: ${w.badgeColor};`}>
-                    {w.initials}
-                  </span>
-                  <div>
-                    <h3>{w.name}（{w.age}歳）</h3>
-                    <p class="writer-role">{w.role}｜{w.area}</p>
-                  </div>
-                </div>
-                <p class="writer-desc">{w.personality}</p>
-                <p class="writer-note">{w.styleNote}</p>
-              </article>
-            ))
-          }
+          <article class="writer-card">
+            <div class="writer-card-head">
+              <span class="writer-avatar" style="background-color: var(--color-primary);">編</span>
+              <div>
+                <h3>横浜日和編集部</h3>
+                <p class="writer-role">企画・取材・一次情報検証・データ分析</p>
+              </div>
+            </div>
+            <p class="writer-desc">
+              横浜市内18区および相鉄線・東急線・JR・市営地下鉄沿線のおでかけスポット、スポーツ観戦、学校・教育、地域の歴史まで幅広く調査・執筆しています。
+            </p>
+            <p class="writer-note">
+              記事内容の修正依頼や最新情報のご提供は、<a href="/contact/">お問い合わせ窓口</a>よりいつでもお寄せください。
+            </p>
+          </article>
         </div>
       </section>
     </div>

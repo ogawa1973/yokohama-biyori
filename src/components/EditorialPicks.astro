@@ -1,10 +1,10 @@
 ---
-import { WRITERS } from '../data/writers';
-
 const columns = [
   {
-    writer: WRITERS.sakura,
-    seriesTitle: '咲良の「子連れコスパ推し」連載',
+    badgeColor: '#d97742',
+    initials: '子',
+    themeLabel: 'ファミリー・コスパ',
+    seriesTitle: '子連れコスパ推しピックアップ',
     comment:
       '横浜で子育て中の目線から、「入館無料・ワンコインでも1日笑顔になれる」「授乳室やおむつ替えも安心」なおでかけ先を厳選しました。',
     links: [
@@ -14,8 +14,10 @@ const columns = [
     ],
   },
   {
-    writer: WRITERS.miwa,
-    seriesTitle: '美和の「大人の夜さんぽ」連載',
+    badgeColor: '#3b7a57',
+    initials: '夜',
+    themeLabel: '夜景・大人さんぽ',
+    seriesTitle: '大人の夜さんぽピックアップ',
     comment:
       '頑張った週の終わりや記念日にぴったりの、港の夜景と歴史ある街並みをゆっくり味わえるお散歩ルートを集めています。',
     links: [
@@ -25,8 +27,10 @@ const columns = [
     ],
   },
   {
-    writer: WRITERS.kenta,
-    seriesTitle: '健太の「雨の日＆交通攻略」連載',
+    badgeColor: '#345a8a',
+    initials: '雨',
+    themeLabel: '雨の日・駅直結',
+    seriesTitle: '雨の日＆交通攻略ピックアップ',
     comment:
       '横浜の主要駅・各路線を起点に、天気予報を気にせず駅直結で楽しめるスポットや混雑回避のコツを整理しました。',
     links: [
@@ -36,10 +40,12 @@ const columns = [
     ],
   },
   {
-    writer: WRITERS.takumi,
-    seriesTitle: '拓海の「地元・自然めぐり」連載',
+    badgeColor: '#7a5c3b',
+    initials: '緑',
+    themeLabel: '公園・自然散策',
+    seriesTitle: '地元・自然めぐりピックアップ',
     comment:
-      '地元歴35年の視点で、郊外の緑豊かな公園から金沢区の海辺・野鳥観察まで、季節の空気を感じられるスポットをご案内します。',
+      '郊外の緑豊かな公園から金沢区の海辺・野鳥観察まで、季節の空気を感じられる横浜の自然スポットをご案内します。',
     links: [
       { label: 'よこはま動物園ズーラシア 1日さんぽ', href: '/articles/art-5/' },
       { label: 'こども自然公園（大池公園）ガイド', href: '/articles/art-3/' },
@@ -49,12 +55,12 @@ const columns = [
 ];
 ---
 
-<section class="editorial-section" aria-label="編集部4人の推しテーマ連載">
+<section class="editorial-section" aria-label="横浜日和編集部テーマ別ピックアップ">
   <div class="container">
     <div class="section-header">
       <div class="section-title-wrap">
-        <span class="section-eyebrow">EDITORIAL SERIES</span>
-        <h2 class="section-title">編集部4人の「推しテーマ連載」ピックアップ</h2>
+        <span class="section-eyebrow">EDITORIAL PICKS</span>
+        <h2 class="section-title">横浜日和編集部の「テーマ別」ピックアップ</h2>
       </div>
     </div>
 
@@ -62,11 +68,11 @@ const columns = [
       {columns.map((col) => (
         <article class="editorial-card">
           <div class="editorial-writer-head">
-            <span class="editorial-avatar" style={`background-color: ${col.writer.badgeColor};`}>
-              {col.writer.initials}
+            <span class="editorial-avatar" style={`background-color: ${col.badgeColor};`}>
+              {col.initials}
             </span>
             <div>
-              <span class="editorial-writer-name">{col.writer.name}・{col.writer.age}歳（{col.writer.role}）</span>
+              <span class="editorial-writer-name">横浜日和編集部｜{col.themeLabel}</span>
               <h3 class="editorial-series-title">{col.seriesTitle}</h3>
             </div>
           </div>

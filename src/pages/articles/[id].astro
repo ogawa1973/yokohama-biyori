@@ -4,7 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Footer from '../../components/Footer.astro';
-import { WRITERS } from '../../data/writers';
 import { MONETIZE_CONFIG } from '../../data/monetizeConfig';
 import { resolveArticleCoord } from '../../data/articleCoords';
 
@@ -22,7 +21,6 @@ interface Props {
 
 const { entry } = Astro.props;
 const article = entry.data;
-const writer = WRITERS[article.writerId];
 const spotCoord = resolveArticleCoord(entry.id, article.area);
 const { Content, headings } = await render(entry);
 const tocHeadings = headings.filter((h) => h.depth === 2);
@@ -235,8 +233,8 @@ const articleJsonLd: Record<string, unknown> = {
   mainEntityOfPage: articleUrl,
   author: {
     '@type': 'Organization',
-    name: `横浜日和編集部（担当：${writer.name}）`,
-    url: `${siteOrigin}/writers/#${writer.id}`,
+    name: '横浜日和編集部',
+    url: `${siteOrigin}/writers/`,
   },
   publisher: {
     '@type': 'Organization',
