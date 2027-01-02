@@ -18,13 +18,13 @@ spotInfo:
   address: "神奈川県横浜市都筑区池辺町3540（関東運輸局 神奈川運輸支局・横浜ナンバー管轄）"
   hours: "Web申込は24時間受付／窓口受取は平日日中（予約センター営業時間に準ずる）"
   access: "JR横浜線「鴨居駅」より徒歩約15分（神奈川運輸支局）／Web申込は全国どこからでも手続き可能"
-  officialUrl: "https://www.mlit.go.jp/report/press/jidosha06_hh_000180.html"
-  officialLabel: "国土交通省 公式案内"
+  officialUrl: "https://www.mlit.go.jp/jidosha/zugaranumber_expo2027/"
+  officialLabel: "国土交通省 特設ページ"
 sourceInfo:
-  lastChecked: "2026.12.30"
+  lastChecked: "2027.01.02"
   sources:
-    - label: "国土交通省｜２０２７年国際園芸博覧会特別仕様ナンバープレート"
-      url: "https://www.mlit.go.jp/report/press/jidosha06_hh_000180.html"
+    - label: "国土交通省｜GREEN×EXPO 2027 特別仕様ナンバープレート特設ページ"
+      url: "https://www.mlit.go.jp/jidosha/zugaranumber_expo2027/"
     - label: "図柄ナンバープレート申込サービス（公式）"
       url: "https://www.graphic-number.jp/"
     - label: "GREEN×EXPO 2027 公式ウェブサイト"
@@ -36,8 +36,8 @@ ctaType: "hotel"
 
 横浜ナンバーの車にお乗りの方はもちろん、全国どこからでも申し込める期間限定デザインです。「いま乗っている車の番号を変えずに交換できるの？」「フルカラーとモノトーンの違いは？」「費用や申込手順は？」といった疑問を分かりやすくまとめました。
 
-![花と緑の図柄入りナンバープレートを装着した車のイメージCG](/images/expo-plate-car-cg.jpg)
-*※制度をイメージしやすくするためのイラスト風CGです（実際の公式デザイン・交付プレートは国土交通省・図柄ナンバープレート申込サービスをご確認ください／制作：横浜日和編集部）*
+![柔らかなパステルカラーの波模様をあしらった図柄入りナンバープレート装着イメージCG](/images/expo-plate-car-cg.jpg)
+*※図柄入りナンバーのイメージCGです。実際の公式デザイン（フルカラー版／モノトーン版）や広報チラシは[国土交通省 公式特設ページ](https://www.mlit.go.jp/jidosha/zugaranumber_expo2027/)でご確認いただけます（制作：横浜日和編集部）*
 
 ---
 
