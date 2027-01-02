@@ -15,25 +15,26 @@ const expoEntries = (await getCollection('articles'))
 
 const TOPIC_META = [
   { key: 'overview', label: '基本・見どころ', desc: '会場概要・テストラン・パビリオン情報' },
-  { key: 'access', label: '交通案内', desc: 'シャトルバス・チケット・アクセス情報' },
+  { key: 'access', label: '交通・チケット', desc: 'シャトルバス・チケット・アクセス情報' },
   { key: 'stay', label: '宿泊・遠征', desc: '新横浜・横浜・周辺駅のホテルガイド' },
-  { key: 'legacy', label: '跡地利用予定', desc: 'KAMISEYA PARK・2030年代以降の将来構想' },
-  { key: 'history', label: '歴史・つながり', desc: '1989年横浜博覧会（YES\'89）など横浜の博覧会史' },
+  { key: 'legacy-history', label: '跡地利用・博覧会史', desc: 'KAMISEYA PARK将来構想＆横浜博覧会（YES\'89）の記録' },
 ] as const;
+
+const resolveExpoTopic = (entry: (typeof expoEntries)[number]) => {
+  const raw = entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview');
+  return raw === 'legacy' || raw === 'history' ? 'legacy-history' : raw;
+};
 
 const topicGroups = TOPIC_META.map((meta) => ({
   ...meta,
-  entries: expoEntries.filter(
-    (entry) => (entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview')) === meta.key
-  ),
+  entries: expoEntries.filter((entry) => resolveExpoTopic(entry) === meta.key),
 })).filter((g) => g.entries.length > 0);
 
 const TOPIC_TONE: Record<string, string> = {
   overview: 'green',
   access: 'blue',
   stay: 'amber',
-  legacy: 'teal',
-  history: 'slate',
+  'legacy-history': 'teal',
 };
 
 const expoDropdownOptions: DropdownOption[] = [
@@ -51,7 +52,7 @@ const mapPins: MapPin[] = expoEntries
   .map((entry) => {
     const coord = resolveArticleCoord(entry.id, entry.data.area);
     if (!coord) return null;
-    const topic = entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview');
+    const topic = resolveExpoTopic(entry);
     return {
       id: entry.id,
       title: entry.data.title,
@@ -219,14 +220,14 @@ const expoJsonLd = [
             </div>
           </div>
 
-          <div class="intro-ticket-box" aria-label="チケット購入方法と入場までの3ステップ">
-            <div class="ticket-box-head">
+          <details class="intro-ticket-box" aria-label="チケット購入方法と入場までの3ステップ">
+            <summary class="ticket-box-head" style="cursor: pointer; list-style: none;">
               <div>
                 <span class="section-eyebrow">HOW TO BUY TICKETS</span>
-                <h3 class="ticket-box-title">チケット購入方法と入場までの3ステップ</h3>
+                <h3 class="ticket-box-title">チケット購入方法と入場までの3ステップ（クリックで開閉）</h3>
               </div>
               <a href="/articles/expo-3/" class="ticket-more-link">料金表・詳細ガイドを見る →</a>
-            </div>
+            </summary>
             <p class="ticket-routes">
               <strong>主な購入場所：</strong>公式チケットサイト（デジタルチケット）／指定プレイガイド・旅行会社（JTB等）／主要コンビニ（セブン-イレブン・ローソン・ファミリーマート等）
             </p>
@@ -247,7 +248,7 @@ const expoJsonLd = [
                 <p>直結4駅からのシャトルバスや駐車場を利用する場合は、来場日時に合わせて交通予約もセットで行います。</p>
               </li>
             </ol>
-          </div>
+          </details>
         </div>
 
         <ExpoTools />
@@ -261,10 +262,9 @@ const expoJsonLd = [
           <div class="expo-tabs" role="tablist" aria-label="特集テーマ絞り込み">
             <button type="button" class="expo-tab is-active" data-topic="all">すべて ({expoEntries.length})</button>
             <button type="button" class="expo-tab" data-topic="overview">基本・見どころ</button>
-            <button type="button" class="expo-tab" data-topic="access">交通案内</button>
+            <button type="button" class="expo-tab" data-topic="access">交通・チケット</button>
             <button type="button" class="expo-tab" data-topic="stay">宿泊・遠征</button>
-            <button type="button" class="expo-tab" data-topic="legacy">跡地利用予定</button>
-            <button type="button" class="expo-tab" data-topic="history">歴史・つながり</button>
+            <button type="button" class="expo-tab" data-topic="legacy-history">跡地利用・博覧会史</button>
           </div>
 
           <div class="expo-filter-mobile">
@@ -295,23 +295,18 @@ const expoJsonLd = [
 
                 <div class="expo-articles-grid">
                   {
-                    group.entries.map((entry, index) => {
-                      const topic = entry.data.expoTopic ?? (entry.data.guideType === 'travel' ? 'stay' : 'overview');
-                      const topicLabel = entry.data.expoTopicLabel ?? (entry.data.guideType === 'travel' ? '宿泊・遠征' : '基本・見どころ');
+                    group.entries.map((entry) => {
+                      const topic = resolveExpoTopic(entry);
                       return (
                         <article class="expo-article-card" data-topic={topic}>
                           <a href={`/articles/${entry.id}/`} class="card-link">
                             <div class="card-thumb">
                               <img src={entry.data.image} alt={entry.data.title} loading="lazy" />
-                              <span class="num-badge">#{String(index + 1).padStart(2, '0')}</span>
                             </div>
                             <div class="card-body">
                               <div class="card-topic-row">
-                                <span class="topic-pill" data-topic={topic}>{topicLabel}</span>
-                                <time class="date-text">{entry.data.date}</time>
-                              </div>
-                              <div class="card-meta">
                                 <span class="area-text">{entry.data.area}</span>
+                                <time class="date-text">{entry.data.date}</time>
                               </div>
                               <h3 class="card-title">{entry.data.title}</h3>
                               <p class="card-excerpt">{entry.data.excerpt}</p>
@@ -1339,8 +1334,22 @@ const expoJsonLd = [
     }
   }
 
-  .expo-articles-grid {
+  .expo-topic-groups[data-active-topic='all'] .expo-article-card:nth-child(n + 4) {
+    display: none;
+  }
+
+  .expo-topic-groups[data-active-topic='all'] .topic-expand-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (max-width: 1024px) {
+    .expo-articles-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .expo-topic-groups[data-active-topic='all'] .expo-article-card:nth-child(n + 3) {
+      display: none;
     }
   }
 
