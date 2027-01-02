@@ -73,6 +73,7 @@ $env:ASTRO_TELEMETRY_DISABLED="1"; npm run build
 node scripts/update-local-docs.mjs
 ```
 - **IndexNow 自動送信**：`src/content/articles/**` または `src/pages/**` を変更して `main` へプッシュすると、[indexnow.yml](./.github/workflows/indexnow.yml) が [indexnow-submit.mjs](./scripts/indexnow-submit.mjs) を実行し、更新URLを IndexNow API（`public/cf1ffe242631daf4e7c0c0e59904d291.txt` 認証）へ自動通知する。全体一括通知が必要な場合のみ `node scripts/indexnow-submit.mjs --all` を実行する。
+- **自動化ワークフロー運用・保守**：GitHub Actions（`weekly-seo-report.yml` / `safe-auto-update.yml` / `indexnow.yml`）の仕様確認・GSC/GA4連携・エラー修復ルールを扱う際は、ローカル資料 `サイト管理/automation-workflows.md` を参照すること。
 
 ---
 
