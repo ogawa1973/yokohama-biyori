@@ -5,7 +5,7 @@ category: "news"
 categoryLabel: "EXPO 2027"
 area: "横浜全域・全国（神奈川運輸支局・予約センター）"
 date: "2026.12.30"
-image: "/images/expo-plate-flowers.jpg"
+image: "/images/expo-plate-car-cg.jpg"
 tags: ["#GREEN×EXPO2027", "#横浜花博", "#花博", "#横浜", "#特別仕様ナンバープレート", "#図柄ナンバー", "#車"]
 isNew: true
 isExpo: true
@@ -36,8 +36,8 @@ ctaType: "hotel"
 
 横浜ナンバーの車にお乗りの方はもちろん、全国どこからでも申し込める期間限定デザインです。「いま乗っている車の番号を変えずに交換できるの？」「フルカラーとモノトーンの違いは？」「費用や申込手順は？」といった疑問を分かりやすくまとめました。
 
-![横浜に咲く花のイメージ（GREEN×EXPO 2027特別仕様ナンバープレート特集）](/images/expo-plate-flowers.jpg)
-*※写真は横浜の花のイメージ。実際のプレートデザインは国土交通省・公式申込サイトをご確認ください（出典：Wikimedia Commons / OiMax / CC BY 2.0）*
+![花と緑の図柄入りナンバープレートを装着した車のイメージCG](/images/expo-plate-car-cg.jpg)
+*※制度をイメージしやすくするためのイラスト風CGです（実際の公式デザイン・交付プレートは国土交通省・図柄ナンバープレート申込サービスをご確認ください／制作：横浜日和編集部）*
 
 ---
 
