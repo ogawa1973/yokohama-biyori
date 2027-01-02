@@ -2,7 +2,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { CollectionEntry } from 'astro:content';
-import { WRITERS } from '../data/writers';
 import { resolveArticleCoord } from '../data/articleCoords';
 
 interface Props {
@@ -11,7 +10,6 @@ interface Props {
 
 const { entry } = Astro.props;
 const article = entry.data;
-const writer = WRITERS[article.writerId];
 const coord = resolveArticleCoord(entry.id, article.area);
 
 function resolveCardThumb(imagePath: string): string {
@@ -31,7 +29,7 @@ const cardThumbSrc = resolveCardThumb(article.image);
   class="article-card"
   data-category={article.category}
   data-tags={article.tags.join(',')}
-  data-search={`${article.title} ${article.excerpt} ${article.area} ${article.tags.join(' ')} ${writer.name}`.toLowerCase()}
+  data-search={`${article.title} ${article.excerpt} ${article.area} ${article.tags.join(' ')}`.toLowerCase()}
   data-spot-lat={coord ? coord.lat : undefined}
   data-spot-lng={coord ? coord.lng : undefined}
 >
@@ -54,14 +52,10 @@ const cardThumbSrc = resolveCardThumb(article.image);
 
     <div class="card-body">
       <div class="card-meta">
-        <span class="category-badge" data-category={article.category}>
-          {article.categoryLabel}
-        </span>
         <time class="card-date">{article.date}</time>
       </div>
 
       <h3 class="card-title">{article.title}</h3>
-      {coord && <span class="distance-chip" data-home-distance hidden></span>}
       <p class="card-excerpt">{article.excerpt}</p>
     </div>
   </a>

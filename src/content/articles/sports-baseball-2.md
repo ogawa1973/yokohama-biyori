@@ -32,8 +32,8 @@ ctaType: "hotel"
 
 この記事では、2027年シーズンのチームを牽引する主力選手、飛躍を期す若手＆ドラフト新戦力、そして相川監督が目指す野球の注目ポイントを分かりやすく整理しました。
 
-![関内駅側から見上げる横浜スタジアムの正面外観](/images/sports-hamasta-wing.jpg)
-*ベイスターズの戦いの舞台・横浜スタジアムの正面外観（出典：Wikimedia Commons / Haruakibay / CC BY-SA 4.0）*
+![横浜スタジアムのグラウンド・マウンドとバックスクリーン](/images/sports-hamasta-wing.jpg)
+*ベイスターズの戦いの舞台・横浜スタジアムのグラウンドとマウンド（出典：Wikimedia Commons / Nisisi / CC BY-SA 3.0）*
 
 ---
 
