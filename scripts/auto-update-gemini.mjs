@@ -3,6 +3,7 @@
  * 4-Stage Safe AI Automation Runner (GitHub Actions - Daily 10:00 JST)
  * Supports modes ("both" runs all 3 stages):
  *   - official: Check official pages for updates to news-latest-1.md / expo-7.md
+ *   - openclose: Create or update monthly open/close summary (news-openclose-YYYYMM.md) from official announcements
  *   - demand:   Pick 1 non-duplicate high-demand topic, fetch official sources, extract JSON (null-strict),
  *               write 2100+ char article with writer voice rules, run separate AI fact-check.
  *   - events:   Check future/ongoing event articles (event-*.md) against their official URLs for schedule/fee changes.
@@ -765,6 +766,93 @@ ${JSON.stringify(extracted, null, 2)}`;
   }
 }
 
+async function runMonthlyOpenCloseUpdate(fetchedAt, holds, changedFiles) {
+  const [yearStr, monthStr] = fetchedAt.split('.');
+  const ymSlug = `${yearStr}${monthStr}`;
+  const monthNum = Number(monthStr);
+  const fileName = `news-openclose-${ymSlug}.md`;
+  const targetRel = `src/content/articles/${fileName}`;
+  const targetAbs = path.join(articlesDir, fileName);
+  const exists = fs.existsSync(targetAbs);
+  const existingMd = exists ? fs.readFileSync(targetAbs, 'utf8') : '';
+
+  const runDir = path.join(rootDir, 'pipeline-runs', `openclose-${ymSlug}`);
+  const { sourceText, fetchedSources } = await fetchPages(OFFICIAL_TARGETS, runDir);
+  if (!sourceText || fetchedSources.length === 0) {
+    console.log('OPENCLOSE_CHECK: Could not fetch official pages, skipping.');
+    return;
+  }
+
+  const checkPrompt = `あなたは「横浜日和」の編集長です。
+以下の「公式ページ原文」だけを読み、${yearStr}年${monthNum}月時点の横浜市内の「新規オープン・施設開業・閉店・閉館」に関する具体的な公式発表があるか確認してください。
+${exists ? `既存記事（${fileName}）にまだ載っていない新しい開店・閉店情報がある場合のみ shouldUpdate: true にしてください。` : '確実な公式情報がある場合のみ shouldUpdate: true にしてください（該当なし・不明瞭な場合は false）。'}
+
+出力JSONスキーマ:
+{
+  "shouldUpdate": boolean,
+  "reason": string,
+  "items": [{ "name": string, "type": "open" | "close", "area": string, "date": string, "summary": string }]
+}
+
+${exists ? `【既存記事: ${fileName}】\n${existingMd.slice(0, 3500)}\n` : ''}
+【公式ページ原文】
+${sourceText}`;
+
+  const decision = await callGemini(checkPrompt, true);
+  if (!decision.shouldUpdate || !Array.isArray(decision.items) || decision.items.length === 0) {
+    console.log(`OPENCLOSE_CHECK (${fileName}): NO_CHANGES (${decision.reason || '新規発表なし'})`);
+    return;
+  }
+
+  const usedImages = new Set(
+    fs
+      .readdirSync(articlesDir)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => {
+        const m = fs.readFileSync(path.join(articlesDir, f), 'utf8').match(/^image:\s*"?([^"\r\n]+)"?/m);
+        return m ? m[1].trim() : '';
+      })
+      .filter(Boolean)
+  );
+  const availablePhoto = EXISTING_PHOTOS.find((p) => !usedImages.has(p)) || EXISTING_PHOTOS[0];
+
+  const writePrompt = `あなたは「横浜日和」のライター（writerId: "kenta"）です。
+以下の「公式ページ原文」と抽出リストだけをもとに、月次まとめ記事「${fileName}」（${yearStr}年${monthNum}月号）のMarkdown全文（本文プレーンテキスト 2,100〜2,800文字）を作成${exists ? '・追記更新' : ''}してください。
+
+厳格ルール:
+1. 原文に記載のない店舗・日時・料金は絶対に書かない。
+2. タイトルは「【${yearStr}年${monthNum}月号】横浜の新規オープン・閉店ニュースまとめ｜…」形式にすること。
+3. category: "news", categoryLabel: "ニュース", tags: ["#ニュース", "#新規オープン", "#閉店", "#横浜"], isNew: true, writerId: "kenta" を必ず含めること。
+4. Markdown比較表・エリア別整理・FAQ（2問）・まとめを含め、コードブロック(\`\`\`)で囲まずMarkdown全文のみ出力すること。
+5. image は "${availablePhoto}" を使うこと（既存記事がある場合は既存記事の image を維持）。
+6. sourceInfo.lastChecked は "${fetchedAt}" にすること。
+
+【抽出アイテム】
+${JSON.stringify(decision.items, null, 2)}
+
+${exists ? `【既存記事】\n${existingMd}\n` : ''}
+【公式ページ原文】
+${sourceText}`;
+
+  let md = (await callGemini(writePrompt, false)).trim();
+  md = md.replace(/^```(?:markdown|md)?\r?\n/i, '').replace(/\r?\n```$/i, '').trim() + '\n';
+
+  const mech = mechanicalCheck(md);
+  if (!mech.ok) {
+    recordHold(holds, `月次開店閉店まとめ(${fileName})`, `機械チェック不合格: ${mech.errors.join(', ')}`);
+    return;
+  }
+  const fact = await aiFactCheck(sourceText, md);
+  if (!fact.pass) {
+    recordHold(holds, `月次開店閉店まとめ(${fileName})`, `別AIファクトチェック不合格: ${(fact.issues || []).join(' / ')}`);
+    return;
+  }
+
+  fs.writeFileSync(targetAbs, md, 'utf8');
+  changedFiles.push(targetRel);
+  console.log(`OPENCLOSE_UPDATED: ${targetRel} (${mech.chars} chars)`);
+}
+
 async function main() {
   if (!API_KEY) {
     console.log('GEMINI_API_KEY is not set; skipping run.');
@@ -778,6 +866,9 @@ async function main() {
 
   if (MODE === 'official' || MODE === 'both') {
     await runOfficialUpdate(fetchedAt, holds, changedFiles);
+  }
+  if (MODE === 'openclose' || MODE === 'both') {
+    await runMonthlyOpenCloseUpdate(fetchedAt, holds, changedFiles);
   }
   if (MODE === 'demand' || MODE === 'both') {
     await runDemandCreation(fetchedAt, holds, changedFiles);
