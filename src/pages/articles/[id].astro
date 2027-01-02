@@ -57,7 +57,7 @@ const relatedEntries = allEntries
     return { item, score };
   })
   .sort((a, b) => b.score - a.score || (a.item.data.order ?? 99) - (b.item.data.order ?? 99))
-  .slice(0, 4)
+  .slice(0, 2)
   .map((x) => x.item);
 
 const siteOrigin = (Astro.site?.toString() || 'https://yokohama-biyori.com').replace(/\/$/, '');
@@ -1831,7 +1831,7 @@ const quickSpecs = isSpotLike
       grid-template-columns: 1fr;
     }
 
-    .related-grid > :global(*:nth-child(n + 3)) {
+    .related-grid > :global(*:nth-child(n + 2)) {
       display: none;
     }
   }
